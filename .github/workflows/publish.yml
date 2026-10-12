@@ -1,0 +1,70 @@
+name: publish-short
+
+on:
+  schedule:
+    - cron: "47 5 * * *"     # 08:47 МСК — утренний ролик
+    - cron: "47 15 * * *"    # 18:47 МСК — вечерний ролик
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Пробный запуск без загрузки на YouTube"
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Системные пакеты
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - run: pip install -r requirements.txt
+
+      # Неизменяемые заготовки (фоны, звуки, позже — модели симуляции) берутся из кэша
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: assets-${{ hashFiles('src/assets.py', 'config/channel.yaml') }}
+
+      - name: Запуск конвейера
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m src.main run --dry-run
+          else
+            python -m src.main run
+          fi
+
+      - name: Сохранить состояние (сетка, метрики, обучение)
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "spider-bot"
+          git config user.email "spider-bot@users.noreply.github.com"
+          git add data/state.json
+          git diff --cached --quiet || git commit -m "state: $(date -u +%F_%H%M)"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: out/*.mp4
+          retention-days: 7

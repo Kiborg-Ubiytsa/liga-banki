@@ -1,0 +1,19 @@
+# Участники турнира. Характеристики 1–10, влияют на исход в симуляции.
+# color — основной цвет в заглушке-анимации (в вашей симуляции заменится моделями).
+spiders:
+  - {id: goliath,     name: "Птицеед-голиаф",        size: 10, speed: 4, venom: 4, armor: 8, color: "#6b4a2b"}
+  - {id: widow,       name: "Чёрная вдова",           size: 3,  speed: 6, venom: 10, armor: 3, color: "#151515"}
+  - {id: wolf,        name: "Паук-волк",              size: 6,  speed: 8, venom: 5, armor: 5, color: "#8a7350"}
+  - {id: jumper,      name: "Паук-скакун",            size: 2,  speed: 10, venom: 3, armor: 3, color: "#3d3d5c"}
+  - {id: wanderer,    name: "Бразильский странствующий", size: 7, speed: 8, venom: 9, armor: 5, color: "#7a5a3a"}
+  - {id: funnelweb,   name: "Сиднейский воронковый",  size: 6,  speed: 6, venom: 9, armor: 7, color: "#1f1a24"}
+  - {id: karakurt,    name: "Каракурт",               size: 3,  speed: 5, venom: 9, armor: 3, color: "#2a0d0d"}
+  - {id: cobalt,      name: "Кобальтовый тарантул",   size: 8,  speed: 6, venom: 5, armor: 7, color: "#1d3a8a"}
+  - {id: recluse,     name: "Паук-отшельник",         size: 3,  speed: 5, venom: 8, armor: 3, color: "#a07a52"}
+  - {id: huntsman,    name: "Паук-охотник",           size: 8,  speed: 9, venom: 4, armor: 4, color: "#9b7b56"}
+  - {id: argiope,     name: "Аргиопа Брюнниха",       size: 4,  speed: 4, venom: 4, armor: 4, color: "#d8c23a"}
+  - {id: crab,        name: "Паук-краб",              size: 3,  speed: 4, venom: 6, armor: 6, color: "#e6dcc8"}
+  - {id: tarantula,   name: "Южнорусский тарантул",   size: 6,  speed: 6, venom: 5, armor: 6, color: "#5c4630"}
+  - {id: trapdoor,    name: "Паук-люкоед",            size: 5,  speed: 7, venom: 5, armor: 8, color: "#3b2a1e"}
+  - {id: pinktoe,     name: "Розовопалый птицеед",    size: 7,  speed: 7, venom: 3, armor: 6, color: "#3a2f3a"}
+  - {id: garden,      name: "Крестовик",              size: 4,  speed: 3, venom: 4, armor: 4, color: "#8c6a3c"}
