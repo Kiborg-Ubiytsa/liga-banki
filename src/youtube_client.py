@@ -7,12 +7,20 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+import socket
+import ssl
 import time
 
+import httplib2
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
+
+# Обрывы сети при загрузке (SSL EOF, сброс соединения, таймаут) — повторяем, загрузка возобновляется
+# с последнего принятого куска.
+TRANSIENT = (ssl.SSLError, ConnectionError, TimeoutError, socket.timeout, OSError, httplib2.HttpLib2Error)
+RETRY_STATUS = (429, 500, 502, 503, 504)
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -45,23 +53,39 @@ class YouTube:
         body = {"snippet": {"title": title, "description": description, "tags": tags,
                             "categoryId": category_id, "defaultLanguage": "ru"},
                 "status": status}
-        media = MediaFileUpload(path, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
-        req = self.yt.videos().insert(part="snippet,status", body=body, media_body=media)
+
+        def new_request():
+            media = MediaFileUpload(path, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+            return self.yt.videos().insert(part="snippet,status", body=body, media_body=media)
+
+        req = new_request()
         resp = None
-        retries = 0
+        retries = restarts = 0
         while resp is None:
             try:
-                _, resp = req.next_chunk()
+                _, resp = req.next_chunk(num_retries=3)
+                retries = 0
             except HttpError as e:
                 if e.resp.status == 400 and "containsSyntheticMedia" in status:
                     status.pop("containsSyntheticMedia")    # если поле не поддерживается — без него
-                    media = MediaFileUpload(path, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
-                    req = self.yt.videos().insert(part="snippet,status", body=body, media_body=media)
+                    req = new_request()
                     continue
-                if e.resp.status in (500, 502, 503, 504) and retries < 5:
+                if e.resp.status in RETRY_STATUS and retries < 8:
                     retries += 1
-                    time.sleep(2 ** retries)
+                    print(f"youtube upload: HTTP {e.resp.status}, повтор {retries}")
+                    time.sleep(min(2 ** retries, 60))
                     continue
+                if e.resp.status == 404 and restarts < 2:   # сессия загрузки истекла — начать заново
+                    restarts += 1
+                    req, retries = new_request(), 0
+                    continue
+                raise
+            except TRANSIENT as e:
+                if retries < 8:
+                    retries += 1
+                    print(f"youtube upload: обрыв сети ({e}), повтор {retries}")
+                    time.sleep(min(2 ** retries, 60))
+                    continue                     # next_chunk сам уточнит, сколько уже принято
                 raise
         return resp["id"]
 

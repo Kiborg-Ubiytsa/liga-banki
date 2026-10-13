@@ -1,9 +1,14 @@
 name: publish-short
 
 on:
+  # GitHub запускает расписание с опозданием (бывает на часы) и иногда пропускает запуски.
+  # Поэтому в каждом окне несколько попыток; scripts/slot_guard.py выпускает ровно один ролик
+  # за окно (утро 08:45–12:00, вечер 18:45–22:00 МСК), лишние запуски завершаются за секунды.
   schedule:
-    - cron: "47 5 * * *"     # 08:47 МСК → ролик выходит около 09:00
-    - cron: "47 15 * * *"    # 18:47 МСК → около 19:00
+    - cron: "47 5 * * *"          # 08:47 МСК → ролик около 09:00
+    - cron: "17,47 6-8 * * *"     # запасные попытки 09:17–11:47 МСК
+    - cron: "47 15 * * *"         # 18:47 МСК → около 19:00
+    - cron: "17,47 16-18 * * *"   # запасные попытки 19:17–21:47 МСК
   workflow_dispatch:
     inputs:
       dry_run:
@@ -19,11 +24,30 @@ permissions:
   contents: write
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.slot.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data
+            scripts
+      - id: slot
+        name: Нужен ли выпуск сейчас
+        run: python3 scripts/slot_guard.py data/state.json
+
   run:
+    needs: guard
+    if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main                   # свежее состояние лиги, даже если запуск ждал в очереди
 
       - uses: actions/setup-python@v5
         with:

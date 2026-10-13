@@ -3,6 +3,7 @@
     python -m src.main run              # боевой режим (нужны секреты YouTube и Claude)
     python -m src.main run --dry-run    # без YouTube: метрики подделываются, ролик кладётся в out/
     python -m src.main report           # сезон, карьеры, оценки параметров, выводы Claude
+    python -m src.main reupload         # догрузить на YouTube последний ролик, который туда не попал
 """
 from __future__ import annotations
 
@@ -112,15 +113,16 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
             print(f"{name}: ОШИБКА {e}")
 
     vid = None
+    upload = {"description": desc, "tags": metadata.tags(slots), "comment": metadata.first_comment(lab, final)}
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"
     else:
         if platforms.get("youtube", True):
             def yt_pub():
-                v = yt.upload(str(out), title, desc, metadata.tags(slots), chan["category_id"],
+                v = yt.upload(str(out), title, desc, upload["tags"], chan["category_id"],
                               chan["made_for_kids"], chan["contains_synthetic_media"])
                 try:
-                    yt.post_comment(v, metadata.first_comment(lab, final))
+                    yt.post_comment(v, upload["comment"])
                 except Exception as e:
                     print("comment:", e)
                 return {"id": v, "url": f"https://youtube.com/shorts/{v}"}
@@ -133,7 +135,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
             attempt("vk", lambda: publishers.publish_vk(out, title.replace(" #shorts", ""), desc))
     rec = {"video_id": vid, "episode": lab["title_label"], "title": title, "params": params,
            "explored": explored, "result": result, "published": now().isoformat(), "file": str(out),
-           "platforms": pub}
+           "platforms": pub, "upload": upload}
     state["videos"].append(rec)
     return rec
 
@@ -205,6 +207,48 @@ def cmd_check() -> None:
         raise SystemExit(1)
 
 
+def cmd_reupload() -> None:
+    """Догрузить на YouTube последний ролик, который туда не попал (файл — из артефакта запуска)."""
+    from pathlib import Path
+    from .youtube_client import YouTube
+    cfg = load_yaml("channel.yaml")
+    chan = cfg["channel"]
+    names = {s["id"]: s["name"] for s in load_yaml("roster.yaml")["spiders"]}
+    state = load_state()
+    todo = [v for v in state["videos"] if not v.get("platforms", {}).get("youtube", {}).get("ok")
+            and not str(v.get("video_id") or "").startswith("dry")]
+    if not todo:
+        print("все ролики уже на YouTube")
+        return
+    rec = todo[-1]
+    path = Path(rec["file"])
+    if not path.exists():
+        cand = sorted(OUT_DIR.rglob(path.name))
+        if not cand:
+            raise SystemExit(f"нет файла {path.name}: артефакт запуска не скачан или удалён (хранится 7 дней)")
+        path = cand[0]
+    up = rec.get("upload") or {}
+    winner = names.get(rec["result"]["winner"], rec["result"]["winner"])
+    desc = up.get("description") or metadata.fallback_description(rec["episode"], winner, chan["hashtags"])
+    tags = up.get("tags") or metadata.tags([])
+    yt = YouTube()
+    v = yt.upload(str(path), rec["title"], desc, tags, chan["category_id"],
+                  chan["made_for_kids"], chan["contains_synthetic_media"])
+    try:
+        yt.post_comment(v, up.get("comment") or
+                        "Пиши имя паука, за которого болеешь, — голоса дают ему подкормку в следующем бою!")
+    except Exception as e:
+        print("comment:", e)
+    rec["video_id"] = v
+    rec["platforms"]["youtube"] = {"ok": True, "id": v, "url": f"https://youtube.com/shorts/{v}",
+                                   "reuploaded": True}
+    rec["published"] = now().isoformat()          # метрики отсчитываются от появления на YouTube
+    save_state(state)
+    msg = f"🔁 {rec['episode']}: догружен на YouTube https://youtube.com/shorts/{v}"
+    print(msg)
+    publishers.notify_admin(msg)
+
+
 def cmd_report() -> None:
     state = load_state()
     roster = load_yaml("roster.yaml")["spiders"]
@@ -226,7 +270,7 @@ def cmd_report() -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "report", "check"])
+    p.add_argument("command", choices=["run", "report", "check", "reupload"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--candidates", type=int, default=8, help="сколько вариантов боя перебирает режиссёр")
     args = p.parse_args()
@@ -234,6 +278,8 @@ def main() -> None:
         cmd_run(args.dry_run, args.candidates)
     elif args.command == "check":
         cmd_check()
+    elif args.command == "reupload":
+        cmd_reupload()
     else:
         cmd_report()
 

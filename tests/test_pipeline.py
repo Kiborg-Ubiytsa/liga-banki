@@ -111,3 +111,31 @@ def test_generator_preview(tmp_path):
     assert res["winner"] in BY_ID
     assert 30 < res["duration"] < 80
     assert list((tmp_path / "t_build").glob("prev_*.png"))
+
+
+def test_slot_guard():
+    import datetime as dt
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("slot_guard", "scripts/slot_guard.py")
+    g = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    utc = dt.timezone.utc
+    t = lambda h, m: dt.datetime(2026, 10, 14, h, m, tzinfo=utc)       # UTC; МСК = +3
+    empty = {"videos": []}
+    assert g.decide(empty, t(5, 50), "schedule")[0]                      # 08:50 МСК — выпуск
+    assert not g.decide(empty, t(12, 58), "schedule")[0]                 # 15:58 МСК — вне окна
+    assert not g.decide(empty, t(20, 50), "schedule")[0]                 # 23:50 МСК — вне окна
+    assert g.decide(empty, t(20, 50), "workflow_dispatch")[0]            # ручной — всегда
+    done = {"videos": [{"published": t(5, 55).isoformat(), "video_id": "x"}]}
+    assert not g.decide(done, t(6, 20), "schedule")[0]                   # окно уже закрыто роликом
+    assert g.decide(done, t(15, 50), "schedule")[0]                      # вечер — новый ролик
+    late = {"videos": [{"published": t(13, 0).isoformat(), "video_id": "x"}]}
+    assert not g.decide(late, t(15, 50), "schedule")[0]                  # меньше 4 ч после прошлого
+    dry = {"videos": [{"published": t(5, 55).isoformat(), "video_id": "dry-s1e1"}]}
+    assert g.decide(dry, t(6, 20), "schedule")[0]                        # пробные не считаются
+
+
+def test_fallback_description():
+    from src import metadata
+    d = metadata.fallback_description("Сезон 1 · отбор #3", "Самозанятый", ["#shorts", "#лигабанки"])
+    assert "отбор #3" in d and "Самозанятый" in d and len(d) < 5000
