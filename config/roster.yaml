@@ -1,53 +1,57 @@
-# Постоянные персонажи лиги. Имя, винительный падеж (для «X съел Y») и фирменное фаталити.
-# finisher: cocoon (кокон), venom (ядовитый укус), slam (сокрушительный удар),
-#           guillotine (гильотина), drain (высосал досуха)
-# Карьера (победы, съеденные, титулы) копится в data/state.json.
+# Персонажи «Лиги Банки». Злободневные архетипы — без реальных людей, политики и брендов.
+#   name / acc — имя и винительный падеж («Кэшбэк слопал Дедлайна»)
+#   g          — род для глаголов (m / f)
+#   tag        — коронная фраза (появляется в титрах)
+#   finisher   — фирменный приём: wrap (ШАУРМА!), sauce (ОСТРЫЙ СОУС!), pancake (БЛИНЧИК!),
+#                shred (ШИНКОВКА!), smoothie (СМУЗИ!)
+#   color      — цвет тела; pattern — узор на брюшке: none, stripes, dots, cross, hourglass, zigzag
+#   gear       — аксессуар: none, glasses, cap, tophat, headband, bow, chain, headphones, mustache, mohawk
 spiders:
-  - {id: malysh,     name: Малыш,     acc: Малыша,     finisher: drain}
-  - {id: tyson,      name: Тайсон,    acc: Тайсона,    finisher: slam}
-  - {id: gena,       name: Гена,      acc: Гену,       finisher: cocoon}
-  - {id: valera,     name: Валера,    acc: Валеру,     finisher: guillotine}
-  - {id: zhora,      name: Жора,      acc: Жору,       finisher: drain}
-  - {id: kesha,      name: Кеша,      acc: Кешу,       finisher: venom}
-  - {id: graf,       name: Граф,      acc: Графа,      finisher: cocoon}
-  - {id: pirat,      name: Пират,     acc: Пирата,     finisher: guillotine}
-  - {id: senya,      name: Сеня,      acc: Сеню,       finisher: venom}
-  - {id: kuzya,      name: Кузя,      acc: Кузю,       finisher: cocoon}
-  - {id: boryan,     name: Борян,     acc: Боряна,     finisher: slam}
-  - {id: shustrik,   name: Шустрик,   acc: Шустрика,   finisher: guillotine}
-  - {id: tolik,      name: Толик,     acc: Толика,     finisher: venom}
-  - {id: edik,       name: Эдик,      acc: Эдика,      finisher: drain}
-  - {id: vitek,      name: Витёк,     acc: Витька,     finisher: slam}
-  - {id: baton,      name: Батон,     acc: Батона,     finisher: slam}
-  - {id: pelmen,     name: Пельмень,  acc: Пельменя,   finisher: drain}
-  - {id: bublik,     name: Бублик,    acc: Бублика,    finisher: cocoon}
-  - {id: shnurok,    name: Шнурок,    acc: Шнурка,     finisher: guillotine}
-  - {id: zubastik,   name: Зубастик,  acc: Зубастика,  finisher: venom}
-  - {id: professor,  name: Профессор, acc: Профессора, finisher: cocoon}
-  - {id: buhgalter,  name: Бухгалтер, acc: Бухгалтера, finisher: drain}
-  - {id: ded,        name: Дед,       acc: Деда,       finisher: slam}
-  - {id: student,    name: Студент,   acc: Студента,   finisher: venom}
-  - {id: dekan,      name: Декан,     acc: Декана,     finisher: guillotine}
-  - {id: deadline,   name: Дедлайн,   acc: Дедлайна,   finisher: drain}
-  - {id: tapok,      name: Тапок,     acc: Тапка,      finisher: slam}
-  - {id: nosok,      name: Носок,     acc: Носка,      finisher: cocoon}
-  - {id: cheburek,   name: Чебурек,   acc: Чебурека,   finisher: venom}
-  - {id: shaurmen,   name: Шаурмен,   acc: Шаурмена,   finisher: guillotine}
-  - {id: kefir,      name: Кефир,     acc: Кефира,     finisher: drain}
-  - {id: borsch,     name: Борщ,      acc: Борща,      finisher: slam}
-  - {id: arnold,     name: Арнольд,   acc: Арнольда,   finisher: slam}
-  - {id: gosha,      name: Гоша,      acc: Гошу,       finisher: venom}
-  - {id: mihalych,   name: Михалыч,   acc: Михалыча,   finisher: cocoon}
-  - {id: petrovich,  name: Петрович,  acc: Петровича,  finisher: guillotine}
-  - {id: sanek,      name: Санёк,     acc: Санька,     finisher: drain}
-  - {id: leha,       name: Лёха,      acc: Лёху,       finisher: venom}
-  - {id: kolyan,     name: Колян,     acc: Коляна,     finisher: slam}
-  - {id: vovan,      name: Вован,     acc: Вована,     finisher: guillotine}
-  - {id: baron,      name: Барон,     acc: Барона,     finisher: cocoon}
-  - {id: caesar,     name: Цезарь,    acc: Цезаря,     finisher: guillotine}
-  - {id: napoleon,   name: Наполеон,  acc: Наполеона,  finisher: slam}
-  - {id: sherlock,   name: Шерлок,    acc: Шерлока,    finisher: venom}
-  - {id: ninja,      name: Ниндзя,    acc: Ниндзю,     finisher: guillotine}
-  - {id: samurai,    name: Самурай,   acc: Самурая,    finisher: drain}
-  - {id: prizrak,    name: Призрак,   acc: Призрака,   finisher: cocoon}
-  - {id: tihonya,    name: Тихоня,    acc: Тихоню,     finisher: venom}
+  - {id: deadline,    name: Дедлайн,      acc: Дедлайна,      g: m, tag: "приходит неожиданно",          finisher: pancake,  color: "#8b2e2e", pattern: stripes,   gear: none}
+  - {id: cashback,    name: Кэшбэк,       acc: Кэшбэка,       g: m, tag: "всегда возвращается",          finisher: smoothie, color: "#2e7d4f", pattern: dots,      gear: chain}
+  - {id: promokod,    name: Промокод,     acc: Промокода,     g: m, tag: "действует до конца боя",       finisher: shred,    color: "#7a4fb0", pattern: zigzag,    gear: cap}
+  - {id: autopay,     name: Автоплатёж,   acc: Автоплатежа,   g: m, tag: "списывает без спроса",         finisher: smoothie, color: "#3d4f6b", pattern: stripes,   gear: tophat}
+  - {id: courier,     name: Курьер,       acc: Курьера,       g: m, tag: "доставит за 15 минут",         finisher: wrap,     color: "#d9822b", pattern: none,      gear: cap}
+  - {id: selfemp,     name: Самозанятый,  acc: Самозанятого,  g: m, tag: "сам себе начальник",           finisher: shred,    color: "#5c6b3a", pattern: cross,     gear: glasses}
+  - {id: neuronka,    name: Нейронка,     acc: Нейронку,      g: f, tag: "сгенерирует победу",           finisher: wrap,     color: "#2a8a9a", pattern: dots,      gear: headphones}
+  - {id: deepfake,    name: Дипфейк,      acc: Дипфейка,      g: m, tag: "это был не он",                finisher: sauce,    color: "#6b5a8a", pattern: zigzag,    gear: mustache}
+  - {id: vibecoder,   name: Вайбкодер,    acc: Вайбкодера,    g: m, tag: "код? какой код?",              finisher: smoothie, color: "#3a6ea5", pattern: stripes,   gear: headphones}
+  - {id: streamer,    name: Стример,      acc: Стримера,      g: m, tag: "донаты приветствуются",        finisher: pancake,  color: "#a03a7a", pattern: dots,      gear: headphones}
+  - {id: zoomer,      name: Зумер,        acc: Зумера,        g: m, tag: "это база",                     finisher: shred,    color: "#c0503a", pattern: zigzag,    gear: cap}
+  - {id: boomer,      name: Бумер,        acc: Бумера,        g: m, tag: "раньше банки были больше",     finisher: pancake,  color: "#7a6a4a", pattern: none,      gear: mustache}
+  - {id: skuf,        name: Скуф,         acc: Скуфа,         g: m, tag: "диван — его крепость",         finisher: pancake,  color: "#6b5a46", pattern: stripes,   gear: none}
+  - {id: sigma,       name: Сигма,        acc: Сигму,         g: m, tag: "одиночка по жизни",            finisher: shred,    color: "#2b2b33", pattern: cross,     gear: glasses}
+  - {id: dushnila,    name: Душнила,      acc: Душнилу,       g: m, tag: "вообще-то, по правилам…",      finisher: wrap,     color: "#7d8a6a", pattern: dots,      gear: glasses}
+  - {id: toxic,       name: Токсик,       acc: Токсика,       g: m, tag: "без обид",                     finisher: sauce,    color: "#4f8a2e", pattern: hourglass, gear: mohawk}
+  - {id: crush,       name: Краш,         acc: Краша,         g: m, tag: "все в него влюблены",          finisher: smoothie, color: "#c2477a", pattern: none,      gear: bow}
+  - {id: cringe,      name: Кринж,        acc: Кринжа,        g: m, tag: "стыдно, но смешно",            finisher: wrap,     color: "#9a7a2e", pattern: zigzag,    gear: bow}
+  - {id: hype,        name: Хайп,         acc: Хайпа,         g: m, tag: "всегда в тренде",              finisher: pancake,  color: "#d0402e", pattern: stripes,   gear: mohawk}
+  - {id: kriptan,     name: Криптан,      acc: Криптана,      g: m, tag: "иксы уже близко",              finisher: smoothie, color: "#5a4a2a", pattern: dots,      gear: chain}
+  - {id: miner,       name: Майнер,       acc: Майнера,       g: m, tag: "греет банку",                  finisher: sauce,    color: "#4a4a4a", pattern: cross,     gear: headband}
+  - {id: coach,       name: Коуч,         acc: Коуча,         g: m, tag: "выйди из зоны комфорта",       finisher: pancake,  color: "#b05a2e", pattern: none,      gear: headband}
+  - {id: tarolog,     name: Таролог,      acc: Таролога,      g: m, tag: "карты сказали: победит",       finisher: wrap,     color: "#5a2e6b", pattern: hourglass, gear: tophat}
+  - {id: numerolog,   name: Нумеролог,    acc: Нумеролога,    g: m, tag: "его число — единица",          finisher: shred,    color: "#3a5a7a", pattern: dots,      gear: glasses}
+  - {id: ipotechnik,  name: Ипотечник,    acc: Ипотечника,    g: m, tag: "платит до 2056 года",          finisher: smoothie, color: "#6a6a7a", pattern: stripes,   gear: none}
+  - {id: freelancer,  name: Фрилансер,    acc: Фрилансера,    g: m, tag: "сделает к утру. наверное",     finisher: shred,    color: "#2e6b6b", pattern: zigzag,    gear: headphones}
+  - {id: itshnik,     name: Айтишник,     acc: Айтишника,     g: m, tag: "работает из банки удалённо",   finisher: wrap,     color: "#2e4a8a", pattern: cross,     gear: glasses}
+  - {id: sozvon,      name: Созвон,       acc: Созвона,       g: m, tag: "можно было письмом",           finisher: pancake,  color: "#5a7a9a", pattern: none,      gear: headphones}
+  - {id: captcha,     name: Капча,        acc: Капчу,         g: f, tag: "докажи, что ты не паук",       finisher: shred,    color: "#8a8a5a", pattern: zigzag,    gear: none}
+  - {id: podpiska,    name: Подписка,     acc: Подписку,      g: f, tag: "продлится автоматически",      finisher: wrap,     color: "#c25a5a", pattern: dots,      gear: bow}
+  - {id: komissiya,   name: Комиссия,     acc: Комиссию,      g: f, tag: "всегда сверху",                finisher: smoothie, color: "#7a3a3a", pattern: stripes,   gear: tophat}
+  - {id: shlyopa,     name: Шлёпа,        acc: Шлёпу,         g: m, tag: "большой и мирный. пока",       finisher: pancake,  color: "#c2a37a", pattern: none,      gear: none}
+  - {id: zhdun,       name: Ждун,         acc: Ждуна,         g: m, tag: "ждёт своего часа",             finisher: wrap,     color: "#9aa08a", pattern: none,      gear: none}
+  - {id: like,        name: Лайк,         acc: Лайка,         g: m, tag: "поставь его!",                 finisher: smoothie, color: "#d04a6a", pattern: dots,      gear: bow}
+  - {id: hater,       name: Хейтер,       acc: Хейтера,       g: m, tag: "всё не так",                   finisher: sauce,    color: "#3a2a2a", pattern: hourglass, gear: mohawk}
+  - {id: spam,        name: Спам,         acc: Спама,         g: m, tag: "появляется везде",             finisher: sauce,    color: "#8a7a2e", pattern: zigzag,    gear: none}
+  - {id: bot,         name: Бот,          acc: Бота,          g: m, tag: "я не робот",                   finisher: shred,    color: "#6a7a8a", pattern: cross,     gear: glasses}
+  - {id: bug,         name: Баг,          acc: Бага,          g: m, tag: "это не баг, это фича",         finisher: sauce,    color: "#4a6a2e", pattern: dots,      gear: headband}
+  - {id: ficha,       name: Фича,         acc: Фичу,          g: f, tag: "это не фича, это баг",         finisher: wrap,     color: "#2e8a6a", pattern: stripes,   gear: bow}
+  - {id: jun,         name: Джун,         acc: Джуна,         g: m, tag: "только из универа",            finisher: pancake,  color: "#5aa05a", pattern: none,      gear: cap}
+  - {id: senior,      name: Сеньор,       acc: Сеньора,       g: m, tag: "видел всё. дважды",            finisher: shred,    color: "#4a3a5a", pattern: cross,     gear: glasses}
+  - {id: timlid,      name: Тимлид,       acc: Тимлида,       g: m, tag: "давайте созвонимся",           finisher: wrap,     color: "#3a5a4a", pattern: stripes,   gear: headphones}
+  - {id: hr,          name: Эйчар,        acc: Эйчара,        g: m, tag: "мы вам перезвоним",            finisher: smoothie, color: "#b07a9a", pattern: dots,      gear: bow}
+  - {id: deploy,      name: Деплой,       acc: Деплоя,        g: m, tag: "в пятницу вечером",            finisher: pancake,  color: "#c2402e", pattern: zigzag,    gear: mohawk}
+  - {id: merkuriy,    name: Меркурий,     acc: Меркурия,      g: m, tag: "опять ретроградный",           finisher: sauce,    color: "#6a5aa0", pattern: hourglass, gear: tophat}
+  - {id: energetik,   name: Энергетик,    acc: Энергетика,    g: m, tag: "не спит третьи сутки",         finisher: sauce,    color: "#a0c22e", pattern: stripes,   gear: headband}
+  - {id: marketplace, name: Маркетплейс,  acc: Маркетплейса,  g: m, tag: "привезёт всё. завтра",         finisher: wrap,     color: "#8a3ab0", pattern: none,      gear: cap}
+  - {id: pvz,         name: Пункт Выдачи, acc: Пункт Выдачи,  g: m, tag: "закрыт на обед",               finisher: pancake,  color: "#5a6a3a", pattern: cross,     gear: none}

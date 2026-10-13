@@ -32,22 +32,25 @@ def _json(text: str) -> dict:
 
 
 def keyword_votes(comments: list[str], roster: list[dict]) -> dict[str, int]:
-    """Запасной подсчёт без API: по основе имени в начале слова («Кузя», «Кузю», «за Кузей»)."""
+    """Запасной подсчёт без API. Многие имена — обычные слова («кринж», «лайк», «бот»),
+    поэтому голосом считается имя с заглавной буквы или после «за» («болею за кринжа»)."""
     votes: dict[str, int] = {}
     pats = {}
     for s in roster:
-        n = s["name"].lower().replace("ё", "е")
-        if n[-1] in "аяьйо":                    # Кузя → Куз(ю), Пельмень → Пельмен(я)
-            stem = n[:-1]
-        elif n.endswith(("ок", "ек")):          # Шнурок → Шнурк(а), Витёк → Вит(ька)
-            stem = n[:-2]
-        else:                                  # Тайсон → Тайсон(а)
-            stem = n
-        pats[s["id"]] = re.compile(r"(?<!\w)" + re.escape(stem))
+        n = s["name"].replace("ё", "е").replace("Ё", "Е")
+        low = n.lower()
+        if low[-1] in "аяьйо":
+            k = len(n) - 1
+        elif low.endswith(("ок", "ек")):
+            k = len(n) - 2
+        else:
+            k = len(n)
+        stem = re.escape(n[:k])
+        pats[s["id"]] = (re.compile(r"(?<!\w)" + stem), re.compile(r"(?<!\w)за\s+" + stem.lower()))
     for c in comments:
-        low = c.lower().replace("ё", "е")
-        hit = [sid for sid, p in pats.items() if p.search(low)]
-        if len(hit) == 1:                      # один голос на комментарий, без двусмысленности
+        txt = c.replace("ё", "е").replace("Ё", "Е")
+        hit = [sid for sid, (cap, za) in pats.items() if cap.search(txt) or za.search(txt.lower())]
+        if len(hit) == 1:
             votes[hit[0]] = votes.get(hit[0], 0) + 1
     return votes
 
@@ -64,7 +67,7 @@ def extract_votes(comments: list[str], roster: list[dict], model: str) -> dict[s
         messages=[{"role": "user", "content":
                    f"Бойцы (id: имя):\n{fighters}\n\nКомментарии:\n{body}\n\n"
                    "Посчитай, за какого паука болеет каждый комментатор (падежи, уменьшительные и опечатки тоже: "
-                   "«за Кузю», «кузенька», «Тайсон топ»). Один комментарий — максимум один голос. "
+                   "«за Нейронку», «душнила топ», «Кэшбэк вперёд»). Один комментарий — максимум один голос. "
                    'Верни {"votes": {"<id>": <число>}}.'}])
     try:
         votes = _json(msg.content[0].text).get("votes", {})

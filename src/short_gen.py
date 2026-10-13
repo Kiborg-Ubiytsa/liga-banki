@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """
-Пауки в банке — генератор YouTube Shorts (1080x1920, 30 fps, со звуком).
+«Лига Банки» — генератор YouTube Shorts (1080x1920, 30 fps, со звуком).
 
-Основа — исходный spiders_short.py (модель, режиссура, рендер, синтез звука сохранены).
-Добавлено для конвейера:
-  * эпизод задаётся извне: 12 постоянных персонажей с именами и падежами, бонусы
-    болельщиков (видны в кадре), метка отбора/финала сезона;
-  * режиссёр перебирает несколько сидов симуляции и берёт самый драматичный;
-  * фирменные фаталити персонажей на ключевых убийствах;
-  * вариативные титры и параметры подачи (хук, темп, BPM, тональность, призыв в конце).
+Основа — исходный spiders_short.py: агентная модель (spider_sim.py, без изменений),
+режиссура с замедлениями и камерой, рендер matplotlib, синтез звука (audio.py).
 
-Ручной запуск (пример эпизода):  python -m src.short_gen --demo
+Поверх:
+  * физика: отбрасывание при ударах, тела не проходят друг сквозь друга, выбывших отшвыривает,
+    отскок от стекла;
+  * понятные правила на экране (цвет свечения = поведение) и комикс-эффекты;
+  * кастомные пауки (цвет, узор, аксессуар, корона чемпиона), локации по этапам сезона;
+  * анимированная турнирная сетка в конце, фирменный логотип и джингл;
+  * режиссёр перебирает несколько сидов и берёт самый драматичный;
+  * безопасный словарь (без крови и «трупов»), вариативные шутливые титры.
+
+Ручной запуск:  python -m src.short_gen --demo [--preview] [--stage 1..5]
 """
 from __future__ import annotations
 
@@ -27,21 +31,23 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.collections import LineCollection
-from matplotlib.patches import Circle, Rectangle, Arc, Wedge, RegularPolygon
+from matplotlib.patches import Circle, Rectangle, Arc, Wedge, RegularPolygon, Polygon, Ellipse
 import matplotlib.patheffects as pe
-from scipy import signal
-from scipy.io import wavfile
 
 from . import spider_sim as sim
+from . import look
+from .audio import build_audio
+from .brand import (BRAND, GOLD, RED, BLUE, ORANGE, CREAM, FINISHERS, FINISHER_FLUID, HIT_WORDS,
+                    KILL_WORDS, VERBS, LOCATIONS)
 
 # ------------------------------------------------------------------ настройки
 FPS = 30
 W_PX, H_PX, DPI = 1080, 1920, 120
 N = 12
 
-VIEW_W = 1.12                       # полуширина кадра в мировых единицах при zoom=1
+VIEW_W = 1.12
 VIEW_H = VIEW_W * H_PX / W_PX
-HOME = np.array([0.0, 0.12])        # центр камеры на общем плане (банка чуть ниже центра)
+HOME = np.array([0.0, 0.12])
 
 _FONT_DIR = Path(__file__).resolve().parent.parent / "fonts"
 FONT_BLACK = str(_FONT_DIR / "InterDisplay-Black.otf")
@@ -49,27 +55,7 @@ FONT_BOLD = str(_FONT_DIR / "InterDisplay-ExtraBold.otf")
 for _f in (FONT_BLACK, FONT_BOLD):
     font_manager.fontManager.addfont(_f)
 
-GOLD = "#ffc83d"
-RED = "#ff2d2d"
-PALETTE = ["#8b5a2b", "#6b4226", "#a0522d", "#5c4033", "#7b3f00", "#9c6b3c",
-           "#4a3728", "#b5651d", "#3d2b1f", "#8a6642", "#704214", "#c08040"]
-
-FINISHERS = {
-    "cocoon": ("КОКОН!", "#f2f2f2"),
-    "venom": ("ЯДОВИТЫЙ УКУС!", "#7dff4a"),
-    "slam": ("СОКРУШЕНИЕ!", "#ff9a2e"),
-    "guillotine": ("ГИЛЬОТИНА!", "#ff3b3b"),
-    "drain": ("ВЫСОСАЛ ДОСУХА!", "#c77dff"),
-}
-
-SCALES = {   # корни 808 по тактам и множитель финального аккорда (относительно ля)
-    "a_minor": ([55.0, 55.0, 43.65, 49.0], 1.0),
-    "e_phrygian": ([41.2, 43.65, 41.2, 36.71], 82.41 / 110.0),
-    "d_minor": ([36.71, 36.71, 46.25, 43.65], 146.83 / 110.0),
-}
-
-# Эпизод (заполняется configure / generate). Пример — см. demo_episode().
-EP: dict = {}
+EP: dict = {}     # текущий эпизод (см. demo_episode)
 
 
 def plural(n, one, few, many):
@@ -90,9 +76,66 @@ def pick(rng, options):
     return options[int(rng.integers(0, len(options)))]
 
 
+# ------------------------------------------------------------------ физика поверх модели
+class PhysJar(sim.Jar):
+    """Модель из spider_sim.py + импульсы: удары отбрасывают, тела не перекрываются."""
+    STRIKE_P = 0.10      # вероятность «удара» за шаг для пары в схватке
+    KNOCK = 0.9          # скорость отбрасывания проигравшего обмен ударами
+    FLING = 1.3          # скорость, с которой отшвыривает выбывшего
+    DAMP = 7.0
+
+    def __init__(self, n, seed):
+        super().__init__(n, seed)
+        self.vel = np.zeros((n, 2))
+        self.strikes = []
+
+    def step(self):
+        alive0 = self.alive.copy()
+        super().step()
+        rng, pos, size = self.rng, self.pos, self.size
+        self.strikes = []
+        F = self.strength()
+        fighting = self.state == sim.FIGHT
+        A = np.flatnonzero(self.alive)
+        for a_i, i in enumerate(A):
+            for j in A[a_i + 1:]:
+                d = pos[j] - pos[i]
+                dist = float(np.hypot(*d)) + 1e-9
+                u = d / dist
+                if fighting[i] and fighting[j] and dist < sim.CONTACT_K * (size[i] + size[j]) * 1.05:
+                    if rng.random() < self.STRIKE_P:
+                        p_i = F[i] / (F[i] + F[j] + 1e-12)          # кто кого — по силе
+                        w, l = (i, j) if rng.random() < p_i else (j, i)
+                        sgn = 1.0 if l == j else -1.0
+                        self.vel[l] += sgn * u * self.KNOCK
+                        self.vel[w] -= sgn * u * self.KNOCK * 0.25
+                        self.strikes.append((int(w), int(l), (pos[i] + pos[j]) / 2))
+                elif not (fighting[i] and fighting[j]):
+                    min_d = 1.05 * (size[i] + size[j])               # тела не проходят насквозь
+                    if dist < min_d:
+                        push = (min_d - dist) / 2
+                        pos[i] -= u * push
+                        pos[j] += u * push
+        for v in np.flatnonzero(alive0 & ~self.alive):            # выбывшего отшвыривает
+            if len(A):
+                k = A[np.argmin(np.linalg.norm(pos[A] - pos[v], axis=1))]
+                d = pos[v] - pos[k]
+                self.vel[v] += d / (np.hypot(*d) + 1e-9) * self.FLING
+        pos += self.vel * sim.DT
+        self.vel *= np.exp(-self.DAMP * sim.DT)
+        r = np.linalg.norm(pos, axis=1)
+        lim = sim.R_JAR - size * 1.5
+        out = r > lim
+        if out.any():                                             # отскок от стекла
+            nrm = pos[out] / r[out][:, None]
+            vn = np.sum(self.vel[out] * nrm, axis=1)
+            self.vel[out] -= (1.4 * np.maximum(vn, 0))[:, None] * nrm
+            pos[out] = nrm * lim[out][:, None]
+
+
 # ------------------------------------------------------------------ симуляция
 def make_jar(seed):
-    j = sim.Jar(N, seed)
+    j = PhysJar(N, seed)
     rng = np.random.default_rng(seed + 77)
     pts, tries = [], 0
     while len(pts) < N:
@@ -107,9 +150,8 @@ def make_jar(seed):
     j.pos = np.array(pts)
     j.hunger[:] = rng.uniform(0, 0.12, N)
     j.size[:] = rng.uniform(0.034, 0.058, N)
-    # бонус болельщиков: подкормленный паук крупнее (до +15%), это видно и влияет на силу
     bonus = np.array([s.get("fan_bonus", 0.0) for s in EP["slots"]])
-    j.size[:] *= 1 + bonus
+    j.size[:] *= 1 + bonus                     # подкормка болельщиков
     return j
 
 
@@ -124,12 +166,14 @@ def simulate(seed, max_steps=6000):
             snaps[k].append(np.array(getattr(j, k), copy=True))
 
     snap()
-    kills, step, final = [], 0, None
+    kills, strikes, step, final = [], [], 0, None
     while step < max_steps:
         a0, k0, p0 = j.alive.copy(), j.kills.copy(), j.pos.copy()
         j.step()
         step += 1
         snap()
+        for (w, l, p) in j.strikes:
+            strikes.append(dict(step=step, w=w, l=l, pos=np.array(p)))
         died = np.flatnonzero(a0 & ~j.alive)
         killers = np.flatnonzero(j.kills > k0)
         for v in died:
@@ -144,9 +188,9 @@ def simulate(seed, max_steps=6000):
         if final is not None and step >= final + 300:
             break
     if final is None or j.alive.sum() != 1 or len(kills) < 6 or kills[-1]["killer"] < 0:
-        return None                                   # нет единственного победителя — сид не годится
+        return None
     S = {k: np.array(v) for k, v in snaps.items()}
-    return S, kills, size0
+    return S, kills, size0, strikes
 
 
 def interp(S, s):
@@ -166,21 +210,32 @@ def interp(S, s):
 
 
 # ------------------------------------------------------------------ режиссёр
-def build_timeline(S, kills, size0, cap_seed=0):
+def build_timeline(S, kills, size0, strikes, cap_seed=0):
     P_ = EP["params"]
     pace = float(P_.get("pace", 1.0))
+    rich = P_.get("comic", "normal") == "rich"
     champ = int(np.flatnonzero(S["alive"][-1])[0])
     boss = kills[-1]["victim"]
     slots = EP["slots"]
     names = {i: slots[i]["name"] for i in range(N)}
     acc = {i: slots[i]["acc"] for i in range(N)}
+    fem = {i: slots[i].get("g") == "f" for i in range(N)}
     CH, BO = names[champ].upper(), names[boss].upper()
-    rank = int(np.flatnonzero(np.argsort(size0) == champ)[0])     # 0 = самый мелкий
+    rank = int(np.flatnonzero(np.argsort(size0) == champ)[0])
 
     rng = np.random.default_rng(5)
-    rc = np.random.default_rng(cap_seed + 991)                       # выбор вариантов титров
+    rc = np.random.default_rng(cap_seed + 991)
+
+    def gx(i, m, f):
+        return f if fem[i] else m
+
+    def verb(i):
+        return pick(rc, VERBS)[1 if fem[i] else 0]
+
     D = dict(frames=[], ev=[], caps=[], feed=[], shocks=[], flashes=[], counter=[],
-             fatal=[], shrink={}, names=names, champ=champ, boss=boss, rank=rank)
+             fatal=[], shrink={}, comic=[], action=[], names=names, champ=champ, boss=boss,
+             rank=rank, rules=None, bracket=None, bk=EP.get("bracket"),
+             loc=EP.get("location", "pickles"))
     fi = 0
 
     def ev(kind, at=None, **kw):
@@ -193,6 +248,18 @@ def build_timeline(S, kills, size0, cap_seed=0):
         if sfx:
             ev("pop", at=f0)
 
+    last_comic = [-999]
+
+    def comic(word, pos, big=False, force=False):
+        gap = 9 if rich else 15
+        if not force and fi - last_comic[0] < gap:
+            return
+        last_comic[0] = fi
+        D["comic"].append(dict(f=fi, word=word, pos=np.array(pos, float), big=big,
+                               rot=float(rc.uniform(-14, 14)),
+                               jit=rc.uniform(0.85, 1.15, 8)))
+        ev("comic", big=big)
+
     cam = HOME.copy()
     logz = np.log(1.3)
     st = dict(shake=0.0, punch=0.0, slow=0.0, letter=1.0)
@@ -201,14 +268,16 @@ def build_timeline(S, kills, size0, cap_seed=0):
     stains = dict(p=np.zeros((0, 2)), r=np.zeros(0), c=np.zeros((0, 3)))
 
     def spawn(pos, n, power, color, fluid=None):
+        """Брызги в цвет паука (или «соус» приёма) + золотые искры. Без крови."""
         ang = rng.uniform(0, 2 * np.pi, n)
         spd = rng.uniform(0.25, 1.4, n) * power
         v = np.c_[np.cos(ang), np.sin(ang)] * spd[:, None]
-        blood = np.array([[0.48, 0.03, 0.04], [0.70, 0.07, 0.09], [0.35, 0.02, 0.02]]
-                         if fluid is None else fluid)
-        cols = blood[rng.integers(0, 3, n)]
-        own = rng.random(n) < 0.25
-        cols[own] = matplotlib.colors.to_rgb(color)
+        base = np.array(matplotlib.colors.to_rgb(color))
+        pal = np.array(fluid if fluid is not None else
+                       [np.clip(base * 1.35, 0, 1), base * 0.75, np.clip(base * 1.1 + 0.1, 0, 1)])
+        cols = pal[rng.integers(0, 3, n)]
+        sparks = rng.random(n) < 0.2
+        cols[sparks] = matplotlib.colors.to_rgb(GOLD)
         life0 = rng.uniform(0.25, 0.8, n)
         P["p"] = np.vstack([P["p"], np.repeat(pos[None], n, 0)])
         P["v"] = np.vstack([P["v"], v])
@@ -227,7 +296,7 @@ def build_timeline(S, kills, size0, cap_seed=0):
         if dead.any():
             stains["p"] = np.vstack([stains["p"], P["p"][dead]])
             stains["r"] = np.r_[stains["r"], P["r"][dead] * 1.1]
-            stains["c"] = np.vstack([stains["c"], P["c"][dead] * 0.8])
+            stains["c"] = np.vstack([stains["c"], P["c"][dead] * 0.85])
             for k in P:
                 P[k] = P[k][~dead]
         r = np.linalg.norm(P["p"], axis=1)
@@ -264,9 +333,9 @@ def build_timeline(S, kills, size0, cap_seed=0):
     drop_t = {i: 0.35 + 0.1 * k for k, i in enumerate(order)}
     drop_t[champ] += 0.12
     dropped = 0
+    ev("jingle", at=0)
     cap("12 ПАУКОВ", EP.get("intro_sub", "1 банка"), at=1, dur=1.75, sfx=False)
     ev("slam", at=1)
-    # болельщики и wildcard — в ленте внизу, чтобы было видно, откуда преимущество
     k_feed = 0
     for i in range(N):
         b = slots[i].get("fan_bonus", 0.0)
@@ -277,18 +346,17 @@ def build_timeline(S, kills, size0, cap_seed=0):
             D["feed"].append((int(0.5 * FPS) + 14 * k_feed,
                               f"фанаты подкормили {acc[i]}: +{round(b * 100)}%", False, -1))
             k_feed += 1
-    hook_txt = {"survive_one": "ВЫЖИВЕТ\nТОЛЬКО ОДИН", "hungry": "ИХ НЕ КОРМИЛИ\n3 ДНЯ",
-                "bet": "ЗАПОМНИ\nОДНОГО"}[P_.get("hook", "survive_one")]
+    hook_txt = {"one_left": "ОСТАНЕТСЯ\nТОЛЬКО ОДИН", "hungry": "ИХ НЕ КОРМИЛИ\n3 ДНЯ",
+                "bet": "ЗАПОМНИ\nОДНОГО"}[P_.get("hook", "one_left")]
+    tag = slots[champ].get("tag", "")
     if rank == 0:
         champ_sub = "самый мелкий. шансов — ноль"
     elif rank <= 2:
-        champ_sub = pick(rc, ["один из самых мелких. шансов мало", "мелкий и тихий. пока что"])
+        champ_sub = pick(rc, [gx(champ, "один из самых мелких", "одна из самых мелких") + ". шансов мало", tag])
     elif rank >= N - 1:
-        champ_sub = "самый крупный. главный фаворит"
-    elif rank >= N - 3:
-        champ_sub = pick(rc, ["крупный. все ставят на него", "из тяжеловесов. посмотрим"])
+        champ_sub = gx(champ, "самый крупный", "самая крупная") + ". главный фаворит"
     else:
-        champ_sub = pick(rc, ["середнячок. просто запомни его", "ничем не примечателен. пока"])
+        champ_sub = tag or "просто запомни"
     pos0 = S["pos"][0]
     for fi in range(INTRO):
         t = fi / FPS
@@ -330,8 +398,10 @@ def build_timeline(S, kills, size0, cap_seed=0):
     # ---------------- СИМУЛЯЦИЯ ----------------
     fi = INTRO
     ev("drop")
-    cap(pick(rc, ["ГОЛОД РАСТЁТ…", "ОБЕД ЧЕРЕЗ 3… 2…", "КТО СОРВЁТСЯ ПЕРВЫМ?"]),
-        pick(rc, ["кто сорвётся первым?", "сытых тут нет", "банка закрыта"]), dur=1.5)
+    ev("lid", at=fi)
+    cap(pick(rc, ["ГОЛОД РАСТЁТ…", "ОБЕД ЧЕРЕЗ 3… 2…", "КРЫШКА ЗАКРЫТА"]),
+        pick(rc, ["кто сорвётся первым?", "сытых тут нет", "доставку не ждём"]), dur=1.5)
+    D["rules"] = (INTRO + 4, INTRO + 4 + int(3.8 * FPS))
     key = []
     for i, k in enumerate(kills):
         key.append(i == 0 or k["killer"] == champ or k["alive_after"] <= 3)
@@ -354,6 +424,7 @@ def build_timeline(S, kills, size0, cap_seed=0):
     s, speed = 0.0, 3.0
     in_window_prev = False
     T = len(S["pos"])
+    sp_i = 0                                 # указатель по ударам (strikes отсортированы по шагу)
 
     def pair_dist(i_step):
         A = np.flatnonzero(S["alive"][i_step])
@@ -374,7 +445,6 @@ def build_timeline(S, kills, size0, cap_seed=0):
         dmin, A = pair_dist(i)
         n_alive = len(A)
 
-        # --- целевая скорость времени (шагов модели на кадр) ---
         if outro_start is not None:
             tgt = 0.25
         elif vs_start is not None and fi < vs_end:
@@ -398,13 +468,21 @@ def build_timeline(S, kills, size0, cap_seed=0):
 
         if win is not None and not in_window_prev and not win[2]:
             ev("slowin")
-        if win is not None and not in_window_prev and win[2]:
-            ev("riser_final")
         in_window_prev = win is not None
 
         s_new = min(s + spd, T - 2.0)
 
-        # --- срабатывание убийств ---
+        # --- комикс-удары по событиям физики ---
+        while sp_i < len(strikes) and strikes[sp_i]["step"] <= s_new:
+            sk_ = strikes[sp_i]
+            sp_i += 1
+            if sk_["step"] <= s or outro_start is not None:
+                continue
+            visible = spd <= 1.3 or rc.random() < (0.5 if rich else 0.3)
+            if visible:
+                comic(pick(rc, HIT_WORDS), sk_["pos"])
+
+        # --- вылеты ---
         for idx, k in enumerate(kills):
             if triggered[idx] or k["step"] > s_new:
                 continue
@@ -414,53 +492,50 @@ def build_timeline(S, kills, size0, cap_seed=0):
             vpos = S["pos"][k["step"]][vc]
             fin = slots[kl]["finisher"] if (big and kl >= 0) else None
             D["shocks"].append((fi, vpos.copy(), 2 if last else 1 if big else 0))
-            fluid = None
-            if fin == "venom":
-                fluid = [[0.30, 0.85, 0.20], [0.55, 1.0, 0.30], [0.15, 0.55, 0.10]]
-            elif fin == "drain":
-                fluid = [[0.55, 0.25, 0.75], [0.48, 0.03, 0.04], [0.35, 0.10, 0.45]]
             spawn(vpos, 130 if last else 70 if big else 32, 2.2 if last else 1.5 if big else 1.0,
-                  PALETTE[vc], fluid)
-            D["flashes"].append((fi, "white" if big else RED,
-                                 0.95 if last else 0.5 if big else 0.28))
+                  slots[vc].get("color", "#8b5a2b"), FINISHER_FLUID.get(fin))
+            D["flashes"].append((fi, "white" if big else GOLD,
+                                 0.95 if last else 0.5 if big else 0.22))
             st["shake"] += 0.05 if last else 0.028 if big else 0.012
             st["punch"] += 0.2 if last else 0.1 if big else 0.04
+            comic(pick(rc, KILL_WORDS), vpos, big=big, force=big)
+            if big:
+                D["action"].append((fi, vpos.copy(), 2 if last else 1))
             if fin:
                 D["fatal"].append((fi, fin, vpos.copy(), kl, vc))
-                ev("fatal", finisher=fin)
-                if fin == "slam":
+                ev("finisher", finisher=fin)
+                if fin == "pancake":
                     D["shocks"].append((fi + 4, vpos.copy(), 2))
                     st["shake"] += 0.03
-                if fin == "drain":
+                if fin == "smoothie":
                     D["shrink"][vc] = fi
             D["counter"].append((fi, k["alive_after"]))
             if kl >= 0:
-                D["feed"].append((fi, f"{names[kl]} съел {acc[vc]}", kl == champ, kl))
+                D["feed"].append((fi, f"{names[kl]} {verb(kl)} {acc[vc]}", kl == champ, kl))
             ev("hit", big=big, final=last)
             if kl == champ:
                 champ_kills += 1
             if kl == boss:
                 boss_kills += 1
-            # --- титры ---
             if last:
                 freeze = 26
                 outro_start = fi
                 D["freeze"] = (fi / FPS, (fi + freeze) / FPS)
             elif idx == 0:
-                cap(pick(rc, ["ПЕРВАЯ КРОВЬ", "ПЕРВЫЙ УЖИН", "СЧЁТ ОТКРЫТ"]),
-                    f"{names[kl]} съел {acc[vc]}" if kl >= 0 else "двое на одного", color=RED, dur=1.4)
+                cap(pick(rc, ["ПЕРВЫЙ ВЫЛЕТ", "СЧЁТ ОТКРЫТ", "ПЕРВЫЙ ПЕРЕКУС"]),
+                    f"{names[kl]} {verb(kl)} {acc[vc]}" if kl >= 0 else "столкнулись лбами", color=RED, dur=1.4)
             elif idx == 2 and k["step"] - first_step < 40:
-                cap(pick(rc, ["НАЧАЛАСЬ РЕЗНЯ", "ШВЕДСКИЙ СТОЛ ОТКРЫТ", "ПОНЕСЛАСЬ"]), color=RED, dur=1.1)
+                cap(pick(rc, ["ПОНЕСЛАСЬ", "ШВЕДСКИЙ СТОЛ ОТКРЫТ", "ЧЁРНАЯ ПЯТНИЦА"]), color=RED, dur=1.1)
             elif kl == boss and boss_kills == 2 and k["alive_after"] > 3:
-                cap(f"{BO}: 2 ЖЕРТВЫ", pick(rc, ["и он только разогревается",
-                                                 "аппетит приходит во время еды", "кто следующий?"]),
-                    dur=1.3)
+                cap(f"{BO} В УДАРЕ", pick(rc, ["аппетит приходит во время еды", "уже двое в меню",
+                                              "кто следующий в меню?"]), dur=1.3)
             elif kl == champ and champ_kills == 1 and k["alive_after"] > 3:
-                cap(pick(rc, [f"{CH} ПРОСНУЛСЯ", f"{CH} НЕ ТАК ПРОСТ", f"{CH} ВКЛЮЧИЛСЯ"]),
-                    f"и съел {acc[vc]}", color=GOLD, dur=1.6)
+                cap(pick(rc, [f"{CH} {gx(champ, 'ПРОСНУЛСЯ', 'ПРОСНУЛАСЬ')}",
+                              f"{CH} {gx(champ, 'НЕ ТАК ПРОСТ', 'НЕ ТАК ПРОСТА')}",
+                              f"{CH} {gx(champ, 'ВКЛЮЧИЛСЯ', 'ВКЛЮЧИЛАСЬ')}"]),
+                    f"и {verb(champ)} {acc[vc]}", color=GOLD, dur=1.6)
             elif k["alive_after"] == 3:
-                cap("ОСТАЛОСЬ ТРОЕ",
-                    f"{names[boss]}: {boss_kills} {plural(boss_kills, 'жертва', 'жертвы', 'жертв')}" if boss_kills else "все голодные",
+                cap("ОСТАЛОСЬ ТРОЕ", f"{names[boss]}: уже {boss_kills} в меню" if boss_kills else "все голодные",
                     color=RED, dur=1.6)
             elif k["alive_after"] == 2:
                 cap("ФИНАЛ", color=RED, dur=1.0, big=True)
@@ -471,15 +546,15 @@ def build_timeline(S, kills, size0, cap_seed=0):
                 chaos_done = True
                 nd = 12 - k["alive_after"]
                 sec = max(1, round((k["step"] - first_step) * sim.DT))
-                cap(f"{nd} {plural(nd, 'ТРУП', 'ТРУПА', 'ТРУПОВ')}",
-                    f"за {sec} {plural(sec, 'секунду', 'секунды', 'секунд')}", color=RED, dur=1.5,
-                    at=fi + 20)
+                cap(f"МИНУС {nd}", f"за {sec} {plural(sec, 'секунду', 'секунды', 'секунд')}. "
+                    + pick(rc, ["быстрее любой доставки", "без очереди", "как на распродаже"]),
+                    color=RED, dur=1.6, at=fi + 20)
 
-        # --- VS-карточка ---
-        if vs_wait_step is not None and vs_start is None and s_new >= vs_wait_step:
+        if (vs_wait_step is not None and vs_start is None and s_new >= vs_wait_step
+                and outro_start is None and n_alive == 2):
             vs_start, vs_end = fi, fi + int(2.3 * FPS)
             ev("vs")
-        if vs_start is not None and fi == vs_end:
+        if vs_start is not None and fi == vs_end and outro_start is None:
             cap(pick(rc, ["КТО ПЕРВЫЙ?", "КТО КОГО?", "ОДИН НА ОДИН"]), dur=1.3)
         if (vs_start is not None and fi > vs_end and not close_said and n_alive == 2
                 and dmin < 0.42 and outro_start is None):
@@ -489,13 +564,11 @@ def build_timeline(S, kills, size0, cap_seed=0):
         step_particles(spd * sim.DT)
         s = s_new
 
-        # --- замедление / шторки ---
         slow_tgt = 1.0 if (win is not None or freeze > 0
                            or (vs_start is not None and vs_start <= fi < vs_end)) else 0.0
         st["slow"] += (slow_tgt - st["slow"]) * 0.2
         st["letter"] += (max(slow_tgt, 0.0) - st["letter"]) * 0.15
 
-        # --- камера ---
         I = interp(S, s)
         if outro_start is not None:
             move_cam(I["pos"][champ] + np.array([0, 0.04]), 2.7, 0.08, 0.06)
@@ -530,19 +603,31 @@ def build_timeline(S, kills, size0, cap_seed=0):
             if o == int(0.9 * FPS):
                 cap(CH, EP.get("champ_sub", "ЧЕМПИОН БАНКИ"), color=GOLD, dur=2.1, big=True, sfx=False)
                 ev("reveal")
+                ev("jingle")
             if o == int(3.0 * FPS):
                 g = S["size"][-1][champ] / size0[champ]
                 gs = f"{g:.1f}".replace(".", ",")
-                cap(f"СЪЕЛ {champ_kills}", f"и вырос в {gs} раза", color=GOLD, dur=1.6)
+                cap(f"{gx(champ, 'СЛОПАЛ', 'СЛОПАЛА')} {champ_kills}",
+                    pick(rc, [f"и {gx(champ, 'вырос', 'выросла')} в {gs} раза",
+                              f"рост ×{gs}. без всяких курсов", f"кэшбэк ×{gs} к размеру"]),
+                    color=GOLD, dur=1.6)
             if o == int(4.7 * FPS):
                 cta = P_.get("outro_cta", "bet")
+                if D["bk"] and D["bk"]["stage"] > 4 and cta != "bet":
+                    cta = "bet"                   # в финале сезона возвращать уже некого
                 if cta == "vote":
-                    cap("КОГО ВЕРНУТЬ\nВ ФИНАЛ?", "пиши имя в комментах", dur=2.6)
+                    cap("КОГО ВЕРНУТЬ\nВ ФИНАЛ?", "пиши имя в комментах", dur=2.4)
                 elif cta == "next" and EP.get("next_label"):
-                    cap(EP["next_label"].upper(), "болей в комментах — фанаты кормят", dur=2.6)
+                    cap(EP["next_label"].upper(), "болей в комментах — фанаты кормят", dur=2.4)
                 else:
-                    cap("А ТЫ НА КОГО\nПОСТАВИЛ БЫ?", "пиши в комментах", dur=2.6)
-            if o >= int(7.4 * FPS):
+                    cap("А ТЫ НА КОГО\nПОСТАВИЛ БЫ?", "пиши в комментах", dur=2.4)
+            if o == int(7.2 * FPS) and D["bk"]:
+                D["bracket"] = (fi, fi + int(3.8 * FPS))
+                ev("jingle")
+                for kk in range(4):
+                    ev("tick", at=fi + 4 + 5 * kk)
+            end_o = 11.0 if D["bk"] else 7.4
+            if o >= int(end_o * FPS):
                 break
 
     D["total"] = len(D["frames"])
@@ -555,18 +640,17 @@ def build_timeline(S, kills, size0, cap_seed=0):
 
 
 # ------------------------------------------------------------------ выбор сида
-def drama_score(S, kills, D) -> float:
-    """Чем интереснее история, тем выше. Длина вне 38–60 с штрафуется."""
+def drama_score(D) -> float:
     total = D["total"] / FPS
     underdog = 1 - D["rank"] / (N - 1)
     duel = sum(1 for f in D["frames"] if f["mode"] == "sim" and f["alive"] == 2 and f["outro"] < 0) / FPS
     score = 2.0 * underdog + 0.6 * min(D["champ_kills"], 4) + (1.0 if D["boss_kills"] >= 2 else 0.0)
     score += 1.0 - abs(duel - 6.0) / 6.0 if duel > 1.0 else -1.0
-    score += 0.4 * len(D["fatal"])
-    if total < 38:
-        score -= (38 - total) * 0.3
-    if total > 60:
-        score -= (total - 60) * 0.3
+    score += 0.4 * len(D["fatal"]) + 0.05 * min(len(D["comic"]), 20)
+    if total < 42:
+        score -= (42 - total) * 0.3
+    if total > 64:
+        score -= (total - 64) * 0.3
     return score
 
 
@@ -579,11 +663,11 @@ def direct(base_seed: int, candidates: int = 8, log=print):
         res = simulate(seed)
         if res is None:
             continue
-        S, kills, size0 = res
-        D = build_timeline(S, kills, size0, cap_seed=seed)
-        sc = drama_score(S, kills, D)
-        log(f"  сид {seed}: {D['total'] / FPS:.1f} с, чемпион ранг {D['rank']}, съел {D['champ_kills']}, "
-            f"score {sc:.2f}")
+        S, kills, size0, strikes = res
+        D = build_timeline(S, kills, size0, strikes, cap_seed=seed)
+        sc = drama_score(D)
+        log(f"  сид {seed}: {D['total'] / FPS:.1f} с, чемпион ранг {D['rank']}, слопал {D['champ_kills']}, "
+            f"комикс {len(D['comic'])}, score {sc:.2f}")
         if best is None or sc > best[0]:
             best = (sc, seed, S, kills, size0, D)
     if best is None:
@@ -591,7 +675,7 @@ def direct(base_seed: int, candidates: int = 8, log=print):
     return best
 
 
-# ------------------------------------------------------------------ отрисовка
+# ------------------------------------------------------------------ фоны локаций (кэшируются)
 def radial(nx, ny, center, c_in, c_out, power=1.4, extent=(-1, 1, -1, 1), radius=1.0):
     x = np.linspace(extent[0], extent[1], nx)
     y = np.linspace(extent[2], extent[3], ny)
@@ -602,33 +686,95 @@ def radial(nx, ny, center, c_in, c_out, power=1.4, extent=(-1, 1, -1, 1), radius
     return c_in * (1 - r[..., None]) + c_out * r[..., None]
 
 
-_BG_CACHE: dict = {}
+def _stamp(img, X, Y, cx, cy, rx, ry, col, alpha, ang=0.0):
+    ca, sa = np.cos(ang), np.sin(ang)
+    u = ((X - cx) * ca + (Y - cy) * sa) / rx
+    v = (-(X - cx) * sa + (Y - cy) * ca) / ry
+    m = np.clip(1.0 - (u * u + v * v), 0, 1)
+    m = np.clip(m * 6, 0, 1) * alpha
+    img[:] = img * (1 - m[..., None]) + np.array(col) * m[..., None]
 
 
-def static_layers(cache_dir: Path | None):
-    """Фон и пол банки не меняются между роликами — считаем один раз и кладём в cache/."""
-    if "bg" in _BG_CACHE:
-        return _BG_CACHE["bg"], _BG_CACHE["floor"]
-    path = cache_dir / "jar_layers.npz" if cache_dir else None
+def bake_location(loc_id: str):
+    L = LOCATIONS[loc_id]
+    bg = radial(300, 400, (0, 0.1), L["bg"][0], L["bg"][1], 1.1, (-3, 3, -4, 4), 2.6)
+    rng = np.random.default_rng(3)
+    n = 500
+    floor = radial(n, n, (-0.25, 0.3), L["floor"][0], L["floor"][1], 1.6, (-1, 1, -1, 1), 1.45)
+    x = np.linspace(-1, 1, n)
+    X, Y = np.meshgrid(x, x)
+    deco = L["deco"]
+    if deco == "pickles":                      # кружочки огурцов и пузырьки рассола
+        for _ in range(9):
+            cx, cy = rng.uniform(-0.75, 0.75, 2)
+            r = rng.uniform(0.07, 0.11)
+            _stamp(floor, X, Y, cx, cy, r, r, (0.36, 0.52, 0.20), 0.45)
+            _stamp(floor, X, Y, cx, cy, r * 0.8, r * 0.8, (0.72, 0.80, 0.45), 0.45)
+            for a in np.linspace(0, 2 * np.pi, 6, endpoint=False):
+                _stamp(floor, X, Y, cx + 0.4 * r * np.cos(a), cy + 0.4 * r * np.sin(a),
+                       0.012, 0.02, (0.92, 0.93, 0.75), 0.6, a)
+        for _ in range(40):
+            cx, cy = rng.uniform(-0.9, 0.9, 2)
+            r = rng.uniform(0.006, 0.016)
+            _stamp(floor, X, Y, cx, cy, r, r, (1, 1, 1), 0.35)
+    elif deco == "pebbles":                    # галька и пузыри
+        for _ in range(60):
+            cx, cy = rng.uniform(-0.95, 0.95, 2)
+            rx, ry = rng.uniform(0.02, 0.05), rng.uniform(0.015, 0.035)
+            g = rng.uniform(0.35, 0.7)
+            _stamp(floor, X, Y, cx, cy, rx, ry, (g, g * 1.02, g * 1.08), 0.5, rng.uniform(0, 3))
+        for _ in range(25):
+            cx, cy = rng.uniform(-0.9, 0.9, 2)
+            r = rng.uniform(0.008, 0.02)
+            _stamp(floor, X, Y, cx, cy, r, r, (0.9, 0.97, 1.0), 0.4)
+    elif deco == "brushed":                    # шлифованный металл: кольца и блик
+        R = np.hypot(X, Y)
+        floor *= (1 + 0.035 * np.sin(R * 260))[..., None]
+        _stamp(floor, X, Y, -0.35, 0.4, 0.5, 0.18, (1, 1, 1), 0.18, 0.7)
+    elif deco == "seeds":                      # косточки и глянец варенья
+        for _ in range(140):
+            cx, cy = rng.uniform(-0.95, 0.95, 2)
+            _stamp(floor, X, Y, cx, cy, 0.009, 0.014, (0.35, 0.12, 0.06), 0.6, rng.uniform(0, 3))
+        _stamp(floor, X, Y, -0.3, 0.45, 0.45, 0.2, (1, 0.95, 0.85), 0.22, 0.5)
+    elif deco == "arena":                      # разметка ринга и блёстки
+        R = np.hypot(X, Y)
+        for rr in (0.35, 0.62, 0.64):
+            m = np.clip(1 - np.abs(R - rr) / 0.006, 0, 1) * 0.55
+            floor[:] = floor * (1 - m[..., None]) + np.array([0.75, 0.55, 0.15]) * m[..., None]
+        for _ in range(160):
+            cx, cy = rng.uniform(-0.95, 0.95, 2)
+            r = rng.uniform(0.003, 0.008)
+            _stamp(floor, X, Y, cx, cy, r, r, (1, 0.95, 0.7), 0.8)
+    floor *= (1 + 0.05 * rng.standard_normal((n, n, 1)))
+    return bg, np.clip(floor, 0, 1)
+
+
+_LAYERS: dict = {}
+
+
+def static_layers(cache_dir: Path | None, loc_id: str):
+    """Фон и пол локации не меняются между роликами — считаются один раз и лежат в cache/."""
+    if loc_id in _LAYERS:
+        return _LAYERS[loc_id]
+    path = cache_dir / f"loc_{loc_id}.npz" if cache_dir else None
     if path and path.exists():
         z = np.load(path)
-        bg, floor = z["bg"], z["floor"]
+        res = (z["bg"], z["floor"])
     else:
-        bg = radial(300, 400, (0, 0.1), "#2a1d14", "#050507", 1.1, (-3, 3, -4, 4), 2.6)
-        rng = np.random.default_rng(3)
-        floor = radial(500, 500, (-0.25, 0.3), "#e2d2b0", "#5e4d37", 1.6, (-1, 1, -1, 1), 1.45)
-        floor *= (1 + 0.05 * rng.standard_normal((500, 500, 1)))
-        floor = np.clip(floor, 0, 1)
+        res = bake_location(loc_id)
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
-            np.savez_compressed(path, bg=bg.astype(np.float32), floor=floor.astype(np.float32))
-    _BG_CACHE["bg"], _BG_CACHE["floor"] = bg, floor
-    return bg, floor
+            np.savez_compressed(path, bg=res[0].astype(np.float32), floor=res[1].astype(np.float32))
+    _LAYERS[loc_id] = res
+    return res
 
 
+# ------------------------------------------------------------------ отрисовка
 class Renderer:
     def __init__(self, S, D, cache_dir=None):
         self.S, self.D = S, D
+        self.slots = EP["slots"]
+        L = LOCATIONS[D["loc"]]
         self.fig = plt.figure(figsize=(W_PX / DPI, H_PX / DPI), dpi=DPI)
         self.fig.patch.set_facecolor("#060608")
         ax = self.ax = self.fig.add_axes([0, 0, 1, 1])
@@ -640,45 +786,178 @@ class Renderer:
         ov.set_ylim(0, 1)
         ov.patch.set_alpha(0)
 
-        bg, floor = static_layers(cache_dir)
+        bg, floor = static_layers(cache_dir, D["loc"])
         ax.imshow(bg, extent=(-3, 3, -4, 4), origin="lower", zorder=0, interpolation="bilinear")
         im = ax.imshow(floor, extent=(-1, 1, -1, 1), origin="lower", zorder=1,
                        interpolation="bilinear")
-        clip = Circle((0, 0), 1.0, transform=ax.transData)
-        im.set_clip_path(clip)
+        im.set_clip_path(Circle((0, 0), 1.0, transform=ax.transData))
+        rim = L["rim"]
         self.rim_shadow = Circle((0, 0), 0.975, fc="none", ec=(0, 0, 0, 0.28), zorder=2)
-        self.rim = Circle((0, 0), 1.0, fc="none", ec=(0.62, 0.80, 0.86, 0.55), zorder=20)
-        self.rim_outer = Circle((0, 0), 1.035, fc="none", ec=(0.62, 0.80, 0.86, 0.14), zorder=20)
-        self.rim_hl = Arc((0, 0), 1.96, 1.96, theta1=105, theta2=165,
-                          ec=(1, 1, 1, 0.55), zorder=21)
-        self.rim_hl2 = Arc((0, 0), 1.96, 1.96, theta1=-60, theta2=-35,
-                           ec=(1, 1, 1, 0.25), zorder=21)
+        self.rim = Circle((0, 0), 1.0, fc="none", ec=(*rim, 0.6), zorder=20)
+        self.rim_outer = Circle((0, 0), 1.035, fc="none", ec=(*rim, 0.16), zorder=20)
+        self.rim_hl = Arc((0, 0), 1.96, 1.96, theta1=105, theta2=165, ec=(1, 1, 1, 0.55), zorder=21)
+        self.rim_hl2 = Arc((0, 0), 1.96, 1.96, theta1=-60, theta2=-35, ec=(1, 1, 1, 0.25), zorder=21)
         for p in (self.rim_shadow, self.rim, self.rim_outer, self.rim_hl, self.rim_hl2):
             ax.add_patch(p)
         self.dyn = []
         self.fp_black = font_manager.FontProperties(fname=FONT_BLACK)
         self.fp_bold = font_manager.FontProperties(fname=FONT_BOLD)
 
-    # --- утилиты ---
     def add(self, artist, axes=None):
         (axes or self.ax).add_artist(artist)
         self.dyn.append(artist)
         return artist
 
     def text(self, x, y, s, size, color, alpha=1.0, bold=False, axes=None, zorder=60,
-             stroke=None, transform=None):
+             stroke=None, ha="center", rot=0.0):
         fp = (self.fp_bold if bold else self.fp_black).copy()
         fp.set_size(size)
         axes = axes or self.ov
-        t = axes.text(x, y, s, fontproperties=fp, color=color, alpha=alpha, ha="center",
+        t = axes.text(x, y, s, fontproperties=fp, color=color, alpha=alpha, ha=ha,
                       va="center", zorder=zorder, linespacing=0.95, multialignment="center",
-                      clip_on=False)
+                      clip_on=False, rotation=rot)
         sw = size * 0.18 if stroke is None else stroke
         t.set_path_effects([pe.withStroke(linewidth=sw, foreground=(0, 0, 0, 0.92 * alpha))])
         self.dyn.append(t)
         return t
 
-    def draw_fatalities(self, fi, I, lwz, z):
+    def to_screen(self, p):
+        (x0, x1), (y0, y1) = self.ax.get_xlim(), self.ax.get_ylim()
+        return (p[0] - x0) / (x1 - x0), (p[1] - y0) / (y1 - y0)
+
+    # --- логотип «Лиги Банки» (банка с пауком + надпись) ---
+    def logo(self, x, y, scale=1.0, alpha=1.0, wordmark=True, sub=None):
+        w, h = 0.034 * scale, 0.026 * scale
+        hh = h * W_PX / H_PX * 1.9
+        self.add(Rectangle((x - w / 2, y - hh / 2), w, hh, fc=(1, 1, 1, 0.10 * alpha),
+                           ec=(1, 0.78, 0.24, alpha), lw=2.2 * scale, zorder=73.5), self.ov)
+        self.add(Rectangle((x - w * 0.62, y + hh / 2), w * 1.24, hh * 0.22, fc=(1, 0.18, 0.18, alpha),
+                           ec=(0, 0, 0, alpha), lw=1.0 * scale, zorder=73.6), self.ov)
+        self.add(Ellipse((x, y - hh * 0.08), w * 0.32, w * 0.32 * W_PX / H_PX, fc=(0.95, 0.9, 0.8, alpha),
+                         ec="none", zorder=73.6), self.ov)
+        legs = []
+        for s in (-1, 1):
+            for k in range(3):
+                a = np.radians(30 + 40 * k)
+                legs.append([(x, y - hh * 0.08), (x + s * w * 0.42 * np.cos(a), y - hh * 0.08 + w * 0.42 * np.sin(a - 0.6) * W_PX / H_PX)])
+        self.add(LineCollection(legs, colors=[(0.95, 0.9, 0.8, alpha)], linewidths=1.2 * scale, zorder=73.6), self.ov)
+        if wordmark:
+            self.text(x + w * 0.85, y + (0.004 if sub else 0) * scale, BRAND, 15 * scale, GOLD, alpha=alpha,
+                      ha="left", stroke=3 * scale)
+            if sub:
+                self.text(x + w * 0.85, y - 0.014 * scale, sub, 10 * scale, "white", alpha=0.8 * alpha,
+                          bold=True, ha="left", stroke=2 * scale)
+
+    # --- паук с узором, аксессуаром и короной ---
+    def spider(self, i, I, R, lwz, z, fi, segs, cols, lws):
+        D = self.D
+        sl = self.slots[i]
+        sc_, al = R["vis"][i]
+        if al <= 0:
+            return
+        alive = bool(I["alive"][i])
+        size = I["size"][i] * sc_ * (1.0 if alive else 0.78)
+        if not alive and i in D["shrink"]:
+            size *= 1 - 0.45 * ease((fi - D["shrink"][i]) / 20)
+        pos, head = I["pos"][i], I["head"][i]
+        phase = I["phase"][i]
+        if R["mode"] == "intro":
+            phase = phase + 0.35 * np.sin(R["idle"] * 0.25 + i)
+        self.add(Circle(pos + np.array([0.012, -0.02]) * sc_, size * (1.9 if alive else 1.25),
+                        fc="black", ec="none", alpha=(0.28 if alive else 0.15) * al, zorder=7))
+        stt = I["state"][i]
+        if alive and R["mode"] == "sim" and stt in (sim.HUNT, sim.FIGHT, sim.FLEE):
+            gc = {sim.HUNT: ORANGE, sim.FIGHT: RED, sim.FLEE: BLUE}[stt]
+            pulse = 0.5 + 0.5 * np.sin(fi * 0.6 + i)
+            self.add(Circle(pos, size * (2.6 + 0.4 * pulse), fc=gc, ec="none",
+                            alpha=(0.11 + 0.08 * pulse) * al, zorder=8))
+        d = np.array([np.cos(head), np.sin(head)])
+        nrm = np.array([-d[1], d[0]])
+        if alive and R["mode"] == "sim" and I["speed"][i] > 0.2:      # линии скорости
+            ln = size * (1.5 + 3 * I["speed"][i])
+            tail = pos - d * size * 1.9
+            self.add(LineCollection([[tail + nrm * size * o, tail + nrm * size * o - d * ln]
+                                     for o in (-0.55, 0, 0.55)],
+                                    colors=[(1, 1, 1, 0.35 * al)], linewidths=max(0.6, 0.004 * lwz),
+                                    capstyle="round", zorder=6.5))
+        abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, alive)
+        if alive:
+            base = np.array(matplotlib.colors.to_rgb(sl.get("color", "#8b5a2b")))
+            dim = 0.55 + 0.45 * max(I["hp"][i], 0)
+            body = np.clip(base * dim, 0, 1)
+            leg_c = (*np.clip(base * 0.35, 0, 1), al)
+            lw_leg = max(0.6, 0.0075 * lwz * (size / 0.045))
+        else:
+            body = np.array([0.42, 0.38, 0.34])
+            leg_c = (0.3, 0.27, 0.24, 0.8 * al)
+            lw_leg = max(0.5, 0.005 * lwz)
+        segs += s16
+        cols += [leg_c] * len(s16)
+        lws += [lw_leg] * len(s16)
+        edge = (0.06, 0.04, 0.03, al)
+        self.add(Circle(abd, size, fc=(*body, al), ec=edge, lw=0.005 * lwz, zorder=10))
+        for a_ in look.pattern(sl.get("pattern", "none"), abd, size, d, nrm, body,
+                               al * (1.0 if alive else 0.35), lwz):
+            self.add(a_)
+        self.add(Circle(abd + np.array([-0.3, 0.35]) * size, size * 0.38, fc=(1, 1, 1, 0.2 * al),
+                        ec="none", zorder=11))
+        rc = size * 0.65
+        self.add(Circle(ceph, rc, fc=(*(body * 0.82), al), ec=edge, lw=0.005 * lwz, zorder=11))
+        if alive:
+            for sgn in (-1, 1):
+                e = ceph + d * size * 0.45 + nrm * sgn * size * 0.22
+                self.add(Circle(e, size * 0.11, fc=(1, 1, 1, 0.95 * al), ec="none", zorder=12))
+                self.add(Circle(e + d * size * 0.03, size * 0.05, fc=(0, 0, 0, al), ec="none", zorder=12.1))
+            for a_ in look.gear(sl.get("gear", "none"), sl["id"], ceph, rc, d, nrm, head, al, lwz):
+                self.add(a_)
+            if sl.get("crowned"):
+                for a_ in look.crown(ceph - d * rc * 0.1, rc * 0.8, d, nrm, al, lwz):
+                    self.add(a_)
+            fs = float(np.clip(13 * z ** 0.75, 12, 30))
+            col = GOLD if i == D["champ"] else (1, 0.55, 0.5) if i == D["boss"] else "white"
+            self.text(pos[0], pos[1] - size * 2.9 - 0.02 / z ** 0.3, sl["name"], fs, col,
+                      alpha=0.92 * al, bold=True, axes=self.ax, zorder=30, stroke=fs * 0.25)
+            if i == D["champ"]:
+                self.add(RegularPolygon((pos[0], pos[1] + size * 3.2 + 0.02 / z ** 0.3), 3,
+                                        radius=0.018 / z ** 0.3, orientation=np.pi,
+                                        fc=GOLD, ec="black", lw=1.2, zorder=30))
+
+    # --- комикс-графика ---
+    def comics(self, fi):
+        for c in self.D["comic"]:
+            age = fi - c["f"]
+            if not 0 <= age < 22:
+                continue
+            sx, sy = self.to_screen(c["pos"])
+            sx = float(np.clip(sx + 0.06, 0.2, 0.8))
+            sy = float(np.clip(sy + 0.05, 0.3, 0.66))
+            pop = 1.3 * ease(age / 3) if age < 3 else 1.3 - 0.3 * ease((age - 3) / 4)
+            a = min(1.0, (22 - age) / 6)
+            r_px = (120 if c["big"] else 82) * pop
+            pts = look.starburst(sx, sy, r_px, 12, c["rot"], c["jit"], W_PX, H_PX)
+            fill = RED if c["big"] else CREAM
+            self.add(Polygon(pts, closed=True, fc=fill, ec=(0, 0, 0, a), lw=4, alpha=a, zorder=57), self.ov)
+            self.text(sx, sy, c["word"], (34 if c["big"] else 24) * pop, GOLD if c["big"] else RED,
+                      alpha=a, zorder=58, rot=c["rot"] * 0.6, stroke=(34 if c["big"] else 24) * 0.2)
+        for (f0, p, lvl) in self.D["action"]:          # линии действия
+            age = fi - f0
+            if not 0 <= age < 12:
+                continue
+            sx, sy = self.to_screen(p)
+            q = age / 12
+            segs = []
+            rng = np.random.default_rng(f0)
+            for k in range(36):
+                ang = 2 * np.pi * k / 36 + rng.uniform(-0.05, 0.05)
+                r0, r1 = 0.32 + 0.1 * q, 1.2
+                segs.append([(sx + r0 * np.cos(ang) * H_PX / W_PX * 0.56, sy + r0 * np.sin(ang) * 0.56),
+                             (sx + r1 * np.cos(ang) * H_PX / W_PX * 0.56, sy + r1 * np.sin(ang) * 0.56)])
+            self.add(LineCollection(segs, colors=[(1, 1, 1, 0.55 * (1 - q))],
+                                    linewidths=2.5 + 2 * lvl, zorder=56), self.ov)
+
+    def finishers(self, fi, I, lwz, z):
+        active = [f[0] for f in self.D["fatal"] if 0 <= fi - f[0] < 48]
+        newest = max(active) if active else None
         for (f0, kind, p, kl, vc) in self.D["fatal"]:
             age = fi - f0
             if not 0 <= age < 48:
@@ -686,39 +965,124 @@ class Renderer:
             q = age / 48
             label, col = FINISHERS[kind]
             sz = I["size"][vc]
-            if kind == "cocoon":                        # паутина закручивается вокруг жертвы
+            if kind == "wrap":                        # заворачивает в лаваш
                 turns = 3.5 * ease(age / 20)
                 th = np.linspace(0, 2 * np.pi * turns, 120)
                 rr = sz * (2.6 - 1.4 * th / (2 * np.pi * 3.5 + 1e-9))
                 seg = np.c_[p[0] + rr * np.cos(th + age * 0.15), p[1] + rr * np.sin(th + age * 0.15)]
-                lc = LineCollection([seg], colors=[(1, 1, 1, 0.85 * (1 - 0.6 * q))],
-                                    linewidths=0.004 * lwz, zorder=14)
-                self.add(lc)
-            elif kind == "venom":                       # зелёная волна яда
+                self.add(LineCollection([seg], colors=[(1, 0.97, 0.88, 0.9 * (1 - 0.6 * q))],
+                                        linewidths=0.005 * lwz, zorder=14))
+            elif kind == "sauce":                     # волны острого соуса
                 for k in range(3):
-                    r = sz * (1.5 + 4 * ease((age - 4 * k) / 24))
                     if age >= 4 * k:
-                        self.add(Circle(p, r, fc="none", ec="#7dff4a", alpha=0.6 * (1 - q),
+                        r = sz * (1.5 + 4 * ease((age - 4 * k) / 24))
+                        self.add(Circle(p, r, fc="none", ec="#ff6a2e", alpha=0.6 * (1 - q),
                                         lw=0.008 * lwz * (1 - q), zorder=14))
-            elif kind == "guillotine":                  # два крестовых разреза
-                L = sz * 4.5 * ease(age / 6)
-                for a in (np.pi / 4, -np.pi / 4):
-                    d = np.array([np.cos(a), np.sin(a)]) * L
-                    lc = LineCollection([[p - d, p + d]], colors=[(1, 0.2, 0.2, 0.9 * (1 - q))],
-                                        linewidths=0.012 * lwz * (1 - 0.5 * q), zorder=14)
-                    self.add(lc)
-            elif kind == "drain":                       # пульсирующий фиолетовый ореол
-                r = sz * (2.2 + 0.4 * np.sin(age * 0.8))
-                self.add(Circle(p, r, fc="#c77dff", ec="none", alpha=0.25 * (1 - q), zorder=8))
-            # подпись приёма над местом убийства, в экранных координатах и в средней зоне кадра,
-            # чтобы не налезать на счётчик сверху и на титры
+            elif kind == "shred":                     # нарезка: три быстрых разреза
+                for k, a in enumerate((np.pi / 4, -np.pi / 4, np.pi / 2)):
+                    if age >= 3 * k:
+                        L = sz * 4.5 * ease((age - 3 * k) / 5)
+                        dd = np.array([np.cos(a), np.sin(a)]) * L
+                        self.add(LineCollection([[p - dd, p + dd]], colors=[(1, 0.36, 0.54, 0.9 * (1 - q))],
+                                                linewidths=0.01 * lwz * (1 - 0.5 * q), zorder=14))
+            elif kind == "smoothie":                  # водоворот блендера
+                for k in range(3):
+                    th0 = age * 0.5 + k * 2.1
+                    self.add(Wedge(p, sz * (2.4 - 0.3 * k), np.degrees(th0), np.degrees(th0) + 70,
+                                   width=sz * 0.3, fc="#c77dff", ec="none", alpha=0.45 * (1 - q), zorder=14))
+            if f0 != newest:                          # подпись — только у последнего приёма
+                continue
             a = min(1, age / 3) * min(1, (48 - age) / 8)
             fs = float(np.clip(22 * z ** 0.6, 20, 40)) * (1 + 0.4 * np.exp(-age / 3))
-            (x0, x1), (y0, y1) = self.ax.get_xlim(), self.ax.get_ylim()
-            sx = (p[0] - x0) / (x1 - x0)
-            sy = (p[1] + sz * 4.2 - y0) / (y1 - y0) + 0.02
-            sx, sy = float(np.clip(sx, 0.25, 0.75)), float(np.clip(sy, 0.30, 0.64))
-            self.text(sx, sy, label, fs, col, alpha=a, zorder=58, stroke=fs * 0.22)
+            sx, sy = self.to_screen((p[0], p[1] - sz * 3.0))     # под местом вылета (звезда — над ним)
+            sx, sy = float(np.clip(sx - 0.04, 0.25, 0.75)), float(np.clip(sy - 0.06, 0.27, 0.58))
+            self.text(sx, sy, label, fs, col, alpha=a, zorder=59, stroke=fs * 0.22)
+
+    def rules(self, fi):
+        r = self.D["rules"]
+        if not r or not r[0] <= fi < r[1]:
+            return
+        age, left = fi - r[0], r[1] - fi
+        a = min(1, age / 6) * min(1, left / 8)
+        y0 = 0.035 + 0.02 * (1 - ease(age / 6))
+        self.add(Rectangle((0.05, y0), 0.9, 0.105, fc=(0, 0, 0, 0.72 * a), ec="none", zorder=62), self.ov)
+        self.add(Rectangle((0.05, y0 + 0.105), 0.9, 0.004, fc=GOLD, alpha=a, zorder=63), self.ov)
+        self.text(0.5, y0 + 0.125, "ПРАВИЛА БАНКИ", 15, GOLD, alpha=a, zorder=64, stroke=3)
+        for k, (lab, col) in enumerate((("охотится", ORANGE), ("удирает", BLUE), ("дерётся", RED))):
+            x = 0.2 + 0.3 * k
+            self.add(Ellipse((x - 0.075, y0 + 0.073), 0.03, 0.03 * W_PX / H_PX, fc=col, ec="white",
+                             lw=1.5, alpha=a, zorder=64), self.ov)
+            self.text(x + 0.01, y0 + 0.073, lab, 19, "white", alpha=a, bold=True, zorder=64, stroke=3)
+        self.text(0.5, y0 + 0.03, "голодный — злее · слопал — вырос · последний — чемпион", 15,
+                  CREAM, alpha=a, bold=True, zorder=64, stroke=3)
+
+    def bracket(self, fi):
+        br = self.D["bracket"]
+        bk = self.D["bk"]
+        if not br or not bk or fi < br[0]:
+            return
+        age = fi - br[0]
+        a = ease(age / 6)
+        self.add(Rectangle((0, 0), 1, 1, fc=(0.02, 0.02, 0.03, 0.86 * a), ec="none", zorder=72), self.ov)
+        self.logo(0.17, 0.875, scale=3.2, alpha=a, wordmark=False)
+        self.text(0.58, 0.885, BRAND, 50, GOLD, alpha=a, zorder=74)
+        self.text(0.58, 0.845, f"СЕЗОН {bk['season']} · ТУРНИРНАЯ СЕТКА", 18, "white", alpha=a, bold=True, zorder=74)
+        champ_name = self.D["names"][self.D["champ"]]
+        final = bk["stage"] > 4
+        qual = list(bk["qualified"])
+        if not final:
+            qual = qual + [champ_name]
+        for k in range(4):
+            t0 = 4 + 5 * k
+            if age < t0:
+                continue
+            e = ease((age - t0) / 6)
+            y = 0.72 - k * 0.1
+            x = 0.27 - 0.6 * (1 - e)
+            is_new = (not final and k == bk["stage"] - 1)
+            done = k < len(qual)
+            ec = GOLD if is_new else (1, 1, 1, 0.8) if done else (0.5, 0.5, 0.5, 0.8)
+            self.add(Rectangle((x - 0.21, y - 0.035), 0.42, 0.07, fc=(0.1, 0.09, 0.08, 0.95 * a),
+                               ec=ec, lw=4 if is_new else 2, zorder=74), self.ov)
+            self.text(x, y + 0.019, f"ОТБОР #{k + 1} · {bk['locations'][k]}", 12, (0.85, 0.85, 0.85),
+                      alpha=a, bold=True, zorder=75, stroke=2)
+            nm = qual[k] if done else "???"
+            pulse = 1 + 0.08 * np.sin(age * 0.5) if is_new else 1.0
+            self.text(x, y - 0.008, nm, (27 if len(nm) <= 10 else 22) * pulse,
+                      GOLD if is_new else "white" if done else (0.55, 0.55, 0.55), alpha=a, zorder=75)
+            if is_new and age < t0 + 14:
+                self.text(x + 0.2, y + 0.035, "NEW", 14, RED, alpha=a, zorder=76, stroke=3)
+        if age >= 26:                                       # линии к финалу
+            e = ease((age - 26) / 8)
+            segs = []
+            for k in range(4):
+                y = 0.72 - k * 0.1
+                segs.append([(0.48, y), (0.48 + 0.07 * e, y)])
+            segs.append([(0.55, 0.72), (0.55, 0.72 - 0.3 * e)])
+            segs.append([(0.55, 0.57), (0.55 + 0.05 * e, 0.57)])
+            self.add(LineCollection(segs, colors=[(1, 0.78, 0.24, a)], linewidths=3, zorder=74), self.ov)
+        if age >= 32:
+            e = ease((age - 32) / 6)
+            self.add(Rectangle((0.6, 0.505), 0.36 * e + 0.001, 0.13, fc=(0.16, 0.05, 0.05, 0.95 * a),
+                               ec=RED, lw=4, zorder=74), self.ov)
+            if e > 0.9:
+                self.text(0.78, 0.61, "ФИНАЛ", 18, RED, alpha=a, zorder=75, stroke=3)
+                if final:
+                    self.text(0.78, 0.565, champ_name, 30 if len(champ_name) <= 9 else 23, GOLD, alpha=a, zorder=75)
+                    self.text(0.78, 0.525, "ЧЕМПИОН СЕЗОНА", 13, "white", alpha=a, bold=True, zorder=75, stroke=2)
+                    cpts = look.starburst(0.78, 0.655, 40, 5, 90, None, W_PX, H_PX)
+                    self.add(Polygon(cpts, closed=True, fc=GOLD, ec="black", lw=2, alpha=a, zorder=76), self.ov)
+                else:
+                    self.text(0.78, 0.565, "4 + 8 WILDCARD", 21, "white", alpha=a, zorder=75)
+                    self.text(0.78, 0.528, "8 мест решают зрители", 13, CREAM, alpha=a, bold=True, zorder=75, stroke=2)
+        if age >= 40:
+            e = ease((age - 40) / 8)
+            if final:
+                self.text(0.5, 0.3, "НОВЫЙ СЕЗОН — СКОРО", 34 * (0.8 + 0.2 * e), GOLD, alpha=a * e, zorder=75)
+                self.text(0.5, 0.26, "за кого будешь болеть? пиши имя", 18, "white", alpha=a * e, bold=True, zorder=75)
+            else:
+                self.text(0.5, 0.3, "КОГО ВЕРНУТЬ В ФИНАЛ?", 34 * (0.8 + 0.2 * e), GOLD, alpha=a * e, zorder=75)
+                self.text(0.5, 0.26, "имя в комментах = подкормка +15%", 18, "white", alpha=a * e, bold=True, zorder=75)
 
     def draw(self, fi):
         S, D, R = self.S, self.D, self.D["frames"][fi]
@@ -730,9 +1094,8 @@ class Renderer:
         cx, cy = R["cam"]
         ax.set_xlim(cx - VIEW_W / z, cx + VIEW_W / z)
         ax.set_ylim(cy - VIEW_H / z, cy + VIEW_H / z)
-        ppw = W_PX / (2 * VIEW_W / z)          # пикселей на мировую единицу
-        pt = 72 / DPI                           # пикселей -> points
-        lwz = ppw * pt                          # мировая единица в points
+        ppw = W_PX / (2 * VIEW_W / z)
+        lwz = ppw * 72 / DPI
 
         self.rim.set_linewidth(0.012 * lwz)
         self.rim_outer.set_linewidth(0.03 * lwz)
@@ -741,112 +1104,48 @@ class Renderer:
         self.rim_hl2.set_linewidth(0.008 * lwz)
 
         I = interp(S, R["s"])
-        champ, names = D["champ"], D["names"]
+        champ = D["champ"]
         outro = R.get("outro", -1)
 
         if len(R["str_"]):
-            sc = ax.scatter(R["stp"][:, 0], R["stp"][:, 1], s=(2 * R["str_"] * lwz) ** 2,
-                            c=R["stc"], alpha=0.4, linewidths=0, zorder=3)
-            self.dyn.append(sc)
-
+            self.dyn.append(ax.scatter(R["stp"][:, 0], R["stp"][:, 1], s=(2 * R["str_"] * lwz) ** 2,
+                                       c=R["stc"], alpha=0.45, linewidths=0, zorder=3))
         if outro >= 0:
             ra = min(1, max(0, (outro - 18) / 25))
             if ra > 0:
                 c = I["pos"][champ]
                 for k in range(12):
                     th = k * 30 + fi * 0.6
-                    self.add(Wedge(c, 1.2, th, th + 9, fc=GOLD, ec="none",
-                                   alpha=0.07 * ra, zorder=4))
+                    self.add(Wedge(c, 1.2, th, th + 9, fc=GOLD, ec="none", alpha=0.07 * ra, zorder=4))
                 self.add(Circle(c, I["size"][champ] * (3.2 + 0.3 * np.sin(fi / 5)), fc=GOLD,
                                 ec="none", alpha=0.22 * ra, zorder=5))
-
         for (f0, p, lvl) in D["shocks"]:
             age = fi - f0
             if 0 <= age < 16:
                 q = age / 16
                 r = 0.05 + (0.25 + 0.25 * lvl) * ease(q)
-                col = "white" if lvl else RED
-                self.add(Circle(p, r, fc="none", ec=col, alpha=0.7 * (1 - q),
+                self.add(Circle(p, r, fc="none", ec="white" if lvl else GOLD, alpha=0.7 * (1 - q),
                                 lw=(0.012 + 0.008 * lvl) * lwz * (1 - q), zorder=6))
 
         segs, cols, lws = [], [], []
         for i in range(N):
-            sc_, al = R["vis"][i]
-            if al <= 0:
-                continue
-            alive = bool(I["alive"][i])
-            size = I["size"][i] * sc_ * (1.0 if I["alive"][i] else 0.78)
-            if not alive and i in D["shrink"]:          # «высосан досуха» — сморщенный труп
-                size *= 1 - 0.45 * ease((fi - D["shrink"][i]) / 20)
-            pos = I["pos"][i]
-            phase = I["phase"][i]
-            if R["mode"] == "intro":
-                phase = phase + 0.35 * np.sin(R["idle"] * 0.25 + i)
-            head = I["head"][i]
-            self.add(Circle(pos + np.array([0.012, -0.02]) * sc_,
-                            size * (1.9 if I["alive"][i] else 1.25), fc="black",
-                            ec="none", alpha=(0.28 if I["alive"][i] else 0.15) * al, zorder=7))
-            stt = I["state"][i]
-            if alive and stt in (sim.HUNT, sim.FIGHT) and R["mode"] == "sim":
-                gc = "#ff8c1a" if stt == sim.HUNT else RED
-                pulse = 0.5 + 0.5 * np.sin(fi * 0.6 + i)
-                self.add(Circle(pos, size * (2.6 + 0.4 * pulse), fc=gc, ec="none",
-                                alpha=(0.11 + 0.08 * pulse) * al, zorder=8))
-            abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, alive)
-            if alive:
-                base = np.array(matplotlib.colors.to_rgb(GOLD if i == champ else PALETTE[i]))
-                if i == champ:
-                    base = base * 0.82
-                if i == D["boss"]:
-                    base = np.array([0.30, 0.06, 0.06])
-                dim = 0.45 + 0.55 * max(I["hp"][i], 0)
-                body = np.clip(base * dim, 0, 1)
-                leg_c = (0.12, 0.08, 0.05, al)
-                lw_leg = max(0.6, 0.0075 * lwz * (size / 0.045))
-            else:
-                body = np.array([0.42, 0.38, 0.34])
-                leg_c = (0.3, 0.27, 0.24, 0.8 * al)
-                lw_leg = max(0.5, 0.005 * lwz)
-            segs += s16
-            cols += [leg_c] * len(s16)
-            lws += [lw_leg] * len(s16)
-            edge = (0.08, 0.05, 0.03, al)
-            self.add(Circle(abd, size, fc=(*body, al), ec=edge, lw=0.004 * lwz, zorder=10))
-            hl = abd + np.array([-0.3, 0.35]) * size
-            self.add(Circle(hl, size * 0.38, fc=(1, 1, 1, 0.22 * al), ec="none", zorder=11))
-            self.add(Circle(ceph, size * 0.65, fc=(*(body * 0.8), al), ec=edge,
-                            lw=0.004 * lwz, zorder=11))
-            if alive:
-                d = np.array([np.cos(head), np.sin(head)])
-                nrm = np.array([-d[1], d[0]])
-                for sgn in (-1, 1):
-                    e = ceph + d * size * 0.45 + nrm * sgn * size * 0.22
-                    self.add(Circle(e, size * 0.1, fc=(1, 1, 1, 0.9 * al), ec="none", zorder=12))
-                fs = float(np.clip(13 * z ** 0.75, 12, 30))
-                col = GOLD if i == champ else (1, 0.55, 0.5) if i == D["boss"] else "white"
-                self.text(pos[0], pos[1] - size * 2.9 - 0.02 / z ** 0.3, names[i], fs, col,
-                          alpha=0.92 * al, bold=True, axes=ax, zorder=30, stroke=fs * 0.25)
-                if i == champ:
-                    self.add(RegularPolygon((pos[0], pos[1] + size * 3.2 + 0.02 / z ** 0.3), 3,
-                                            radius=0.018 / z ** 0.3, orientation=np.pi,
-                                            fc=GOLD, ec="black", lw=1.2, zorder=30))
+            self.spider(i, I, R, lwz, z, fi, segs, cols, lws)
         if segs:
-            lc = LineCollection(segs, colors=cols, linewidths=lws, capstyle="round", zorder=9)
-            self.add(lc)
-
+            self.add(LineCollection(segs, colors=cols, linewidths=lws, capstyle="round", zorder=9))
         if len(R["pr"]):
             rgba = np.c_[R["pc"], 0.25 + 0.75 * R["pa"]]
-            sc = ax.scatter(R["pp"][:, 0], R["pp"][:, 1], s=(2 * R["pr"] * lwz) ** 2,
-                            c=rgba, linewidths=0, zorder=13)
-            self.dyn.append(sc)
+            self.dyn.append(ax.scatter(R["pp"][:, 0], R["pp"][:, 1], s=(2 * R["pr"] * lwz) ** 2,
+                                       c=rgba, linewidths=0, zorder=13))
 
-        self.draw_fatalities(fi, I, lwz, z)
+        self.finishers(fi, I, lwz, z)
+        self.comics(fi)
 
         # ---------------- HUD ----------------
         lb = 0.065 * R["letter"]
         if lb > 0.002:
             self.add(Rectangle((0, 1 - lb), 1, lb, fc="black", ec="none", zorder=40), ov)
             self.add(Rectangle((0, 0), 1, lb, fc="black", ec="none", zorder=40), ov)
+        self.logo(0.06, 0.965, scale=1.0, alpha=0.9, sub=EP.get("label", ""))
 
         cnt, cf = None, 0
         for (f0, v) in D["counter"]:
@@ -876,41 +1175,44 @@ class Renderer:
             sc_ = 1 + 0.35 * np.exp(-age / 3.0) * np.cos(age * 0.7)
             base = 92 if active["big"] else 58
             longest = max(len(x) for x in active["text"].split("\n"))
-            base *= min(1.0, (9 if active["big"] else 15) / max(longest, 1))   # длинный титр — мельче
+            base *= min(1.0, (9 if active["big"] else 15) / max(longest, 1))
             two = "\n" in active["text"]
             ym = 0.78 if two else 0.765
             self.text(0.5, ym, active["text"], base * sc_, active["color"], alpha=a)
             if active["sub"]:
                 ys = ym - (0.072 if two else 0.05) - (0.015 if active["big"] else 0)
-                self.text(0.5, ys, active["sub"], 27, "white", alpha=a * min(1, age / 6),
-                          bold=True)
+                self.text(0.5, ys, active["sub"], 27 * min(1.0, 34 / max(len(active["sub"]), 1)), "white",
+                          alpha=a * min(1, age / 6), bold=True)
 
-        shown = [e for e in D["feed"] if 0 <= fi - e[0] < 120][-3:]
+        rules_on = D["rules"] is not None and D["rules"][0] <= fi < D["rules"][1]
+        shown = [e for e in D["feed"] if 0 <= fi - e[0] < 120][-(1 if rules_on else 3):]
         for k, (f0, txt, is_champ, _kl) in enumerate(reversed(shown)):
             age = fi - f0
             a = min(1, age / 4) * min(1, (120 - age) / 25)
             self.text(0.5, 0.215 - 0.034 * k, txt, 22 if k == 0 else 18,
                       GOLD if is_champ else "white", alpha=a * (1 - 0.25 * k), bold=True)
 
+        self.rules(fi)
+
         if R.get("vs", 0) > 0.01:
             a, age = R["vs"], R["vs_age"]
             e = ease(age / 10)
             boss = D["boss"]
-            self.add(Rectangle((0, 0.385), 1, 0.23, fc="black", ec="none", alpha=0.72 * a,
-                               zorder=55), ov)
+            self.add(Rectangle((0, 0.385), 1, 0.23, fc="black", ec="none", alpha=0.72 * a, zorder=55), ov)
             self.add(Rectangle((0, 0.385), 1, 0.004, fc=GOLD, alpha=a, zorder=56), ov)
             self.add(Rectangle((0, 0.611), 1, 0.004, fc=RED, alpha=a, zorder=56), ov)
             ck = sum(1 for f in D["feed"] if f[0] <= fi and f[3] == champ)
             bk = sum(1 for f in D["feed"] if f[0] <= fi and f[3] == boss)
-            cn, bn = names[champ].upper(), names[boss].upper()
-            self.text(0.24 - 0.5 * (1 - e), 0.52, cn, 46 if len(cn) <= 7 else 36, GOLD, alpha=a)
-            self.text(0.24 - 0.5 * (1 - e), 0.46, f"съел {ck}", 24, "white", alpha=a, bold=True)
-            self.text(0.76 + 0.5 * (1 - e), 0.52, bn, 46 if len(bn) <= 7 else 36, (1, 0.4, 0.35), alpha=a)
-            self.text(0.76 + 0.5 * (1 - e), 0.46, f"съел {bk}", 24, "white", alpha=a, bold=True)
-            self.text(0.5, 0.497, "VS", 84 * (1 + 0.8 * np.exp(-age / 3)), RED, alpha=a)
+            for (i, xc, col, kk, sgn) in ((champ, 0.25, GOLD, ck, -1), (boss, 0.75, (1, 0.4, 0.35), bk, 1)):
+                nm = D["names"][i].upper()
+                x = xc + sgn * 0.5 * (1 - e)
+                self.text(x, 0.535, nm, float(np.clip(46 * 7 / max(len(nm), 7), 24, 46)), col, alpha=a)
+                self.text(x, 0.48, f"в меню: {kk}", 22, "white", alpha=a, bold=True)
+                self.text(x, 0.445, "«" + self.slots[i].get("tag", "") + "»", 13, CREAM, alpha=a * 0.9,
+                          bold=True, stroke=2)
+            self.text(0.5, 0.505, "VS", 84 * (1 + 0.8 * np.exp(-age / 3)), RED, alpha=a)
 
-        fl = 0.0
-        flc = "white"
+        fl, flc = 0.0, "white"
         for (f0, c, strength) in D["flashes"]:
             age = fi - f0
             if 0 <= age < 20:
@@ -919,6 +1221,8 @@ class Renderer:
                     fl, flc = v, c
         if fl > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc=flc, ec="none", alpha=min(fl, 0.9), zorder=70), ov)
+
+        self.bracket(fi)
 
         fade = 0.0
         if fi < 6:
@@ -953,349 +1257,14 @@ def render_chunk(args):
     return path
 
 
-# ------------------------------------------------------------------ звук
-SR = 44100
-_rng = np.random.default_rng(11)
-
-
-def _t(n):
-    return np.arange(n) / SR
-
-
-def noise(n):
-    return _rng.standard_normal(n)
-
-
-def bfilt(x, kind, f, order=2):
-    sos = signal.butter(order, f, kind, fs=SR, output="sos")
-    return signal.sosfilt(sos, x)
-
-
-def kick(f0=160, f1=42, dur=0.45, tau=0.11, drive=2.0, click=0.4):
-    n = int(dur * SR)
-    t = _t(n)
-    f = f1 + (f0 - f1) * np.exp(-t / 0.035)
-    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / tau)
-    m = min(n, 240)
-    x[:m] += click * noise(m) * np.linspace(1, 0, m)
-    return np.tanh(drive * x) / np.tanh(drive)
-
-
-def b808(freq, dur, f_from=None):
-    n = int(dur * SR)
-    t = _t(n)
-    f = np.full(n, freq) if f_from is None else freq + (f_from - freq) * np.exp(-t / 0.05)
-    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
-    env = np.minimum(1, t / 0.004) * np.exp(-t / 0.6)
-    x = np.tanh(3.0 * x * env) * 0.8
-    tail = int(0.03 * SR)
-    x[-tail:] *= np.linspace(1, 0, tail)
-    return x
-
-
-def hat(open_=False):
-    n = int((0.4 if open_ else 0.07) * SR)
-    x = bfilt(noise(n), "highpass", 7000, 4) * np.exp(-_t(n) / (0.1 if open_ else 0.016))
-    return x * 0.5
-
-
-def clap():
-    n = int(0.45 * SR)
-    x = np.zeros(n)
-    for k, d in enumerate((0, 0.012, 0.024)):
-        i = int(d * SR)
-        m = n - i
-        x[i:] += noise(m) * np.exp(-np.arange(m) / SR / (0.007 if k < 2 else 0.11))
-    return bfilt(x, "bandpass", [900, 4000]) * 0.9
-
-
-def sweep(x, fc_fn, width=0.6):
-    n = len(x)
-    out = np.zeros(n)
-    B = 256
-    zi = None
-    for b in range(0, n, B):
-        fc = fc_fn(b / n)
-        lo, hi = max(40, fc * (1 - width)), min(SR / 2 - 500, fc * (1 + width))
-        sos = signal.butter(2, [lo, hi], "bandpass", fs=SR, output="sos")
-        if zi is None:
-            zi = np.zeros((sos.shape[0], 2))
-        out[b:b + B], zi = signal.sosfilt(sos, x[b:b + B], zi=zi)
-    return out
-
-
-def whoosh(dur=0.7, f0=300, f1=5000, peak=0.65):
-    n = int(dur * SR)
-    p = np.linspace(0, 1, n)
-    x = sweep(noise(n), lambda q: f0 * (f1 / f0) ** q)
-    env = np.where(p < peak, (p / peak) ** 2, ((1 - p) / (1 - peak)) ** 1.5)
-    return x * env * 1.6
-
-
-def impact(big=False):
-    dur = 2.2 if big else 1.0
-    n = int(dur * SR)
-    t = _t(n)
-    x = kick(130, 28, dur, 0.5 if big else 0.22, 3.0, 0.8)
-    x += bfilt(noise(n), "lowpass", 2500) * np.exp(-t / (0.3 if big else 0.12)) * 0.5
-    if big:
-        x += np.sin(2 * np.pi * 36 * t) * np.exp(-t / 1.0) * 0.6
-    return x
-
-
-def crunch():
-    n = int(0.16 * SR)
-    x = np.zeros(n)
-    for _ in range(6):
-        i = _rng.integers(0, int(0.1 * SR))
-        m = int(_rng.uniform(0.004, 0.014) * SR)
-        g = noise(m) * np.hanning(m)
-        x[i:i + m] += np.round(g * 4) / 4
-    return bfilt(x, "bandpass", [1200, 6000]) * 0.8
-
-
-def heartbeat():
-    lub = bfilt(kick(75, 38, 0.3, 0.07, 1.5, 0.0), "lowpass", 220)
-    dub = bfilt(kick(70, 36, 0.3, 0.06, 1.5, 0.0), "lowpass", 220) * 0.7
-    out = np.zeros(int(0.5 * SR))
-    out[:len(lub)] += lub
-    i = int(0.17 * SR)
-    out[i:i + len(dub)] += dub[:len(out) - i]
-    return out * 1.4
-
-
-def bell(f, dur=3.0):
-    n = int(dur * SR)
-    t = _t(n)
-    x = np.zeros(n)
-    for k, a, tau in ((1, 1, 1.8), (2.0, 0.5, 1.1), (2.76, 0.35, 0.7), (5.4, 0.2, 0.35),
-                      (8.9, 0.1, 0.18)):
-        x += a * np.sin(2 * np.pi * f * k * t) * np.exp(-t / tau)
-    return x * np.minimum(1, t / 0.002) * 0.3
-
-
-def pad(freqs, dur, attack=1.2, release=2.5):
-    n = int(dur * SR)
-    t = _t(n)
-    x = np.zeros(n)
-    for f in freqs:
-        for det in (-0.004, 0, 0.0045):
-            ff = f * (1 + det)
-            for h in range(1, 9):
-                if ff * h > 6000:
-                    break
-                x += np.sin(2 * np.pi * ff * h * t + _rng.uniform(0, 6.28)) / h
-    x = bfilt(x, "lowpass", 1600)
-    env = np.minimum(1, t / attack) * np.minimum(1, (dur - t) / release)
-    return x * env / (len(freqs) * 3) * 1.2
-
-
-def reverb(x, decay=1.8, mix=0.3, seed=0):
-    r = np.random.default_rng(seed)
-    n = int(decay * SR)
-    t = _t(n)
-    ir = r.standard_normal(n) * np.exp(-t / (decay / 6.9))
-    ir = bfilt(ir, "lowpass", 5000)
-    ir /= np.sqrt((ir ** 2).sum())
-    wet = signal.fftconvolve(x, ir)[:len(x)]
-    return x * (1 - mix) + wet * mix * 2.5
-
-
-def place(buf, t, x, g=1.0):
-    i = int(round(t * SR))
-    if i < 0 or i >= len(buf):
-        return
-    j = min(len(buf), i + len(x))
-    buf[i:j] += x[:j - i] * g
-
-
-def fatal_sfx(kind):
-    """Короткий фирменный звук приёма поверх удара."""
-    if kind == "cocoon":                       # шелест паутины по кругу
-        n = int(0.9 * SR)
-        return sweep(noise(n), lambda q: 2500 + 2000 * np.sin(q * 14), 0.3) * np.hanning(n) * 0.9
-    if kind == "venom":                        # шипение
-        n = int(0.8 * SR)
-        return bfilt(noise(n), "bandpass", [3000, 9000]) * np.exp(-_t(n) / 0.35) * 0.8
-    if kind == "slam":                         # двойной сабвуферный удар
-        x = impact(True)
-        y = np.zeros(len(x) + int(0.13 * SR))
-        y[:len(x)] += x
-        y[int(0.13 * SR):] += 0.7 * x
-        return y * 0.7
-    if kind == "guillotine":                   # лязг лезвия
-        n = int(0.6 * SR)
-        t = _t(n)
-        return (np.sin(2 * np.pi * 2400 * t) + 0.6 * np.sin(2 * np.pi * 3720 * t)) * np.exp(-t / 0.12) * 0.5 \
-            + whoosh(0.6, 6000, 800, 0.2) * 0.4
-    if kind == "drain":                        # всасывание: глиссандо вниз
-        n = int(1.0 * SR)
-        t = _t(n)
-        f = 600 * np.exp(-t / 0.4) + 80
-        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / 0.05) * np.exp(-t / 0.5) * 0.5
-    return np.zeros(1)
-
-
-def build_audio(D, path, params):
-    total = D["total"] / FPS
-    n = int(total * SR) + SR
-    ts = np.arange(n) / SR
-    ft = np.arange(D["total"]) / FPS
-    fr = D["frames"]
-    slow = np.interp(ts, ft, [f["slow"] for f in fr])
-    alive = np.interp(ts, ft, [f["alive"] for f in fr])
-    act = np.interp(ts, ft, [f["activity"] for f in fr])
-    final_t, intro_t = D["final_t"], D["intro_t"]
-    notes, chord_k = SCALES.get(params.get("scale", "a_minor"), SCALES["a_minor"])
-
-    drone, beat, sfx, hb, sk, music = (np.zeros(n) for _ in range(6))
-    duck = np.ones(n)
-
-    def add_duck(t, depth=0.6, tau=0.3):
-        i = int(t * SR)
-        m = n - i
-        duck[i:] = np.minimum(duck[i:], 1 - depth * np.exp(-np.arange(m) / SR / tau))
-
-    tension = np.clip((12 - alive) / 11, 0, 1)
-    lfo = 0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * ts)
-    for f, a in ((55, 1.0), (82.41, 0.55), (110, 0.35), (164.8, 0.15)):
-        f = f * chord_k
-        for h in range(1, 5):
-            drone += a / h ** 1.4 * np.sin(2 * np.pi * f * h * ts + h)
-    drone = bfilt(drone, "lowpass", 700) * lfo * (0.35 + 0.65 * tension)
-    drone += bfilt(noise(n), "bandpass", [80, 500]) * 0.25
-    drone *= np.minimum(1, ts / 1.5)
-
-    rate = np.clip(act, 0, 4) * 60
-    imp = (_rng.random(n) < rate / SR).astype(float) * _rng.uniform(0.3, 1, n)
-    kern = noise(90) * np.exp(-np.arange(90) / 18)
-    sk = bfilt(np.convolve(imp, kern)[:n], "bandpass", [2500, 9000]) * (1 - 0.7 * slow)
-
-    bpm = float(params.get("bpm", 140))
-    stp = 60 / bpm / 4
-    beat_end = final_t - 1.5
-    duo_t = next((f / FPS for f, v in D["counter"] if v == 2 and f / FPS > intro_t), beat_end)
-    k = 0
-    t = intro_t
-    while t < beat_end:
-        s16, bar = k % 16, k // 16
-        hot = t >= duo_t
-        if s16 in (0, 10) or (bar % 2 == 1 and s16 == 7):
-            place(beat, t, kick(), 0.95)
-        if s16 == 8:
-            place(beat, t, clap(), 0.6)
-        if s16 % 2 == 0 or hot:
-            place(beat, t, hat(), 0.35 if s16 % 4 == 2 else 0.22)
-        if bar % 4 == 3 and s16 >= 12:
-            place(beat, t + stp / 2, hat(), 0.18)
-        if s16 == 14 and bar % 2 == 0:
-            place(beat, t, hat(True), 0.2)
-        if s16 == 0:
-            place(beat, t, b808(notes[bar % 4], stp * 9), 0.75)
-        if s16 == 10:
-            place(beat, t, b808(notes[bar % 4], stp * 5, notes[bar % 4] * 1.5), 0.6)
-        k += 1
-        t += stp
-    beat_lp = bfilt(beat, "lowpass", 350)
-    beat = beat * (1 - slow) + beat_lp * slow * 0.9
-
-    hb_on = np.array([f.get("hb", False) for f in fr])
-    dmin = np.array([f.get("dmin", 9) for f in fr])
-    t = intro_t
-    while t < final_t:
-        fi = int(t * FPS)
-        if hb_on[fi]:
-            bpm_h = 75 + 70 * (1 - np.clip(dmin[fi] / 1.2, 0, 1))
-            place(hb, t, heartbeat(), 0.9)
-            t += 60 / bpm_h
-        else:
-            t += 0.05
-
-    for (t, kind, kw) in D["ev"]:
-        if kind == "thud":
-            place(sfx, t, kick(110, 55, 0.25, 0.05, 1.5, 0.3), 0.5)
-            place(sfx, t, bell(1800, 0.15) * 0.4, 0.4)
-        elif kind == "slam":
-            place(sfx, t, impact(False), 0.8)
-            add_duck(t)
-        elif kind == "slam_big":
-            place(sfx, t, impact(True), 0.9)
-            place(sfx, t, crunch(), 0.4)
-            add_duck(t, 0.8)
-        elif kind == "whoosh_in":
-            place(sfx, t, whoosh(0.6, 300, 6000, 0.8), 0.5)
-        elif kind == "whoosh_out":
-            place(sfx, t, whoosh(0.5, 5000, 300, 0.3), 0.45)
-        elif kind == "drop":
-            place(sfx, t, impact(True), 1.0)
-            cr = bfilt(noise(int(2.5 * SR)), "highpass", 4000) * np.exp(-_t(int(2.5 * SR)) / 0.7)
-            place(sfx, t, cr, 0.18)
-            add_duck(t, 0.7)
-        elif kind == "pop":
-            m = int(0.08 * SR)
-            f = 750 * np.exp(-_t(m) / 0.04) + 300
-            place(sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-_t(m) / 0.025), 0.25)
-        elif kind == "slowin":
-            m = int(0.7 * SR)
-            f = 900 * np.exp(-_t(m) / 0.18) + 60
-            dn = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-_t(m) / 0.35)
-            place(sfx, t, dn, 0.25)
-            place(sfx, t - 0.15, whoosh(0.7, 4000, 200, 0.25), 0.4)
-        elif kind == "hit":
-            big, fin = kw["big"], kw["final"]
-            place(sfx, t, impact(big or fin), 1.0 if fin else 0.8 if big else 0.5)
-            place(sfx, t, crunch(), 0.7 if big else 0.45)
-            place(sfx, t + 0.04, crunch(), 0.35)
-            add_duck(t, 0.85 if fin else 0.6 if big else 0.3)
-            m = int(0.05 * SR)
-            place(sfx, t + 0.02, np.sin(2 * np.pi * 1600 * _t(m)) * np.exp(-_t(m) / 0.012), 0.15)
-        elif kind == "fatal":
-            place(sfx, t + 0.03, fatal_sfx(kw["finisher"]), 0.6)
-        elif kind == "riser_final":
-            pass
-        elif kind == "vs":
-            place(sfx, t, impact(True), 0.85)
-            place(sfx, t - 0.3, whoosh(0.5, 400, 7000, 0.85), 0.5)
-            add_duck(t, 0.7)
-        elif kind == "reveal":
-            place(sfx, t, impact(True), 0.7)
-            bell_k = chord_k if chord_k >= 0.75 else chord_k * 2      # колокольчики в той же тональности
-            for k2, f in enumerate((880, 1318.5, 1760)):
-                place(music, t + 0.05 + k2 * 0.09, bell(f * bell_k), 0.35)
-            add_duck(t, 0.5)
-
-    m = int(2.6 * SR)
-    p = np.linspace(0, 1, m)
-    rs = sweep(noise(m), lambda q: 250 * 24 ** q, 0.5) * p ** 2.2 * 1.4
-    rs += np.sin(2 * np.pi * np.cumsum(140 * 6 ** p) / SR) * p ** 3 * 0.25
-    place(sfx, final_t - 2.6, rs, 0.6)
-    chord = [f * chord_k for f in (110, 164.81, 220, 261.63, 329.63, 493.88)]
-    place(music, final_t + 0.05, pad(chord, total - final_t + 0.5, 1.5, 2.0), 0.9)
-
-    sfx_wet = reverb(sfx, 1.6, 0.25, 1)
-    beat = reverb(beat, 0.9, 0.12, 2)
-    mixL = (0.30 * drone + 0.55 * beat) * duck + 0.9 * sfx_wet + 0.75 * hb + 0.10 * sk \
-        + 0.6 * reverb(music, 2.5, 0.35, 3)
-    mixR = (0.30 * drone + 0.55 * beat) * duck + 0.9 * reverb(sfx, 1.6, 0.25, 4) + 0.75 * hb \
-        + 0.10 * np.roll(sk, 300) + 0.6 * reverb(music, 2.5, 0.35, 5)
-    st = np.stack([mixL, mixR], 1)
-    st = st[: int(total * SR)]
-    fade = int(0.6 * SR)
-    st[-fade:] *= np.linspace(1, 0, fade)[:, None]
-    st = np.tanh(1.3 * st / np.abs(st).max())
-    st = st / np.abs(st).max() * 0.93
-    wavfile.write(path, SR, (st * 32767).astype(np.int16))
-
-
 # ------------------------------------------------------------------ точка входа для конвейера
 def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, workers: int | None = None,
-             candidates: int = 8, preview: bool = False, log=print) -> dict:
-    """Собрать ролик эпизода. Возвращает итоги боя для турнира и аналитики."""
+             candidates: int = 8, preview: bool = False, frames: list[int] | None = None, log=print) -> dict:
     global EP
     EP = episode
     assert len(EP["slots"]) == N, "в эпизоде должно быть 12 пауков"
-    work = Path(out_path).with_suffix("")
-    work = work.parent / (work.name + "_build")
+    out_path = Path(out_path)
+    work = out_path.parent / (out_path.stem + "_build")
     work.mkdir(parents=True, exist_ok=True)
 
     log("режиссёр выбирает сид…")
@@ -1305,8 +1274,12 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
 
     if preview:
         r = Renderer(S, D, cache_dir)
-        caps = [c["f"] + 8 for c in D["caps"]] + [f[0] + 10 for f in D["fatal"]]
-        picks = sorted(set([20, 60, 115] + caps + [D["total"] - 40]))
+        picks = frames or sorted(set([20, 60, 115, D["rules"][0] + 30]
+                                     + [c["f"] + 8 for c in D["caps"]]
+                                     + [f[0] + 10 for f in D["fatal"]]
+                                     + [c["f"] + 4 for c in D["comic"][:4]]
+                                     + ([D["bracket"][0] + 50] if D["bracket"] else [])
+                                     + [D["total"] - 25]))
         for fi in picks:
             if fi < D["total"]:
                 r.draw(fi)
@@ -1336,8 +1309,7 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
 
     slots = EP["slots"]
     champ, boss = D["champ"], D["boss"]
-    kills_by = {}
-    eaten = []
+    kills_by, eaten = {}, []
     for k in kills:
         if k["killer"] >= 0:
             sid = slots[k["killer"]]["id"]
@@ -1348,20 +1320,34 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
         "duration": D["total"] / FPS, "seed": seed, "drama": round(score, 2),
         "champ_rank": D["rank"], "champ_kills": D["champ_kills"], "growth": round(D["growth"], 2),
         "kills": kills_by, "eliminated": eaten,
-        "fatalities": [FINISHERS[f[1]][0] for f in D["fatal"]],
+        "finishers": [FINISHERS[f[1]][0] for f in D["fatal"]],
     }
 
 
-def demo_episode(seed=0) -> dict:
+def demo_episode(seed=0, stage=1) -> dict:
     import yaml
+    from .brand import STAGE_LOCATIONS
     roster = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "roster.yaml")
                             .read_text(encoding="utf-8"))["spiders"]
-    slots = [dict(s, fan_bonus=0.0) for s in roster[:12]]
+    rng = np.random.default_rng(seed)
+    idx = rng.permutation(len(roster))[:12]
+    slots = [dict(roster[i], fan_bonus=0.0) for i in idx]
     slots[3]["fan_bonus"] = 0.12
-    return {"seed": seed, "slots": slots, "intro_sub": "отбор #1 · выходит один",
-            "champ_sub": "ПРОХОДИТ В ФИНАЛ СЕЗОНА", "next_label": "Завтра — отбор #2",
-            "params": {"hook": "survive_one", "pace": 1.0, "bpm": 140, "scale": "a_minor",
-                       "outro_cta": "bet", "title_style": "story"}}
+    slots[5]["crowned"] = True
+    loc = STAGE_LOCATIONS[stage - 1]
+    locs = [LOCATIONS[l]["name"] for l in STAGE_LOCATIONS]
+    final = stage > 4
+    return {"seed": seed, "slots": slots, "location": loc,
+            "label": "финал сезона 1" if final else f"сезон 1 · отбор #{stage}",
+            "intro_sub": f"{LOCATIONS[loc]['name']} · " + ("финал сезона" if final else f"отбор #{stage}"),
+            "champ_sub": "ЧЕМПИОН СЕЗОНА 1" if final else "ПРОХОДИТ В ФИНАЛ СЕЗОНА",
+            "next_label": "Дальше — финал сезона" if stage == 4 else f"Дальше — отбор #{stage + 1}",
+            "bracket": {"season": 1, "stage": stage, "locations": locs[:4],
+                        "qualified": ["Кэшбэк", "Душнила", "Нейронка", "Сигма"][:stage - 1] if not final
+                        else ["Кэшбэк", "Душнила", "Нейронка", "Сигма"]},
+            "params": {"hook": "one_left", "pace": 1.0, "bpm": 140, "scale": "a_minor",
+                       "jingle_timbre": "pluck", "comic": "normal", "outro_cta": "vote",
+                       "title_style": "story"}}
 
 
 if __name__ == "__main__":
@@ -1369,10 +1355,11 @@ if __name__ == "__main__":
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--stage", type=int, default=2)
     ap.add_argument("--out", default="out/demo.mp4")
     ap.add_argument("--candidates", type=int, default=8)
     args = ap.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    res = generate(demo_episode(args.seed), Path(args.out), Path("cache"), candidates=args.candidates,
-                   preview=args.preview)
+    res = generate(demo_episode(args.seed, args.stage), Path(args.out), Path("cache"),
+                   candidates=args.candidates, preview=args.preview)
     print(res)

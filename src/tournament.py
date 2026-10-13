@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import random
 
+from .brand import LOCATIONS, STAGE_LOCATIONS
+
 QUALIFIERS = 4
 SLOTS = 12
 FAN_BONUS_MAX = 0.15
@@ -71,17 +73,27 @@ def episode_slots(lg: dict, state: dict, roster: list[dict], rng: random.Random)
     slots = []
     for sid in ids:
         bonus = FAN_BONUS_MAX * votes.get(sid, 0) / total if total else 0.0
-        slots.append(dict(by_id[sid], fan_bonus=round(bonus, 3), wildcard=sid in wild))
+        crowned = state.get("career", {}).get(sid, {}).get("titles", 0) > 0     # корона прошлых чемпионов
+        slots.append(dict(by_id[sid], fan_bonus=round(bonus, 3), wildcard=sid in wild, crowned=crowned))
     return slots
 
 
-def labels(lg: dict) -> dict:
+def labels(lg: dict, names: dict[str, str] | None = None) -> dict:
+    """Подписи эпизода, локация этапа и данные для анимированной сетки."""
     n, k = lg["season"], lg["episode"]
+    stage = min(k, QUALIFIERS + 1)
+    loc = STAGE_LOCATIONS[stage - 1]
+    loc_name = LOCATIONS[loc]["name"]
+    bracket = {"season": n, "stage": stage,
+               "locations": [LOCATIONS[l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]],
+               "qualified": [(names or {}).get(s, s) for s in lg["qualified"]]}
     if not is_final(lg):
         nxt = f"Дальше — отбор #{k + 1}" if k < QUALIFIERS else "Дальше — финал сезона"
-        return {"label": f"Сезон {n} · отбор #{k}", "intro_sub": f"сезон {n} · отбор #{k} · выйдет один",
+        return {"label": f"сезон {n} · отбор #{k}", "title_label": f"Сезон {n} · отбор #{k}",
+                "intro_sub": f"{loc_name} · отбор #{k}", "location": loc, "bracket": bracket,
                 "champ_sub": "ПРОХОДИТ В ФИНАЛ СЕЗОНА", "next_label": nxt}
-    return {"label": f"Финал сезона {n}", "intro_sub": f"финал сезона {n} · лучшие из лучших",
+    return {"label": f"финал сезона {n}", "title_label": f"Финал сезона {n}",
+            "intro_sub": f"{loc_name} · финал сезона", "location": loc, "bracket": bracket,
             "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}", "next_label": "Новый сезон — уже скоро"}
 
 

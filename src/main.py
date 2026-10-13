@@ -89,7 +89,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     names = {s["id"]: s["name"] for s in roster}
     lg = tournament.ensure_league(state, roster, rng)
     final = tournament.is_final(lg)
-    lab = tournament.labels(lg)
+    lab = tournament.labels(lg, names)
     slots = tournament.episode_slots(lg, state, roster, rng)
     params, explored = bandit.choose(state["bandit"], space, cfg["exploration_rate"], rng)
     episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab}
@@ -98,8 +98,9 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     result = generate(episode, out, CACHE_DIR, candidates=candidates)
     tournament.record_episode(state, slots, result)
     standings = tournament.standings_lines(state, names)
-    title = metadata.title(params["title_style"], lab, result, names, final)
-    desc = metadata.description(lab, result, names, slots, standings, chan["hashtags"])
+    by_id = {s["id"]: s for s in roster}
+    title = metadata.title(params["title_style"], lab, result, by_id, final)
+    desc = metadata.description(lab, result, slots, standings, chan["hashtags"])
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"
     else:
@@ -109,7 +110,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
             yt.post_comment(vid, metadata.first_comment(lab, final))
         except Exception as e:
             print("comment:", e)
-    rec = {"video_id": vid, "episode": lab["label"], "title": title, "params": params,
+    rec = {"video_id": vid, "episode": lab["title_label"], "title": title, "params": params,
            "explored": explored, "result": result, "published": now().isoformat(), "file": str(out)}
     state["videos"].append(rec)
     return rec

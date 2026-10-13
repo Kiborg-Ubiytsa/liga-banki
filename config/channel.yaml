@@ -1,7 +1,7 @@
 # Основные настройки канала. Меняются редко.
 channel:
   language: ru
-  hashtags: ["#shorts", "#пауки", "#spiders", "#битвапауков", "#турнир"]
+  hashtags: ["#shorts", "#лигабанки", "#пауки", "#spiders", "#симуляция"]
   category_id: "15"          # Pets & Animals
   made_for_kids: false
   # Ролики сгенерированы симуляцией, YouTube требует отмечать синтетический реалистичный контент

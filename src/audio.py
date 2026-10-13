@@ -1,0 +1,415 @@
+"""Звук ролика: исходный синтез из spiders_short.py (бит, 808, удары, вжухи, сердцебиение,
+финальный аккорд) + фирменные звуки «Лиги Банки»:
+
+  * джингл — 4 ноты (тоника, малая терция, квинта, октава) с ударом на последней; мелодия и ритм
+    постоянны, тембр меняется (pluck / brass / marimba), тональность — по ролику;
+  * «чпок» крышки банки — открывает каждый ролик и звучит при сбросе пауков;
+  * комикс-удары под «БАМ!» и фирменные звуки приёмов.
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy import signal
+from scipy.io import wavfile
+
+from .brand import SCALES
+
+SR = 44100
+FPS = 30
+_rng = np.random.default_rng(11)
+
+
+def _t(n):
+    return np.arange(n) / SR
+
+
+def noise(n):
+    return _rng.standard_normal(n)
+
+
+def bfilt(x, kind, f, order=2):
+    sos = signal.butter(order, f, kind, fs=SR, output="sos")
+    return signal.sosfilt(sos, x)
+
+
+def kick(f0=160, f1=42, dur=0.45, tau=0.11, drive=2.0, click=0.4):
+    n = int(dur * SR)
+    t = _t(n)
+    f = f1 + (f0 - f1) * np.exp(-t / 0.035)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / tau)
+    m = min(n, 240)
+    x[:m] += click * noise(m) * np.linspace(1, 0, m)
+    return np.tanh(drive * x) / np.tanh(drive)
+
+
+def b808(freq, dur, f_from=None):
+    n = int(dur * SR)
+    t = _t(n)
+    f = np.full(n, freq) if f_from is None else freq + (f_from - freq) * np.exp(-t / 0.05)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    env = np.minimum(1, t / 0.004) * np.exp(-t / 0.6)
+    x = np.tanh(3.0 * x * env) * 0.8
+    tail = int(0.03 * SR)
+    x[-tail:] *= np.linspace(1, 0, tail)
+    return x
+
+
+def hat(open_=False):
+    n = int((0.4 if open_ else 0.07) * SR)
+    x = bfilt(noise(n), "highpass", 7000, 4) * np.exp(-_t(n) / (0.1 if open_ else 0.016))
+    return x * 0.5
+
+
+def clap():
+    n = int(0.45 * SR)
+    x = np.zeros(n)
+    for k, d in enumerate((0, 0.012, 0.024)):
+        i = int(d * SR)
+        m = n - i
+        x[i:] += noise(m) * np.exp(-np.arange(m) / SR / (0.007 if k < 2 else 0.11))
+    return bfilt(x, "bandpass", [900, 4000]) * 0.9
+
+
+def sweep(x, fc_fn, width=0.6):
+    n = len(x)
+    out = np.zeros(n)
+    B = 256
+    zi = None
+    for b in range(0, n, B):
+        fc = fc_fn(b / n)
+        lo, hi = max(40, fc * (1 - width)), min(SR / 2 - 500, fc * (1 + width))
+        sos = signal.butter(2, [lo, hi], "bandpass", fs=SR, output="sos")
+        if zi is None:
+            zi = np.zeros((sos.shape[0], 2))
+        out[b:b + B], zi = signal.sosfilt(sos, x[b:b + B], zi=zi)
+    return out
+
+
+def whoosh(dur=0.7, f0=300, f1=5000, peak=0.65):
+    n = int(dur * SR)
+    p = np.linspace(0, 1, n)
+    x = sweep(noise(n), lambda q: f0 * (f1 / f0) ** q)
+    env = np.where(p < peak, (p / peak) ** 2, ((1 - p) / (1 - peak)) ** 1.5)
+    return x * env * 1.6
+
+
+def impact(big=False):
+    dur = 2.2 if big else 1.0
+    n = int(dur * SR)
+    t = _t(n)
+    x = kick(130, 28, dur, 0.5 if big else 0.22, 3.0, 0.8)
+    x += bfilt(noise(n), "lowpass", 2500) * np.exp(-t / (0.3 if big else 0.12)) * 0.5
+    if big:
+        x += np.sin(2 * np.pi * 36 * t) * np.exp(-t / 1.0) * 0.6
+    return x
+
+
+def crunch():
+    n = int(0.16 * SR)
+    x = np.zeros(n)
+    for _ in range(6):
+        i = _rng.integers(0, int(0.1 * SR))
+        m = int(_rng.uniform(0.004, 0.014) * SR)
+        g = noise(m) * np.hanning(m)
+        x[i:i + m] += np.round(g * 4) / 4
+    return bfilt(x, "bandpass", [1200, 6000]) * 0.8
+
+
+def heartbeat():
+    lub = bfilt(kick(75, 38, 0.3, 0.07, 1.5, 0.0), "lowpass", 220)
+    dub = bfilt(kick(70, 36, 0.3, 0.06, 1.5, 0.0), "lowpass", 220) * 0.7
+    out = np.zeros(int(0.5 * SR))
+    out[:len(lub)] += lub
+    i = int(0.17 * SR)
+    out[i:i + len(dub)] += dub[:len(out) - i]
+    return out * 1.4
+
+
+def bell(f, dur=3.0):
+    n = int(dur * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    for k, a, tau in ((1, 1, 1.8), (2.0, 0.5, 1.1), (2.76, 0.35, 0.7), (5.4, 0.2, 0.35),
+                      (8.9, 0.1, 0.18)):
+        x += a * np.sin(2 * np.pi * f * k * t) * np.exp(-t / tau)
+    return x * np.minimum(1, t / 0.002) * 0.3
+
+
+def pad(freqs, dur, attack=1.2, release=2.5):
+    n = int(dur * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    for f in freqs:
+        for det in (-0.004, 0, 0.0045):
+            ff = f * (1 + det)
+            for h in range(1, 9):
+                if ff * h > 6000:
+                    break
+                x += np.sin(2 * np.pi * ff * h * t + _rng.uniform(0, 6.28)) / h
+    x = bfilt(x, "lowpass", 1600)
+    env = np.minimum(1, t / attack) * np.minimum(1, (dur - t) / release)
+    return x * env / (len(freqs) * 3) * 1.2
+
+
+def reverb(x, decay=1.8, mix=0.3, seed=0):
+    r = np.random.default_rng(seed)
+    n = int(decay * SR)
+    t = _t(n)
+    ir = r.standard_normal(n) * np.exp(-t / (decay / 6.9))
+    ir = bfilt(ir, "lowpass", 5000)
+    ir /= np.sqrt((ir ** 2).sum())
+    wet = signal.fftconvolve(x, ir)[:len(x)]
+    return x * (1 - mix) + wet * mix * 2.5
+
+
+def place(buf, t, x, g=1.0):
+    i = int(round(t * SR))
+    if i < 0 or i >= len(buf):
+        return
+    j = min(len(buf), i + len(x))
+    buf[i:j] += x[:j - i] * g
+
+
+# ------------------------------------------------------------------ фирменные звуки
+def _note(f, dur, timbre):
+    n = int(dur * SR)
+    t = _t(n)
+    if timbre == "brass":
+        x = sum(np.sin(2 * np.pi * f * h * t) / h for h in range(1, 9))
+        x = bfilt(x, "lowpass", 2600) * np.minimum(1, t / 0.025) * np.exp(-t / 0.55)
+    elif timbre == "marimba":
+        x = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / 0.05)) \
+            * np.exp(-t / 0.28)
+    else:   # pluck
+        x = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (3 + 4 * h)) / h for h in range(1, 7))
+    return x * np.minimum(1, t / 0.003)
+
+
+def lid_pop():
+    """«Чпок» крышки банки + стеклянный «дзынь»."""
+    n = int(0.18 * SR)
+    t = _t(n)
+    f = 250 + 950 * np.exp(-t / 0.018)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.04)
+    x[:120] += noise(120) * np.linspace(1, 0, 120) * 0.8
+    out = np.zeros(int(0.9 * SR))
+    out[:n] += x
+    place(out, 0.03, bell(2600, 0.8) * 0.5)
+    return out
+
+
+def jingle(root, timbre="pluck"):
+    """Фирменная фраза: тоника → малая терция → квинта → октава (с ударом). ≈0,9 с."""
+    times = (0.0, 0.11, 0.22, 0.36)
+    semis = (0, 3, 7, 12)
+    durs = (0.2, 0.2, 0.2, 0.7)
+    out = np.zeros(int(1.2 * SR))
+    for tt, s, d in zip(times, semis, durs):
+        place(out, tt + 0.05, _note(root * 2 ** (s / 12), d, timbre), 0.55 if s < 12 else 0.8)
+    place(out, 0.0, lid_pop(), 0.6)
+    place(out, 0.41, kick(110, 40, 0.5, 0.15, 2.0, 0.3), 0.7)
+    return out
+
+
+def comic_whap(big=False):
+    """Звук комикс-удара: хлопок + «бонк»."""
+    n = int((0.28 if big else 0.18) * SR)
+    t = _t(n)
+    x = bfilt(noise(n), "bandpass", [600, 2600]) * np.exp(-t / 0.05)
+    f = 110 + 300 * np.exp(-t / 0.03)
+    x += 0.8 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / (0.12 if big else 0.07))
+    return x * (1.0 if big else 0.7)
+
+
+def finisher_sfx(kind):
+    if kind == "wrap":                         # шелест обёртки по кругу
+        n = int(0.9 * SR)
+        return sweep(noise(n), lambda q: 2500 + 2000 * np.sin(q * 14), 0.3) * np.hanning(n) * 0.9
+    if kind == "sauce":                        # шипение соуса
+        n = int(0.8 * SR)
+        return bfilt(noise(n), "bandpass", [3000, 9000]) * np.exp(-_t(n) / 0.35) * 0.8
+    if kind == "pancake":                      # шлёп сковородой (двойной удар)
+        x = impact(True)
+        y = np.zeros(len(x) + int(0.13 * SR))
+        y[:len(x)] += x
+        y[int(0.13 * SR):] += 0.7 * x
+        return y * 0.7
+    if kind == "shred":                        # быстрая нарезка
+        out = np.zeros(int(0.7 * SR))
+        for k in range(5):
+            m = int(0.05 * SR)
+            tk = _t(m)
+            place(out, 0.09 * k, (np.sin(2 * np.pi * 2400 * tk) + 0.5 * noise(m)) * np.exp(-tk / 0.015), 0.5)
+        return out
+    if kind == "smoothie":                     # блендер: жужжание вниз
+        n = int(1.0 * SR)
+        t = _t(n)
+        f = 600 * np.exp(-t / 0.4) + 80
+        buzz = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR))
+        return bfilt(buzz, "lowpass", 1800) * np.minimum(1, t / 0.05) * np.exp(-t / 0.5) * 0.45
+    return np.zeros(1)
+
+
+# ------------------------------------------------------------------ сведение
+def build_audio(D, path, params):
+    total = D["total"] / FPS
+    n = int(total * SR) + SR
+    ts = np.arange(n) / SR
+    ft = np.arange(D["total"]) / FPS
+    fr = D["frames"]
+    slow = np.interp(ts, ft, [f["slow"] for f in fr])
+    alive = np.interp(ts, ft, [f["alive"] for f in fr])
+    act = np.interp(ts, ft, [f["activity"] for f in fr])
+    final_t, intro_t = D["final_t"], D["intro_t"]
+    notes, chord_k = SCALES.get(params.get("scale", "a_minor"), SCALES["a_minor"])
+    timbre = params.get("jingle_timbre", "pluck")
+    jroot = 220.0 * chord_k
+
+    drone, beat, sfx, hb, sk, music = (np.zeros(n) for _ in range(6))
+    duck = np.ones(n)
+
+    def add_duck(t, depth=0.6, tau=0.3):
+        i = int(t * SR)
+        m = n - i
+        duck[i:] = np.minimum(duck[i:], 1 - depth * np.exp(-np.arange(m) / SR / tau))
+
+    tension = np.clip((12 - alive) / 11, 0, 1)
+    lfo = 0.75 + 0.25 * np.sin(2 * np.pi * 0.11 * ts)
+    for f, a in ((55, 1.0), (82.41, 0.55), (110, 0.35), (164.8, 0.15)):
+        f = f * chord_k
+        for h in range(1, 5):
+            drone += a / h ** 1.4 * np.sin(2 * np.pi * f * h * ts + h)
+    drone = bfilt(drone, "lowpass", 700) * lfo * (0.35 + 0.65 * tension)
+    drone += bfilt(noise(n), "bandpass", [80, 500]) * 0.25
+    drone *= np.minimum(1, ts / 1.5)
+
+    rate = np.clip(act, 0, 4) * 60
+    imp = (_rng.random(n) < rate / SR).astype(float) * _rng.uniform(0.3, 1, n)
+    kern = noise(90) * np.exp(-np.arange(90) / 18)
+    sk = bfilt(np.convolve(imp, kern)[:n], "bandpass", [2500, 9000]) * (1 - 0.7 * slow)
+
+    bpm = float(params.get("bpm", 140))
+    stp = 60 / bpm / 4
+    beat_end = final_t - 1.5
+    duo_t = next((f / FPS for f, v in D["counter"] if v == 2 and f / FPS > intro_t), beat_end)
+    k = 0
+    t = intro_t
+    while t < beat_end:
+        s16, bar = k % 16, k // 16
+        hot = t >= duo_t
+        if s16 in (0, 10) or (bar % 2 == 1 and s16 == 7):
+            place(beat, t, kick(), 0.95)
+        if s16 == 8:
+            place(beat, t, clap(), 0.6)
+        if s16 % 2 == 0 or hot:
+            place(beat, t, hat(), 0.35 if s16 % 4 == 2 else 0.22)
+        if bar % 4 == 3 and s16 >= 12:
+            place(beat, t + stp / 2, hat(), 0.18)
+        if s16 == 14 and bar % 2 == 0:
+            place(beat, t, hat(True), 0.2)
+        if s16 == 0:
+            place(beat, t, b808(notes[bar % 4], stp * 9), 0.75)
+        if s16 == 10:
+            place(beat, t, b808(notes[bar % 4], stp * 5, notes[bar % 4] * 1.5), 0.6)
+        # фирменная фраза каждые 8 тактов — в тембре джингла, тихо, поверх бита
+        if s16 == 0 and bar % 8 == 4:
+            for kk, s in enumerate((0, 3, 7, 12)):
+                place(beat, t + kk * stp, _note(jroot * 2 ** (s / 12), stp * 2.5, timbre), 0.22)
+        k += 1
+        t += stp
+    beat_lp = bfilt(beat, "lowpass", 350)
+    beat = beat * (1 - slow) + beat_lp * slow * 0.9
+
+    hb_on = np.array([f.get("hb", False) for f in fr])
+    dmin = np.array([f.get("dmin", 9) for f in fr])
+    t = intro_t
+    while t < final_t:
+        fi = int(t * FPS)
+        if hb_on[fi]:
+            bpm_h = 75 + 70 * (1 - np.clip(dmin[fi] / 1.2, 0, 1))
+            place(hb, t, heartbeat(), 0.9)
+            t += 60 / bpm_h
+        else:
+            t += 0.05
+
+    for (t, kind, kw) in D["ev"]:
+        if kind == "thud":
+            place(sfx, t, kick(110, 55, 0.25, 0.05, 1.5, 0.3), 0.5)
+            place(sfx, t, bell(1800, 0.15) * 0.4, 0.4)
+        elif kind == "jingle":
+            place(music, t, jingle(jroot, timbre), 0.9)
+            add_duck(t, 0.5, 0.6)
+        elif kind == "lid":
+            place(sfx, t, lid_pop(), 0.7)
+        elif kind == "slam":
+            place(sfx, t, impact(False), 0.8)
+            add_duck(t)
+        elif kind == "slam_big":
+            place(sfx, t, impact(True), 0.9)
+            place(sfx, t, crunch(), 0.4)
+            add_duck(t, 0.8)
+        elif kind == "whoosh_in":
+            place(sfx, t, whoosh(0.6, 300, 6000, 0.8), 0.5)
+        elif kind == "whoosh_out":
+            place(sfx, t, whoosh(0.5, 5000, 300, 0.3), 0.45)
+        elif kind == "drop":
+            place(sfx, t, impact(True), 1.0)
+            cr = bfilt(noise(int(2.5 * SR)), "highpass", 4000) * np.exp(-_t(int(2.5 * SR)) / 0.7)
+            place(sfx, t, cr, 0.18)
+            add_duck(t, 0.7)
+        elif kind == "pop":
+            m = int(0.08 * SR)
+            f = 750 * np.exp(-_t(m) / 0.04) + 300
+            place(sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-_t(m) / 0.025), 0.25)
+        elif kind == "slowin":
+            m = int(0.7 * SR)
+            f = 900 * np.exp(-_t(m) / 0.18) + 60
+            dn = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-_t(m) / 0.35)
+            place(sfx, t, dn, 0.25)
+            place(sfx, t - 0.15, whoosh(0.7, 4000, 200, 0.25), 0.4)
+        elif kind == "hit":
+            big, fin = kw["big"], kw["final"]
+            place(sfx, t, impact(big or fin), 1.0 if fin else 0.8 if big else 0.5)
+            place(sfx, t, crunch(), 0.7 if big else 0.45)
+            place(sfx, t + 0.04, crunch(), 0.35)
+            add_duck(t, 0.85 if fin else 0.6 if big else 0.3)
+            m = int(0.05 * SR)
+            place(sfx, t + 0.02, np.sin(2 * np.pi * 1600 * _t(m)) * np.exp(-_t(m) / 0.012), 0.15)
+        elif kind == "comic":
+            place(sfx, t, comic_whap(kw.get("big", False)), 0.55)
+        elif kind == "finisher":
+            place(sfx, t + 0.03, finisher_sfx(kw["finisher"]), 0.6)
+        elif kind == "vs":
+            place(sfx, t, impact(True), 0.85)
+            place(sfx, t - 0.3, whoosh(0.5, 400, 7000, 0.85), 0.5)
+            add_duck(t, 0.7)
+        elif kind == "reveal":
+            place(sfx, t, impact(True), 0.7)
+            bell_k = chord_k if chord_k >= 0.75 else chord_k * 2
+            for k2, f in enumerate((880, 1318.5, 1760)):
+                place(music, t + 0.05 + k2 * 0.09, bell(f * bell_k), 0.35)
+            add_duck(t, 0.5)
+        elif kind == "tick":
+            place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
+
+    m = int(2.6 * SR)
+    p = np.linspace(0, 1, m)
+    rs = sweep(noise(m), lambda q: 250 * 24 ** q, 0.5) * p ** 2.2 * 1.4
+    rs += np.sin(2 * np.pi * np.cumsum(140 * 6 ** p) / SR) * p ** 3 * 0.25
+    place(sfx, final_t - 2.6, rs, 0.6)
+    chord = [f * chord_k for f in (110, 164.81, 220, 261.63, 329.63, 493.88)]
+    place(music, final_t + 0.05, pad(chord, total - final_t + 0.5, 1.5, 2.0), 0.9)
+
+    sfx_wet = reverb(sfx, 1.6, 0.25, 1)
+    beat = reverb(beat, 0.9, 0.12, 2)
+    mixL = (0.30 * drone + 0.55 * beat) * duck + 0.9 * sfx_wet + 0.75 * hb + 0.10 * sk \
+        + 0.6 * reverb(music, 2.5, 0.35, 3)
+    mixR = (0.30 * drone + 0.55 * beat) * duck + 0.9 * reverb(sfx, 1.6, 0.25, 4) + 0.75 * hb \
+        + 0.10 * np.roll(sk, 300) + 0.6 * reverb(music, 2.5, 0.35, 5)
+    st = np.stack([mixL, mixR], 1)
+    st = st[: int(total * SR)]
+    fade = int(0.6 * SR)
+    st[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    st = np.tanh(1.3 * st / np.abs(st).max())
+    st = st / np.abs(st).max() * 0.93
+    wavfile.write(path, SR, (st * 32767).astype(np.int16))
