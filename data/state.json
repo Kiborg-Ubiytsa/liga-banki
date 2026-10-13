@@ -1,0 +1,363 @@
+{
+  "tournament": null,
+  "videos": [
+    {
+      "video_id": "WXlhVIMZvJo",
+      "episode": "Сезон 1 · отбор #1",
+      "title": "12 пауков, банка из-под огурцов. Кто останется? #shorts",
+      "params": {
+        "hook": "one_left",
+        "pace": 1.0,
+        "bpm": 128,
+        "scale": "d_minor",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "title_style": "question"
+      },
+      "explored": false,
+      "result": {
+        "winner": "sozvon",
+        "runner_up": "hype",
+        "duration": 57.166666666666664,
+        "seed": 629108,
+        "drama": 7.28,
+        "champ_rank": 1,
+        "champ_kills": 3,
+        "growth": 2.38,
+        "kills": {
+          "sigma": 1,
+          "sozvon": 3,
+          "toxic": 1,
+          "hype": 3,
+          "itshnik": 2,
+          "senior": 1
+        },
+        "eliminated": [
+          "kriptan",
+          "vibecoder",
+          "sigma",
+          "freelancer",
+          "hr",
+          "deploy",
+          "toxic",
+          "deepfake",
+          "senior",
+          "itshnik",
+          "hype"
+        ],
+        "finishers": [
+          "ШИНКОВКА!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!"
+        ]
+      },
+      "published": "2026-10-13T06:08:03.154031+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s1e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "WXlhVIMZvJo",
+          "url": "https://youtube.com/shorts/WXlhVIMZvJo"
+        },
+        "telegram": {
+          "ok": true,
+          "message_id": 6,
+          "size_mb": 16.3
+        }
+      }
+    }
+  ],
+  "bandit": {
+    "hook": {
+      "one_left": [
+        1.0,
+        1.0
+      ],
+      "hungry": [
+        1.0,
+        1.0
+      ],
+      "bet": [
+        1.0,
+        1.0
+      ]
+    },
+    "pace": {
+      "0.85": [
+        1.0,
+        1.0
+      ],
+      "1.0": [
+        1.0,
+        1.0
+      ],
+      "1.15": [
+        1.0,
+        1.0
+      ]
+    },
+    "bpm": {
+      "128": [
+        1.0,
+        1.0
+      ],
+      "140": [
+        1.0,
+        1.0
+      ],
+      "150": [
+        1.0,
+        1.0
+      ]
+    },
+    "scale": {
+      "a_minor": [
+        1.0,
+        1.0
+      ],
+      "e_phrygian": [
+        1.0,
+        1.0
+      ],
+      "d_minor": [
+        1.0,
+        1.0
+      ]
+    },
+    "jingle_timbre": {
+      "pluck": [
+        1.0,
+        1.0
+      ],
+      "brass": [
+        1.0,
+        1.0
+      ],
+      "marimba": [
+        1.0,
+        1.0
+      ]
+    },
+    "comic": {
+      "normal": [
+        1.0,
+        1.0
+      ],
+      "rich": [
+        1.0,
+        1.0
+      ]
+    },
+    "outro_cta": {
+      "bet": [
+        1.0,
+        1.0
+      ],
+      "vote": [
+        1.0,
+        1.0
+      ],
+      "next": [
+        1.0,
+        1.0
+      ]
+    },
+    "title_style": {
+      "story": [
+        1.0,
+        1.0
+      ],
+      "question": [
+        1.0,
+        1.0
+      ],
+      "stakes": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "insights": [],
+  "league": {
+    "season": 1,
+    "episode": 2,
+    "pool": [
+      "vibecoder",
+      "deploy",
+      "freelancer",
+      "hype",
+      "sozvon",
+      "senior",
+      "itshnik",
+      "sigma",
+      "toxic",
+      "deepfake",
+      "kriptan",
+      "hr",
+      "cashback",
+      "streamer",
+      "hater",
+      "jun",
+      "ipotechnik",
+      "ficha",
+      "zhdun",
+      "merkuriy",
+      "shlyopa",
+      "zoomer",
+      "deadline",
+      "numerolog",
+      "podpiska",
+      "dushnila",
+      "courier",
+      "tarolog",
+      "neuronka",
+      "boomer",
+      "autopay",
+      "pvz",
+      "timlid",
+      "energetik",
+      "selfemp",
+      "miner",
+      "promokod",
+      "cringe",
+      "marketplace",
+      "crush",
+      "coach",
+      "bug",
+      "spam",
+      "bot",
+      "captcha",
+      "skuf",
+      "like",
+      "komissiya"
+    ],
+    "qualified": [
+      "sozvon"
+    ],
+    "season_kills": {
+      "hype": 3,
+      "itshnik": 2,
+      "freelancer": 0,
+      "senior": 1,
+      "sozvon": 3,
+      "toxic": 1,
+      "deepfake": 0,
+      "sigma": 1,
+      "kriptan": 0,
+      "vibecoder": 0,
+      "hr": 0,
+      "deploy": 0
+    },
+    "eliminated": [
+      "kriptan",
+      "vibecoder",
+      "sigma",
+      "freelancer",
+      "hr",
+      "deploy",
+      "toxic",
+      "deepfake",
+      "senior",
+      "itshnik",
+      "hype"
+    ],
+    "champion": null
+  },
+  "fan_votes": {},
+  "season_votes": {},
+  "career": {
+    "hype": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 3,
+      "finals": 0,
+      "titles": 0
+    },
+    "itshnik": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 2,
+      "finals": 0,
+      "titles": 0
+    },
+    "freelancer": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "senior": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "sozvon": {
+      "fights": 1,
+      "wins": 1,
+      "kills": 3,
+      "finals": 1,
+      "titles": 0
+    },
+    "toxic": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "deepfake": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "sigma": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "kriptan": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "vibecoder": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "hr": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "deploy": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    }
+  },
+  "subscribers": [
+    {
+      "at": "2026-10-13T06:08:03.154078+00:00",
+      "n": 0
+    }
+  ]
+}
