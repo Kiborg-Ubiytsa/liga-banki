@@ -12,7 +12,7 @@ import datetime as dt
 import json
 import random
 
-from . import analyst, bandit, metadata, publishers, tournament
+from . import analyst, bandit, metadata, publishers, season_posts, tournament
 from .state import CACHE_DIR, OUT_DIR, load_state, load_yaml, save_state
 
 
@@ -22,6 +22,27 @@ def now() -> dt.datetime:
 
 def age_h(v: dict) -> float:
     return (now() - dt.datetime.fromisoformat(v["published"])).total_seconds() / 3600
+
+
+# ---------- анонс сезона ----------
+def announce_season(state: dict, lg: dict, names: dict, platforms: dict, dry: bool) -> None:
+    """Перед первым отбором сезона — два поста в Telegram: «старт сезона» и «участники»."""
+    try:
+        img_start, img_cast = season_posts.render(lg, state, OUT_DIR)
+        t_start, t_cast = season_posts.texts(lg, state, names)
+        if dry:
+            (OUT_DIR / f"season{lg['season']}_posts.txt").write_text(t_start + "\n\n-----\n\n" + t_cast,
+                                                                    encoding="utf-8")
+            print(f"анонс сезона {lg['season']}: картинки и тексты в {OUT_DIR}")
+            return
+        if platforms.get("telegram"):
+            publishers.publish_photo(img_start, t_start)
+            publishers.publish_photo(img_cast, t_cast)
+        lg["announced"] = True
+    except Exception as e:                       # анонс не должен мешать выпуску боя
+        print("анонс сезона:", e)
+        publishers.notify_admin(f"⚠️ Лига Банки: не удалось опубликовать анонс сезона {lg['season']}.\n{e}")
+        lg["announced"] = True                   # не повторять в каждом отборе
 
 
 # ---------- 1. сбор метрик ----------
@@ -89,6 +110,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     from .short_gen import generate                    # тяжёлый импорт (matplotlib) — только тут
     names = {s["id"]: s["name"] for s in roster}
     lg = tournament.ensure_league(state, roster, rng)
+    announce = season_posts.needed(lg)                 # первый отбор нового сезона
     final = tournament.is_final(lg)
     lab = tournament.labels(lg, names)
     slots = tournament.episode_slots(lg, state, roster, rng)
@@ -113,6 +135,8 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
             print(f"{name}: ОШИБКА {e}")
 
     vid = None
+    if announce:
+        announce_season(state, lg, names, platforms, dry)
     upload = {"description": desc, "tags": metadata.tags(slots), "comment": metadata.first_comment(lab, final)}
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"

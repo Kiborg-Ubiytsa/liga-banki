@@ -69,6 +69,18 @@ def publish_telegram(video: Path, caption: str) -> dict:
     return {"message_id": res["message_id"], "size_mb": round(light.stat().st_size / 2 ** 20, 1)}
 
 
+def publish_photo(image: Path, caption: str) -> dict:
+    """Пост-картинка в канал. Подпись длиннее лимита фото уходит следующим сообщением."""
+    short = caption if len(caption) <= 1024 else caption.split("\n")[0]
+    with open(image, "rb") as f:
+        res = _tg("sendPhoto", data={"chat_id": os.environ["TG_CHANNEL"], "caption": short},
+                  files={"photo": (Path(image).name, f, "image/png")})
+    if short != caption:
+        _tg("sendMessage", data={"chat_id": os.environ["TG_CHANNEL"], "text": caption[:4000],
+                                 "disable_web_page_preview": "true"})
+    return {"message_id": res["message_id"]}
+
+
 def notify_admin(text: str) -> None:
     chat = os.environ.get("TG_ADMIN_CHAT_ID")
     if not (chat and os.environ.get("TG_BOT_TOKEN")):

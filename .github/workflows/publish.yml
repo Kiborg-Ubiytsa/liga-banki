@@ -97,6 +97,8 @@ jobs:
         if: always()
         with:
           name: short-${{ github.run_id }}
-          path: out/*.mp4
+          path: |
+            out/*.mp4
+            out/season*
           retention-days: 7
           if-no-files-found: ignore

@@ -139,3 +139,20 @@ def test_fallback_description():
     from src import metadata
     d = metadata.fallback_description("Сезон 1 · отбор #3", "Самозанятый", ["#shorts", "#лигабанки"])
     assert "отбор #3" in d and "Самозанятый" in d and len(d) < 5000
+
+
+def test_season_posts(tmp_path):
+    import random
+    from src import season_posts
+    roster = yaml.safe_load(open("config/roster.yaml"))["spiders"]
+    names = {s["id"]: s["name"] for s in roster}
+    state = {"champions": [{"season": 1, "champion": "sozvon"}], "career": {"sozvon": {"titles": 2}}}
+    lg = tournament.new_season(2, roster, random.Random(1))
+    assert season_posts.needed(lg)
+    start, cast = season_posts.texts(lg, state, names)
+    assert "СЕЗОН 2" in start and "2-кратный чемпион — Созвон" in start and len(start) <= 1024
+    assert all(names[s] in cast for s in lg["pool"]) and "Отбор #4" in cast
+    a, c = season_posts.render(lg, state, tmp_path)
+    assert a.exists() and c.exists()
+    lg["announced"] = True
+    assert not season_posts.needed(lg)

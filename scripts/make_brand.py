@@ -51,8 +51,9 @@ def canvas(w, h, transparent=False):
 
 
 def save(fig, name, transparent=False):
-    OUT.mkdir(exist_ok=True)
-    fig.savefig(OUT / name, dpi=DPI, transparent=transparent)
+    path = Path(name) if Path(name).is_absolute() else OUT / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=DPI, transparent=transparent)
     plt.close(fig)
     print("  ", name)
 
@@ -157,7 +158,7 @@ def spider(ax, pos, head, size, sid, phase=0.6, crown=False, z=10):
 
 
 # ------------------------------------------------------------------ знак: банка с пауком
-def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True):
+def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True, crown=False):
     """Стеклянная банка с красной крышкой и пауком внутри. h — высота банки с крышкой."""
     w = h * 0.74
     body_h = h * 0.8
@@ -173,7 +174,7 @@ def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True):
                                 boxstyle=f"round,pad=0,rounding_size={w * 0.16}",
                                 fc=(0.88, 0.80, 0.62, 0.55), ec="none", zorder=z + 0.5))      # песок/дно
     # паук внутри
-    spider(ax, (cx, y0 + body_h * 0.5), np.pi / 2 + 0.25, h * 0.088, sid, z=z + 1)
+    spider(ax, (cx, y0 + body_h * 0.5), np.pi / 2 + 0.25, h * 0.088, sid, crown=crown, z=z + 1)
     # блики стекла
     ax.add_patch(FancyBboxPatch((x0 + w * 0.1, y0 + body_h * 0.18), w * 0.08, body_h * 0.62,
                                 boxstyle=f"round,pad=0,rounding_size={w * 0.04}", fc=(1, 1, 1, 0.75),
@@ -326,8 +327,8 @@ def vertical_cover(name="vk_live_cover_1080x1920.png"):
     save(fig, name)
 
 
-def announce():
-    """Квадратная картинка для первого поста / закрепа в Telegram, VK, Дзен."""
+def announce(season=1, champ=None, name="announce_1080.png"):
+    """Квадратная картинка «Сезон N — старт!» для Telegram, VK, Дзен. champ — id действующего чемпиона."""
     W = 1080
     fig, ax = canvas(W, W)
     c = W / 2
@@ -335,12 +336,41 @@ def announce():
     rays(ax, c, c, W, 28, (GOLD, RED), alpha=0.14)
     halftone(ax, W, W, c, c, color=GOLD, step=28, rmax=7, alpha=0.35, inner=0.3)
     wordmark(ax, c, 930, 120, rot=3)
-    jar(ax, c, 540, 520, "neuronka")
-    text(ax, c, 200, "СЕЗОН 1 — СТАРТ!", 72, RED, stroke=0.16, shadow=False)
-    text(ax, c, 115, "болей за паука в комментах", 36, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    jar(ax, c, 540, 520, champ or "neuronka", crown=bool(champ))
+    text(ax, c, 200, f"СЕЗОН {season} — СТАРТ!", 72, RED, stroke=0.16, shadow=False)
+    sub = (f"защитит ли корону {ROSTER[champ]['name']}?" if champ else "болей за паука в комментах")
+    text(ax, c, 115, sub, 36 if len(sub) <= 30 else 30, CREAM, stroke=0.18, shadow=False, font=FONT_B)
     scatter_spiders(ax, [(140, 650, -30, 1.0), (940, 420, 150, 1.0)], 34)
     burst(ax, 900, 720, 80, "БАМ!", rot=-10)
-    save(fig, "announce_1080.png")
+    save(fig, name)
+
+
+def season_cast(season, pools, loc_names, champ=None, name="season_cast.png"):
+    """Постер «Участники сезона N»: 4 банки по 12 пауков (1080×1350). pools — списки id по отборам."""
+    W, H = 1080, 1350
+    fig, ax = canvas(W, H)
+    backdrop(ax, W, H, W / 2, H / 2)
+    halftone(ax, W, H, W / 2, H / 2, color=GOLD, step=26, rmax=5, alpha=0.3, inner=0.35)
+    wordmark(ax, W / 2, H - 70, 64, rot=2)
+    text(ax, W / 2, H - 135, f"УЧАСТНИКИ СЕЗОНА {season}", 32, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    top, bottom = H - 170, 95
+    bh = (top - bottom) / 4
+    cw = (W - 40) / 6
+    for k, ids in enumerate(pools[:4]):
+        y1 = top - k * bh
+        ax.add_patch(FancyBboxPatch((22, y1 - bh + 8), W - 44, bh - 14, boxstyle="round,pad=0,rounding_size=20",
+                                    fc=(0.08, 0.06, 0.06, 0.82), ec=(1, 1, 1, 0.22), lw=2, zorder=4))
+        pill(ax, W / 2, y1 - 6, f"ОТБОР #{k + 1} · {loc_names[k].upper()}", 18, fill=RED, z=40)
+        for j, sid in enumerate(ids[:12]):
+            col, row = j % 6, j // 6
+            x = 20 + cw * (col + 0.5)
+            y = y1 - 62 - row * (bh - 40) / 2
+            spider(ax, (x, y + 4), np.pi / 2 + 0.3, 13, sid, phase=j * 0.7, crown=(sid == champ), z=10)
+            nm = ROSTER[sid]["name"]
+            text(ax, x, y - 36, nm, 17 if len(nm) <= 10 else 15, GOLD if sid == champ else CREAM,
+                 stroke=0.14, shadow=False, font=FONT_B, z=30)
+    text(ax, W / 2, 50, "за кого болеешь? пиши имя в комментах", 30, RED, stroke=0.16, shadow=False)
+    save(fig, name)
 
 
 def cast_sheet():
