@@ -176,7 +176,7 @@
       ]
     },
     {
-      "video_id": null,
+      "video_id": "Ja_3mRGSdok",
       "episode": "Сезон 1 · отбор #3",
       "title": "12 пауков, бабушкина кастрюля. Кто останется? #shorts",
       "params": {
@@ -229,12 +229,14 @@
           "ШИНКОВКА!"
         ]
       },
-      "published": "2026-10-13T21:04:12.353784+00:00",
+      "published": "2026-10-13T21:09:09.650646+00:00",
       "file": "/home/runner/work/liga-banki/liga-banki/out/s1e3.mp4",
       "platforms": {
         "youtube": {
-          "ok": false,
-          "error": "EOF occurred in violation of protocol (_ssl.c:2427)"
+          "ok": true,
+          "id": "Ja_3mRGSdok",
+          "url": "https://youtube.com/shorts/Ja_3mRGSdok",
+          "reuploaded": true
         },
         "telegram": {
           "ok": true,
