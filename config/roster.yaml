@@ -1,19 +1,53 @@
-# Участники турнира. Характеристики 1–10, влияют на исход в симуляции.
-# color — основной цвет в заглушке-анимации (в вашей симуляции заменится моделями).
+# Постоянные персонажи лиги. Имя, винительный падеж (для «X съел Y») и фирменное фаталити.
+# finisher: cocoon (кокон), venom (ядовитый укус), slam (сокрушительный удар),
+#           guillotine (гильотина), drain (высосал досуха)
+# Карьера (победы, съеденные, титулы) копится в data/state.json.
 spiders:
-  - {id: goliath,     name: "Птицеед-голиаф",        size: 10, speed: 4, venom: 4, armor: 8, color: "#6b4a2b"}
-  - {id: widow,       name: "Чёрная вдова",           size: 3,  speed: 6, venom: 10, armor: 3, color: "#151515"}
-  - {id: wolf,        name: "Паук-волк",              size: 6,  speed: 8, venom: 5, armor: 5, color: "#8a7350"}
-  - {id: jumper,      name: "Паук-скакун",            size: 2,  speed: 10, venom: 3, armor: 3, color: "#3d3d5c"}
-  - {id: wanderer,    name: "Бразильский странствующий", size: 7, speed: 8, venom: 9, armor: 5, color: "#7a5a3a"}
-  - {id: funnelweb,   name: "Сиднейский воронковый",  size: 6,  speed: 6, venom: 9, armor: 7, color: "#1f1a24"}
-  - {id: karakurt,    name: "Каракурт",               size: 3,  speed: 5, venom: 9, armor: 3, color: "#2a0d0d"}
-  - {id: cobalt,      name: "Кобальтовый тарантул",   size: 8,  speed: 6, venom: 5, armor: 7, color: "#1d3a8a"}
-  - {id: recluse,     name: "Паук-отшельник",         size: 3,  speed: 5, venom: 8, armor: 3, color: "#a07a52"}
-  - {id: huntsman,    name: "Паук-охотник",           size: 8,  speed: 9, venom: 4, armor: 4, color: "#9b7b56"}
-  - {id: argiope,     name: "Аргиопа Брюнниха",       size: 4,  speed: 4, venom: 4, armor: 4, color: "#d8c23a"}
-  - {id: crab,        name: "Паук-краб",              size: 3,  speed: 4, venom: 6, armor: 6, color: "#e6dcc8"}
-  - {id: tarantula,   name: "Южнорусский тарантул",   size: 6,  speed: 6, venom: 5, armor: 6, color: "#5c4630"}
-  - {id: trapdoor,    name: "Паук-люкоед",            size: 5,  speed: 7, venom: 5, armor: 8, color: "#3b2a1e"}
-  - {id: pinktoe,     name: "Розовопалый птицеед",    size: 7,  speed: 7, venom: 3, armor: 6, color: "#3a2f3a"}
-  - {id: garden,      name: "Крестовик",              size: 4,  speed: 3, venom: 4, armor: 4, color: "#8c6a3c"}
+  - {id: malysh,     name: Малыш,     acc: Малыша,     finisher: drain}
+  - {id: tyson,      name: Тайсон,    acc: Тайсона,    finisher: slam}
+  - {id: gena,       name: Гена,      acc: Гену,       finisher: cocoon}
+  - {id: valera,     name: Валера,    acc: Валеру,     finisher: guillotine}
+  - {id: zhora,      name: Жора,      acc: Жору,       finisher: drain}
+  - {id: kesha,      name: Кеша,      acc: Кешу,       finisher: venom}
+  - {id: graf,       name: Граф,      acc: Графа,      finisher: cocoon}
+  - {id: pirat,      name: Пират,     acc: Пирата,     finisher: guillotine}
+  - {id: senya,      name: Сеня,      acc: Сеню,       finisher: venom}
+  - {id: kuzya,      name: Кузя,      acc: Кузю,       finisher: cocoon}
+  - {id: boryan,     name: Борян,     acc: Боряна,     finisher: slam}
+  - {id: shustrik,   name: Шустрик,   acc: Шустрика,   finisher: guillotine}
+  - {id: tolik,      name: Толик,     acc: Толика,     finisher: venom}
+  - {id: edik,       name: Эдик,      acc: Эдика,      finisher: drain}
+  - {id: vitek,      name: Витёк,     acc: Витька,     finisher: slam}
+  - {id: baton,      name: Батон,     acc: Батона,     finisher: slam}
+  - {id: pelmen,     name: Пельмень,  acc: Пельменя,   finisher: drain}
+  - {id: bublik,     name: Бублик,    acc: Бублика,    finisher: cocoon}
+  - {id: shnurok,    name: Шнурок,    acc: Шнурка,     finisher: guillotine}
+  - {id: zubastik,   name: Зубастик,  acc: Зубастика,  finisher: venom}
+  - {id: professor,  name: Профессор, acc: Профессора, finisher: cocoon}
+  - {id: buhgalter,  name: Бухгалтер, acc: Бухгалтера, finisher: drain}
+  - {id: ded,        name: Дед,       acc: Деда,       finisher: slam}
+  - {id: student,    name: Студент,   acc: Студента,   finisher: venom}
+  - {id: dekan,      name: Декан,     acc: Декана,     finisher: guillotine}
+  - {id: deadline,   name: Дедлайн,   acc: Дедлайна,   finisher: drain}
+  - {id: tapok,      name: Тапок,     acc: Тапка,      finisher: slam}
+  - {id: nosok,      name: Носок,     acc: Носка,      finisher: cocoon}
+  - {id: cheburek,   name: Чебурек,   acc: Чебурека,   finisher: venom}
+  - {id: shaurmen,   name: Шаурмен,   acc: Шаурмена,   finisher: guillotine}
+  - {id: kefir,      name: Кефир,     acc: Кефира,     finisher: drain}
+  - {id: borsch,     name: Борщ,      acc: Борща,      finisher: slam}
+  - {id: arnold,     name: Арнольд,   acc: Арнольда,   finisher: slam}
+  - {id: gosha,      name: Гоша,      acc: Гошу,       finisher: venom}
+  - {id: mihalych,   name: Михалыч,   acc: Михалыча,   finisher: cocoon}
+  - {id: petrovich,  name: Петрович,  acc: Петровича,  finisher: guillotine}
+  - {id: sanek,      name: Санёк,     acc: Санька,     finisher: drain}
+  - {id: leha,       name: Лёха,      acc: Лёху,       finisher: venom}
+  - {id: kolyan,     name: Колян,     acc: Коляна,     finisher: slam}
+  - {id: vovan,      name: Вован,     acc: Вована,     finisher: guillotine}
+  - {id: baron,      name: Барон,     acc: Барона,     finisher: cocoon}
+  - {id: caesar,     name: Цезарь,    acc: Цезаря,     finisher: guillotine}
+  - {id: napoleon,   name: Наполеон,  acc: Наполеона,  finisher: slam}
+  - {id: sherlock,   name: Шерлок,    acc: Шерлока,    finisher: venom}
+  - {id: ninja,      name: Ниндзя,    acc: Ниндзю,     finisher: guillotine}
+  - {id: samurai,    name: Самурай,   acc: Самурая,    finisher: drain}
+  - {id: prizrak,    name: Призрак,   acc: Призрака,   finisher: cocoon}
+  - {id: tihonya,    name: Тихоня,    acc: Тихоню,     finisher: venom}

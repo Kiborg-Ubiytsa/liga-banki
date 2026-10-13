@@ -1,119 +1,130 @@
-"""Турнирная сетка на 16 бойцов: 1/8 → 1/4 → полуфинал → финал (15 боёв ≈ неделя роликов).
+"""Лига «Пауки в банке»: сезоны из 4 отборов и финала (5 роликов ≈ 2,5 дня).
 
-Зрители влияют на бой: голоса «болею за X» из комментариев дают бойцу небольшой бонус
-к силе в следующем бою (не больше FAN_BONUS_MAX), так что исход остаётся неопределённым.
+Отбор: 12 пауков из ростера в одной банке, выживает один → проходит в финал сезона.
+Финал: 4 победителя отборов + 8 wildcard — выбывшие этого сезона с наибольшим числом
+голосов зрителей (при равенстве — по числу съеденных за сезон).
+
+Голоса болельщиков («болею за Кузю» в комментариях) копятся и перед ближайшим боем
+этого паука превращаются в «подкормку»: до +15% к размеру — это видно в ролике.
 """
 from __future__ import annotations
 
 import random
 
-ROUND_NAMES = {16: "1/8 финала", 8: "1/4 финала", 4: "Полуфинал", 2: "Финал"}
-FAN_BONUS_MAX = 0.10
+QUALIFIERS = 4
+SLOTS = 12
+FAN_BONUS_MAX = 0.15
 
 
-def new_tournament(roster: list[dict], number: int = 1, champion: str | None = None,
-                   seed: int | None = None) -> dict:
-    rng = random.Random(seed)
+def new_season(number: int, roster: list[dict], rng: random.Random) -> dict:
     ids = [s["id"] for s in roster]
     rng.shuffle(ids)
-    if champion and champion in ids:           # чемпион прошлого турнира — первый посев
-        ids.remove(champion)
-        ids.insert(0, champion)
-    ids = ids[:16]
-    matches = [{"id": f"t{number}-r16-m{i // 2 + 1}", "a": ids[i], "b": ids[i + 1],
-                "round": ROUND_NAMES[16], "winner": None, "video_id": None}
-               for i in range(0, 16, 2)]
-    return {"number": number, "rounds": [matches], "fan_votes": {}, "champion": None}
+    return {"season": number, "episode": 1, "pool": ids, "qualified": [],
+            "season_kills": {}, "eliminated": [], "champion": None}
 
 
-def current_round(t: dict) -> list[dict]:
-    return t["rounds"][-1]
+def ensure_league(state: dict, roster: list[dict], rng: random.Random) -> dict:
+    lg = state.get("league")
+    if lg is None or lg.get("champion"):
+        number = (lg["season"] + 1) if lg else 1
+        lg = new_season(number, roster, rng)
+        state["league"] = lg
+    state.setdefault("fan_votes", {})       # голоса до ближайшего боя паука
+    state.setdefault("season_votes", {})    # голоса за сезон — для wildcard
+    state.setdefault("career", {})
+    return lg
 
 
-def next_match(t: dict) -> dict | None:
-    """Следующий несыгранный бой; при завершении раунда строит следующий."""
-    if t["champion"]:
-        return None
-    rnd = current_round(t)
-    for m in rnd:
-        if m["winner"] is None:
-            return m
-    winners = [m["winner"] for m in rnd]
-    if len(winners) == 1:
-        t["champion"] = winners[0]
-        return None
-    size = len(winners)
-    tag = {8: "r8", 4: "r4", 2: "r2"}[size]
-    new = [{"id": f"t{t['number']}-{tag}-m{i // 2 + 1}", "a": winners[i], "b": winners[i + 1],
-            "round": ROUND_NAMES[size], "winner": None, "video_id": None}
-           for i in range(0, size, 2)]
-    t["rounds"].append(new)
-    return new[0]
+def is_final(lg: dict) -> bool:
+    return lg["episode"] > QUALIFIERS
 
 
-def upcoming_after(t: dict, match: dict) -> dict | None:
-    """Бой, который будет после указанного (для призыва «пиши, за кого болеешь»)."""
-    rnd = current_round(t)
-    idx = next((i for i, m in enumerate(rnd) if m["id"] == match["id"]), None)
-    if idx is not None and idx + 1 < len(rnd):
-        return rnd[idx + 1]
-    return None   # следующий раунд ещё не сформирован
+def _wildcards(lg: dict, state: dict, n: int) -> list[str]:
+    votes = state.get("season_votes", {})
+    cand = [sid for sid in lg["eliminated"] if sid not in lg["qualified"]]
+    cand = list(dict.fromkeys(cand))
+    cand.sort(key=lambda s: (votes.get(s, 0), lg["season_kills"].get(s, 0)), reverse=True)
+    return cand[:n]
 
 
-def fan_bonus(t: dict, spider_id: str) -> float:
-    """Бонус к силе от голосов: доля голосов бойца среди всех, масштабированная до FAN_BONUS_MAX."""
-    votes = t.get("fan_votes", {})
-    total = sum(votes.values())
-    if not total:
-        return 0.0
-    return FAN_BONUS_MAX * votes.get(spider_id, 0) / total
+def episode_slots(lg: dict, state: dict, roster: list[dict], rng: random.Random) -> list[dict]:
+    by_id = {s["id"]: s for s in roster}
+    if not is_final(lg):
+        k = lg["episode"] - 1
+        ids = lg["pool"][k * SLOTS:(k + 1) * SLOTS]
+        if len(ids) < SLOTS:                                    # ростер меньше 48 — добираем
+            rest = [s for s in by_id if s not in ids]
+            rng.shuffle(rest)
+            ids += rest[:SLOTS - len(ids)]
+        wild = set()
+    else:
+        wild_ids = _wildcards(lg, state, SLOTS - len(lg["qualified"]))
+        ids = list(lg["qualified"]) + wild_ids
+        if len(ids) < SLOTS:
+            rest = [s for s in by_id if s not in ids]
+            rng.shuffle(rest)
+            ids += rest[:SLOTS - len(ids)]
+        wild = set(wild_ids)
+    rng.shuffle(ids)
+    votes = state.get("fan_votes", {})
+    total = sum(votes.get(s, 0) for s in ids)
+    slots = []
+    for sid in ids:
+        bonus = FAN_BONUS_MAX * votes.get(sid, 0) / total if total else 0.0
+        slots.append(dict(by_id[sid], fan_bonus=round(bonus, 3), wildcard=sid in wild))
+    return slots
 
 
-def alive(t: dict) -> set[str]:
-    """Бойцы, ещё не выбывшие из турнира."""
-    out = set()
-    for m in current_round(t):
-        if m["winner"]:
-            out.add(m["winner"])
-        else:
-            out.update((m["a"], m["b"]))
-    return out
+def labels(lg: dict) -> dict:
+    n, k = lg["season"], lg["episode"]
+    if not is_final(lg):
+        nxt = f"Дальше — отбор #{k + 1}" if k < QUALIFIERS else "Дальше — финал сезона"
+        return {"label": f"Сезон {n} · отбор #{k}", "intro_sub": f"сезон {n} · отбор #{k} · выйдет один",
+                "champ_sub": "ПРОХОДИТ В ФИНАЛ СЕЗОНА", "next_label": nxt}
+    return {"label": f"Финал сезона {n}", "intro_sub": f"финал сезона {n} · лучшие из лучших",
+            "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}", "next_label": "Новый сезон — уже скоро"}
 
 
-def add_votes(t: dict, votes: dict[str, int]) -> None:
-    still_in = alive(t)
-    for sid, n in votes.items():
-        if sid not in still_in:
-            continue
-        t["fan_votes"][sid] = t["fan_votes"].get(sid, 0) + int(n)
+def add_votes(state: dict, votes: dict[str, int]) -> None:
+    for sid, v in votes.items():
+        state["fan_votes"][sid] = state["fan_votes"].get(sid, 0) + int(v)
+        state["season_votes"][sid] = state["season_votes"].get(sid, 0) + int(v)
 
 
-def record_result(t: dict, match_id: str, winner: str, video_id: str | None = None) -> None:
-    for m in current_round(t):
-        if m["id"] == match_id:
-            m["winner"] = winner
-            m["video_id"] = video_id
-            # голоса за выбывшего сгорают, за победителя — уменьшаются вдвое
-            loser = m["b"] if winner == m["a"] else m["a"]
-            t["fan_votes"].pop(loser, None)
-            if winner in t["fan_votes"]:
-                t["fan_votes"][winner] //= 2
-            return
-    raise KeyError(match_id)
+def record_episode(state: dict, slots: list[dict], result: dict) -> None:
+    lg = state["league"]
+    career = state["career"]
+    for s in slots:
+        c = career.setdefault(s["id"], {"fights": 0, "wins": 0, "kills": 0, "finals": 0, "titles": 0})
+        c["fights"] += 1
+        c["kills"] += result["kills"].get(s["id"], 0)
+        lg["season_kills"][s["id"]] = lg["season_kills"].get(s["id"], 0) + result["kills"].get(s["id"], 0)
+        state["fan_votes"].pop(s["id"], None)           # подкормка израсходована
+    w = result["winner"]
+    career[w]["wins"] += 1
+    lg["eliminated"] += [sid for sid in result["eliminated"] if sid != w]
+    if not is_final(lg):
+        lg["qualified"].append(w)
+        career[w]["finals"] += 1
+    else:
+        lg["champion"] = w
+        career[w]["titles"] += 1
+        state.setdefault("champions", []).append({"season": lg["season"], "champion": w})
+        state["season_votes"] = {}
+    lg["episode"] += 1
 
 
-def bracket_lines(t: dict, names: dict[str, str]) -> list[str]:
-    """Текстовая сетка для описания ролика."""
-    lines = [f"Турнир №{t['number']}"]
-    for rnd in t["rounds"]:
-        lines.append(f"— {rnd[0]['round']}:")
-        for m in rnd:
-            a, b = names[m["a"]], names[m["b"]]
-            if m["winner"]:
-                w = names[m["winner"]]
-                lines.append(f"  {a} vs {b} → {w}")
-            else:
-                lines.append(f"  {a} vs {b}")
-    if t["champion"]:
-        lines.append(f"Чемпион: {names[t['champion']]}")
+def standings_lines(state: dict, names: dict[str, str]) -> list[str]:
+    lg = state["league"]
+    lines = [f"Сезон {lg['season']}"]
+    if lg["qualified"]:
+        lines.append("В финале: " + ", ".join(names[s] for s in lg["qualified"]))
+    if lg.get("champion"):
+        lines.append(f"Чемпион сезона: {names[lg['champion']]}")
+    top = sorted(lg["season_kills"].items(), key=lambda x: -x[1])[:3]
+    if top:
+        lines.append("Больше всех съели: " + ", ".join(f"{names[s]} ({k})" for s, k in top))
+    sv = sorted(state.get("season_votes", {}).items(), key=lambda x: -x[1])[:3]
+    if sv:
+        lines.append("Любимцы зрителей: " + ", ".join(f"{names[s]} ({v})" for s, v in sv))
     return lines
