@@ -41,52 +41,77 @@
    (хук, темп, BPM, тональность, тембр джингла, плотность комикса, призыв, стиль заголовка);
    Claude считает голоса и раз в сутки делает разбор.
 3. **Генерирует** следующий эпизод лиги (рендер ≈ 5–7 мин на 4 ядрах раннера).
-4. **Загружает** на YouTube с заголовком по итогам боя и пишет первый комментарий.
-5. **Коммитит** `data/state.json` — память лиги и канала.
+4. **Публикует** на YouTube (заголовок по итогам боя + первый комментарий) и в Telegram-канал
+   (облегчённая копия ≤19 МБ — оттуда её забирает Дзен); VK — по флагу. Каждая площадка независима,
+   отчёт о выпуске приходит админу в Telegram.
+5. **Коммитит** `data/state.json` — память лиги и канала (даже если какая-то площадка упала).
 
 ```
+brand/    аватары, шапки, обложки, водяной знак, логотипы, texts.md (описания для площадок)
 config/   channel.yaml · param_space.yaml (что оптимизируется) · roster.yaml (персонажи)
 src/      main.py (конвейер) · short_gen.py (физика, режиссура, рендер, сетка) · audio.py (звук, джингл) ·
           brand.py (айдентика, локации, словарь) · look.py (внешность пауков, комикс) ·
           spider_sim.py (ваша модель, без изменений) · tournament.py (лига) · bandit.py ·
-          analyst.py (Claude) · youtube_client.py · metadata.py
+          analyst.py (Claude) · youtube_client.py · publishers.py (Telegram, VK) · metadata.py
 fonts/    Inter Display (лицензия SIL OFL — можно класть в репозиторий)
-scripts/  get_refresh_token.py
+scripts/  get_refresh_token.py · make_brand.py
+tests/    тесты (запускаются в GitHub Actions на каждый пуш)
 ```
 
-## Что нужно сделать вам (один раз, ~1–2 часа)
+## Запуск в продакшн (один раз, ~2 часа)
 
-### 1. Канал
-Создайте канал «Лига Банки» на отдельном аккаунте Google. Аватар — логотип-банка из сетки (кадр из любого ролика), описание: «Лига Банки — 12 пауков, одна банка, останется один. Симуляция, 2 боя в день, болей в комментариях».
+Всё оформление лежит в `brand/`: аватар, шапки, обложки, водяной знак, логотипы и тексты
+(`brand/texts.md`). Пересобрать картинки: `python scripts/make_brand.py`.
 
-### 2. Google Cloud
-1. https://console.cloud.google.com → новый проект.
-2. **APIs & Services → Library**: включить *YouTube Data API v3* и *YouTube Analytics API*.
-3. **OAuth consent screen**: тип External, добавить себя в тестовые пользователи, затем **Publish app → In production**. ⚠️ В режиме Testing refresh-токен умирает через 7 дней, и конвейер встанет.
-4. **Credentials → Create credentials → OAuth client ID → Desktop app** → скачать JSON как `client_secret.json`.
-5. **Аудит API**: подайте заявку на аудит YouTube API Services (форма в документации YouTube Data API). Без аудита ролики, загруженные через API, могут становиться приватными. Пока аудит не пройден — проверяйте статус роликов в Studio.
+### 1. Площадки и оформление
+| Площадка | Что сделать | Файлы |
+|---|---|---|
+| YouTube | Создать канал «Лига Банки» (лучше бренд-аккаунт), хэндл @ligabanki. Настройка → Брендинг: аватар, шапка, водяной знак. Описание и ключевые слова — из `brand/texts.md`. | `avatar_800.png`, `youtube_banner_2560x1440.png`, `youtube_watermark_150.png` |
+| Telegram | Создать публичный канал «Лига Банки 🕷». В @BotFather создать бота, добавить его админом канала с правом публикации. | `avatar_800.png` |
+| Дзен | Создать канал. Настройки → Кросспостинг → Telegram → получить код, отправить его @zen_sync_bot, добавить бота админом Telegram-канала (без прав). Ролики из Telegram будут появляться в Дзене сами. | `avatar_800.png`, `wide_1920x1080.png` |
+| VK | Создать сообщество «Лига Банки \| Битва пауков», обложка и живая обложка. Видео — раз в неделю приложением «Перенос видео» из YouTube. Для полной автоматики — заявка на право `video` в devsupport@corp.vk.com, затем `platforms.vk: true`. | `vk_cover_1920x768.png`, `vk_live_cover_1080x1920.png`, `avatar_800.png` |
+| Rutube | Создать канал, оформить. Видео — раз в неделю: Студия → перенос с YouTube (код подтверждения в описание YouTube-канала). | `youtube_banner_2560x1440.png`, `avatar_800.png` |
 
-### 3. Токен
-На своём компьютере:
-```
-pip install google-auth-oauthlib
-python scripts/get_refresh_token.py client_secret.json
-```
-Войдите аккаунтом канала. Скрипт напечатает три значения.
+Первый пост во всех соцсетях — `announce_1080.png` + текст из `brand/texts.md`, закрепить.
 
-### 4. Claude API
-https://console.anthropic.com → API key. Без ключа конвейер работает, но голоса считает по ключевым словам и не делает разбор.
+### 2. Google Cloud (YouTube API)
+1. https://console.cloud.google.com → новый проект → включить *YouTube Data API v3* и *YouTube Analytics API*.
+2. **OAuth consent screen**: External → **Publish app → In production**. ⚠️ В режиме Testing токен умирает через 7 дней.
+3. **Credentials → OAuth client ID → Desktop app** → скачать `client_secret.json`.
+4. Подать заявку на **аудит YouTube API Services**: без аудита ролики, загруженные через API, могут
+   становиться приватными. До одобрения проверяйте статус роликов в Studio.
+5. На своём компьютере: `pip install google-auth-oauthlib && python scripts/get_refresh_token.py client_secret.json`
+   — войти аккаунтом канала, сохранить три значения.
 
-### 5. GitHub
-1. Создайте **приватный** репозиторий, залейте эту папку.
-2. **Settings → Secrets and variables → Actions**: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`, `ANTHROPIC_API_KEY`.
-3. **Actions → publish-short → Run workflow** с галочкой *dry_run* — проверить, что ролик собирается (он будет в артефактах запуска).
-4. Запуск без галочки — первый ролик уйдёт на канал. Дальше по расписанию.
+### 3. Остальные ключи
+- **Claude API**: https://console.anthropic.com → API key.
+- **Telegram**: токен бота от @BotFather; `TG_CHANNEL` — `@имя_канала`; `TG_ADMIN_CHAT_ID` — ваш личный id
+  (напишите боту @userinfobot) — сюда приходят отчёты о каждом выпуске и ошибки. Предварительно нажмите /start у своего бота.
 
-### 6. Регулярно (5 минут в день)
-- Закрепите первый комментарий бота (через API закрепить нельзя).
-- Отвечайте на пару комментариев — это сильно поднимает вовлечённость.
-- Раз в неделю: `python -m src.main report` (или откройте `data/state.json`) — сетка, оценки параметров, выводы Claude. Идеи из `new_option_ideas` вписывайте в `config/param_space.yaml`.
+### 4. GitHub
+1. Приватный репозиторий, залить эту папку.
+2. **Settings → Secrets and variables → Actions**: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`,
+   `ANTHROPIC_API_KEY`, `TG_BOT_TOKEN`, `TG_CHANNEL`, `TG_ADMIN_CHAT_ID` (и позже `VK_USER_TOKEN`, `VK_GROUP_ID`).
+3. **Actions → check-access → Run workflow** — все строки должны быть «ok», итог придёт в Telegram.
+4. **Actions → publish-short → Run workflow** с галочкой *dry_run* — скачать ролик из артефактов, посмотреть.
+5. **Run workflow без галочки** — первый ролик уходит в эфир. Дальше — само по расписанию (09:00 и 19:00 МСК).
+6. **Actions → tests** запускается сам на каждый пуш.
+
+### 5. Регулярно
+- **Каждый день, 5 минут:** закрепить комментарий бота под новым роликом (через API нельзя),
+  ответить на пару комментариев, проверить отчёт в Telegram.
+- **Раз в неделю, 10 минут:** перенос новых роликов в VK и Rutube из YouTube; `python -m src.main report`
+  или `data/state.json` — что работает, что просят зрители; идеи из `new_option_ideas` вписать в
+  `config/param_space.yaml` или `config/roster.yaml`.
+
+### 6. Юридическое (Россия)
+- При **10 000+ подписчиков** на любой площадке — подать сведения в реестр Роскомнадзора через Госуслуги
+  и разместить ссылку из реестра в описании (на YouTube — «А+» в названии). Без этого брать рекламу нельзя.
+- **Реклама** маркируется токеном erid через ОРД, с рекламодателем — договор; доход оформляется
+  (например, самозанятость).
+- Встроенная монетизация YouTube в России не работает — доход только от прямой рекламы.
+- Персонажи — вымышленные архетипы без реальных людей, политики и брендов; держите это правило при
+  добавлении новых имён.
 
 ## Настройка контента
 - Персонажи: имя, падеж, род, коронная фраза, приём, цвет, узор, аксессуар — `config/roster.yaml`.

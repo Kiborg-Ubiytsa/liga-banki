@@ -1,0 +1,397 @@
+"""Айдентика «Лиги Банки»: логотипы, аватары, шапки и обложки для всех площадок.
+
+    python scripts/make_brand.py            # → brand/*.png
+
+Пауки рисуются тем же кодом, что и в роликах (узоры, аксессуары), шрифт — Inter Display,
+цвета — из src/brand.py. Размеры:
+  YouTube: шапка 2560×1440 (безопасная зона 1546×423 по центру), аватар 800×800, водяной знак 150×150
+  VK: обложка 1920×768 (поля 10–15% по краям, сверху меню), живая обложка 1080×1920, аватар ≥400×400
+  Rutube / Дзен / Telegram: аватар 800×800, широкая обложка 1920×1080 и шапка 2560×1440
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib import font_manager
+from matplotlib.collections import LineCollection
+from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle, Ellipse, Wedge
+import matplotlib.patheffects as pe
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from src import spider_sim as sim, look                                 # noqa: E402
+from src.brand import GOLD, RED, BLUE, ORANGE, CREAM                    # noqa: E402
+
+OUT = ROOT / "brand"
+FONT = font_manager.FontProperties(fname=str(ROOT / "fonts" / "InterDisplay-Black.otf"))
+FONT_B = font_manager.FontProperties(fname=str(ROOT / "fonts" / "InterDisplay-ExtraBold.otf"))
+INK = "#0b0b0f"
+DPI = 100
+ROSTER = {s["id"]: s for s in yaml.safe_load((ROOT / "config" / "roster.yaml").read_text(encoding="utf-8"))["spiders"]}
+
+
+# ------------------------------------------------------------------ холст
+def canvas(w, h, transparent=False):
+    fig = plt.figure(figsize=(w / DPI, h / DPI), dpi=DPI)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, w)
+    ax.set_ylim(0, h)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    if transparent:
+        fig.patch.set_alpha(0)
+        ax.patch.set_alpha(0)
+    return fig, ax
+
+
+def save(fig, name, transparent=False):
+    OUT.mkdir(exist_ok=True)
+    fig.savefig(OUT / name, dpi=DPI, transparent=transparent)
+    plt.close(fig)
+    print("  ", name)
+
+
+PT = 72 / DPI          # пиксели → пункты
+
+
+def text(ax, x, y, s, px, color, stroke=0.14, shadow=True, rot=0, ha="center", font=None, z=50):
+    """Комикс-надпись: заливка, толстая чёрная обводка, красная тень со сдвигом."""
+    fs = px * PT
+    fp = (font or FONT).copy()
+    fp.set_size(fs)
+    if shadow:
+        sh = px * 0.07
+        t = ax.text(x + sh, y - sh, s, fontproperties=fp, color=RED, ha=ha, va="center", rotation=rot,
+                    zorder=z - 1)
+        t.set_path_effects([pe.withStroke(linewidth=fs * stroke * 2, foreground=INK)])
+    t = ax.text(x, y, s, fontproperties=fp, color=color, ha=ha, va="center", rotation=rot, zorder=z)
+    t.set_path_effects([pe.withStroke(linewidth=fs * stroke * 2, foreground=INK)])
+    return t
+
+
+# ------------------------------------------------------------------ фоны
+def backdrop(ax, w, h, cx, cy, c_in="#2a170c", c_out="#060406"):
+    x = np.linspace(0, w, 400)
+    y = np.linspace(0, h, int(400 * h / w))
+    X, Y = np.meshgrid(x, y)
+    r = np.clip(np.hypot(X - cx, Y - cy) / (0.75 * max(w, h)), 0, 1) ** 1.2
+    a, b = np.array(matplotlib.colors.to_rgb(c_in)), np.array(matplotlib.colors.to_rgb(c_out))
+    ax.imshow(a * (1 - r[..., None]) + b * r[..., None], extent=(0, w, 0, h), origin="lower", zorder=0)
+
+
+def rays(ax, cx, cy, R, n=24, colors=(GOLD, RED), alpha=0.16, z=1, rot=0):
+    for k in range(n):
+        th = 360 * k / n + rot
+        ax.add_patch(Wedge((cx, cy), R, th, th + 360 / n * 0.5, fc=colors[k % len(colors)],
+                           ec="none", alpha=alpha, zorder=z))
+
+
+def halftone(ax, w, h, cx, cy, color=GOLD, step=26, rmax=9, alpha=0.5, inner=0.35, z=2):
+    pts, rs = [], []
+    R = 0.75 * max(w, h)
+    for yy in np.arange(step / 2, h, step):
+        off = step / 2 if int(yy / step) % 2 else 0
+        for xx in np.arange(off, w, step):
+            d = np.hypot(xx - cx, yy - cy) / R
+            r = rmax * np.clip((d - inner) / (1 - inner), 0, 1)
+            if r > 0.6:
+                pts.append((xx, yy))
+                rs.append(r)
+    if pts:
+        pts = np.array(pts)
+        ax.scatter(pts[:, 0], pts[:, 1], s=(2 * np.array(rs) * PT) ** 2, c=color, alpha=alpha,
+                   linewidths=0, zorder=z)
+
+
+def burst(ax, cx, cy, r, word, fill=CREAM, tcol=RED, rot=-10, spikes=12, z=30, px=None):
+    rng = np.random.default_rng(int(cx + cy))
+    jit = rng.uniform(0.85, 1.15, 8)
+    pts = []
+    for k in range(spikes * 2):
+        ang = np.pi * k / spikes + np.radians(rot)
+        rr = r * (1.0 if k % 2 == 0 else 0.62) * jit[k % 8]
+        pts.append((cx + rr * np.cos(ang), cy + rr * np.sin(ang)))
+    ax.add_patch(Polygon(pts, closed=True, fc=fill, ec=INK, lw=r * 0.06 * PT * 1.0 + 2, zorder=z))
+    if word:
+        text(ax, cx, cy, word, px or r * 0.42, tcol, stroke=0.12, shadow=False, rot=rot * 0.6, z=z + 1)
+
+
+# ------------------------------------------------------------------ паук (тот же, что в роликах)
+def spider(ax, pos, head, size, sid, phase=0.6, crown=False, z=10):
+    sl = ROSTER[sid]
+    lwz = PT
+    pos = np.asarray(pos, float)
+    abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, True)
+    base = np.array(matplotlib.colors.to_rgb(sl["color"]))
+    d = np.array([np.cos(head), np.sin(head)])
+    nrm = np.array([-d[1], d[0]])
+    ax.add_patch(Circle(pos + np.array([size * 0.25, -size * 0.45]), size * 1.9, fc="black", alpha=0.3,
+                        ec="none", zorder=z - 1))
+    ax.add_collection(LineCollection(s16, colors=[(*np.clip(base * 0.6 + 0.08, 0, 1), 1)],
+                                     linewidths=max(1.2, 0.17 * size * lwz), capstyle="round", zorder=z))
+    ax.add_patch(Circle(abd, size, fc=base, ec=INK, lw=max(1.0, 0.06 * size * lwz), zorder=z + 1))
+    for a in look.pattern(sl["pattern"], abd, size, d, nrm, base, 1.0, lwz):
+        a.set_zorder(z + 1.5)
+        ax.add_artist(a)
+    ax.add_patch(Circle(abd + np.array([-0.3, 0.35]) * size, size * 0.38, fc=(1, 1, 1, 0.22), ec="none",
+                        zorder=z + 2))
+    rc = size * 0.65
+    ax.add_patch(Circle(ceph, rc, fc=base * 0.82, ec=INK, lw=max(1.0, 0.06 * size * lwz), zorder=z + 2))
+    for s in (-1, 1):
+        e = ceph + d * size * 0.45 + nrm * s * size * 0.22
+        ax.add_patch(Circle(e, size * 0.11, fc="white", ec="none", zorder=z + 3))
+        ax.add_patch(Circle(e + d * size * 0.03, size * 0.05, fc="black", ec="none", zorder=z + 3.1))
+    for a in look.gear(sl["gear"], sid, ceph, rc, d, nrm, head, 1.0, size * 18):
+        a.set_zorder(z + 4)
+        ax.add_artist(a)
+    if crown:
+        for a in look.crown(ceph - d * rc * 0.1, rc * 0.8, d, nrm, 1.0, size * 18):
+            a.set_zorder(z + 5)
+            ax.add_artist(a)
+
+
+# ------------------------------------------------------------------ знак: банка с пауком
+def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True):
+    """Стеклянная банка с красной крышкой и пауком внутри. h — высота банки с крышкой."""
+    w = h * 0.74
+    body_h = h * 0.8
+    x0, y0 = cx - w / 2, cy - h / 2
+    lw = h * 0.016 * PT * 1.6
+    # тень
+    ax.add_patch(Ellipse((cx + h * 0.05, y0 - h * 0.015), w * 1.05, h * 0.09, fc="black", alpha=0.45,
+                         ec="none", zorder=z - 2))
+    # стекло
+    ax.add_patch(FancyBboxPatch((x0, y0), w, body_h, boxstyle=f"round,pad=0,rounding_size={w * 0.2}",
+                                fc=(0.80, 0.93, 0.98, 0.62), ec=INK, lw=lw * 1.3, zorder=z))
+    ax.add_patch(FancyBboxPatch((x0 + w * 0.05, y0 + h * 0.03), w * 0.9, body_h * 0.6,
+                                boxstyle=f"round,pad=0,rounding_size={w * 0.16}",
+                                fc=(0.88, 0.80, 0.62, 0.55), ec="none", zorder=z + 0.5))      # песок/дно
+    # паук внутри
+    spider(ax, (cx, y0 + body_h * 0.5), np.pi / 2 + 0.25, h * 0.088, sid, z=z + 1)
+    # блики стекла
+    ax.add_patch(FancyBboxPatch((x0 + w * 0.1, y0 + body_h * 0.18), w * 0.08, body_h * 0.62,
+                                boxstyle=f"round,pad=0,rounding_size={w * 0.04}", fc=(1, 1, 1, 0.75),
+                                ec="none", zorder=z + 8))
+    ax.add_patch(Circle((x0 + w * 0.14, y0 + body_h * 0.88), w * 0.035, fc=(1, 1, 1, 0.85), ec="none",
+                        zorder=z + 8))
+    # горлышко и крышка
+    ax.add_patch(Rectangle((x0 + w * 0.12, y0 + body_h - h * 0.01), w * 0.76, h * 0.06,
+                           fc=(0.75, 0.9, 0.96, 0.6), ec=INK, lw=lw, zorder=z + 9))
+    lid_y = y0 + body_h + h * 0.045
+    ax.add_patch(FancyBboxPatch((x0 - w * 0.02, lid_y), w * 1.04, h * 0.15,
+                                boxstyle=f"round,pad=0,rounding_size={h * 0.03}", fc=RED, ec=INK,
+                                lw=lw * 1.3, zorder=z + 10))
+    for k in range(7):
+        xx = x0 + w * (0.08 + 0.14 * k)
+        ax.add_line(plt.Line2D([xx, xx], [lid_y + h * 0.02, lid_y + h * 0.13], color=(0.6, 0.05, 0.05),
+                               lw=lw * 0.8, zorder=z + 11, solid_capstyle="round"))
+    ax.add_patch(Rectangle((x0 + w * 0.04, lid_y + h * 0.105), w * 0.92, h * 0.02, fc=(1, 1, 1, 0.35),
+                           ec="none", zorder=z + 11))
+    if label:                                           # золотая этикетка «12 → 1»
+        ly = y0 + body_h * 0.06
+        ax.add_patch(FancyBboxPatch((cx - w * 0.26, ly), w * 0.52, h * 0.1,
+                                    boxstyle=f"round,pad=0,rounding_size={h * 0.02}", fc=GOLD, ec=INK,
+                                    lw=lw, zorder=z + 9))
+        text(ax, cx, ly + h * 0.05, "12 → 1", h * 0.062, INK, stroke=0.0, shadow=False, z=z + 10)
+
+
+def wordmark(ax, x, y, px, rot=3, stacked=False, ha="center"):
+    if stacked:
+        text(ax, x, y + px * 0.52, "ЛИГА", px, GOLD, rot=rot, ha=ha)
+        text(ax, x, y - px * 0.52, "БАНКИ", px, GOLD, rot=rot, ha=ha)
+    else:
+        text(ax, x, y, "ЛИГА БАНКИ", px, GOLD, rot=rot, ha=ha)
+
+
+def pill(ax, cx, cy, s, px, fill=RED, tcol="white", z=40):
+    wpx = len(s) * px * 0.56 + px * 1.4
+    ax.add_patch(FancyBboxPatch((cx - wpx / 2, cy - px * 0.75), wpx, px * 1.5,
+                                boxstyle=f"round,pad=0,rounding_size={px * 0.75}", fc=fill, ec=INK,
+                                lw=px * 0.08 * PT * 3, zorder=z))
+    text(ax, cx, cy, s, px, tcol, stroke=0.0, shadow=False, font=FONT_B, z=z + 1)
+
+
+TAGLINE = "12 ПАУКОВ · 1 БАНКА · ОСТАНЕТСЯ ОДИН"
+SCHEDULE = "НОВЫЙ БОЙ КАЖДЫЙ ДЕНЬ · 09:00 и 19:00 МСК"
+CAST = ["coach", "neuronka", "dushnila", "kriptan", "itshnik", "deploy", "cashback", "tarolog", "hype", "pvz"]
+
+
+def scatter_spiders(ax, spots, base_size):
+    for k, (x, y, ang, sc) in enumerate(spots):
+        spider(ax, (x, y), np.radians(ang), base_size * sc, CAST[k % len(CAST)], phase=k * 0.9,
+               crown=(k == 0), z=12 + k)
+
+
+# ------------------------------------------------------------------ ассеты
+def logo_full():
+    W, H = 3000, 1000
+    fig, ax = canvas(W, H, transparent=True)
+    jar(ax, 450, 500, 760, "neuronka")
+    wordmark(ax, 1850, 560, 270, rot=3)
+    text(ax, 1850, 300, TAGLINE, 62, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    save(fig, "logo_full.png", transparent=True)
+
+
+def logo_icon(name="logo_icon.png", W=1024, transparent=True, bg=False):
+    fig, ax = canvas(W, W, transparent=transparent)
+    c = W / 2
+    if bg:                                             # аватар: золотой взрыв + полутон
+        ax.add_patch(Circle((c, c), W, fc=GOLD, zorder=0))
+        rays(ax, c, c, W, 28, (ORANGE, GOLD), alpha=0.55, z=1)
+        halftone(ax, W, W, c, c, color=RED, step=W / 34, rmax=W / 95, alpha=0.35, inner=0.25, z=2)
+        burst(ax, c, c * 1.0, W * 0.44, None, fill=RED, z=3, rot=8)
+    jar(ax, c, c * 0.98, W * (0.66 if bg else 0.86), "neuronka", z=10)
+    save(fig, name, transparent=transparent)
+
+
+def watermark():
+    fig, ax = canvas(150, 150, transparent=True)
+    ax.add_patch(Circle((75, 75), 72, fc=GOLD, ec=INK, lw=3, zorder=0))
+    jar(ax, 75, 73, 112, "neuronka", z=5, label=False)
+    save(fig, "youtube_watermark_150.png", transparent=True)
+
+
+def wide_banner(W, H, safe_w, safe_h, name, spider_px, decor_band=None):
+    """Шапка: всё важное — в центральной безопасной зоне safe_w×safe_h, пауки и звёзды — по краям."""
+    fig, ax = canvas(W, H)
+    cx, cy = W / 2, H / 2
+    backdrop(ax, W, H, cx, cy)
+    rays(ax, cx, cy, max(W, H), 32, (GOLD, RED), alpha=0.10)
+    halftone(ax, W, H, cx, cy, color=GOLD, step=H / 55, rmax=H / 170, alpha=0.35, inner=0.3)
+    # пауки и звёзды по краям (видны на ТВ и десктопе)
+    sx0, sx1 = cx - safe_w / 2, cx + safe_w / 2
+    band = decor_band or (cy - safe_h / 2, cy + safe_h / 2)
+    m = (band[0] + band[1]) / 2
+    spots = [(sx0 - spider_px * 3.2, m + spider_px * 0.8, -20, 1.2),
+             (sx1 + spider_px * 3.0, m - spider_px * 0.6, 200, 1.1),
+             (sx0 - spider_px * 7.5, m - spider_px * 1.2, 30, 0.9),
+             (sx1 + spider_px * 7.2, m + spider_px * 1.1, 160, 0.95),
+             (spider_px * 2.5, H - spider_px * 2.5, -60, 1.0),
+             (W - spider_px * 2.5, spider_px * 2.5, 120, 1.0),
+             (W * 0.32, H - spider_px * 3, -100, 0.8),
+             (W * 0.7, spider_px * 3, 80, 0.85)]
+    scatter_spiders(ax, spots, spider_px)
+    burst(ax, sx0 - spider_px * 5.5, m + spider_px * 2.4, spider_px * 2.0, "БАМ!", rot=-12)
+    burst(ax, sx1 + spider_px * 5.2, m - spider_px * 2.4, spider_px * 2.0, "ХРУМ!", fill=RED, tcol=GOLD, rot=10)
+    # центр: банка + слово + слоган + расписание
+    h = safe_h
+    jar(ax, cx - safe_w * 0.36, cy, h * 0.9, "neuronka", z=20)
+    tx = cx + safe_w * 0.14
+    wm = min(h * 0.3, safe_w * 0.1)                  # надпись не налезает на банку
+    wordmark(ax, tx, cy + h * 0.17, wm, rot=3)
+    text(ax, tx, cy - h * 0.1, TAGLINE, min(h * 0.075, wm * 0.25), CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    pill(ax, tx, cy - h * 0.3, SCHEDULE, min(h * 0.055, wm * 0.19))
+    save(fig, name)
+
+
+def vk_cover():
+    W, H = 1920, 768
+    fig, ax = canvas(W, H)
+    cx, cy = W / 2, H / 2 - 30
+    backdrop(ax, W, H, cx, cy)
+    rays(ax, cx, cy, W, 32, (GOLD, RED), alpha=0.10)
+    halftone(ax, W, H, cx, cy, color=GOLD, step=22, rmax=5, alpha=0.35, inner=0.3)
+    scatter_spiders(ax, [(130, 520, -30, 1.1), (180, 210, 40, 0.9), (1790, 250, 200, 1.1),
+                         (1760, 560, 150, 0.9)], 34)
+    burst(ax, 330, 600, 70, "БАМ!", rot=-12)
+    burst(ax, 1590, 170, 70, "ХРУМ!", fill=RED, tcol=GOLD, rot=10)
+    jar(ax, 520, cy, 430, "neuronka")
+    wordmark(ax, 1110, cy + 85, 140, rot=3)
+    text(ax, 1110, cy - 50, TAGLINE, 36, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    pill(ax, 1110, cy - 145, SCHEDULE, 27)
+    save(fig, "vk_cover_1920x768.png")
+
+
+def vertical_cover(name="vk_live_cover_1080x1920.png"):
+    W, H = 1080, 1920
+    fig, ax = canvas(W, H)
+    cx, cy = W / 2, H / 2
+    backdrop(ax, W, H, cx, cy + 100)
+    rays(ax, cx, cy + 100, H, 28, (GOLD, RED), alpha=0.13)
+    halftone(ax, W, H, cx, cy, color=GOLD, step=30, rmax=7, alpha=0.35, inner=0.3)
+    wordmark(ax, cx, 1560, 150, rot=3, stacked=True)
+    jar(ax, cx, 900, 620, "neuronka")
+    text(ax, cx, 470, "12 ПАУКОВ · 1 БАНКА", 54, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    text(ax, cx, 395, "ОСТАНЕТСЯ ОДИН", 70, RED, stroke=0.16, shadow=False)
+    pill(ax, cx, 300, "09:00 и 19:00 МСК", 34)
+    scatter_spiders(ax, [(150, 1180, -40, 1.0), (930, 640, 140, 1.0), (170, 620, 60, 0.8),
+                         (900, 1200, 220, 0.85)], 36)
+    burst(ax, 860, 1240 + 120, 85, "ЧАВК!", rot=12)
+    save(fig, name)
+
+
+def announce():
+    """Квадратная картинка для первого поста / закрепа в Telegram, VK, Дзен."""
+    W = 1080
+    fig, ax = canvas(W, W)
+    c = W / 2
+    backdrop(ax, W, W, c, c)
+    rays(ax, c, c, W, 28, (GOLD, RED), alpha=0.14)
+    halftone(ax, W, W, c, c, color=GOLD, step=28, rmax=7, alpha=0.35, inner=0.3)
+    wordmark(ax, c, 930, 120, rot=3)
+    jar(ax, c, 540, 520, "neuronka")
+    text(ax, c, 200, "СЕЗОН 1 — СТАРТ!", 72, RED, stroke=0.16, shadow=False)
+    text(ax, c, 115, "болей за паука в комментах", 36, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    scatter_spiders(ax, [(140, 650, -30, 1.0), (940, 420, 150, 1.0)], 34)
+    burst(ax, 900, 720, 80, "БАМ!", rot=-10)
+    save(fig, "announce_1080.png")
+
+
+def cast_sheet():
+    """Постер «Участники лиги»: 12 персонажей с именами и коронными фразами (1080×1350, для постов)."""
+    W, H = 1080, 1350
+    fig, ax = canvas(W, H)
+    backdrop(ax, W, H, W / 2, H / 2)
+    halftone(ax, W, H, W / 2, H / 2, color=GOLD, step=26, rmax=5, alpha=0.3, inner=0.35)
+    wordmark(ax, W / 2, H - 95, 76, rot=2)
+    text(ax, W / 2, H - 175, "УЧАСТНИКИ ЛИГИ · ЧАСТЬ 1", 30, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    ids = ["neuronka", "dushnila", "coach", "kriptan", "deadline", "cashback",
+           "itshnik", "tarolog", "deploy", "captcha", "pvz", "boomer"]
+    for k, sid in enumerate(ids):
+        col, row = k % 3, k // 3
+        x = 190 + col * 350
+        y = H - 330 - row * 265
+        ax.add_patch(FancyBboxPatch((x - 155, y - 120), 310, 235, boxstyle="round,pad=0,rounding_size=22",
+                                    fc=(0.08, 0.06, 0.06, 0.85), ec=GOLD if k == 0 else (1, 1, 1, 0.25),
+                                    lw=2.5, zorder=5))
+        spider(ax, (x, y + 22), np.pi / 2 + 0.3, 30, sid, phase=k, z=10)
+        text(ax, x, y - 62, ROSTER[sid]["name"], 30, GOLD, stroke=0.14, shadow=False, z=30)
+        text(ax, x, y - 97, ROSTER[sid]["tag"], 16, CREAM, stroke=0.0, shadow=False, font=FONT_B, z=30)
+    text(ax, W / 2, 60, "за кого болеешь? пиши имя в комментах", 30, RED, stroke=0.16, shadow=False)
+    save(fig, "cast_sheet_1080x1350.png")
+
+
+def jingles():
+    """Фирменный джингл в трёх тембрах — для превью и согласования звука."""
+    from scipy.io import wavfile
+    from src.audio import jingle, SR
+    for timbre in ("pluck", "brass", "marimba"):
+        x = jingle(220.0, timbre)
+        x = x / np.abs(x).max() * 0.9
+        wavfile.write(OUT / f"jingle_{timbre}.wav", SR, (x * 32767).astype(np.int16))
+        print("  ", f"jingle_{timbre}.wav")
+
+
+def main():
+    print("бренд-кит → brand/")
+    logo_full()
+    logo_icon()
+    logo_icon("avatar_800.png", 800, transparent=False, bg=True)
+    watermark()
+    wide_banner(2560, 1440, 1546, 423, "youtube_banner_2560x1440.png", 40)
+    wide_banner(1920, 1080, 1300, 520, "wide_1920x1080.png", 38)
+    vk_cover()
+    vertical_cover()
+    announce()
+    cast_sheet()
+    jingles()
+
+
+if __name__ == "__main__":
+    main()

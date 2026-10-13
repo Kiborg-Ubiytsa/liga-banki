@@ -1,0 +1,113 @@
+"""Быстрые тесты: лига, оптимизатор, голоса, метаданные, генератор (без рендера видео)."""
+import random
+from pathlib import Path
+
+import pytest
+import yaml
+
+from src import bandit, metadata, tournament
+from src.analyst import keyword_votes
+from src.brand import FINISHERS, LOCATIONS, STAGE_LOCATIONS
+
+ROOT = Path(__file__).resolve().parent.parent
+ROSTER = yaml.safe_load((ROOT / "config/roster.yaml").read_text(encoding="utf-8"))["spiders"]
+SPACE = yaml.safe_load((ROOT / "config/param_space.yaml").read_text(encoding="utf-8"))
+BY_ID = {s["id"]: s for s in ROSTER}
+NAMES = {s["id"]: s["name"] for s in ROSTER}
+
+
+def test_roster_valid():
+    ids = [s["id"] for s in ROSTER]
+    assert len(ids) == len(set(ids)) >= 48
+    for s in ROSTER:
+        assert s["g"] in ("m", "f")
+        assert s["finisher"] in FINISHERS
+        assert s["pattern"] in ("none", "stripes", "dots", "cross", "hourglass", "zigzag")
+        assert s["gear"] in ("none", "glasses", "cap", "tophat", "headband", "bow", "chain",
+                             "headphones", "mustache", "mohawk")
+        assert s["tag"] and s["acc"]
+
+
+def run_league(episodes, seed=1):
+    rng = random.Random(seed)
+    state = {}
+    seen = []
+    for _ in range(episodes):
+        lg = tournament.ensure_league(state, ROSTER, rng)
+        tournament.add_votes(state, {rng.choice(ROSTER)["id"]: rng.randint(1, 5)})
+        lab = tournament.labels(lg, NAMES)
+        slots = tournament.episode_slots(lg, state, ROSTER, rng)
+        ids = [s["id"] for s in slots]
+        assert len(ids) == 12 and len(set(ids)) == 12
+        assert lab["location"] in LOCATIONS
+        w = rng.choice(ids)
+        res = {"winner": w, "kills": {w: 3}, "eliminated": [i for i in ids if i != w]}
+        seen.append((lab["title_label"], tournament.is_final(lg), sum(s["wildcard"] for s in slots)))
+        tournament.record_episode(state, slots, res)
+    return state, seen
+
+
+def test_season_structure():
+    state, seen = run_league(11)
+    finals = [s for s in seen if s[1]]
+    assert len(finals) == 2 and all(f[2] == 8 for f in finals)       # 8 wildcard в каждом финале
+    assert len(state["champions"]) == 2
+    assert state["league"]["season"] == 3
+
+
+def test_champion_gets_crown():
+    state, _ = run_league(6)
+    champ = state["champions"][0]["champion"]
+    lg = state["league"]
+    rng = random.Random(0)
+    rest = [s for s in lg["pool"] if s != champ]
+    k = (lg["episode"] - 1) * 12                      # ставим чемпиона в текущий отбор
+    lg["pool"] = rest[:k] + [champ] + rest[k:]
+    slots = tournament.episode_slots(lg, state, ROSTER, rng)
+    assert any(s["crowned"] for s in slots if s["id"] == champ)
+
+
+def test_stage_locations():
+    assert len(STAGE_LOCATIONS) == 5 and STAGE_LOCATIONS[-1] == "arena"
+
+
+def test_bandit_learns():
+    rng = random.Random(0)
+    b = {}
+    for _ in range(300):
+        p, _ = bandit.choose(b, SPACE, 0.2, rng)
+        bandit.update(b, SPACE, p, 0.9 if p["hook"] == "hungry" else 0.2)
+    s = bandit.summary(b)["hook"]
+    assert s["hungry"] == max(s.values())
+
+
+def test_votes_ignore_common_words():
+    v = keyword_votes(["болею за Нейронку", "какой кринж", "лайк за видео", "за кринжа!", "Пункт Выдачи топ",
+                       "Малыш и Кэшбэк"], ROSTER)
+    assert v == {"neuronka": 1, "cringe": 1, "pvz": 1, "cashback": 1}
+
+
+@pytest.mark.parametrize("style", ["story", "question", "stakes"])
+@pytest.mark.parametrize("final", [False, True])
+def test_metadata_limits(style, final):
+    lab = {"title_label": "Финал сезона 1" if final else "Сезон 1 · отбор #2", "location": "aquarium",
+           "next_label": "Дальше — отбор #3"}
+    res = {"winner": "pvz", "champ_rank": 0, "champ_kills": 4, "growth": 2.3}
+    t = metadata.title(style, lab, res, BY_ID, final)
+    assert len(t) <= 100 and t.endswith("#shorts")
+    slots = [dict(s) for s in ROSTER[:12]]
+    d = metadata.description(lab, res, slots, ["Сезон 1"] * 3, ["#shorts"])
+    assert len(d) <= 5000
+    for bad in ("кровь", "труп", "убил", "смерть"):
+        assert bad not in (t + d).lower()
+
+
+def test_generator_preview(tmp_path):
+    """Режиссёр + один кадр превью: проверка, что генератор и все модули стыкуются."""
+    from src import short_gen
+    ep = short_gen.demo_episode(seed=3, stage=5)
+    res = short_gen.generate(ep, tmp_path / "t.mp4", tmp_path / "cache", candidates=1, preview=True,
+                             frames=[0, 200], log=lambda *a: None)
+    assert res["winner"] in BY_ID
+    assert 30 < res["duration"] < 80
+    assert list((tmp_path / "t_build").glob("prev_*.png"))

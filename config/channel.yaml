@@ -4,8 +4,16 @@ channel:
   hashtags: ["#shorts", "#лигабанки", "#пауки", "#spiders", "#симуляция"]
   category_id: "15"          # Pets & Animals
   made_for_kids: false
-  # Ролики сгенерированы симуляцией, YouTube требует отмечать синтетический реалистичный контент
-  contains_synthetic_media: true
+  # Отметка «изменённый/синтетический контент» нужна для реалистичных видео. Мультяшная симуляция
+  # явно нереалистична, поэтому false; в описании всё равно указано, что это симуляция.
+  contains_synthetic_media: false
+
+# Площадки: youtube и telegram — полностью автоматически; vk — после одобрения права video.
+# Дзен забирает ролики из Telegram-канала через @zen_sync_bot, Rutube — переносом из YouTube.
+platforms:
+  youtube: true
+  telegram: true
+  vk: false
 
 # Доля роликов со случайными параметрами (исследование), остальное выбирает бандит
 exploration_rate: 0.2

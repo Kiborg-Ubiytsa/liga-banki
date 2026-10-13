@@ -11,7 +11,7 @@ import datetime as dt
 import json
 import random
 
-from . import analyst, bandit, metadata, tournament
+from . import analyst, bandit, metadata, publishers, tournament
 from .state import CACHE_DIR, OUT_DIR, load_state, load_yaml, save_state
 
 
@@ -25,7 +25,7 @@ def age_h(v: dict) -> float:
 
 # ---------- 1. сбор метрик ----------
 def collect(state: dict, yt, dry: bool, rng: random.Random, roster: list[dict]) -> list[str]:
-    fresh = [v for v in state["videos"] if not v.get("final")]
+    fresh = [v for v in state["videos"] if not v.get("final") and v.get("video_id")]
     new_comments: list[str] = []
     if not fresh:
         return new_comments
@@ -101,17 +101,39 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     by_id = {s["id"]: s for s in roster}
     title = metadata.title(params["title_style"], lab, result, by_id, final)
     desc = metadata.description(lab, result, slots, standings, chan["hashtags"])
+    platforms = cfg.get("platforms", {})
+    pub: dict[str, dict] = {}
+
+    def attempt(name, fn):
+        try:
+            pub[name] = {"ok": True, **(fn() or {})}
+        except Exception as e:                      # площадки независимы
+            pub[name] = {"ok": False, "error": str(e)[:300]}
+            print(f"{name}: ОШИБКА {e}")
+
+    vid = None
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"
     else:
-        vid = yt.upload(str(out), title, desc, metadata.tags(slots), chan["category_id"],
-                        chan["made_for_kids"], chan["contains_synthetic_media"])
-        try:
-            yt.post_comment(vid, metadata.first_comment(lab, final))
-        except Exception as e:
-            print("comment:", e)
+        if platforms.get("youtube", True):
+            def yt_pub():
+                v = yt.upload(str(out), title, desc, metadata.tags(slots), chan["category_id"],
+                              chan["made_for_kids"], chan["contains_synthetic_media"])
+                try:
+                    yt.post_comment(v, metadata.first_comment(lab, final))
+                except Exception as e:
+                    print("comment:", e)
+                return {"id": v, "url": f"https://youtube.com/shorts/{v}"}
+            attempt("youtube", yt_pub)
+            vid = pub["youtube"].get("id")
+        if platforms.get("telegram"):
+            cap = publishers.telegram_caption(title, lab, standings)
+            attempt("telegram", lambda: publishers.publish_telegram(out, cap))
+        if platforms.get("vk"):
+            attempt("vk", lambda: publishers.publish_vk(out, title.replace(" #shorts", ""), desc))
     rec = {"video_id": vid, "episode": lab["title_label"], "title": title, "params": params,
-           "explored": explored, "result": result, "published": now().isoformat(), "file": str(out)}
+           "explored": explored, "result": result, "published": now().isoformat(), "file": str(out),
+           "platforms": pub}
     state["videos"].append(rec)
     return rec
 
@@ -127,14 +149,60 @@ def cmd_run(dry: bool, candidates: int) -> None:
     if not dry:
         from .youtube_client import YouTube
         yt = YouTube()
-    new_comments = collect(state, yt, dry, rng, roster)
-    learn(state, space, cfg, roster, new_comments)
-    save_state(state)                         # метрики сохраняем даже если рендер упадёт
+    try:
+        new_comments = collect(state, yt, dry, rng, roster)
+        learn(state, space, cfg, roster, new_comments)
+    except Exception as e:                    # аналитика не должна блокировать выпуск ролика
+        print("сбор/обучение:", e)
+        if not dry:
+            publishers.notify_admin(f"⚠️ Лига Банки: сбор метрик упал, ролик всё равно выходит.\n{e}")
+    save_state(state)
     rec = produce(state, space, cfg, chan, roster, yt, dry, rng, candidates)
     if yt:
-        state.setdefault("subscribers", []).append({"at": now().isoformat(), "n": yt.channel_subscribers()})
+        try:
+            state.setdefault("subscribers", []).append({"at": now().isoformat(), "n": yt.channel_subscribers()})
+        except Exception as e:
+            print("subscribers:", e)
     save_state(state)
-    print(json.dumps(rec, ensure_ascii=False, indent=2))
+    print(json.dumps(rec, ensure_ascii=False, indent=2, default=str))
+    if not dry:
+        publishers.notify_admin(run_summary(state, rec))
+        if not any(p.get("ok") for p in rec["platforms"].values()):
+            raise SystemExit("ни одна площадка не приняла ролик")
+
+
+def run_summary(state: dict, rec: dict) -> str:
+    lines = [f"🕷 {rec['episode']}: {rec['title']}"]
+    for name, p in rec["platforms"].items():
+        lines.append(f"{'✅' if p.get('ok') else '❌'} {name}: {p.get('url') or p.get('error') or 'ok'}")
+    r = rec["result"]
+    lines.append(f"Победил {r['winner']}, слопал {r['champ_kills']}, {r['duration']:.0f} с")
+    subs = state.get("subscribers", [])
+    if subs:
+        lines.append(f"Подписчиков YouTube: {subs[-1]['n']}")
+    if state.get("insights"):
+        lines.append("Claude: " + str(state["insights"][-1].get("notes", ""))[:600])
+    return "\n".join(lines)
+
+
+def cmd_check() -> None:
+    """Проверка доступов перед запуском: YouTube, Claude, Telegram, VK."""
+    import os
+    ok = True
+    try:
+        from .youtube_client import YouTube
+        n = YouTube().channel_subscribers()
+        print(f"youtube: ok, подписчиков {n}")
+    except Exception as e:
+        ok = False
+        print(f"youtube: ОШИБКА {e}")
+    print("claude:", "ok" if os.environ.get("ANTHROPIC_API_KEY") else "нет ключа (голоса по ключевым словам, без разборов)")
+    for k, v in publishers.check().items():
+        print(f"{k}: {v}")
+        ok = ok and not v.startswith("ОШИБКА")
+    publishers.notify_admin("✅ Лига Банки: проверка доступов пройдена" if ok else "❌ Лига Банки: проверка доступов — есть ошибки")
+    if not ok:
+        raise SystemExit(1)
 
 
 def cmd_report() -> None:
@@ -148,7 +216,7 @@ def cmd_report() -> None:
         top = sorted(career.items(), key=lambda x: (-x[1]["titles"], -x[1]["wins"], -x[1]["kills"]))[:8]
         print("\nКарьеры:")
         for sid, c in top:
-            print(f"  {names[sid]}: титулов {c['titles']}, побед {c['wins']}, съел {c['kills']}, боёв {c['fights']}")
+            print(f"  {names[sid]}: титулов {c['titles']}, побед {c['wins']}, слопал {c['kills']}, боёв {c['fights']}")
     print("\nОценки параметров:", json.dumps(bandit.summary(state["bandit"]), ensure_ascii=False, indent=1))
     if state["insights"]:
         print("\nПоследний разбор Claude:", json.dumps(state["insights"][-1], ensure_ascii=False, indent=1))
@@ -158,11 +226,16 @@ def cmd_report() -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "report"])
+    p.add_argument("command", choices=["run", "report", "check"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--candidates", type=int, default=8, help="сколько вариантов боя перебирает режиссёр")
     args = p.parse_args()
-    cmd_run(args.dry_run, args.candidates) if args.command == "run" else cmd_report()
+    if args.command == "run":
+        cmd_run(args.dry_run, args.candidates)
+    elif args.command == "check":
+        cmd_check()
+    else:
+        cmd_report()
 
 
 if __name__ == "__main__":

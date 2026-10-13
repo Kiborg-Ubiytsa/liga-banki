@@ -2,12 +2,12 @@ name: publish-short
 
 on:
   schedule:
-    - cron: "47 5 * * *"     # 08:47 МСК — утренний ролик
-    - cron: "47 15 * * *"    # 18:47 МСК — вечерний ролик
+    - cron: "47 5 * * *"     # 08:47 МСК → ролик выходит около 09:00
+    - cron: "47 15 * * *"    # 18:47 МСК → около 19:00
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Пробный запуск без загрузки на YouTube"
+        description: "Пробный запуск без публикации (ролик — в артефактах запуска)"
         type: boolean
         default: false
 
@@ -35,11 +35,11 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      # Неизменяемые заготовки (фон и пол банки) считаются один раз и берутся из кэша
+      # Неизменяемые заготовки (фоны и полы локаций) считаются один раз и берутся из кэша
       - uses: actions/cache@v4
         with:
           path: cache
-          key: jar-layers-${{ hashFiles('src/short_gen.py') }}
+          key: locations-${{ hashFiles('src/short_gen.py', 'src/brand.py') }}
 
       - name: Запуск конвейера
         env:
@@ -47,6 +47,11 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+          VK_USER_TOKEN: ${{ secrets.VK_USER_TOKEN }}
+          VK_GROUP_ID: ${{ secrets.VK_GROUP_ID }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python -m src.main run --dry-run
@@ -54,17 +59,20 @@ jobs:
             python -m src.main run
           fi
 
-      - name: Сохранить состояние (сетка, метрики, обучение)
-        if: ${{ inputs.dry_run != true }}
+      - name: Сохранить состояние лиги (даже если площадка упала)
+        if: ${{ always() && inputs.dry_run != true }}
         run: |
-          git config user.name "spider-bot"
-          git config user.email "spider-bot@users.noreply.github.com"
-          git add data/state.json
-          git diff --cached --quiet || git commit -m "state: $(date -u +%F_%H%M)"
-          git push
+          git config user.name "liga-banki-bot"
+          git config user.email "liga-banki-bot@users.noreply.github.com"
+          git add data/state.json || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "state: $(date -u +%F_%H%M)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: short-${{ github.run_id }}
           path: out/*.mp4
           retention-days: 7
+          if-no-files-found: ignore
