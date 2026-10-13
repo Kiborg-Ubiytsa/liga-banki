@@ -67,6 +67,88 @@
           "message_id": 6,
           "size_mb": 16.3
         }
+      },
+      "metrics": {
+        "views": 308,
+        "likes": 6,
+        "comments": 2
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-13T12:59:18.808599+00:00",
+          "views": 308,
+          "likes": 6,
+          "comments": 2
+        }
+      ]
+    },
+    {
+      "video_id": "ywHCysOw1Ds",
+      "episode": "Сезон 1 · отбор #2",
+      "title": "Нумеролог против 11 голодных пауков #shorts",
+      "params": {
+        "hook": "one_left",
+        "pace": 0.85,
+        "bpm": 150,
+        "scale": "d_minor",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "title_style": "story"
+      },
+      "explored": false,
+      "result": {
+        "winner": "numerolog",
+        "runner_up": "streamer",
+        "duration": 51.166666666666664,
+        "seed": 415463,
+        "drama": 6.29,
+        "champ_rank": 9,
+        "champ_kills": 2,
+        "growth": 1.7,
+        "kills": {
+          "zoomer": 2,
+          "shlyopa": 1,
+          "deadline": 1,
+          "hater": 2,
+          "ficha": 1,
+          "streamer": 2,
+          "numerolog": 2
+        },
+        "eliminated": [
+          "ipotechnik",
+          "jun",
+          "zhdun",
+          "cashback",
+          "shlyopa",
+          "merkuriy",
+          "zoomer",
+          "ficha",
+          "deadline",
+          "hater",
+          "streamer"
+        ],
+        "finishers": [
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ОСТРЫЙ СОУС!",
+          "БЛИНЧИК!",
+          "ШИНКОВКА!"
+        ]
+      },
+      "published": "2026-10-13T13:06:33.648404+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s1e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "ywHCysOw1Ds",
+          "url": "https://youtube.com/shorts/ywHCysOw1Ds"
+        },
+        "telegram": {
+          "ok": true,
+          "message_id": 7,
+          "size_mb": 16.2
+        }
       }
     }
   ],
@@ -183,7 +265,7 @@
   "insights": [],
   "league": {
     "season": 1,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "vibecoder",
       "deploy",
@@ -235,7 +317,8 @@
       "komissiya"
     ],
     "qualified": [
-      "sozvon"
+      "sozvon",
+      "numerolog"
     ],
     "season_kills": {
       "hype": 3,
@@ -249,7 +332,19 @@
       "kriptan": 0,
       "vibecoder": 0,
       "hr": 0,
-      "deploy": 0
+      "deploy": 0,
+      "deadline": 1,
+      "jun": 0,
+      "numerolog": 2,
+      "streamer": 2,
+      "merkuriy": 0,
+      "ficha": 1,
+      "hater": 2,
+      "ipotechnik": 0,
+      "cashback": 0,
+      "zhdun": 0,
+      "zoomer": 2,
+      "shlyopa": 1
     },
     "eliminated": [
       "kriptan",
@@ -262,7 +357,18 @@
       "deepfake",
       "senior",
       "itshnik",
-      "hype"
+      "hype",
+      "ipotechnik",
+      "jun",
+      "zhdun",
+      "cashback",
+      "shlyopa",
+      "merkuriy",
+      "zoomer",
+      "ficha",
+      "deadline",
+      "hater",
+      "streamer"
     ],
     "champion": null
   },
@@ -352,11 +458,99 @@
       "kills": 0,
       "finals": 0,
       "titles": 0
+    },
+    "deadline": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "jun": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "numerolog": {
+      "fights": 1,
+      "wins": 1,
+      "kills": 2,
+      "finals": 1,
+      "titles": 0
+    },
+    "streamer": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 2,
+      "finals": 0,
+      "titles": 0
+    },
+    "merkuriy": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "ficha": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "hater": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 2,
+      "finals": 0,
+      "titles": 0
+    },
+    "ipotechnik": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "cashback": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "zhdun": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "zoomer": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 2,
+      "finals": 0,
+      "titles": 0
+    },
+    "shlyopa": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
     }
   },
   "subscribers": [
     {
       "at": "2026-10-13T06:08:03.154078+00:00",
+      "n": 0
+    },
+    {
+      "at": "2026-10-13T13:06:33.648449+00:00",
       "n": 0
     }
   ]
