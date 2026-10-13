@@ -69,7 +69,7 @@
         }
       },
       "metrics": {
-        "views": 308,
+        "views": 616,
         "likes": 6,
         "comments": 2
       },
@@ -79,8 +79,19 @@
           "views": 308,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2026-10-13T20:51:17.894253+00:00",
+          "views": 616,
+          "likes": 6,
+          "comments": 2
         }
-      ]
+      ],
+      "comments_sample": [
+        "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!",
+        "Созвон крутой, ага"
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "ywHCysOw1Ds",
@@ -148,6 +159,87 @@
           "ok": true,
           "message_id": 7,
           "size_mb": 16.2
+        }
+      },
+      "metrics": {
+        "views": 452,
+        "likes": 8,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-13T20:51:18.178542+00:00",
+          "views": 452,
+          "likes": 8,
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "video_id": null,
+      "episode": "Сезон 1 · отбор #3",
+      "title": "12 пауков, бабушкина кастрюля. Кто останется? #shorts",
+      "params": {
+        "hook": "bet",
+        "pace": 0.85,
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "marimba",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "title_style": "question"
+      },
+      "explored": true,
+      "result": {
+        "winner": "selfemp",
+        "runner_up": "dushnila",
+        "duration": 56.266666666666666,
+        "seed": 820909,
+        "drama": 7.38,
+        "champ_rank": 10,
+        "champ_kills": 4,
+        "growth": 1.96,
+        "kills": {
+          "autopay": 2,
+          "pvz": 1,
+          "selfemp": 4,
+          "boomer": 1,
+          "dushnila": 2,
+          "tarolog": 1
+        },
+        "eliminated": [
+          "courier",
+          "miner",
+          "timlid",
+          "podpiska",
+          "pvz",
+          "autopay",
+          "energetik",
+          "boomer",
+          "tarolog",
+          "neuronka",
+          "dushnila"
+        ],
+        "finishers": [
+          "СМУЗИ!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ШАУРМА!",
+          "ШИНКОВКА!"
+        ]
+      },
+      "published": "2026-10-13T21:04:12.353784+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s1e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": false,
+          "error": "EOF occurred in violation of protocol (_ssl.c:2427)"
+        },
+        "telegram": {
+          "ok": true,
+          "message_id": 8,
+          "size_mb": 16.4
         }
       }
     }
@@ -265,7 +357,7 @@
   "insights": [],
   "league": {
     "season": 1,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "vibecoder",
       "deploy",
@@ -318,7 +410,8 @@
     ],
     "qualified": [
       "sozvon",
-      "numerolog"
+      "numerolog",
+      "selfemp"
     ],
     "season_kills": {
       "hype": 3,
@@ -344,7 +437,19 @@
       "cashback": 0,
       "zhdun": 0,
       "zoomer": 2,
-      "shlyopa": 1
+      "shlyopa": 1,
+      "pvz": 1,
+      "autopay": 2,
+      "neuronka": 0,
+      "boomer": 1,
+      "miner": 0,
+      "selfemp": 4,
+      "timlid": 0,
+      "podpiska": 0,
+      "energetik": 0,
+      "courier": 0,
+      "dushnila": 2,
+      "tarolog": 1
     },
     "eliminated": [
       "kriptan",
@@ -368,12 +473,27 @@
       "ficha",
       "deadline",
       "hater",
-      "streamer"
+      "streamer",
+      "courier",
+      "miner",
+      "timlid",
+      "podpiska",
+      "pvz",
+      "autopay",
+      "energetik",
+      "boomer",
+      "tarolog",
+      "neuronka",
+      "dushnila"
     ],
     "champion": null
   },
-  "fan_votes": {},
-  "season_votes": {},
+  "fan_votes": {
+    "sozvon": 1
+  },
+  "season_votes": {
+    "sozvon": 1
+  },
   "career": {
     "hype": {
       "fights": 1,
@@ -542,6 +662,90 @@
       "kills": 1,
       "finals": 0,
       "titles": 0
+    },
+    "pvz": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "autopay": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 2,
+      "finals": 0,
+      "titles": 0
+    },
+    "neuronka": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "boomer": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "miner": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "selfemp": {
+      "fights": 1,
+      "wins": 1,
+      "kills": 4,
+      "finals": 1,
+      "titles": 0
+    },
+    "timlid": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "podpiska": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "energetik": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "courier": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "dushnila": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 2,
+      "finals": 0,
+      "titles": 0
+    },
+    "tarolog": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
     }
   },
   "subscribers": [
@@ -552,6 +756,10 @@
     {
       "at": "2026-10-13T13:06:33.648449+00:00",
       "n": 0
+    },
+    {
+      "at": "2026-10-13T21:04:12.353806+00:00",
+      "n": 1
     }
   ]
 }
