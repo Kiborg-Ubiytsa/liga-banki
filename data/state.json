@@ -69,7 +69,7 @@
         }
       },
       "metrics": {
-        "views": 616,
+        "views": 697,
         "likes": 6,
         "comments": 2
       },
@@ -85,13 +85,20 @@
           "views": 616,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2026-10-14T17:38:48.452250+00:00",
+          "views": 697,
+          "likes": 6,
+          "comments": 2
         }
       ],
       "comments_sample": [
         "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!",
         "Созвон крутой, ага"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.5
     },
     {
       "video_id": "ywHCysOw1Ds",
@@ -162,8 +169,8 @@
         }
       },
       "metrics": {
-        "views": 452,
-        "likes": 8,
+        "views": 940,
+        "likes": 9,
         "comments": 1
       },
       "snapshots": [
@@ -172,8 +179,19 @@
           "views": 452,
           "likes": 8,
           "comments": 1
+        },
+        {
+          "at": "2026-10-14T17:38:48.509213+00:00",
+          "views": 940,
+          "likes": 9,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      ],
+      "votes_counted": true,
+      "reward": 0.5
     },
     {
       "video_id": "Ja_3mRGSdok",
@@ -243,14 +261,120 @@
           "message_id": 8,
           "size_mb": 16.4
         }
+      },
+      "metrics": {
+        "views": 463,
+        "likes": 7,
+        "comments": 2
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-14T17:38:48.713601+00:00",
+          "views": 463,
+          "likes": 7,
+          "comments": 2
+        }
+      ],
+      "comments_sample": [
+        "Пиши имя паука, за которого болеешь, — голоса дают ему подкормку в следующем бою!",
+        "Я просто выбрала самозанятого потому что про него сказалм"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "VlutL2HzDhA",
+      "episode": "Сезон 1 · отбор #4",
+      "title": "Скуф вырос в 2,5 раза за один бой #shorts",
+      "params": {
+        "hook": "one_left",
+        "pace": 1.0,
+        "bpm": 140,
+        "scale": "a_minor",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "outro_cta": "vote",
+        "title_style": "story"
+      },
+      "explored": false,
+      "result": {
+        "winner": "skuf",
+        "runner_up": "promokod",
+        "duration": 65.13333333333334,
+        "seed": 82542,
+        "drama": 5.57,
+        "champ_rank": 4,
+        "champ_kills": 4,
+        "growth": 2.46,
+        "kills": {
+          "skuf": 4,
+          "promokod": 4,
+          "cringe": 1,
+          "bug": 1,
+          "captcha": 1
+        },
+        "eliminated": [
+          "like",
+          "komissiya",
+          "spam",
+          "bot",
+          "crush",
+          "marketplace",
+          "coach",
+          "captcha",
+          "cringe",
+          "bug",
+          "promokod"
+        ],
+        "finishers": [
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "ШИНКОВКА!",
+          "БЛИНЧИК!"
+        ]
+      },
+      "published": "2026-10-14T17:53:29.094735+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s1e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "VlutL2HzDhA",
+          "url": "https://youtube.com/shorts/VlutL2HzDhA"
+        },
+        "telegram": {
+          "ok": true,
+          "message_id": 9,
+          "size_mb": 16.4
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 1 · отбор #4 · локация: банка варенья.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Комиссия, Бот, Баг, Краш, Коуч, Кринж, Спам, Промокод, Лайк, Капча, Скуф, Маркетплейс.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 1\nВ финале: Созвон, Нумеролог, Самозанятый, Скуф\nБольше всех съели: Самозанятый (4), Промокод (4), Скуф (4)\nЛюбимцы зрителей: Созвон (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "Комиссия",
+          "Бот",
+          "Баг",
+          "Краш",
+          "Коуч",
+          "Кринж"
+        ],
+        "comment": "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       }
     }
   ],
   "bandit": {
     "hook": {
       "one_left": [
-        1.0,
-        1.0
+        2.0,
+        2.0
       ],
       "hungry": [
         1.0,
@@ -263,12 +387,12 @@
     },
     "pace": {
       "0.85": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ],
       "1.0": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ],
       "1.15": [
         1.0,
@@ -277,16 +401,16 @@
     },
     "bpm": {
       "128": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ],
       "140": [
         1.0,
         1.0
       ],
       "150": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ]
     },
     "scale": {
@@ -299,8 +423,8 @@
         1.0
       ],
       "d_minor": [
-        1.0,
-        1.0
+        2.0,
+        2.0
       ]
     },
     "jingle_timbre": {
@@ -309,8 +433,8 @@
         1.0
       ],
       "brass": [
-        1.0,
-        1.0
+        2.0,
+        2.0
       ],
       "marimba": [
         1.0,
@@ -319,8 +443,8 @@
     },
     "comic": {
       "normal": [
-        1.0,
-        1.0
+        2.0,
+        2.0
       ],
       "rich": [
         1.0,
@@ -329,8 +453,8 @@
     },
     "outro_cta": {
       "bet": [
-        1.0,
-        1.0
+        2.0,
+        2.0
       ],
       "vote": [
         1.0,
@@ -343,12 +467,12 @@
     },
     "title_style": {
       "story": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ],
       "question": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ],
       "stakes": [
         1.0,
@@ -359,7 +483,7 @@
   "insights": [],
   "league": {
     "season": 1,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "vibecoder",
       "deploy",
@@ -413,7 +537,8 @@
     "qualified": [
       "sozvon",
       "numerolog",
-      "selfemp"
+      "selfemp",
+      "skuf"
     ],
     "season_kills": {
       "hype": 3,
@@ -451,7 +576,19 @@
       "energetik": 0,
       "courier": 0,
       "dushnila": 2,
-      "tarolog": 1
+      "tarolog": 1,
+      "komissiya": 0,
+      "bot": 0,
+      "bug": 1,
+      "crush": 0,
+      "coach": 0,
+      "cringe": 1,
+      "spam": 0,
+      "promokod": 4,
+      "like": 0,
+      "captcha": 1,
+      "skuf": 4,
+      "marketplace": 0
     },
     "eliminated": [
       "kriptan",
@@ -486,7 +623,18 @@
       "boomer",
       "tarolog",
       "neuronka",
-      "dushnila"
+      "dushnila",
+      "like",
+      "komissiya",
+      "spam",
+      "bot",
+      "crush",
+      "marketplace",
+      "coach",
+      "captcha",
+      "cringe",
+      "bug",
+      "promokod"
     ],
     "champion": null
   },
@@ -748,6 +896,90 @@
       "kills": 1,
       "finals": 0,
       "titles": 0
+    },
+    "komissiya": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "bot": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "bug": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "crush": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "coach": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "cringe": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "spam": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "promokod": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 4,
+      "finals": 0,
+      "titles": 0
+    },
+    "like": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
+    },
+    "captcha": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 1,
+      "finals": 0,
+      "titles": 0
+    },
+    "skuf": {
+      "fights": 1,
+      "wins": 1,
+      "kills": 4,
+      "finals": 1,
+      "titles": 0
+    },
+    "marketplace": {
+      "fights": 1,
+      "wins": 0,
+      "kills": 0,
+      "finals": 0,
+      "titles": 0
     }
   },
   "subscribers": [
@@ -761,6 +993,10 @@
     },
     {
       "at": "2026-10-13T21:04:12.353806+00:00",
+      "n": 1
+    },
+    {
+      "at": "2026-10-14T17:53:29.094779+00:00",
       "n": 1
     }
   ]
