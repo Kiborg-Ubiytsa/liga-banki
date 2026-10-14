@@ -1,9 +1,10 @@
 name: publish-short
 
 on:
-  # GitHub запускает расписание с опозданием (бывает на часы) и иногда пропускает запуски.
-  # Поэтому в каждом окне несколько попыток; scripts/slot_guard.py выпускает ровно один ролик
-  # за окно (утро 08:45–12:00, вечер 18:45–22:00 МСК), лишние запуски завершаются за секунды.
+  # Основной будильник — внешний (cron-job.org): в 08:50 и 18:50 МСК вызывает workflow_dispatch
+  # с trigger=schedule. Cron GitHub ниже — запасной: он опаздывает на 5–7 часов и пропускает запуски.
+  # scripts/slot_guard.py выпускает ровно один ролик за окно (утро 08:45–15:30, вечер 18:45–01:00 МСК),
+  # лишние запуски завершаются за секунды.
   schedule:
     - cron: "47 5 * * *"          # 08:47 МСК → ролик около 09:00
     - cron: "17,47 6-8 * * *"     # запасные попытки 09:17–11:47 МСК
@@ -15,6 +16,10 @@ on:
         description: "Пробный запуск без публикации (ролик — в артефактах запуска)"
         type: boolean
         default: false
+      trigger:
+        description: "schedule — запуск от внешнего будильника (те же правила, что у расписания)"
+        type: string
+        default: manual
 
 concurrency:
   group: publish
@@ -25,7 +30,7 @@ permissions:
 
 jobs:
   guard:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       go: ${{ steps.slot.outputs.go }}
@@ -37,12 +42,14 @@ jobs:
             scripts
       - id: slot
         name: Нужен ли выпуск сейчас
+        env:
+          SLOT_EVENT: ${{ inputs.trigger == 'schedule' && 'schedule' || github.event_name }}
         run: python3 scripts/slot_guard.py data/state.json
 
   run:
     needs: guard
     if: needs.guard.outputs.go == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

@@ -123,14 +123,21 @@ def test_slot_guard():
     t = lambda h, m: dt.datetime(2026, 10, 14, h, m, tzinfo=utc)       # UTC; МСК = +3
     empty = {"videos": []}
     assert g.decide(empty, t(5, 50), "schedule")[0]                      # 08:50 МСК — выпуск
+    assert g.decide(empty, t(10, 38), "schedule")[0]                     # 13:38 МСК — опоздавший cron, ещё утро
     assert not g.decide(empty, t(12, 58), "schedule")[0]                 # 15:58 МСК — вне окна
-    assert not g.decide(empty, t(20, 50), "schedule")[0]                 # 23:50 МСК — вне окна
-    assert g.decide(empty, t(20, 50), "workflow_dispatch")[0]            # ручной — всегда
+    assert not g.decide(empty, t(5, 30), "schedule")[0]                  # 08:30 МСК — рано
+    assert g.decide(empty, t(20, 50), "schedule")[0]                     # 23:50 МСК — опоздавший вечерний
+    assert g.decide(empty, t(21, 50), "schedule")[0]                     # 00:50 МСК — вечернее окно со вчера
+    assert not g.decide(empty, t(22, 10), "schedule")[0]                 # 01:10 МСК — вне окна
+    assert g.decide(empty, t(22, 10), "workflow_dispatch")[0]            # ручной — всегда
     done = {"videos": [{"published": t(5, 55).isoformat(), "video_id": "x"}]}
     assert not g.decide(done, t(6, 20), "schedule")[0]                   # окно уже закрыто роликом
     assert g.decide(done, t(15, 50), "schedule")[0]                      # вечер — новый ролик
-    late = {"videos": [{"published": t(13, 0).isoformat(), "video_id": "x"}]}
+    late = {"videos": [{"published": t(12, 0).isoformat(), "video_id": "x"}]}
     assert not g.decide(late, t(15, 50), "schedule")[0]                  # меньше 4 ч после прошлого
+    assert g.decide(late, t(16, 5), "schedule")[0]                       # а через 4 ч — можно
+    night = {"videos": [{"published": t(21, 30).isoformat(), "video_id": "x"}]}
+    assert not g.decide(night, t(21, 50), "schedule")[0]                 # после полуночи окно уже закрыто
     dry = {"videos": [{"published": t(5, 55).isoformat(), "video_id": "dry-s1e1"}]}
     assert g.decide(dry, t(6, 20), "schedule")[0]                        # пробные не считаются
 

@@ -1,11 +1,13 @@
 """Решает, публиковать ли ролик в этом запуске по расписанию.
 
-GitHub запускает расписание с опозданием от минут до нескольких часов, иногда пропускает.
-Поэтому в каждом окне выпуска стоит несколько запусков, а этот скрипт пропускает лишние:
-  * публикуем только внутри окна (утро 08:45–12:00 МСК, вечер 18:45–22:00 МСК);
+GitHub запускает cron с опозданием от минут до 5–7 часов и часто пропускает запуски.
+Поэтому основной будильник — внешний (cron-job.org), он вызывает workflow_dispatch с
+trigger=schedule точно по времени, а cron GitHub остаётся запасным. Этот скрипт пропускает лишние запуски:
+  * публикуем только внутри окна: утро 08:45–15:30, вечер 18:45–01:00 МСК
+    (окна длинные, чтобы опоздавший cron GitHub всё же выпустил ролик, пусть и позже);
   * в окне выходит не больше одного ролика;
   * между роликами не меньше 4 часов.
-Ручной запуск (workflow_dispatch) не ограничивается.
+Ручной запуск (workflow_dispatch без trigger=schedule) не ограничивается.
 
 Только стандартная библиотека: работает до установки зависимостей и тратит секунды.
 Печатает go=true|false и пишет его в $GITHUB_OUTPUT.
@@ -19,17 +21,19 @@ import sys
 from pathlib import Path
 
 MSK = dt.timezone(dt.timedelta(hours=3))
-WINDOWS = [((8, 45), (12, 0)), ((18, 45), (22, 0))]     # МСК
+# (начало по МСК, длительность в минутах); вечернее окно переходит через полночь
+WINDOWS = [((8, 45), 405), ((18, 45), 375)]     # 08:45–15:30 и 18:45–01:00 МСК
 MIN_GAP_H = 4
 
 
 def window_start(now: dt.datetime) -> dt.datetime | None:
     local = now.astimezone(MSK)
-    for (h1, m1), (h2, m2) in WINDOWS:
-        start = local.replace(hour=h1, minute=m1, second=0, microsecond=0)
-        end = local.replace(hour=h2, minute=m2, second=0, microsecond=0)
-        if start <= local < end:
-            return start
+    for day in (0, -1):                               # окно могло начаться вчера (после полуночи)
+        base = local + dt.timedelta(days=day)
+        for (h, m), minutes in WINDOWS:
+            start = base.replace(hour=h, minute=m, second=0, microsecond=0)
+            if start <= local < start + dt.timedelta(minutes=minutes):
+                return start
     return None
 
 
@@ -38,7 +42,7 @@ def decide(state: dict, now: dt.datetime, event: str) -> tuple[bool, str]:
         return True, "ручной запуск"
     start = window_start(now)
     if start is None:
-        return False, "вне окна выпуска (запуск по расписанию сильно опоздал)"
+        return False, "вне окна выпуска"
     published = [dt.datetime.fromisoformat(v["published"]) for v in state.get("videos", [])
                  if v.get("published") and not str(v.get("video_id") or "").startswith("dry")]
     if any(p >= start for p in published):
@@ -51,7 +55,9 @@ def decide(state: dict, now: dt.datetime, event: str) -> tuple[bool, str]:
 def main() -> None:
     path = Path(sys.argv[1] if len(sys.argv) > 1 else "data/state.json")
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    go, why = decide(state, dt.datetime.now(dt.timezone.utc), os.environ.get("GITHUB_EVENT_NAME", "manual"))
+    # Внешний будильник шлёт workflow_dispatch с trigger=schedule — для него те же правила, что для cron
+    event = os.environ.get("SLOT_EVENT") or os.environ.get("GITHUB_EVENT_NAME", "manual")
+    go, why = decide(state, dt.datetime.now(dt.timezone.utc), event)
     print(f"go={'true' if go else 'false'}: {why}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
