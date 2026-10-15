@@ -69,7 +69,7 @@
         }
       },
       "metrics": {
-        "views": 697,
+        "views": 753,
         "likes": 6,
         "comments": 2
       },
@@ -89,6 +89,12 @@
         {
           "at": "2026-10-14T17:38:48.452250+00:00",
           "views": 697,
+          "likes": 6,
+          "comments": 2
+        },
+        {
+          "at": "2026-10-15T08:42:37.620256+00:00",
+          "views": 753,
           "likes": 6,
           "comments": 2
         }
@@ -169,8 +175,8 @@
         }
       },
       "metrics": {
-        "views": 940,
-        "likes": 9,
+        "views": 1121,
+        "likes": 11,
         "comments": 1
       },
       "snapshots": [
@@ -184,6 +190,12 @@
           "at": "2026-10-14T17:38:48.509213+00:00",
           "views": 940,
           "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-15T08:42:37.696602+00:00",
+          "views": 1121,
+          "likes": 11,
           "comments": 1
         }
       ],
@@ -263,8 +275,8 @@
         }
       },
       "metrics": {
-        "views": 463,
-        "likes": 7,
+        "views": 831,
+        "likes": 8,
         "comments": 2
       },
       "snapshots": [
@@ -273,13 +285,20 @@
           "views": 463,
           "likes": 7,
           "comments": 2
+        },
+        {
+          "at": "2026-10-15T08:42:37.770631+00:00",
+          "views": 831,
+          "likes": 8,
+          "comments": 2
         }
       ],
       "comments_sample": [
         "Пиши имя паука, за которого болеешь, — голоса дают ему подкормку в следующем бою!",
         "Я просто выбрала самозанятого потому что про него сказалм"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.75
     },
     {
       "video_id": "VlutL2HzDhA",
@@ -367,6 +386,112 @@
           "Кринж"
         ],
         "comment": "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      },
+      "metrics": {
+        "views": 884,
+        "likes": 7,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-15T08:42:37.835472+00:00",
+          "views": 884,
+          "likes": 7,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "cDcTZXHFSDU",
+      "episode": "Финал сезона 1",
+      "title": "Кто станет чемпионом Лиги Банки? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 1.0,
+        "bpm": 128,
+        "scale": "a_minor",
+        "jingle_timbre": "pluck",
+        "comic": "normal",
+        "outro_cta": "vote",
+        "title_style": "question"
+      },
+      "explored": false,
+      "result": {
+        "winner": "selfemp",
+        "runner_up": "dushnila",
+        "duration": 59.9,
+        "seed": 146727,
+        "drama": 6.34,
+        "champ_rank": 5,
+        "champ_kills": 3,
+        "growth": 2.11,
+        "kills": {
+          "itshnik": 2,
+          "selfemp": 3,
+          "zoomer": 1,
+          "autopay": 1,
+          "dushnila": 4
+        },
+        "eliminated": [
+          "hater",
+          "streamer",
+          "itshnik",
+          "sozvon",
+          "skuf",
+          "hype",
+          "promokod",
+          "numerolog",
+          "zoomer",
+          "autopay",
+          "dushnila"
+        ],
+        "finishers": [
+          "ШАУРМА!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШИНКОВКА!"
+        ]
+      },
+      "published": "2026-10-15T08:57:17.540321+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s1e5.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "cDcTZXHFSDU",
+          "url": "https://youtube.com/shorts/cDcTZXHFSDU"
+        },
+        "telegram": {
+          "ok": true,
+          "message_id": 10,
+          "size_mb": 16.3
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Финал сезона 1 · локация: золотая банка.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Промокод, Хейтер, Самозанятый, Нумеролог, Стример, Созвон, Душнила, Айтишник, Скуф, Автоплатёж, Хайп, Зумер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 1\nВ финале: Созвон, Нумеролог, Самозанятый, Скуф\nЧемпион сезона: Самозанятый\nБольше всех съели: Самозанятый (7), Душнила (6), Айтишник (4)\n\nНовый сезон — уже скоро\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "Промокод",
+          "Хейтер",
+          "Самозанятый",
+          "Нумеролог",
+          "Стример",
+          "Созвон"
+        ],
+        "comment": "Новый сезон Лиги Банки скоро! За кого будешь болеть? Пиши имя — голоса дают подкормку в бою."
       }
     }
   ],
@@ -381,14 +506,14 @@
         1.0
       ],
       "bet": [
-        1.0,
-        1.0
+        1.75,
+        1.25
       ]
     },
     "pace": {
       "0.85": [
-        1.5,
-        1.5
+        2.25,
+        1.75
       ],
       "1.0": [
         1.5,
@@ -405,8 +530,8 @@
         1.5
       ],
       "140": [
-        1.0,
-        1.0
+        1.75,
+        1.25
       ],
       "150": [
         1.5,
@@ -419,8 +544,8 @@
         1.0
       ],
       "e_phrygian": [
-        1.0,
-        1.0
+        1.75,
+        1.25
       ],
       "d_minor": [
         2.0,
@@ -437,14 +562,14 @@
         2.0
       ],
       "marimba": [
-        1.0,
-        1.0
+        1.75,
+        1.25
       ]
     },
     "comic": {
       "normal": [
-        2.0,
-        2.0
+        2.75,
+        2.25
       ],
       "rich": [
         1.0,
@@ -453,8 +578,8 @@
     },
     "outro_cta": {
       "bet": [
-        2.0,
-        2.0
+        2.75,
+        2.25
       ],
       "vote": [
         1.0,
@@ -471,8 +596,8 @@
         1.5
       ],
       "question": [
-        1.5,
-        1.5
+        2.25,
+        1.75
       ],
       "stakes": [
         1.0,
@@ -483,7 +608,7 @@
   "insights": [],
   "league": {
     "season": 1,
-    "episode": 5,
+    "episode": 6,
     "pool": [
       "vibecoder",
       "deploy",
@@ -542,7 +667,7 @@
     ],
     "season_kills": {
       "hype": 3,
-      "itshnik": 2,
+      "itshnik": 4,
       "freelancer": 0,
       "senior": 1,
       "sozvon": 3,
@@ -563,19 +688,19 @@
       "ipotechnik": 0,
       "cashback": 0,
       "zhdun": 0,
-      "zoomer": 2,
+      "zoomer": 3,
       "shlyopa": 1,
       "pvz": 1,
-      "autopay": 2,
+      "autopay": 3,
       "neuronka": 0,
       "boomer": 1,
       "miner": 0,
-      "selfemp": 4,
+      "selfemp": 7,
       "timlid": 0,
       "podpiska": 0,
       "energetik": 0,
       "courier": 0,
-      "dushnila": 2,
+      "dushnila": 6,
       "tarolog": 1,
       "komissiya": 0,
       "bot": 0,
@@ -634,28 +759,35 @@
       "captcha",
       "cringe",
       "bug",
-      "promokod"
+      "promokod",
+      "hater",
+      "streamer",
+      "itshnik",
+      "sozvon",
+      "skuf",
+      "hype",
+      "promokod",
+      "numerolog",
+      "zoomer",
+      "autopay",
+      "dushnila"
     ],
-    "champion": null
+    "champion": "selfemp"
   },
-  "fan_votes": {
-    "sozvon": 1
-  },
-  "season_votes": {
-    "sozvon": 1
-  },
+  "fan_votes": {},
+  "season_votes": {},
   "career": {
     "hype": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 3,
       "finals": 0,
       "titles": 0
     },
     "itshnik": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
-      "kills": 2,
+      "kills": 4,
       "finals": 0,
       "titles": 0
     },
@@ -674,7 +806,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 1,
+      "fights": 2,
       "wins": 1,
       "kills": 3,
       "finals": 1,
@@ -744,14 +876,14 @@
       "titles": 0
     },
     "numerolog": {
-      "fights": 1,
+      "fights": 2,
       "wins": 1,
       "kills": 2,
       "finals": 1,
       "titles": 0
     },
     "streamer": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -772,7 +904,7 @@
       "titles": 0
     },
     "hater": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -800,9 +932,9 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
-      "kills": 2,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -821,9 +953,9 @@
       "titles": 0
     },
     "autopay": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
-      "kills": 2,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -849,11 +981,11 @@
       "titles": 0
     },
     "selfemp": {
-      "fights": 1,
-      "wins": 1,
-      "kills": 4,
+      "fights": 2,
+      "wins": 2,
+      "kills": 7,
       "finals": 1,
-      "titles": 0
+      "titles": 1
     },
     "timlid": {
       "fights": 1,
@@ -884,9 +1016,9 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
-      "kills": 2,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -947,7 +1079,7 @@
       "titles": 0
     },
     "promokod": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 4,
       "finals": 0,
@@ -968,7 +1100,7 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 1,
+      "fights": 2,
       "wins": 1,
       "kills": 4,
       "finals": 1,
@@ -998,6 +1130,16 @@
     {
       "at": "2026-10-14T17:53:29.094779+00:00",
       "n": 1
+    },
+    {
+      "at": "2026-10-15T08:57:17.540368+00:00",
+      "n": 2
+    }
+  ],
+  "champions": [
+    {
+      "season": 1,
+      "champion": "selfemp"
     }
   ]
 }
