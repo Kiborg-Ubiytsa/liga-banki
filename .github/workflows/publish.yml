@@ -37,6 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main                   # свежее состояние: запуск мог ждать в очереди, пока выходил прошлый ролик
           sparse-checkout: |
             data
             scripts
