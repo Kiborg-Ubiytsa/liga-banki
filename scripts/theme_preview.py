@@ -5,7 +5,8 @@
     python scripts/theme_preview.py halloween --video          # + полный ролик отбора (≈20 мин на 2 ядрах)
 
 Что кладёт в папку:
-  frames.png      8 кадров: хук, правила, приём, три тематические банки, чемпион финала, сетка
+  frames.png      10 кадров: заставка премьеры (крышка), хук, правила, приём, три тематические банки,
+                  заставка финала, чемпион финала, сетка
   costumes.png    все костюмы темы крупно
   poster_start.png, poster_cast.png — посты анонса сезона в Telegram
   posts.md        тексты: анонс, участники, заголовки YouTube, описание, первый комментарий, подпись Telegram
@@ -71,8 +72,9 @@ def frame(S, D, fi: int, path: Path) -> Path:
 
 def frames_sheet(theme: str, out: Path, tmp: Path) -> Path:
     shots = []
-    ep, S, D = direct(theme, 1, 4)
-    shots.append(frame(S, D, int(2.4 * g.FPS), tmp / "hook.png"))                       # хук интро
+    ep, S, D = direct(theme, 1, 4)                                                       # премьера сезона
+    shots.append(frame(S, D, int(0.9 * g.FPS), tmp / "premiere.png"))                   # крышка «СЕЗОН N»
+    shots.append(frame(S, D, int((D["pre_t"] + 2.4) * g.FPS), tmp / "hook.png"))        # хук интро
     shots.append(frame(S, D, D["rules"][0] + 30, tmp / "rules.png"))                     # плашка правил
     fin = D["fatal"][0][0] + 10 if D["fatal"] else D["rules"][1] + 60
     shots.append(frame(S, D, fin, tmp / "finisher.png"))                                 # фирменный приём
@@ -80,10 +82,11 @@ def frames_sheet(theme: str, out: Path, tmp: Path) -> Path:
         ep_k, S_k, D_k = direct(theme, stage, 10 + stage)
         shots.append(frame(S_k, D_k, 46, tmp / f"stage{stage}.png"))                    # титр с названием банки
     ep5, S5, D5 = direct(theme, 5, 7)
+    shots.append(frame(S5, D5, int(1.0 * g.FPS), tmp / "final_opener.png"))              # заставка финала
     reveal = next((c["f"] for c in D5["caps"] if c["big"] and c["color"] == g.GOLD), int(D5["final_t"] * g.FPS))
-    shots.append(frame(S5, D5, reveal + 10, tmp / "reveal.png"))                         # чемпион финала
+    shots.append(frame(S5, D5, reveal + 30, tmp / "reveal.png"))                         # чемпион: корона, салют
     shots.append(frame(S5, D5, D5["bracket"][0] + 50, tmp / "bracket.png"))              # сетка сезона
-    montage(out / "frames.png", shots)
+    montage(out / "frames.png", shots, cols=5)
     build_audio(D, str(tmp / "sound.wav"), ep["params"])                                 # звук отбора #1
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp / "sound.wav"), "-t", "25",
                     "-af", "afade=t=out:st=23.5:d=1.5", "-b:a", "192k", str(out / "sound.mp3")], check=True)

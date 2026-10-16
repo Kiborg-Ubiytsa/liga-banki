@@ -121,8 +121,8 @@ def test_standings_for_description_are_pre_fight():
 def test_timeline_has_no_spoilers():
     """До финального вылета ролик не выделяет победителя ничем: интро, подписи, лента, VS."""
     from src import short_gen as g
-    for k in range(3):
-        ep = g.demo_episode(seed=10 + k, stage=1 + k, theme="halloween" if k == 1 else None)
+    for k, stage in enumerate((1, 2, 3, 5)):              # премьера, отборы, финал сезона
+        ep = g.demo_episode(seed=10 + k, stage=stage, theme="halloween" if k == 1 else None)
         g.EP = ep
         res = None
         for d in range(12):
@@ -140,6 +140,8 @@ def test_timeline_has_no_spoilers():
             if c["f"] < end:
                 assert c["color"] != g.GOLD
         assert all(not f[2] for f in D["feed"])                 # лента без подсветки
+        assert D["crown_drop"] is None or D["crown_drop"] >= end   # корона чемпиону — только после вылета
+        assert all(f[0] >= end for f in D["fireworks"])          # салют — только на церемонии
         assert set(D["vs_pair"]) == {D["champ"], D["boss"]}
         early = [c for c in D["caps"] if c["f"] < end and champ in c["text"]]
         if D["spot"] != D["champ"]:                              # имя победителя — только по общим правилам
@@ -353,3 +355,109 @@ def test_theme_audio(tmp_path):
     audio.build_audio(D, str(tmp_path / "a.wav"), ep["params"])
     sr, x = wavfile.read(tmp_path / "a.wav")
     assert sr == audio.SR and x.shape[1] == 2 and np.abs(x).max() > 20000
+
+
+# ------------------------------------------------------------------ премьера и финал сезона
+def test_episode_kinds_over_season():
+    """Первый отбор — премьера, пятый выпуск — финал; в премьеру передаётся чемпион прошлого сезона."""
+    rng = random.Random(5)
+    state, kinds = {}, []
+    for ep in range(11):
+        lg = tournament.ensure_league(state, ROSTER, rng)
+        lab = tournament.labels(lg, NAMES, prev_champ="Капча" if lg["episode"] == 1 else None)
+        kinds.append((lab["season"], lab["kind"], lab.get("prev_champ")))
+        slots = tournament.episode_slots(lg, state, ROSTER, rng)
+        w = slots[0]["id"]
+        tournament.record_episode(state, slots, {"winner": w, "kills": {w: 1},
+                                                 "eliminated": [s["id"] for s in slots if s["id"] != w]})
+    assert [k for _, k, _ in kinds] == ["premiere", "qualifier", "qualifier", "qualifier", "final"] * 2 + ["premiere"]
+    assert kinds[5] == (2, "premiere", "Капча") and kinds[4][0] == 1
+    assert tournament.labels({"season": 3, "episode": 5, "qualified": [], "theme": None}, NAMES)["champ_sub"] \
+        == "ЧЕМПИОН СЕЗОНА 3"
+
+
+@pytest.mark.parametrize("theme", [None, "halloween"])
+def test_event_titles(theme):
+    """Финал и премьера узнаются по заголовку с первого слова; обычные отборы — без пометки."""
+    spot = {"id": "pvz", "reason": "big"}
+    base = {"location": "pickles", "next_label": "Дальше — отбор #2", "theme": theme, "season": 7}
+    prem = dict(base, kind="premiere", title_label="Сезон 7 · отбор #1")
+    fin = dict(base, kind="final", title_label="Финал сезона 7", location="arena")
+    qual = dict(base, kind="qualifier", title_label="Сезон 7 · отбор #2", location="aquarium")
+    for style in ("story", "question", "stakes"):
+        tp = metadata.title(style, prem, spot, BY_ID, False)
+        tf = metadata.title(style, fin, spot, BY_ID, True)
+        tq = metadata.title(style, qual, spot, BY_ID, False)
+        for t in (tp, tf, tq):
+            assert len(t) <= 100 and t.endswith(" #shorts") and "…" not in t
+        assert ("СЕЗОН 7 СТАРТУЕТ" in tp) and ("ФИНАЛ" in tf) and "🏆" in tf
+        assert "СТАРТУЕТ" not in tq and "ФИНАЛ" not in tq
+        if theme:
+            assert tp.startswith("🎃") and tf.startswith("🎃")
+    assert "финал" in metadata.tags([], theme, "final") and "новый сезон" in metadata.tags([], theme, "premiere")
+    slots = [dict(s, wildcard=k >= 4) for k, s in enumerate(ROSTER[:12])]
+    d = metadata.description(fin, slots, [], ["#пауки"])
+    assert d.startswith("🏆 ФИНАЛ СЕЗОНА 7") and "По голосам зрителей:" in d
+    d = metadata.description(dict(prem, prev_champ="Капча"), slots, [], ["#пауки"])
+    assert d.startswith("🆕 Сезон 7 стартует") and "Действующий чемпион — Капча" in d
+    assert "Сезон 8" in metadata.first_comment(fin, True) and "стартовал" in metadata.first_comment(prem, False)
+
+
+def test_event_title_trims_on_word():
+    """Длинный заголовок режется по границе слова, а не посреди него («финалисто»)."""
+    full = "12 пауков, банка из-под огурцов. Кто станет первым финалистом сезона?"
+    for limit in range(20, len(full)):
+        t = metadata._fit(full, limit)
+        assert len(t) <= limit and t.endswith("…")
+        core = t[:-1]
+        assert full.startswith(core) and full[len(core)] in " .,:;—-"
+    assert metadata._fit(full, 200) == full
+
+
+def test_event_openers():
+    """Премьера и финал начинаются с 2-секундной заставки; обычный отбор — сразу со сброса пауков."""
+    from src import short_gen as g
+    seen = {}
+    for stage in (1, 2, 5):
+        ep = g.demo_episode(seed=21, stage=stage)
+        g.EP = ep
+        res = None
+        for d in range(12):
+            res = g.simulate(21 * 31 + d)
+            if res:
+                break
+        D = g.build_timeline(*res, cap_seed=2)
+        seen[D["kind"]] = D
+        drops = [f for f, n in D["counter"] if n == 1]
+        assert drops and drops[0] / g.FPS >= D["pre_t"] + 0.3          # пауки падают после заставки
+    assert seen["qualifier"]["opener"] is None and seen["qualifier"]["pre_t"] == 0
+    for k in ("premiere", "final"):
+        assert seen[k]["opener"] == (0, int(g.OPENER_T[k] * g.FPS))
+    kinds = [e[1] for e in seen["premiere"]["ev"]]
+    assert {"lid_slam", "lid_twist", "lid_pop"} <= set(kinds) and "jingle" not in kinds[:3]
+    fin = seen["final"]
+    assert any(c["text"] == g.themes.get(None)["text"]["crown_fight"] for c in fin["caps"]) or \
+        not any(n == 2 for _, n in fin["counter"])
+    assert fin["crown_drop"] is not None and len(fin["fireworks"]) >= 3 and len(fin["confetti"]) == 2
+    assert {"drumroll", "fanfare", "crowd", "firework"} <= {e[1] for e in fin["ev"]}
+
+
+@pytest.mark.parametrize("stage", [1, 5])
+def test_event_frames_and_audio(stage, tmp_path):
+    """Кадры заставки, плашки и церемонии рисуются; звук события собирается и не пустой."""
+    import numpy as np
+    from scipy.io import wavfile
+    from src import audio, short_gen as g
+    ep = g.demo_episode(seed=6, stage=stage)
+    g.EP = ep
+    _, _, S, _, _, D = g.direct(6, 1, log=lambda *a: None)
+    picks = [3, 9, 30, 48, 58, D["opener"][1] + 20, int(D["final_t"] * g.FPS) + 40, D["total"] - 30]
+    r = g.Renderer(S, D, tmp_path / "cache")
+    for fi in picks:
+        r.draw(min(fi, D["total"] - 1))
+        r.fig.canvas.draw()
+    g.plt.close(r.fig)
+    audio.build_audio(D, str(tmp_path / "a.wav"), ep["params"])
+    sr, x = wavfile.read(tmp_path / "a.wav")
+    head = np.abs(x[: int(2.0 * sr)]).astype(float)
+    assert head.max() > 12000                     # заставка звучит (крышка / фанфары), а не тишина

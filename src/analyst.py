@@ -78,12 +78,23 @@ def extract_votes(comments: list[str], roster: list[dict], model: str) -> dict[s
         return keyword_votes(comments, roster)
 
 
+def event_kind(v: dict) -> str | None:
+    """premiere / final для роликов-событий; у старых записей финал узнаётся по подписи эпизода."""
+    k = v.get("kind")
+    if k in ("premiere", "final"):
+        return k
+    if not k and str(v.get("episode", "")).startswith("Финал"):
+        return "final"
+    return None
+
+
 def analyze(videos: list[dict], bandit_summary: dict, comments: list[str], space: dict, model: str) -> dict:
     """Глубокий разбор: что работает, какие параметры сдвинуть, идеи заголовков."""
     if not os.environ.get("ANTHROPIC_API_KEY") or not videos:
         return {}
     rows = [{"title": v["title"], "params": v["params"], "metrics": v.get("metrics", {}),
-             "reward": v.get("reward"), **({"theme": v["theme"]} if v.get("theme") else {})}
+             "reward": v.get("reward"), **({"theme": v["theme"]} if v.get("theme") else {}),
+             **({"kind": k} if (k := event_kind(v)) else {})}
             for v in videos[-30:]]
     body = "\n".join(f"- {c[:300]}" for c in comments[:200])
     msg = _client().messages.create(
@@ -102,7 +113,9 @@ def analyze(videos: list[dict], bandit_summary: dict, comments: list[str], space
                    '"notes": "<3–5 предложений выводов>"}. '
                    "Сдвигай только существующие варианты и только если есть основания в данных. "
                    "Ролики с полем theme — из тематического сезона (другие костюмы, музыка, банки): "
-                   "их всплеск или провал объясняй темой, а не параметрами."}])
+                   "их всплеск или провал объясняй темой, а не параметрами. "
+                   "Ролики с полем kind (premiere — старт сезона, final — финал) оформлены как события "
+                   "(своя заставка, звук, заголовок): их результат объясняй событием, а не параметрами."}])
     try:
         return _json(msg.content[0].text)
     except ValueError:

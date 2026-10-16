@@ -88,25 +88,41 @@ def episode_slots(lg: dict, state: dict, roster: list[dict], rng: random.Random)
     return slots
 
 
-def labels(lg: dict, names: dict[str, str] | None = None) -> dict:
-    """Подписи эпизода, локация этапа и данные для анимированной сетки."""
+def episode_kind(lg: dict) -> str:
+    """premiere — первый отбор сезона, final — финал, qualifier — остальные отборы.
+    Премьера и финал оформлены как события: своя заставка, плашка в углу, звук, заголовки."""
+    if is_final(lg):
+        return "final"
+    return "premiere" if lg["episode"] == 1 else "qualifier"
+
+
+def labels(lg: dict, names: dict[str, str] | None = None, prev_champ: str | None = None) -> dict:
+    """Подписи эпизода, локация этапа и данные для анимированной сетки.
+    prev_champ — имя чемпиона прошлого сезона (для заставки премьеры; известно до боя)."""
     n, k = lg["season"], lg["episode"]
     theme = lg.get("theme")
     locs = themes.get(theme)["locations"]
     stage = min(k, QUALIFIERS + 1)
     loc = STAGE_LOCATIONS[stage - 1]
     loc_name = locs[loc]["name"]
+    kind = episode_kind(lg)
     bracket = {"season": n, "stage": stage,
                "locations": [locs[l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]],
                "qualified": [(names or {}).get(s, s) for s in lg["qualified"]]}
-    if not is_final(lg):
+    common = {"location": loc, "bracket": bracket, "theme": theme, "kind": kind, "season": n}
+    if kind == "premiere":
+        return {**common, "label": f"сезон {n} · отбор #1", "title_label": f"Сезон {n} · отбор #1",
+                "intro_sub": f"{loc_name} · отбор #1 из {QUALIFIERS}",
+                "champ_sub": f"ПЕРВЫЙ ФИНАЛИСТ СЕЗОНА {n}", "next_label": "Дальше — отбор #2",
+                "prev_champ": prev_champ}
+    if kind == "qualifier":
         nxt = f"Дальше — отбор #{k + 1}" if k < QUALIFIERS else "Дальше — финал сезона"
-        return {"label": f"сезон {n} · отбор #{k}", "title_label": f"Сезон {n} · отбор #{k}",
-                "intro_sub": f"{loc_name} · отбор #{k}", "location": loc, "bracket": bracket,
-                "champ_sub": "ПРОХОДИТ В ФИНАЛ СЕЗОНА", "next_label": nxt, "theme": theme}
-    return {"label": f"финал сезона {n}", "title_label": f"Финал сезона {n}",
-            "intro_sub": f"{loc_name} · финал сезона", "location": loc, "bracket": bracket,
-            "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}", "next_label": "Новый сезон — уже скоро", "theme": theme}
+        return {**common, "label": f"сезон {n} · отбор #{k}", "title_label": f"Сезон {n} · отбор #{k}",
+                "intro_sub": f"{loc_name} · отбор #{k}",
+                "champ_sub": "ПРОХОДИТ В ФИНАЛ СЕЗОНА", "next_label": nxt}
+    return {**common, "label": f"финал сезона {n}", "title_label": f"Финал сезона {n}",
+            "intro_sub": f"{QUALIFIERS} победителя отборов + {SLOTS - QUALIFIERS} по голосам",
+            "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}", "next_label": f"Сезон {n + 1} — уже в следующем выпуске"}
 
 
 def add_votes(state: dict, votes: dict[str, int]) -> None:

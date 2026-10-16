@@ -114,7 +114,8 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     lg = tournament.ensure_league(state, roster, rng, themes.schedule())
     announce = season_posts.needed(lg)                 # первый отбор нового сезона
     final = tournament.is_final(lg)
-    lab = tournament.labels(lg, names)
+    prev = season_posts.previous_champion(state, lg["season"]) if lg["episode"] == 1 else None
+    lab = tournament.labels(lg, names, prev_champ=names.get(prev) if prev else None)
     slots = tournament.episode_slots(lg, state, roster, rng)
     params, explored = bandit.choose(state["bandit"], space, cfg["exploration_rate"], rng)
     episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab}   # lab несёт тему
@@ -140,7 +141,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     vid = None
     if announce:
         announce_season(state, lg, names, platforms, dry)
-    upload = {"description": desc, "tags": metadata.tags(slots, lab.get("theme")),
+    upload = {"description": desc, "tags": metadata.tags(slots, lab.get("theme"), lab.get("kind")),
               "comment": metadata.first_comment(lab, final)}
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"
@@ -166,6 +167,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
            "platforms": pub, "upload": upload}
     if lab.get("theme"):
         rec["theme"] = lab["theme"]
+    rec["kind"] = lab["kind"]                      # premiere / qualifier / final — для разборов
     state["videos"].append(rec)
     return rec
 

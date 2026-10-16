@@ -4,7 +4,9 @@
   * джингл — 4 ноты (тоника, малая терция, квинта, октава) с ударом на последней; мелодия и ритм
     постоянны, тембр меняется (pluck / brass / marimba), тональность — по ролику;
   * «чпок» крышки банки — открывает каждый ролик и звучит при сбросе пауков;
-  * комикс-удары под «БАМ!» и фирменные звуки приёмов.
+  * комикс-удары под «БАМ!» и фирменные звуки приёмов;
+  * события сезона: премьера — лязг новой крышки, скрип резьбы и «чпок»; финал — дробь литавр,
+    фанфара (та же фраза джингла, гармонизованная, с мажорным финалом), тарелка, гул трибун, салют.
 """
 from __future__ import annotations
 
@@ -228,6 +230,135 @@ def jingle(root, timbre="pluck", lid=None):
         place(out, tt + 0.05, _note(root * 2 ** (s / 12), d, timbre), 0.55 if s < 12 else 0.8)
     place(out, 0.0, lid if lid is not None else lid_pop(), 0.6)
     place(out, 0.41, kick(110, 40, 0.5, 0.15, 2.0, 0.3), 0.7)
+    return out
+
+
+# ------------------------------------------------------------------ события сезона: премьера и финал
+def timpani(f=73.4, dur=1.4):
+    n = int(dur * SR)
+    t = _t(n)
+    ff = f * (1 + 0.12 * np.exp(-t / 0.04))
+    x = np.sin(2 * np.pi * np.cumsum(ff) / SR) * np.exp(-t / 0.55)
+    x += 0.45 * np.sin(2 * np.pi * f * 1.5 * t + 1) * np.exp(-t / 0.35)
+    x += 0.25 * np.sin(2 * np.pi * f * 1.98 * t + 2) * np.exp(-t / 0.25)
+    m = min(n, 400)
+    x[:m] += bfilt(noise(m), "lowpass", 1500) * np.linspace(0.8, 0, m)
+    return x * np.minimum(1, t / 0.002) * 0.9
+
+
+def drumroll(dur=0.3, f=73.4):
+    """Дробь литавр с крещендо — подводка к удару «ФИНАЛ»."""
+    out = np.zeros(int((dur + 1.4) * SR))
+    t = 0.0
+    while t < dur:
+        q = t / dur
+        place(out, t, timpani(f, 1.0), 0.18 + 0.6 * q ** 1.4)
+        t += 0.028 + 0.012 * (1 - q)
+    return out
+
+
+def cymbal(dur=3.2):
+    n = int(dur * SR)
+    t = _t(n)
+    x = bfilt(noise(n), "highpass", 3200, 2) * np.exp(-t / (dur / 4.5))
+    for f, a in ((3150, 0.6), (4270, 0.5), (5830, 0.4), (7120, 0.3), (2380, 0.35)):
+        x += a * 0.25 * np.sin(2 * np.pi * f * t + f) * np.exp(-t / (dur / 3.5))
+    x[:600] += noise(600) * np.linspace(1.2, 0, 600)
+    return x * 0.55
+
+
+def fanfare(root, timbre="brass", major=True):
+    """Фирменная фраза джингла, гармонизованная квинтами и октавами; на последней ноте — мажорный
+    (в тематическом сезоне — тембр темы) аккорд с долгим звучанием."""
+    out = np.zeros(int(2.8 * SR))
+    times = (0.0, 0.12, 0.24, 0.40)
+    semis = (0, 3, 7, 12)
+    for tt, sm, d in zip(times[:3], semis[:3], (0.22, 0.22, 0.22)):
+        for h, g in ((0, 0.5), (7, 0.3), (-12, 0.3)):
+            place(out, tt, _note(root * 2 ** ((sm + h) / 12), d, timbre), g)
+    chord = (0, 4, 7, 12, 16, 19) if major else (0, 3, 7, 12, 15, 19)
+    t_last = times[3]
+    n = int(2.2 * SR)
+    tl = _t(n)
+    sus = np.zeros(n)
+    for c in chord:
+        f = root * 2 ** ((12 + c - 12) / 12)
+        for det in (-0.003, 0.003):
+            sus += sum(np.sin(2 * np.pi * f * (1 + det) * h * tl + h) / h ** 1.3 for h in range(1, 7))
+    sus = bfilt(sus, "lowpass", 3400) * np.minimum(1, tl / 0.03) * np.exp(-tl / 1.4) / len(chord) * 0.9
+    sus *= 1 + 0.06 * np.sin(2 * np.pi * 5.5 * tl) * np.minimum(1, tl / 0.5)
+    place(out, t_last, sus, 1.0)
+    for c in (0, 12):
+        place(out, t_last, _note(root * 2 ** (c / 12), 1.4, timbre), 0.55)
+    place(out, 0.0, timpani(root / 4, 1.2), 0.6)
+    place(out, t_last, timpani(root / 4, 1.6), 0.9)
+    return out
+
+
+def crowd(dur=3.0, seed=7, claps=True):
+    """Гул трибун: полосовой шум с «гомоном» и редкими хлопками; быстро набирается, медленно стихает."""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    for lo, hi, g in ((300, 900, 0.9), (700, 2000, 0.7), (1500, 3800, 0.35)):
+        am = bfilt(r.standard_normal(n), "lowpass", 7) * 9
+        x += bfilt(r.standard_normal(n), "bandpass", [lo, hi]) * (0.75 + 0.25 * np.tanh(am)) * g
+    if claps:
+        k = 0
+        while k < 90:
+            place(x, r.uniform(0.05, dur * 0.85), clap() * r.uniform(0.15, 0.4))
+            k += 1
+    env = np.minimum(1, t / 0.35) * np.clip((dur - t) / (dur * 0.6), 0, 1) ** 1.5
+    return x * env * 0.5
+
+
+def firework():
+    """Салют: тонкий свист вверх (0,35 с) → хлопок → треск. Хлопок — на 0,35 с от начала."""
+    out = np.zeros(int(1.8 * SR))
+    m = int(0.35 * SR)
+    tm = _t(m)
+    f = 1300 + 1500 * (tm / 0.35) ** 1.5
+    place(out, 0, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, tm / 0.05) * 0.12)
+    place(out, 0.35, impact(False), 0.5)
+    place(out, 0.35, bfilt(noise(int(0.25 * SR)), "lowpass", 3000) * np.exp(-_t(int(0.25 * SR)) / 0.05), 0.8)
+    r = np.random.default_rng(9)
+    for _ in range(70):
+        q = r.uniform(0.0, 1.0) ** 0.6
+        k = int(0.004 * SR)
+        place(out, 0.45 + q * 1.0, noise(k) * np.hanning(k) * (1 - q) * r.uniform(0.3, 1.0), 0.6)
+    return out
+
+
+def lid_clank():
+    """Новая металлическая крышка плашмя падает на банку."""
+    n = int(1.4 * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    for f, a, tau in ((523, 1.0, 0.5), (1211, 0.6, 0.35), (1893, 0.45, 0.25), (2831, 0.3, 0.18),
+                      (3977, 0.2, 0.1)):
+        x += a * np.sin(2 * np.pi * f * t + f) * np.exp(-t / tau)
+    x *= np.minimum(1, t / 0.001) * 0.35
+    x[:800] += bfilt(noise(800), "bandpass", [800, 6000]) * np.linspace(1, 0, 800)
+    place(x, 0.0, impact(False), 0.6)
+    return x
+
+
+def thread_twist(dur=0.45):
+    """Крышку откручивают: скрип и щелчки резьбы."""
+    out = np.zeros(int((dur + 0.3) * SR))
+    place(out, 0, creak(dur, seed=6), 0.7)
+    for k in range(7):
+        m = int(0.012 * SR)
+        place(out, 0.03 + k * dur / 7, bfilt(noise(m), "bandpass", [2000, 7000]) * np.hanning(m), 0.5)
+    return out
+
+
+def sparkle(root):
+    """Восходящее арпеджио колокольчиков — «новое начинается»."""
+    out = np.zeros(int(2.6 * SR))
+    for k, sm in enumerate((0, 7, 12, 16, 19, 24)):
+        place(out, 0.055 * k, bell(root * 4 * 2 ** (sm / 12), 1.6), 0.5)
     return out
 
 
@@ -558,13 +689,53 @@ def build_audio(D, path, params):
                 place(music, t + 0.1, fanfare(jroot * 2), 0.5)
         elif kind == "tick":
             place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
+        # --- премьера сезона: крышка ---
+        elif kind == "lid_drop":
+            place(sfx, t, whoosh(0.35, 5000, 400, 0.4), 0.45)
+        elif kind == "lid_slam":
+            place(sfx, t, lid_clank(), 0.85)
+            place(music, t, jingle(jroot, timbre, lid), 0.9)
+            add_duck(t, 0.6, 0.5)
+            if "bells" in layers:
+                place(music, t + 0.02, toll(jroot / 2), 0.55)
+            if "theremin" in layers:
+                place(music, t + 0.5, theremin(jroot * 2, (0, 7, 12), 1.0), 0.3)
+        elif kind == "lid_twist":
+            place(sfx, t, thread_twist(), 0.8)
+            place(sfx, t, cymbal(1.2)[::-1][-int(0.45 * SR):] * 0.6, 0.6)
+        elif kind == "lid_pop":
+            place(sfx, t, lid_pop(), 1.0)
+            place(sfx, t, whoosh(0.5, 400, 7000, 0.35), 0.5)
+            place(music, t + 0.03, sparkle(jroot), 0.5)
+            add_duck(t, 0.5, 0.4)
+        # --- финал сезона ---
+        elif kind == "drumroll":
+            place(music, t, drumroll(0.27, jroot / 4 * 1.335), 0.8)
+        elif kind == "fanfare":
+            big = kw.get("big", False)
+            place(music, t, fanfare(jroot, M["timbres"].get("brass", "brass"),
+                                    major=not D.get("theme")), 1.0 if big else 0.95)
+            place(sfx, t, cymbal(3.2), 0.55)
+            if not big:
+                place(sfx, t, impact(True), 0.9)
+            add_duck(t, 0.75, 0.8)
+        elif kind == "crowd":
+            place(music, t, crowd(kw.get("dur", 3.0), 7 + int(t)), 0.55 if kw.get("big") else 0.45)
+        elif kind == "firework":
+            place(sfx, t - 0.35, firework(), 0.5)
+        elif kind == "crown_land":
+            place(sfx, t, bell(1760 * (chord_k if chord_k >= 0.75 else chord_k * 2), 1.4), 0.4)
+            place(sfx, t, _note(jroot * 2, 0.3, "marimba"), 0.4)
 
     m = int(2.6 * SR)
     p = np.linspace(0, 1, m)
     rs = sweep(noise(m), lambda q: 250 * 24 ** q, 0.5) * p ** 2.2 * 1.4
     rs += np.sin(2 * np.pi * np.cumsum(140 * 6 ** p) / SR) * p ** 3 * 0.25
     place(sfx, final_t - 2.6, rs, 0.6)
-    chord = [110.0 * 2 ** (sm / 12) * chord_k for sm in M["chord"]]
+    chord_semis = M["chord"]
+    if D.get("kind") == "final" and not D.get("theme"):       # финал: торжественный мажор
+        chord_semis = (0, 7, 12, 16, 19, 24)
+    chord = [110.0 * 2 ** (sm / 12) * chord_k for sm in chord_semis]
     padf = {"organ": organ_pad, "chip": chip_pad}.get(M.get("pad"), pad)
     place(music, final_t + 0.05, padf(chord, total - final_t + 0.5, 1.5, 2.0), 0.9)
 

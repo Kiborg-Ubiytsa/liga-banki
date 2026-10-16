@@ -17,9 +17,14 @@
     размер победителя на старте случаен от эпизода к эпизоду);
   * безопасный словарь (без крови и «трупов»), вариативные шутливые титры;
   * тематические сезоны (themes.py): костюмы, банки, титры, приёмы, оверлеи и цветокор
-    берутся из темы эпизода (EP["theme"]); без темы — обычное оформление.
+    берутся из темы эпизода (EP["theme"]); без темы — обычное оформление;
+  * премьера сезона и финал — события (EP["kind"]): 2-секундная заставка до сброса пауков
+    (премьера — новая крышка «СЕЗОН N» откручивается и слетает, тема сезона на ней;
+    финал — прожекторы, золотые лучи, корона и «ФИНАЛ» под фанфары и гул трибун),
+    плашка в углу на весь ролик, в финале — золотая рамка, «БОЙ ЗА КОРОНУ» и церемония
+    после финального вылета: корона падает на голову чемпиона, конфетти, салют.
 
-Ручной запуск:  python -m src.short_gen --demo [--preview] [--stage 1..5] [--theme halloween]
+Ручной запуск:  python -m src.short_gen --demo [--preview] [--stage 1..5] [--theme halloween] [--kind final]
 """
 from __future__ import annotations
 
@@ -35,8 +40,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-from matplotlib.collections import LineCollection
-from matplotlib.patches import Circle, Rectangle, Arc, Wedge, RegularPolygon, Polygon, Ellipse
+from matplotlib.collections import LineCollection, PolyCollection
+from matplotlib.patches import (Circle, Rectangle, Arc, Wedge, RegularPolygon, Polygon, Ellipse, FancyBboxPatch,
+                                PathPatch)
+from matplotlib.path import Path as MPath
 import matplotlib.patheffects as pe
 
 from . import spider_sim as sim
@@ -85,6 +92,42 @@ def ease(x):
 
 def pick(rng, options):
     return options[int(rng.integers(0, len(options)))]
+
+
+def ease_io(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def bounce(x):
+    """Падение с отскоком (для короны)."""
+    x = min(max(x, 0.0), 1.0)
+    n, d = 7.5625, 2.75
+    if x < 1 / d:
+        return n * x * x
+    if x < 2 / d:
+        x -= 1.5 / d
+        return n * x * x + 0.75
+    if x < 2.5 / d:
+        x -= 2.25 / d
+        return n * x * x + 0.9375
+    x -= 2.625 / d
+    return n * x * x + 0.984375
+
+
+# ------------------------------------------------------------------ события сезона
+OPENER_T = {"premiere": 2.0, "final": 2.0}     # длина заставки до сброса пауков, с
+CROWN_LAND = 16                                 # кадров от «чемпиона» до приземления короны
+LID = dict(slam=0.30, twist=1.15, pop=1.60)     # премьера: крышка падает, откручивается, слетает
+FIN = dict(slam=0.27)                           # финал: удар «ФИНАЛ»
+
+
+def episode_kind() -> str:
+    """premiere / qualifier / final (см. tournament.episode_kind); старые эпизоды — по этапу."""
+    k = EP.get("kind")
+    if k:
+        return k
+    return "final" if (EP.get("bracket") or {}).get("stage", 0) > 4 else "qualifier"
 
 
 # ------------------------------------------------------------------ физика поверх модели
@@ -301,7 +344,13 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
              fatal=[], shrink={}, comic=[], action=[], names=names, champ=champ, boss=boss,
              rank=rank, rules=None, bracket=None, bk=EP.get("bracket"),
              loc=EP.get("location", "pickles"), spot=spot, spot_reason=reason,
-             vs_pair=vs_pair, duel_sizes=duel_sizes, theme=EP.get("theme"))
+             vs_pair=vs_pair, duel_sizes=duel_sizes, theme=EP.get("theme"),
+             crown_drop=None, confetti=[], fireworks=[])
+    kind = episode_kind()
+    final_ep = kind == "final"
+    PRE = OPENER_T.get(kind, 0.0)
+    P0 = int(round(PRE * FPS))
+    D.update(kind=kind, pre_t=PRE, opener=(0, P0) if P0 else None)
     fi = 0
 
     def ev(kind, at=None, **kw):
@@ -393,22 +442,43 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         cam = cam + (np.asarray(target) - cam) * kc
         logz = logz + (np.log(z_target) - logz) * kz
 
+    # ---------------- ЗАСТАВКА СОБЫТИЯ (премьера / финал) ----------------
+    # Идёт до сброса пауков; всё интро ниже сдвигается на P0 кадров.
+    if kind == "premiere":
+        ev("lid_drop", at=0)
+        ev("lid_slam", at=int(LID["slam"] * FPS))
+        ev("lid_twist", at=int(LID["twist"] * FPS))
+        ev("lid_pop", at=int(LID["pop"] * FPS))
+        D["flashes"].append((int(LID["pop"] * FPS) + 1, "white", 0.55))
+        D["comic"].append(dict(f=int(LID["pop"] * FPS) + 1, word="ЧПОК!", pos=np.array([0.0, 0.25]), big=True,
+                               rot=-8.0, jit=np.random.default_rng(cap_seed + 3).uniform(0.85, 1.15, 8)))
+    elif final_ep:
+        ev("drumroll", at=0)
+        ev("fanfare", at=int(FIN["slam"] * FPS))
+        ev("crowd", at=int(FIN["slam"] * FPS), dur=3.2)
+        ev("whoosh_out", at=P0 - 9)
+        D["flashes"].append((int(FIN["slam"] * FPS), "white", 0.45))
+        D["flashes"].append((P0, GOLD, 0.35))
+        D["confetti"].append((int(FIN["slam"] * FPS), 21))
+
     # ---------------- ИНТРО ----------------
-    INTRO = int(5.4 * FPS)
+    INTRO = P0 + int(5.4 * FPS)
     order = [int(i) for i in np.random.default_rng(cap_seed + 13).permutation(N)]
-    drop_t = {i: 0.35 + 0.1 * k for k, i in enumerate(order)}
+    drop_t = {i: PRE + 0.35 + 0.1 * k for k, i in enumerate(order)}
     dropped = 0
-    ev("jingle", at=0)
-    cap(TX["count"], EP.get("intro_sub", "1 банка"), at=1, dur=1.75, sfx=False)
-    ev("slam", at=1)
+    if not P0:
+        ev("jingle", at=0)
+    cap(TX["count_final"] if final_ep else TX["count"], EP.get("intro_sub", "1 банка"), at=P0 + 1, dur=1.75,
+        sfx=False)
+    ev("slam", at=P0 + 1)
     k_feed = 0
     for i in range(N):
         b = slots[i].get("fan_bonus", 0.0)
         if slots[i].get("wildcard"):
-            D["feed"].append((int(0.5 * FPS) + 14 * k_feed, f"{names[i]} — wildcard от зрителей", False, -1))
+            D["feed"].append((P0 + int(0.5 * FPS) + 14 * k_feed, f"{names[i]} — wildcard от зрителей", False, -1))
             k_feed += 1
         elif b > 0.005:
-            D["feed"].append((int(0.5 * FPS) + 14 * k_feed,
+            D["feed"].append((P0 + int(0.5 * FPS) + 14 * k_feed,
                               f"фанаты подкормили {acc[i]}: +{round(b * 100)}%", False, -1))
             k_feed += 1
     hook_txt = TX["hooks"][P_.get("hook", "one_left")]
@@ -420,7 +490,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     D["spot_sub"] = spot_sub
     pos0 = S["pos"][0]
     for fi in range(INTRO):
-        t = fi / FPS
+        t = fi / FPS                       # время от начала ролика (сброс пауков сдвинут на заставку)
+        u = t - PRE                        # время от конца заставки — по нему идёт обычное интро
         vis = np.zeros((N, 2))
         nd = 0
         for i in range(N):
@@ -434,20 +505,26 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 ev("thud")
             dropped = nd
             D["counter"].append((fi, nd))
-        if fi == int(1.95 * FPS):
+        if kind == "premiere" and fi == int(LID["slam"] * FPS):
+            st["shake"] += 0.03
+            st["punch"] += 0.08
+        if final_ep and fi == int(FIN["slam"] * FPS):
+            st["shake"] += 0.04
+            st["punch"] += 0.1
+        if fi == P0 + int(1.95 * FPS):
             cap(hook_txt, color=RED, dur=1.35, sfx=False)
             ev("slam_big")
             st["shake"] += 0.02
             st["punch"] += 0.06
-        if fi == int(3.25 * FPS):
+        if fi == P0 + int(3.25 * FPS):
             ev("whoosh_in")
-        if fi == int(3.4 * FPS):
+        if fi == P0 + int(3.4 * FPS):
             cap(f"ЭТО {SP}", spot_sub, color=CREAM, dur=1.6)
-        if fi == int(5.0 * FPS):
+        if fi == P0 + int(5.0 * FPS):
             ev("whoosh_out")
-        if 3.25 <= t < 5.0:
+        if 3.25 <= u < 5.0:
             move_cam(pos0[spot] + np.array([0, 0.05]), 3.0, 0.16, 0.14)
-        elif t < 3.25:
+        elif u < 3.25:
             move_cam(HOME, 1.0, 0.05, 0.03)
         else:
             move_cam(HOME, 1.0, 0.18, 0.16)
@@ -616,7 +693,10 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 three = [names[int(a)] for a in rc.permutation(alive_now)]
                 cap("ОСТАЛОСЬ ТРОЕ", f"{three[0]}, {three[1]} и {three[2]}", color=RED, dur=1.6)
             elif k["alive_after"] == 2:
-                cap("ФИНАЛ", color=RED, dur=1.0, big=True)
+                if final_ep:
+                    cap(TX["crown_fight"], color=RED, dur=1.2, big=True)
+                else:
+                    cap("ФИНАЛ", color=RED, dur=1.0, big=True)
                 vs_wait_step = k["step"] + 8
             if (not chaos_done and idx >= 3 and k["alive_after"] > 3
                     and k["step"] - first_step < 100
@@ -684,7 +764,22 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                     champ_sub = TX["champ_final"][1 if fem[champ] else 0]
                 cap(names[champ].upper(), champ_sub, color=GOLD, dur=2.1, big=True, sfx=False)
                 ev("reveal")
-                ev("jingle")
+                if final_ep:                      # церемония: корона на голову, фанфары, трибуны, конфетти
+                    ev("fanfare", big=True)
+                    ev("crowd", dur=6.0, big=True)
+                    D["crown_drop"] = fi
+                    D["confetti"].append((fi, 77))
+                    for k_, (dt_, xy, colr) in enumerate(((0.35, (0.2, 0.7), GOLD), (0.85, (0.8, 0.74), RED),
+                                                          (1.45, (0.27, 0.6), CREAM), (2.2, (0.74, 0.64), GOLD),
+                                                          (3.1, (0.5, 0.86), "#ff9a3d"))):
+                        f_fw = fi + int(dt_ * FPS)
+                        D["fireworks"].append((f_fw, xy, colr, cap_seed + k_))
+                        ev("firework", at=f_fw)
+                else:
+                    ev("jingle")
+            if final_ep and D["crown_drop"] is not None and fi == D["crown_drop"] + CROWN_LAND:
+                D["shocks"].append((fi, interp(S, s)["pos"][champ].copy(), 1))
+                ev("crown_land")
             if o == int(3.0 * FPS):
                 g = S["size"][-1][champ] / size0[champ]
                 gs = f"{g:.1f}".replace(".", ",")
@@ -706,7 +801,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 ev("jingle")
                 for kk in range(4):
                     ev("tick", at=fi + 4 + 5 * kk)
-            end_o = 11.0 if D["bk"] else 7.4
+            end_o = (11.0 if D["bk"] else 7.4) + (0.6 if final_ep else 0.0)
             if o >= int(end_o * FPS):
                 break
 
@@ -1060,13 +1155,13 @@ class Renderer:
         return artist
 
     def text(self, x, y, s, size, color, alpha=1.0, bold=False, axes=None, zorder=60,
-             stroke=None, ha="center", rot=0.0):
+             stroke=None, ha="center", rot=0.0, anchor=False):
         fp = (self.fp_bold if bold else self.fp_black).copy()
         fp.set_size(size)
         axes = axes or self.ov
         t = axes.text(x, y, s, fontproperties=fp, color=color, alpha=alpha, ha=ha,
                       va="center", zorder=zorder, linespacing=0.95, multialignment="center",
-                      clip_on=False, rotation=rot)
+                      clip_on=False, rotation=rot, rotation_mode="anchor" if anchor else "default")
         sw = size * 0.18 if stroke is None else stroke
         t.set_path_effects([pe.withStroke(linewidth=sw, foreground=(0, 0, 0, 0.92 * alpha))])
         self.dyn.append(t)
@@ -1166,7 +1261,18 @@ class Renderer:
             else:
                 for a_ in look.gear(sl.get("gear", "none"), sl["id"], ceph, rc, d, nrm, head, al, lwz):
                     self.add(a_)
-            if sl.get("crowned"):
+            cd = D.get("crown_drop")
+            if cd is not None and i == D["champ"] and fi >= cd:          # финал сезона: корона падает
+                q = (fi - cd) / CROWN_LAND
+                lift = (1 - bounce(q)) * 0.55 / z ** 0.5
+                cpos = ceph - d * rc * 0.1 + np.array([0.0, lift])
+                if q >= 1:
+                    glow = 0.5 + 0.5 * np.sin(fi * 0.25)
+                    self.add(Circle(cpos, rc * (1.5 + 0.15 * glow), fc=GOLD, ec="none",
+                                    alpha=0.25 * al, zorder=12.6))
+                for a_ in look.crown(cpos, rc * 1.15, d, nrm, al, lwz):
+                    self.add(a_)
+            elif sl.get("crowned"):
                 for a_ in look.crown(ceph - d * rc * 0.1, rc * 0.8, d, nrm, al, lwz):
                     self.add(a_)
             fs = float(np.clip(13 * z ** 0.75, 12, 30))
@@ -1399,8 +1505,11 @@ class Renderer:
             self.dyn.append(ax.scatter(R["pp"][:, 0], R["pp"][:, 1], s=(2 * R["pr"] * lwz) ** 2,
                                        c=rgba, linewidths=0, zorder=13))
 
+        self.lid(fi, z, lwz)
         self.finishers(fi, I, lwz, z)
         self.comics(fi)
+        self.final_lights(fi, I)
+        self.fireworks(fi)
 
         # ---------------- HUD ----------------
         lb = 0.065 * R["letter"]
@@ -1473,6 +1582,8 @@ class Renderer:
                 self.text(x, 0.445, "«" + self.slots[i].get("tag", "") + "»", 13, CREAM, alpha=a * 0.9,
                           bold=True, stroke=2)
             self.text(0.5, 0.505, "VS", 84 * (1 + 0.8 * np.exp(-age / 3)), RED, alpha=a)
+            if D.get("kind") == "final":
+                self.crown_icon(0.5, 0.572, 30 * e + 1, a, 57)
 
         fl, flc = 0.0, "white"
         for (f0, c, strength) in D["flashes"]:
@@ -1484,7 +1595,12 @@ class Renderer:
         if fl > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc=flc, ec="none", alpha=min(fl, 0.9), zorder=70), ov)
 
+        self.opener_final(fi)
+        self.opener_premiere(fi)
+        self.badge(fi)
         self.bracket(fi)
+        self.confetti(fi)
+        self.gold_frame(fi)
         self.theme_overlay(fi)
 
         fade = 0.0
@@ -1495,6 +1611,316 @@ class Renderer:
             fade = max(fade, 1 - tail / 20)
         if fade > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc="black", ec="none", alpha=fade, zorder=80), ov)
+
+    # ------------------------------------------------ события сезона: премьера и финал
+    def pxp(self, pts):
+        """Точки в пикселях кадра → координаты оверлея."""
+        a = np.asarray(pts, float)
+        return np.c_[a[:, 0] / W_PX, a[:, 1] / H_PX]
+
+    def ell(self, cx, cy, r_px, fc, al=1.0, z=60, ec="none", lw=0):
+        return self.add(Ellipse((cx, cy), 2 * r_px / W_PX, 2 * r_px / H_PX, fc=fc, ec=ec, lw=lw,
+                                alpha=al, zorder=z), self.ov)
+
+    def crown_icon(self, cx, cy, r, al=1.0, z=66):
+        """Корона-значок (вид спереди) в координатах оверлея, r — полуширина в пикселях."""
+        C = np.array([cx * W_PX, cy * H_PX])
+        body = np.array([(-1, -0.55), (1, -0.55), (1, 0.55), (0.5, 0.02), (0, 0.8), (-0.5, 0.02), (-1, 0.55)])
+        dark = (0.35, 0.22, 0.02)
+        self.add(Polygon(self.pxp(C + body * r), closed=True, fc=GOLD, ec=dark, lw=max(1.5, r / 22),
+                         alpha=al, zorder=z), self.ov)
+        band = np.array([(-1, -0.55), (1, -0.55), (1, -0.25), (-1, -0.25)])
+        self.add(Polygon(self.pxp(C + band * r), closed=True, fc="#e5a21c", ec=dark, lw=max(1.0, r / 30),
+                         alpha=al, zorder=z + 0.1), self.ov)
+        for (x, y, rr, c) in ((-1, 0.55, 0.15, CREAM), (0, 0.8, 0.17, RED), (1, 0.55, 0.15, CREAM),
+                              (-0.5, -0.4, 0.1, RED), (0, -0.4, 0.1, BLUE), (0.5, -0.4, 0.1, RED)):
+            self.ell(cx + x * r / W_PX, cy + y * r / H_PX, rr * r, c, al, z + 0.2, ec=dark, lw=max(0.8, r / 40))
+
+    def rays(self, cx, cy, n, rot, al, color, z=64):
+        C = np.array([cx * W_PX, cy * H_PX])
+        dl = np.pi / n * 0.45
+        tris = []
+        for k in range(n):
+            a = 2 * np.pi * k / n + rot
+            tris.append(self.pxp([C, C + 1700 * np.array([np.cos(a - dl), np.sin(a - dl)]),
+                                  C + 1700 * np.array([np.cos(a + dl), np.sin(a + dl)])]))
+        self.add(PolyCollection(tris, facecolors=[color], edgecolors="none", alpha=al, zorder=z), self.ov)
+
+    def beam(self, origin, target, half_w, al, z=39):
+        """Луч прожектора из угла кадра в точку (оверлей); мягкий край — три слоя."""
+        O = np.array([origin[0] * W_PX, origin[1] * H_PX])
+        T = np.array([target[0] * W_PX, target[1] * H_PX])
+        d = T - O
+        L = float(np.hypot(*d)) + 1e-6
+        u = d / L
+        nrm = np.array([-u[1], u[0]])
+        far = O + u * L * 1.3
+        for wk, ak in ((1.0, 0.3), (0.65, 0.35), (0.35, 0.45)):
+            poly = [O + nrm * half_w * 0.06, far + nrm * half_w * 1.3 * wk, far - nrm * half_w * 1.3 * wk,
+                    O - nrm * half_w * 0.06]
+            self.add(Polygon(self.pxp(poly), closed=True, fc=(1, 0.95, 0.78), ec="none", alpha=al * ak,
+                             zorder=z), self.ov)
+        self.add(Ellipse(target, 1.6 * half_w / W_PX, 0.9 * half_w / H_PX, fc=(1, 0.93, 0.7), ec="none",
+                         alpha=al * 0.5, zorder=z), self.ov)
+
+    def confetti(self, fi):
+        for (f0, seed) in self.D.get("confetti", []):
+            age = fi - f0
+            if age < 0:
+                continue
+            r = np.random.default_rng(seed)
+            n = 140
+            x0, y0 = r.uniform(0, 1, n), r.uniform(1.02, 1.8, n)
+            vy, amp = r.uniform(0.006, 0.012, n), r.uniform(0.006, 0.025, n)
+            fq, ph, spin = r.uniform(0.08, 0.2, n), r.uniform(0, 6.3, n), r.uniform(0.15, 0.45, n)
+            ang0, w, h = r.uniform(0, 3.14, n), r.uniform(11, 19, n), r.uniform(6, 10, n)
+            pal = [matplotlib.colors.to_rgb(c) for c in (GOLD, RED, CREAM, "#ffffff", "#ffb02e", BLUE)]
+            cols = np.array([pal[k] for k in r.integers(0, len(pal), n)])
+            y = y0 - vy * age
+            x = x0 + amp * np.sin(fq * age + ph)
+            on = (y > -0.03) & (y < 1.03)
+            if not on.any():
+                continue
+            flip = np.abs(np.cos(spin * age + ph)) * 0.85 + 0.15
+            ang = ang0 + 0.06 * age
+            polys = []
+            for k in np.flatnonzero(on):
+                ca, sa = np.cos(ang[k]), np.sin(ang[k])
+                hw, hh = w[k] / 2 * flip[k], h[k] / 2
+                c = np.array([x[k] * W_PX, y[k] * H_PX])
+                pts = [c + np.array([ca * px_ - sa * py_, sa * px_ + ca * py_])
+                       for px_, py_ in ((-hw, -hh), (hw, -hh), (hw, hh), (-hw, hh))]
+                polys.append(self.pxp(pts))
+            shade = (0.75 + 0.25 * flip[on])[:, None]
+            self.add(PolyCollection(polys, facecolors=np.c_[cols[on] * shade, np.full(on.sum(), 0.95)],
+                                    edgecolors="none", zorder=77), self.ov)
+
+    def fireworks(self, fi):
+        for (f0, (cx, cy), color, seed) in self.D.get("fireworks", []):
+            age = fi - f0
+            if not 0 <= age < 36:
+                continue
+            r = np.random.default_rng(seed)
+            n = 56
+            ang = np.linspace(0, 2 * np.pi, n, endpoint=False) + r.uniform(-0.05, 0.05, n)
+            spd = r.uniform(0.75, 1.0, n) * 330
+            base = np.array(matplotlib.colors.to_rgb(color))
+            hot = np.clip(base * 0.4 + 0.6, 0, 1)
+
+            def at(a):
+                rad = spd * (1 - np.exp(-max(a, 0) / 6.0))
+                return np.c_[cx * W_PX + rad * np.cos(ang), cy * H_PX + rad * np.sin(ang) - 0.25 * max(a, 0) ** 2]
+
+            if age < 6:
+                self.ell(cx, cy, 110 * (1 - age / 6) + 25, (1, 0.97, 0.88), 0.85 * (1 - age / 6), 50)
+            fade = max(0.0, 1 - age / 32)
+            head, tail = at(age), at(age - 5)
+            segs = [self.pxp([tail[k], head[k]]) for k in range(n)]
+            self.add(LineCollection(segs, colors=[(*base, 0.75 * fade)], linewidths=4.5, capstyle="round",
+                                    zorder=50), self.ov)
+            twinkle = 0.6 + 0.4 * np.sin(age * 1.7 + np.arange(n))
+            self.dyn.append(self.ov.scatter(head[:, 0] / W_PX, head[:, 1] / H_PX, s=11 ** 2,
+                                            c=np.c_[np.repeat(hot[None], n, 0), fade * twinkle],
+                                            linewidths=0, zorder=50.5))
+
+    def lid(self, fi, z, lwz):
+        """Премьера сезона: новая крышка «СЕЗОН N» падает на банку, откручивается и слетает."""
+        if self.D.get("kind") != "premiere":
+            return
+        t = fi / FPS
+        if t > LID["pop"] + 0.4:
+            return
+        th, TX = self.th, self.th["text"]
+        col = np.array(matplotlib.colors.to_rgb(th["accent"] if th["id"] else RED))
+        dark = np.clip(col * 0.42, 0, 1)
+        if t < LID["slam"]:
+            e = ease(t / LID["slam"])
+            sc, al, dy = 1.7 - 0.7 * e, min(1.0, 0.2 + e), 0.0
+        else:
+            sc, al, dy = 1.0, 1.0, 0.0
+        ang = 110.0 * ease_io((t - LID["twist"]) / (LID["pop"] - LID["twist"] - 0.03))
+        if t >= LID["pop"]:
+            q = ease((t - LID["pop"]) / 0.38)
+            sc, al, dy = 1 + 0.7 * q, 1 - q, 1.1 * q
+        if al <= 0.01:
+            return
+        C = np.array([0.0, dy])
+        R = 1.07 * sc
+        ax = self.ax
+        sh = 0.05 + 0.3 * (sc - 1)
+        self.add(Circle(C + np.array([sh * 0.6, -sh]), R, fc="black", ec="none", alpha=0.4 * al, zorder=24))
+        self.add(Circle(C, R, fc=np.clip(col * 0.8, 0, 1), ec=dark, lw=0.014 * lwz, alpha=al, zorder=25))
+        self.add(Circle(C, R * 0.9, fc=col, ec=dark, lw=0.008 * lwz, alpha=al, zorder=25.1))
+        self.add(Circle(C, R * 0.78, fc=np.clip(col * 1.08 + 0.03, 0, 1), ec=np.clip(col * 0.6, 0, 1),
+                        lw=0.008 * lwz, alpha=al, zorder=25.2))
+        self.add(Circle(C, R * 0.84, fc="none", ec=GOLD, lw=0.012 * lwz, alpha=0.9 * al, zorder=25.3))
+        a0 = np.radians(ang)
+        ticks = [[C + R * 0.93 * np.array([np.cos(a0 + a), np.sin(a0 + a)]),
+                  C + R * 0.995 * np.array([np.cos(a0 + a), np.sin(a0 + a)])]
+                 for a in np.linspace(0, 2 * np.pi, 96, endpoint=False)]
+        self.add(LineCollection(ticks, colors=[(*dark, 0.55 * al)], linewidths=0.006 * lwz, zorder=25.4))
+        self.add(Arc(C, 2 * R * 0.955, 2 * R * 0.955, theta1=105, theta2=160, ec=(1, 1, 1, 0.5 * al),
+                     lw=0.02 * lwz, zorder=25.5))
+        self.add(Ellipse(C + np.array([-0.32, 0.42]) * R, 0.75 * R, 0.28 * R, angle=35, fc="white", ec="none",
+                         alpha=0.13 * al, zorder=25.5))
+
+        def rp(x, y):
+            v = np.array([x, y]) * R
+            return C + np.array([v[0] * np.cos(a0) - v[1] * np.sin(a0), v[0] * np.sin(a0) + v[1] * np.cos(a0)])
+
+        k = z * sc
+        n = self.D["bk"]["season"] if self.D.get("bk") else ""
+        num_c = "white" if th["id"] else GOLD
+        p = rp(0, 0.43)
+        self.text(p[0], p[1], "СЕЗОН", 44 * k, CREAM, alpha=al, axes=ax, zorder=26, rot=ang, anchor=True,
+                  stroke=8 * k)
+        p = rp(0, -0.04)
+        self.text(p[0], p[1], str(n), 230 * k, num_c, alpha=al, axes=ax, zorder=26, rot=ang, anchor=True,
+                  stroke=26 * k)
+        bottom = th["name"].upper() if th["id"] else BRAND
+        p = rp(0, -0.5)
+        self.text(p[0], p[1], bottom, (30 if len(bottom) <= 10 else 24) * k, CREAM, alpha=al, axes=ax, zorder=26,
+                  rot=ang, anchor=True, stroke=6 * k)
+
+    def opener_premiere(self, fi):
+        """Подписи над и под крышкой: «НОВЫЙ СЕЗОН», тема сезона, действующий чемпион."""
+        if self.D.get("kind") != "premiere":
+            return
+        t = fi / FPS
+        t0, t1 = LID["slam"] + 0.03, LID["pop"] + 0.3
+        if not t0 <= t < t1:
+            return
+        TX, th = self.th["text"], self.th
+        a = min(1, (t - t0) / 0.12) * min(1, (t1 - t) / 0.2)
+        pop = 1 + 0.35 * np.exp(-(t - t0) * 12)
+        self.text(0.5, 0.885, TX["premiere_title"], 64 * pop, GOLD, alpha=a, zorder=66)
+        if th["id"]:
+            nm = th["name"].upper()
+            self.text(0.5, 0.832, nm, 46, th["accent"], alpha=a, zorder=66)
+            if th.get("icon"):
+                for sx in (-1, 1):
+                    for a_ in look.icon(th["icon"], 0.5 + sx * (0.06 + 0.024 * len(nm)), 0.832, 34, W_PX, H_PX,
+                                        al=a, z=66):
+                        self.add(a_, self.ov)
+            self.text(0.5, 0.797, TX["premiere_sub"], 20, "white", alpha=a, bold=True, zorder=66, stroke=3)
+        else:
+            self.text(0.5, 0.835, TX["premiere_sub"], 24, "white", alpha=a, bold=True, zorder=66, stroke=4)
+        champ = EP.get("prev_champ")
+        if champ and t > t0 + 0.25:
+            b = a * min(1, (t - t0 - 0.25) / 0.15)
+            self.crown_icon(0.5, 0.168, 26, b, 66)
+            self.text(0.5, 0.128, f"действующий чемпион — {champ}", 24, CREAM, alpha=b, bold=True, zorder=66,
+                      stroke=4)
+
+    def opener_final(self, fi):
+        """Финал сезона: темнота, прожекторы, золотые лучи, корона, «ФИНАЛ» под фанфары."""
+        op = self.D.get("opener")
+        if self.D.get("kind") != "final" or not op or fi >= op[1]:
+            return
+        t = fi / FPS
+        end = op[1] / FPS
+        a = min(1, (end - t) / 0.3)
+        TX = self.th["text"]
+        self.add(Rectangle((0, 0), 1, 1, fc=(0.02, 0.015, 0.0), ec="none", alpha=0.7 * a, zorder=58), self.ov)
+        self.rays(0.5, 0.6, 18, t * 0.35, 0.11 * a, GOLD, z=58.5)
+        for k, (ox, ph) in enumerate(((-0.02, 0.0), (1.02, 2.2))):
+            tx = 0.5 + 0.28 * np.sin(t * 2.6 + ph)
+            self.beam((ox, 1.02), (tx, 0.42 + 0.06 * np.cos(t * 1.9 + ph)), 120, 0.16 * a, z=59)
+        s0 = FIN["slam"]
+        if t >= 0.08:
+            e = bounce((t - 0.08) / 0.3)
+            self.crown_icon(0.5, 0.79 + 0.12 * (1 - e), 74, a, 66)
+        if t >= 0.12:
+            self.text(0.5, 0.692, f"СЕЗОН {self.D['bk']['season'] if self.D.get('bk') else ''}".strip(), 40,
+                      "white", alpha=a * min(1, (t - 0.12) / 0.1), zorder=66)
+        if t >= s0:
+            q = t - s0
+            sc = 1 + 1.3 * np.exp(-q * 14) + 0.06 * max(0.0, t - (end - 0.3)) / 0.3
+            fs = 118 * min(1.0, 6 / max(len(TX["final_title"]), 1))
+            self.text(0.5, 0.6, TX["final_title"], fs * sc, GOLD, alpha=a * min(1, q / 0.05), zorder=67,
+                      stroke=fs * 0.18)
+        if t >= s0 + 0.3:
+            self.text(0.5, 0.515, TX["final_sub"], 30, CREAM, alpha=a * min(1, (t - s0 - 0.3) / 0.12), bold=True,
+                      zorder=66, stroke=5)
+
+    def final_lights(self, fi, I):
+        """Финал: мягкие прожекторы над банкой; после финального вылета сходятся на чемпионе."""
+        if self.D.get("kind") != "final":
+            return
+        R = self.D["frames"][fi]
+        op = self.D.get("opener")
+        if op and fi < op[1]:
+            return
+        outro = R.get("outro", -1)
+        t = fi / FPS
+        if outro >= 0:
+            q = min(1.0, max(0.0, (outro - 20) / 20))
+            if q <= 0:
+                return
+            tgt = self.to_screen(I["pos"][self.D["champ"]])
+            br = self.D.get("bracket")
+            if not (br and fi >= br[0] + 8):        # всё, кроме чемпиона, уходит в полутьму
+                r_px = I["size"][self.D["champ"]] * 3.6 * W_PX / (self.ax.get_xlim()[1] - self.ax.get_xlim()[0])
+                self.spot_dim(tgt[0], tgt[1], max(r_px, 150), 0.62 * q)
+            for ox in (-0.02, 1.02):
+                self.beam((ox, 1.02), (float(np.clip(tgt[0], 0.1, 0.9)), float(np.clip(tgt[1], 0.2, 0.8))),
+                          110, 0.14 * q)
+        else:
+            for ox, ph in ((-0.02, 0.0), (1.02, 2.4)):
+                self.beam((ox, 1.02), (0.5 + 0.3 * np.sin(t * 0.7 + ph), 0.45 + 0.1 * np.cos(t * 0.5 + ph)),
+                          130, 0.05)
+
+    def spot_dim(self, cx, cy, r_px, al, z=37):
+        """Затемнение кадра с круглым «окном» света (мягкий край — три слоя)."""
+        C = np.array([cx * W_PX, cy * H_PX])
+        outer = [(-0.1, -0.1), (1.1, -0.1), (1.1, 1.1), (-0.1, 1.1), (-0.1, -0.1)]
+        for rr in (1.0, 1.3, 1.7):
+            ang = np.linspace(0, 2 * np.pi, 72)[::-1]
+            hole = self.pxp(np.c_[C[0] + r_px * rr * np.cos(ang), C[1] + r_px * rr * np.sin(ang)])
+            verts = np.r_[outer, hole, hole[:1]]
+            codes = ([MPath.MOVETO] + [MPath.LINETO] * 3 + [MPath.CLOSEPOLY]
+                     + [MPath.MOVETO] + [MPath.LINETO] * (len(hole) - 1) + [MPath.CLOSEPOLY])
+            self.add(PathPatch(MPath(verts, codes), fc=(0.02, 0.015, 0.0), ec="none", alpha=al / 3, zorder=z),
+                     self.ov)
+
+    def badge(self, fi):
+        """Плашка события в правом верхнем углу: «ФИНАЛ» (золото, корона) или «НОВЫЙ СЕЗОН»."""
+        kind = self.D.get("kind")
+        if kind not in ("final", "premiere"):
+            return
+        op = self.D.get("opener")
+        f0 = op[1] if op else 0
+        if fi < f0:
+            return
+        br = self.D.get("bracket")
+        if br and fi >= br[0]:
+            return
+        age = fi - f0
+        e = ease(age / 8)
+        pop = 1 + 0.25 * np.exp(-age / 4)
+        cx, cy = 0.845 + 0.2 * (1 - e), 0.962
+        if kind == "final":
+            label, fc, tc, w = self.th["text"]["final_title"], GOLD, "#1c1204", 0.2
+        else:
+            label = self.th["text"]["premiere_badge"]
+            fc, tc, w = (self.th["accent"] if self.th["id"] else RED), "white", 0.235
+        w *= pop
+        h = 0.032 * pop
+        self.add(FancyBboxPatch((cx - w / 2, cy - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.016",
+                                mutation_aspect=W_PX / H_PX, fc=fc, ec=(0, 0, 0, 0.9), lw=2.5, zorder=74), self.ov)
+        if kind == "final":
+            self.crown_icon(cx - w * 0.3, cy + 0.001, 15 * pop, 1.0, 74.5)
+            self.text(cx + w * 0.1, cy, label, 21 * pop, tc, zorder=75, stroke=0.01)
+        else:
+            self.text(cx, cy, label, 15 * pop, tc, zorder=75, stroke=3)
+
+    def gold_frame(self, fi):
+        if self.D.get("kind") != "final":
+            return
+        pulse = 0.75 + 0.25 * np.sin(fi * 0.12)
+        for lw, al in ((16, 0.16 * pulse), (5, 0.9)):
+            self.add(Rectangle((0.004, 0.0024), 0.992, 0.9952, fc="none", ec=GOLD, lw=lw, alpha=al, zorder=79),
+                     self.ov)
 
     def theme_overlay(self, fi):
         """Оверлеи тематического сезона: паутина, летучие мыши, сканлайны, счёт."""
@@ -1622,7 +2048,7 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
     }
 
 
-def demo_episode(seed=0, stage=1, theme=None) -> dict:
+def demo_episode(seed=0, stage=1, theme=None, kind=None) -> dict:
     import yaml
     from .brand import STAGE_LOCATIONS
     roster = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "roster.yaml")
@@ -1637,12 +2063,19 @@ def demo_episode(seed=0, stage=1, theme=None) -> dict:
     loc = STAGE_LOCATIONS[stage - 1]
     locs = [LOCATIONS[l]["name"] for l in STAGE_LOCATIONS]
     final = stage > 4
-    return {"seed": seed, "slots": slots, "location": loc,
-            "label": "финал сезона 1" if final else f"сезон 1 · отбор #{stage}",
-            "intro_sub": f"{LOCATIONS[loc]['name']} · " + ("финал сезона" if final else f"отбор #{stage}"),
-            "champ_sub": "ЧЕМПИОН СЕЗОНА 1" if final else "ПРОХОДИТ В ФИНАЛ СЕЗОНА",
+    kind = kind or ("final" if final else "premiere" if stage == 1 else "qualifier")
+    if final:                                   # в финале 8 мест — по голосам зрителей
+        for s_ in slots[4:]:
+            s_["wildcard"] = True
+    return {"seed": seed, "slots": slots, "location": loc, "kind": kind, "season": 2,
+            "prev_champ": "Капча" if kind == "premiere" else None,
+            "label": "финал сезона 2" if final else f"сезон 2 · отбор #{stage}",
+            "intro_sub": "4 победителя отборов + 8 по голосам" if final
+            else f"{LOCATIONS[loc]['name']} · отбор #{stage}" + (" из 4" if stage == 1 else ""),
+            "champ_sub": "ЧЕМПИОН СЕЗОНА 2" if final else "ПЕРВЫЙ ФИНАЛИСТ СЕЗОНА 2" if stage == 1
+            else "ПРОХОДИТ В ФИНАЛ СЕЗОНА",
             "next_label": "Дальше — финал сезона" if stage == 4 else f"Дальше — отбор #{stage + 1}",
-            "bracket": {"season": 1, "stage": stage, "locations": locs[:4],
+            "bracket": {"season": 2, "stage": stage, "locations": locs[:4],
                         "qualified": ["Кэшбэк", "Душнила", "Нейронка", "Сигма"][:stage - 1] if not final
                         else ["Кэшбэк", "Душнила", "Нейронка", "Сигма"]},
             "params": {"hook": "one_left", "pace": 1.0, "bpm": 140, "scale": "a_minor",
@@ -1660,8 +2093,10 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="out/demo.mp4")
     ap.add_argument("--candidates", type=int, default=8)
     ap.add_argument("--theme", default=None, help="тема сезона, например halloween")
+    ap.add_argument("--kind", default=None, choices=["premiere", "qualifier", "final"],
+                    help="вид выпуска (по умолчанию: этап 1 — премьера, 5 — финал)")
     args = ap.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    res = generate(demo_episode(args.seed, args.stage, args.theme), Path(args.out), Path("cache"),
+    res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind), Path(args.out), Path("cache"),
                    candidates=args.candidates, preview=args.preview)
     print(res)

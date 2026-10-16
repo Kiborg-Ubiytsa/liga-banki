@@ -69,6 +69,14 @@ DEFAULT = {
         "rules_line": "голодный — злее · слопал — вырос · последний — чемпион",
         "bracket_head": "СЕЗОН {season} · ТУРНИРНАЯ СЕТКА",
         "new_season": "НОВЫЙ СЕЗОН — СКОРО",
+        # премьера сезона (заставка-крышка) и финал (заставка-арена)
+        "premiere_title": "НОВЫЙ СЕЗОН",
+        "premiere_sub": "48 пауков · 4 банки · 1 корона",
+        "premiere_badge": "НОВЫЙ СЕЗОН",
+        "count_final": "12 ЛУЧШИХ",
+        "final_title": "ФИНАЛ",
+        "final_sub": "12 лучших · 1 корона",
+        "crown_fight": "БОЙ ЗА КОРОНУ",
     },
     "music": {
         "timbres": {},                          # тембр джингла из бандита → тембр темы
@@ -81,6 +89,8 @@ DEFAULT = {
     "post": {
         "emoji": "🕷",
         "title_prefix": "",
+        "premiere_prefix": None,  # заголовок премьеры сезона; None — title_prefix + «🆕 СЕЗОН {n} СТАРТУЕТ: »
+        "final_prefix": None,     # заголовок финала; None — title_prefix + «🏆 ФИНАЛ СЕЗОНА {n}: »
         "hashtags": [],
         "tags": [],
         "desc": "",
@@ -181,6 +191,10 @@ HALLOWEEN = {
         "rules_title": "ПРАВИЛА ХЭЛЛОУИНА",
         "bracket_head": "ХЭЛЛОУИН · СЕЗОН {season}",
         "new_season": "НОВЫЙ СЕЗОН — СКОРО",
+        "premiere_sub": "пауки в костюмах · банки в паутине",
+        "count_final": "12 МОНСТРОВ",
+        "final_sub": "12 монстров · 1 корона",
+        "crown_fight": "БОЙ ЗА КОРОНУ",
     },
     "music": {
         "timbres": {"pluck": "musicbox", "brass": "organ", "marimba": "bones"},
@@ -193,6 +207,8 @@ HALLOWEEN = {
     "post": {
         "emoji": "🎃",
         "title_prefix": "🎃 ",
+        "premiere_prefix": "🎃 ХЭЛЛОУИНСКИЙ СЕЗОН {n} СТАРТУЕТ: ",
+        "final_prefix": "🎃🏆 ФИНАЛ ХЭЛЛОУИНА: ",
         "hashtags": ["#хэллоуин", "#halloween"],
         "tags": ["хэллоуин", "halloween", "пауки в костюмах"],
         "desc": "🎃 Хэллоуинский сезон: пауки в костюмах, банки в паутине, музыка — для храбрых.",
