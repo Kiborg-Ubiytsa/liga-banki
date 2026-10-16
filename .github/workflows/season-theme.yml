@@ -1,0 +1,54 @@
+name: season-theme
+
+# Тема следующего сезона с телефона: Actions → season-theme → Run workflow.
+# Пишет строку в config/events.yaml; тема включится, когда начнётся этот сезон, и продержится один сезон.
+on:
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Тема (off — обычное оформление)"
+        type: choice
+        options: [halloween, "off"]
+        default: halloween
+      season:
+        description: "Номер сезона (пусто — следующий)"
+        type: string
+        default: ""
+
+# Своя группа: в общей с publish новый запуск отменил бы ожидающий выпуск ролика.
+# Конфликтов с выпуском нет — он коммитит только data/state.json, а мы — config/events.yaml.
+concurrency:
+  group: season-theme
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  set:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Записать тему
+        env:
+          THEME: ${{ inputs.theme }}
+          SEASON: ${{ inputs.season }}
+        run: |
+          if [ -n "$SEASON" ]; then python -m src.main theme "$THEME" --season "$SEASON"; else python -m src.main theme "$THEME"; fi
+          python -m src.main theme
+      - name: Закоммитить
+        run: |
+          git config user.name "liga-banki-bot"
+          git config user.email "liga-banki-bot@users.noreply.github.com"
+          git add config/events.yaml
+          git diff --cached --quiet && exit 0
+          git commit -m "Тема сезона: ${{ inputs.theme }} ${{ inputs.season }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

@@ -122,7 +122,7 @@ def test_timeline_has_no_spoilers():
     """До финального вылета ролик не выделяет победителя ничем: интро, подписи, лента, VS."""
     from src import short_gen as g
     for k in range(3):
-        ep = g.demo_episode(seed=10 + k, stage=1 + k)
+        ep = g.demo_episode(seed=10 + k, stage=1 + k, theme="halloween" if k == 1 else None)
         g.EP = ep
         res = None
         for d in range(12):
@@ -216,3 +216,121 @@ def test_season_posts(tmp_path):
     assert a.exists() and c.exists()
     lg["announced"] = True
     assert not season_posts.needed(lg)
+
+
+# ------------------------------------------------------------------ тематические сезоны
+def test_themes_complete():
+    """Каждая тема описывает все локации, приёмы, хуки бандита и даёт костюм каждому пауку."""
+    from src import themes
+    for tid in themes.THEMES:
+        th = themes.get(tid)
+        assert set(th["locations"]) == set(LOCATIONS)
+        assert all(th["locations"][l]["name"] != LOCATIONS[l]["name"] for l in LOCATIONS)
+        assert set(th["finishers"]) == set(FINISHERS)
+        assert set(SPACE["hook"]) <= set(th["text"]["hooks"])
+        assert set(SPACE["jingle_timbre"]) <= set(th["music"]["timbres"]) or not th["music"]["timbres"]
+        cost = themes.costume_map(tid, ROSTER)
+        assert set(cost) == set(BY_ID) and set(cost.values()) <= set(themes.COSTUMES)
+        assert max(list(cost.values()).count(k) for k in themes.COSTUMES) <= 7       # поровну, без перекоса
+        assert all(sid in BY_ID for sid in th["costumes"])
+    assert themes.costume_map(None, ROSTER) == {}
+    assert themes.get("нет-такой") is themes.DEFAULT                                 # не срывать выпуск
+    assert all(t in themes.THEMES for t in themes.schedule().values())              # config/events.yaml валиден
+
+
+def test_theme_schedule_roundtrip(tmp_path):
+    from src import themes
+    path = tmp_path / "events.yaml"
+    themes.write_schedule({7: "halloween", 3: "halloween"}, path)
+    assert themes.schedule(path) == {3: "halloween", 7: "halloween"}
+    themes.write_schedule({}, path)
+    assert themes.schedule(path) == {}
+    path.write_text("seasons:\n  5: lunar\n", encoding="utf-8")
+    assert themes.schedule(path) == {}                                                # неизвестная тема — пропуск
+
+
+def test_theme_lasts_one_season_and_rolls_back():
+    """Тема включается на свой сезон, фиксируется при старте и сама откатывается."""
+    rng = random.Random(3)
+    state, sched, seen = {}, {2: "halloween"}, []
+    for ep in range(15):
+        lg = tournament.ensure_league(state, ROSTER, rng, sched)
+        if lg["season"] == 2 and lg["episode"] == 3:
+            sched = {}                            # правка посреди сезона не перекрашивает идущий сезон
+        lab = tournament.labels(lg, NAMES)
+        slots = tournament.episode_slots(lg, state, ROSTER, rng)
+        seen.append((lg["season"], lab["theme"], lab["intro_sub"], {s["costume"] for s in slots}))
+        w = slots[0]["id"]
+        tournament.record_episode(state, slots, {"winner": w, "kills": {w: 2},
+                                                 "eliminated": [s["id"] for s in slots if s["id"] != w]})
+    by_season = {}
+    for season, theme, sub, cost in seen:
+        by_season.setdefault(season, []).append((theme, sub, cost))
+    assert all(t is None and c == {None} for t, _, c in by_season[1])
+    assert all(t == "halloween" and None not in c for t, _, c in by_season[2])
+    assert by_season[2][0][1].startswith("тыквенная банка")
+    assert all(t is None and c == {None} for t, _, c in by_season[3])                # откат
+    assert state["season_themes"] == {"1": None, "2": "halloween", "3": None}
+
+
+def test_theme_metadata():
+    lab = {"title_label": "Сезон 3 · отбор #1", "location": "pickles", "next_label": "Дальше — отбор #2",
+           "theme": "halloween"}
+    slots = [dict(s) for s in ROSTER[:12]]
+    for style in ("story", "question", "stakes"):
+        t = metadata.title(style, lab, {"id": "pvz", "reason": "big"}, BY_ID, False)
+        assert t.startswith("🎃") and len(t) <= 100 and t.endswith("#shorts")
+    d = metadata.description(lab, slots, ["Сезон 3"], ["#shorts"])
+    assert "тыквенная банка" in d and "#хэллоуин" in d and "Хэллоуинский сезон" in d
+    assert "хэллоуин" in metadata.tags(slots, "halloween")
+    assert metadata.first_comment(lab, False).startswith("🎃")
+    plain = dict(lab, theme=None)
+    assert not metadata.title("question", plain, None, BY_ID, False).startswith("🎃")
+    assert "#хэллоуин" not in metadata.description(plain, slots, [], ["#shorts"])
+
+
+def test_theme_season_posts(tmp_path):
+    from src import season_posts
+    state = {"champions": [{"season": 2, "champion": "sozvon"}], "career": {"sozvon": {"titles": 1}},
+             "season_themes": {"2": None}}
+    lg = tournament.new_season(3, ROSTER, random.Random(1), "halloween")
+    start, cast = season_posts.texts(lg, state, NAMES, ROSTER)
+    assert "ХЭЛЛОУИНСКИЙ СЕЗОН 3" in start and "тыквенная банка" in start and len(start) <= 1024
+    assert "Тарол" not in cast or "Таролог (колдун)" in cast
+    assert "Нейронка (привидение)" in cast and "Комиссия (вампирша)" in cast
+    a, c = season_posts.render(lg, state, tmp_path)
+    assert a.exists() and c.exists()
+    # первый обычный сезон после Хэллоуина прощается с темой
+    state["season_themes"]["3"] = "halloween"
+    lg4 = tournament.new_season(4, ROSTER, random.Random(2))
+    start4, cast4 = season_posts.texts(lg4, state, NAMES, ROSTER)
+    assert "Хэллоуин позади" in start4 and "🎃" not in cast4 and "(" not in cast4
+
+
+def test_theme_generator_preview(tmp_path):
+    from src import short_gen
+    ep = short_gen.demo_episode(seed=5, stage=3, theme="halloween")
+    assert all(s["costume"] for s in ep["slots"]) and ep["intro_sub"].startswith("ведьмин котёл")
+    res = short_gen.generate(ep, tmp_path / "t.mp4", tmp_path / "cache", candidates=1, preview=True,
+                             frames=[0, 200], log=lambda *a: None)
+    assert set(res["finishers"]) <= {f[0] for f in short_gen.themes.get("halloween")["finishers"].values()}
+    assert (tmp_path / "cache" / "loc_halloween_pot.npz").exists()
+
+
+def test_theme_audio(tmp_path):
+    """Хэллоуинская аранжировка собирается без ошибок и не тише обычной."""
+    import numpy as np
+    from scipy.io import wavfile
+    from src import audio, short_gen as g
+    ep = g.demo_episode(seed=2, stage=1, theme="halloween")
+    g.EP = ep
+    res = None
+    for d in range(12):
+        res = g.simulate(31 + d)
+        if res:
+            break
+    D = g.build_timeline(*res, cap_seed=1)
+    assert D["theme"] == "halloween"
+    audio.build_audio(D, str(tmp_path / "a.wav"), ep["params"])
+    sr, x = wavfile.read(tmp_path / "a.wav")
+    assert sr == audio.SR and x.shape[1] == 2 and np.abs(x).max() > 20000

@@ -83,7 +83,8 @@ def analyze(videos: list[dict], bandit_summary: dict, comments: list[str], space
     if not os.environ.get("ANTHROPIC_API_KEY") or not videos:
         return {}
     rows = [{"title": v["title"], "params": v["params"], "metrics": v.get("metrics", {}),
-             "reward": v.get("reward")} for v in videos[-30:]]
+             "reward": v.get("reward"), **({"theme": v["theme"]} if v.get("theme") else {})}
+            for v in videos[-30:]]
     body = "\n".join(f"- {c[:300]}" for c in comments[:200])
     msg = _client().messages.create(
         model=_model(model), max_tokens=2000, system=SYSTEM,
@@ -99,7 +100,9 @@ def analyze(videos: list[dict], bandit_summary: dict, comments: list[str], space
                    '"new_option_ideas": ["<идея нового варианта оси или формата>", ...], '
                    '"viewer_requests": ["<что просят зрители>", ...], '
                    '"notes": "<3–5 предложений выводов>"}. '
-                   "Сдвигай только существующие варианты и только если есть основания в данных."}])
+                   "Сдвигай только существующие варианты и только если есть основания в данных. "
+                   "Ролики с полем theme — из тематического сезона (другие костюмы, музыка, банки): "
+                   "их всплеск или провал объясняй темой, а не параметрами."}])
     try:
         return _json(msg.content[0].text)
     except ValueError:

@@ -25,7 +25,7 @@ import matplotlib.patheffects as pe
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from src import spider_sim as sim, look                                 # noqa: E402
+from src import spider_sim as sim, look, themes                         # noqa: E402
 from src.brand import GOLD, RED, BLUE, ORANGE, CREAM                    # noqa: E402
 
 OUT = ROOT / "brand"
@@ -124,7 +124,8 @@ def burst(ax, cx, cy, r, word, fill=CREAM, tcol=RED, rot=-10, spikes=12, z=30, p
 
 
 # ------------------------------------------------------------------ паук (тот же, что в роликах)
-def spider(ax, pos, head, size, sid, phase=0.6, crown=False, z=10):
+def spider(ax, pos, head, size, sid, phase=0.6, crown=False, z=10, costume=None):
+    """costume — костюм тематического сезона вместо аксессуара."""
     sl = ROSTER[sid]
     lwz = PT
     pos = np.asarray(pos, float)
@@ -148,9 +149,15 @@ def spider(ax, pos, head, size, sid, phase=0.6, crown=False, z=10):
         e = ceph + d * size * 0.45 + nrm * s * size * 0.22
         ax.add_patch(Circle(e, size * 0.11, fc="white", ec="none", zorder=z + 3))
         ax.add_patch(Circle(e + d * size * 0.03, size * 0.05, fc="black", ec="none", zorder=z + 3.1))
-    for a in look.gear(sl["gear"], sid, ceph, rc, d, nrm, head, 1.0, size * 18):
-        a.set_zorder(z + 4)
-        ax.add_artist(a)
+    if costume:
+        for a in look.costume(costume, sid, ceph, rc, abd, size, d, nrm, head, 1.0, lwz, phase,
+                              outline=max(1.0, 0.05 * size * lwz)):
+            a.set_zorder(z + a.get_zorder() - 9)          # слои костюма — относительно тела паука
+            ax.add_artist(a)
+    else:
+        for a in look.gear(sl["gear"], sid, ceph, rc, d, nrm, head, 1.0, size * 18):
+            a.set_zorder(z + 4)
+            ax.add_artist(a)
     if crown:
         for a in look.crown(ceph - d * rc * 0.1, rc * 0.8, d, nrm, 1.0, size * 18):
             a.set_zorder(z + 5)
@@ -158,8 +165,8 @@ def spider(ax, pos, head, size, sid, phase=0.6, crown=False, z=10):
 
 
 # ------------------------------------------------------------------ знак: банка с пауком
-def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True, crown=False):
-    """Стеклянная банка с красной крышкой и пауком внутри. h — высота банки с крышкой."""
+def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True, crown=False, lid=RED, costume=None):
+    """Стеклянная банка с крышкой (обычно красной) и пауком внутри. h — высота банки с крышкой."""
     w = h * 0.74
     body_h = h * 0.8
     x0, y0 = cx - w / 2, cy - h / 2
@@ -174,7 +181,7 @@ def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True, crown=False):
                                 boxstyle=f"round,pad=0,rounding_size={w * 0.16}",
                                 fc=(0.88, 0.80, 0.62, 0.55), ec="none", zorder=z + 0.5))      # песок/дно
     # паук внутри
-    spider(ax, (cx, y0 + body_h * 0.5), np.pi / 2 + 0.25, h * 0.088, sid, crown=crown, z=z + 1)
+    spider(ax, (cx, y0 + body_h * 0.5), np.pi / 2 + 0.25, h * 0.088, sid, crown=crown, z=z + 1, costume=costume)
     # блики стекла
     ax.add_patch(FancyBboxPatch((x0 + w * 0.1, y0 + body_h * 0.18), w * 0.08, body_h * 0.62,
                                 boxstyle=f"round,pad=0,rounding_size={w * 0.04}", fc=(1, 1, 1, 0.75),
@@ -186,11 +193,12 @@ def jar(ax, cx, cy, h, sid="neuronka", z=20, label=True, crown=False):
                            fc=(0.75, 0.9, 0.96, 0.6), ec=INK, lw=lw, zorder=z + 9))
     lid_y = y0 + body_h + h * 0.045
     ax.add_patch(FancyBboxPatch((x0 - w * 0.02, lid_y), w * 1.04, h * 0.15,
-                                boxstyle=f"round,pad=0,rounding_size={h * 0.03}", fc=RED, ec=INK,
+                                boxstyle=f"round,pad=0,rounding_size={h * 0.03}", fc=lid, ec=INK,
                                 lw=lw * 1.3, zorder=z + 10))
+    groove = tuple(np.array(matplotlib.colors.to_rgb(lid)) * 0.6)
     for k in range(7):
         xx = x0 + w * (0.08 + 0.14 * k)
-        ax.add_line(plt.Line2D([xx, xx], [lid_y + h * 0.02, lid_y + h * 0.13], color=(0.6, 0.05, 0.05),
+        ax.add_line(plt.Line2D([xx, xx], [lid_y + h * 0.02, lid_y + h * 0.13], color=groove,
                                lw=lw * 0.8, zorder=z + 11, solid_capstyle="round"))
     ax.add_patch(Rectangle((x0 + w * 0.04, lid_y + h * 0.105), w * 0.92, h * 0.02, fc=(1, 1, 1, 0.35),
                            ec="none", zorder=z + 11))
@@ -327,8 +335,24 @@ def vertical_cover(name="vk_live_cover_1080x1920.png"):
     save(fig, name)
 
 
-def announce(season=1, champ=None, name="announce_1080.png"):
-    """Квадратная картинка «Сезон N — старт!» для Telegram, VK, Дзен. champ — id действующего чемпиона."""
+def halloween_decor(ax, W, H, z=3):
+    """Паутина по углам, летучие мыши и тыквы-фонари (постеры хэллоуинского сезона)."""
+    for corner, s in (((0, H), 300), ((W, H), 260), ((0, 0), 220), ((W, 0), 240)):
+        for a in look.cobweb(corner, s, 1, 1, al=0.35, z=z):
+            ax.add_artist(a)
+    rng = np.random.default_rng(31)
+    for k in range(6):
+        x, y = rng.uniform(0.12, 0.88) * W, rng.uniform(0.55, 0.9) * H
+        for a in look.bat_shape(x, y, rng.uniform(50, 90), rng.uniform(-1, 1), 1, 1, al=0.85, z=z + 0.5):
+            ax.add_artist(a)
+
+
+def announce(season=1, champ=None, name="announce_1080.png", theme=None):
+    """Квадратная картинка «Сезон N — старт!» для Telegram, VK, Дзен. champ — id действующего чемпиона.
+    theme — тема сезона: свои цвета, декор, костюмы и подписи."""
+    P = themes.get(theme)["post"]["poster"]
+    if P:
+        return announce_themed(season, champ, name, theme, P)
     W = 1080
     fig, ax = canvas(W, W)
     c = W / 2
@@ -345,14 +369,53 @@ def announce(season=1, champ=None, name="announce_1080.png"):
     save(fig, name)
 
 
-def season_cast(season, pools, loc_names, champ=None, name="season_cast.png"):
-    """Постер «Участники сезона N»: 4 банки по 12 пауков (1080×1350). pools — списки id по отборам."""
+def announce_themed(season, champ, name, theme, P):
+    W = 1080
+    fig, ax = canvas(W, W)
+    c = W / 2
+    backdrop(ax, W, W, c, c, *P["bg"])
+    ax.add_patch(Circle((c, 560), 330, fc=(1.0, 0.75, 0.35), alpha=0.10, ec="none", zorder=1))
+    ax.add_patch(Circle((c, 560), 270, fc=(1.0, 0.82, 0.5), alpha=0.16, ec="none", zorder=1))
+    rays(ax, c, c, W, 28, P["rays"], alpha=0.12)
+    halftone(ax, W, W, c, c, color=P["dots"], step=28, rmax=7, alpha=0.3, inner=0.3)
+    if P["decor"] == "halloween":
+        halloween_decor(ax, W, W)
+    cost = themes.costume_map(theme, list(ROSTER.values()))
+    sid = champ or "neuronka"
+    wordmark(ax, c, 945, 112, rot=3)
+    text(ax, c, 850, P["title"], 46, P["dots"], stroke=0.16, shadow=False, font=FONT_B, rot=2)
+    jar(ax, c, 520, 470, sid, crown=bool(champ), lid=P["lid"], costume=cost.get(sid))
+    text(ax, c, 200, f"СЕЗОН {season} — СТАРТ!", 72, RED, stroke=0.16, shadow=False)
+    sub = (f"защитит ли корону {ROSTER[champ]['name']}?" if champ else "сладость или гадость? болей в комментах")
+    text(ax, c, 115, sub, 36 if len(sub) <= 30 else 30, P["sub_color"], stroke=0.18, shadow=False, font=FONT_B)
+    for k, (x, y, ang, sc) in enumerate([(150, 640, -30, 1.0), (930, 410, 150, 1.0)]):
+        s2 = CAST[(k + 1) % len(CAST)]
+        spider(ax, (x, y), np.radians(ang), 36 * sc, s2, phase=k * 0.9, z=12 + k, costume=cost.get(s2))
+    if P["decor"] == "halloween":
+        for (x, y, r) in ((185, 330, 52), (900, 300, 40), (840, 690, 30)):
+            for a in look.jack_o_lantern(x, y, r, 1, 1, z=25):
+                ax.add_artist(a)
+    burst(ax, 900, 760, 80, "БУ!", fill=CREAM, rot=-10)
+    save(fig, name)
+
+
+def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", theme=None):
+    """Постер «Участники сезона N»: 4 банки по 12 пауков (1080×1350). pools — списки id по отборам.
+    В тематическом сезоне — цвета темы и пауки в костюмах (подпись костюма под именем)."""
     W, H = 1080, 1350
+    P = themes.get(theme)["post"]["poster"]
+    cost = themes.costume_map(theme, list(ROSTER.values()))
     fig, ax = canvas(W, H)
-    backdrop(ax, W, H, W / 2, H / 2)
-    halftone(ax, W, H, W / 2, H / 2, color=GOLD, step=26, rmax=5, alpha=0.3, inner=0.35)
+    backdrop(ax, W, H, W / 2, H / 2, *(P["bg"] if P else ("#2a170c", "#060406")))
+    halftone(ax, W, H, W / 2, H / 2, color=P["dots"] if P else GOLD, step=26, rmax=5, alpha=0.3, inner=0.35)
+    if P and P["decor"] == "halloween":
+        for corner, s in (((0, H), 240), ((W, H), 240)):
+            for a in look.cobweb(corner, s, 1, 1, al=0.35, z=3):
+                ax.add_artist(a)
     wordmark(ax, W / 2, H - 70, 64, rot=2)
-    text(ax, W / 2, H - 135, f"УЧАСТНИКИ СЕЗОНА {season}", 32, CREAM, stroke=0.18, shadow=False, font=FONT_B)
+    head = f"{P['title']} · УЧАСТНИКИ СЕЗОНА {season}" if P else f"УЧАСТНИКИ СЕЗОНА {season}"
+    text(ax, W / 2, H - 135, head, 32 if not P else 28, P["sub_color"] if P else CREAM, stroke=0.18, shadow=False,
+         font=FONT_B)
     top, bottom = H - 170, 95
     bh = (top - bottom) / 4
     cw = (W - 40) / 6
@@ -360,15 +423,19 @@ def season_cast(season, pools, loc_names, champ=None, name="season_cast.png"):
         y1 = top - k * bh
         ax.add_patch(FancyBboxPatch((22, y1 - bh + 8), W - 44, bh - 14, boxstyle="round,pad=0,rounding_size=20",
                                     fc=(0.08, 0.06, 0.06, 0.82), ec=(1, 1, 1, 0.22), lw=2, zorder=4))
-        pill(ax, W / 2, y1 - 6, f"ОТБОР #{k + 1} · {loc_names[k].upper()}", 18, fill=RED, z=40)
+        pill(ax, W / 2, y1 - 6, f"ОТБОР #{k + 1} · {loc_names[k].upper()}", 18, fill=P["pill"] if P else RED, z=40)
         for j, sid in enumerate(ids[:12]):
             col, row = j % 6, j // 6
             x = 20 + cw * (col + 0.5)
             y = y1 - 62 - row * (bh - 40) / 2
-            spider(ax, (x, y + 4), np.pi / 2 + 0.3, 13, sid, phase=j * 0.7, crown=(sid == champ), z=10)
+            spider(ax, (x, y + 4 + (4 if P else 0)), np.pi / 2 + 0.3, 13, sid, phase=j * 0.7, crown=(sid == champ),
+                   z=10, costume=cost.get(sid))
             nm = ROSTER[sid]["name"]
-            text(ax, x, y - 36, nm, 17 if len(nm) <= 10 else 15, GOLD if sid == champ else CREAM,
+            text(ax, x, y - 34 if P else y - 36, nm, 17 if len(nm) <= 10 else 15, GOLD if sid == champ else CREAM,
                  stroke=0.14, shadow=False, font=FONT_B, z=30)
+            if P and cost.get(sid):
+                text(ax, x, y - 52, themes.costume_name(cost[sid], ROSTER[sid]["g"] == "f"), 12, P["sub_color"],
+                     stroke=0.12, shadow=False, font=FONT_B, z=30)
     text(ax, W / 2, 50, "за кого болеешь? пиши имя в комментах", 30, RED, stroke=0.16, shadow=False)
     save(fig, name)
 

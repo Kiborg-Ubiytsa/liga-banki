@@ -71,7 +71,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: cache
-          key: locations-${{ hashFiles('src/short_gen.py', 'src/brand.py') }}
+          key: locations-${{ hashFiles('src/short_gen.py', 'src/brand.py', 'src/themes.py') }}
 
       - name: Запуск конвейера
         env:

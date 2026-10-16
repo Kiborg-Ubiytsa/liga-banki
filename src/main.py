@@ -4,6 +4,7 @@
     python -m src.main run --dry-run    # без YouTube: метрики подделываются, ролик кладётся в out/
     python -m src.main report           # сезон, карьеры, оценки параметров, выводы Claude
     python -m src.main reupload         # догрузить на YouTube последний ролик, который туда не попал
+    python -m src.main theme [halloween|off] [--season N]   # тема сезона (см. config/events.yaml)
 """
 from __future__ import annotations
 
@@ -12,7 +13,7 @@ import datetime as dt
 import json
 import random
 
-from . import analyst, bandit, metadata, publishers, season_posts, tournament
+from . import analyst, bandit, metadata, publishers, season_posts, themes, tournament
 from .state import CACHE_DIR, OUT_DIR, load_state, load_yaml, save_state
 
 
@@ -109,13 +110,13 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
             rng: random.Random, candidates: int) -> dict:
     from .short_gen import generate                    # тяжёлый импорт (matplotlib) — только тут
     names = {s["id"]: s["name"] for s in roster}
-    lg = tournament.ensure_league(state, roster, rng)
+    lg = tournament.ensure_league(state, roster, rng, themes.schedule())
     announce = season_posts.needed(lg)                 # первый отбор нового сезона
     final = tournament.is_final(lg)
     lab = tournament.labels(lg, names)
     slots = tournament.episode_slots(lg, state, roster, rng)
     params, explored = bandit.choose(state["bandit"], space, cfg["exploration_rate"], rng)
-    episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab}
+    episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab}   # lab несёт тему
     standings = tournament.standings_lines(state, names)   # до боя: иначе в «В финале» уже победитель
     OUT_DIR.mkdir(exist_ok=True)
     out = OUT_DIR / f"s{lg['season']}e{lg['episode']}.mp4"
@@ -138,7 +139,8 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     vid = None
     if announce:
         announce_season(state, lg, names, platforms, dry)
-    upload = {"description": desc, "tags": metadata.tags(slots), "comment": metadata.first_comment(lab, final)}
+    upload = {"description": desc, "tags": metadata.tags(slots, lab.get("theme")),
+              "comment": metadata.first_comment(lab, final)}
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"
     else:
@@ -161,6 +163,8 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     rec = {"video_id": vid, "episode": lab["title_label"], "title": title, "params": params,
            "explored": explored, "result": result, "published": now().isoformat(), "file": str(out),
            "platforms": pub, "upload": upload}
+    if lab.get("theme"):
+        rec["theme"] = lab["theme"]
     state["videos"].append(rec)
     return rec
 
@@ -199,7 +203,7 @@ def cmd_run(dry: bool, candidates: int) -> None:
 
 
 def run_summary(state: dict, rec: dict) -> str:
-    lines = [f"🕷 {rec['episode']}: {rec['title']}"]
+    lines = [f"{themes.get(rec.get('theme'))['post']['emoji']} {rec['episode']}: {rec['title']}"]
     for name, p in rec["platforms"].items():
         lines.append(f"{'✅' if p.get('ok') else '❌'} {name}: {p.get('url') or p.get('error') or 'ok'}")
     r = rec["result"]
@@ -272,6 +276,37 @@ def cmd_reupload() -> None:
     publishers.notify_admin(msg)
 
 
+def cmd_theme(theme: str | None, season: int | None) -> None:
+    """Показать или задать тему сезона. Без season — следующий сезон (текущий уже зафиксирован)."""
+    state = load_state()
+    sched = themes.schedule()
+    lg = state.get("league") or {}
+    nxt = themes.next_season_number(state)
+    if theme is None:
+        cur = themes.get(lg.get("theme"))["name"] or "обычное оформление"
+        if lg:
+            print(f"Сейчас: сезон {lg['season']} ({cur}), этап {min(lg['episode'], 5)} из 5"
+                  + (", завершён" if lg.get("champion") else ""))
+        print(f"Следующий сезон: {nxt}")
+        planned = ", ".join(f"сезон {n} — {themes.get(t)['name']}" for n, t in sorted(sched.items()))
+        print("Запланировано:", planned or "ничего (все сезоны в обычном оформлении)")
+        print("Темы:", ", ".join(themes.THEMES))
+        return
+    n = season or nxt
+    if lg and n <= lg["season"] and not lg.get("champion"):
+        raise SystemExit(f"сезон {n} уже идёт или прошёл — тему можно задать с сезона {nxt}")
+    if theme in ("off", "none", "-"):
+        sched.pop(n, None)
+        msg = f"сезон {n} — обычное оформление"
+    else:
+        if theme not in themes.THEMES:
+            raise SystemExit(f"нет темы «{theme}», есть: {', '.join(themes.THEMES)}")
+        sched[n] = theme
+        msg = f"сезон {n} — {themes.get(theme)['name']}"
+    themes.write_schedule(sched)
+    print(msg)
+
+
 def cmd_report() -> None:
     state = load_state()
     roster = load_yaml("roster.yaml")["spiders"]
@@ -293,7 +328,9 @@ def cmd_report() -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "report", "check", "reupload"])
+    p.add_argument("command", choices=["run", "report", "check", "reupload", "theme"])
+    p.add_argument("theme", nargs="?", help="для theme: id темы или off")
+    p.add_argument("--season", type=int, help="для theme: номер сезона (по умолчанию следующий)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--candidates", type=int, default=8, help="сколько вариантов боя перебирает режиссёр")
     args = p.parse_args()
@@ -303,6 +340,8 @@ def main() -> None:
         cmd_check()
     elif args.command == "reupload":
         cmd_reupload()
+    elif args.command == "theme":
+        cmd_theme(args.theme, args.season)
     else:
         cmd_report()
 

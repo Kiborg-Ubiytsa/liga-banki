@@ -12,6 +12,7 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
+from . import themes
 from .brand import SCALES
 
 SR = 44100
@@ -180,6 +181,16 @@ def _note(f, dur, timbre):
     elif timbre == "marimba":
         x = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t / 0.05)) \
             * np.exp(-t / 0.28)
+    elif timbre == "musicbox":                 # музыкальная шкатулка: звонко и долго
+        x = (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / 0.25)
+             + 0.25 * np.sin(2 * np.pi * f * 5.04 * t) * np.exp(-t / 0.08)) * np.exp(-t / 0.9)
+    elif timbre == "organ":                    # орган: регистры 16', 8', 4', 2 2/3', 2'
+        x = sum(a * np.sin(2 * np.pi * f * h * t) for h, a in ((0.5, 0.5), (1, 1.0), (2, 0.6), (3, 0.35), (4, 0.3)))
+        x = x * (1 + 0.12 * np.sin(2 * np.pi * 6.2 * t)) * np.minimum(1, t / 0.03) * np.exp(-t / 1.2) * 0.55
+    elif timbre == "bones":                    # «ксилофон из костей»: сухо и деревянно
+        x = (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t / 0.03)
+             + 0.3 * np.sin(2 * np.pi * f * 9.2 * t) * np.exp(-t / 0.012)) * np.exp(-t / 0.12)
+        x[:200] += noise(200) * np.linspace(0.4, 0, 200)
     else:   # pluck
         x = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (3 + 4 * h)) / h for h in range(1, 7))
     return x * np.minimum(1, t / 0.003)
@@ -198,7 +209,7 @@ def lid_pop():
     return out
 
 
-def jingle(root, timbre="pluck"):
+def jingle(root, timbre="pluck", lid=None):
     """Фирменная фраза: тоника → малая терция → квинта → октава (с ударом). ≈0,9 с."""
     times = (0.0, 0.11, 0.22, 0.36)
     semis = (0, 3, 7, 12)
@@ -206,9 +217,86 @@ def jingle(root, timbre="pluck"):
     out = np.zeros(int(1.2 * SR))
     for tt, s, d in zip(times, semis, durs):
         place(out, tt + 0.05, _note(root * 2 ** (s / 12), d, timbre), 0.55 if s < 12 else 0.8)
-    place(out, 0.0, lid_pop(), 0.6)
+    place(out, 0.0, lid if lid is not None else lid_pop(), 0.6)
     place(out, 0.41, kick(110, 40, 0.5, 0.15, 2.0, 0.3), 0.7)
     return out
+
+
+# ------------------------------------------------------------------ звуки тематических сезонов
+def creak(dur=0.55, seed=4):
+    """Скрип крышки (как у старого сундука): «прилипание–срыв» с меняющейся частотой."""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR)
+    out = np.zeros(n + int(0.05 * SR))
+    t = 0.0
+    while t < dur:
+        q = t / dur
+        rate = 35 + 140 * np.sin(np.pi * q) ** 1.5
+        i = int(t * SR)
+        out[i] += r.uniform(0.6, 1.0)
+        t += 1 / rate * r.uniform(0.85, 1.15)
+    out = bfilt(out, "bandpass", [500, 2600]) * 6
+    out = out + 0.5 * bfilt(out, "bandpass", [1400, 1700])
+    env = np.minimum(1, _t(len(out)) / 0.04) * np.minimum(1, (len(out) / SR - _t(len(out))) / 0.08)
+    return out * env
+
+
+def lid_creak():
+    """Скрип, а потом фирменный «чпок»."""
+    c = creak()
+    out = np.zeros(len(c) + int(0.9 * SR))
+    out[:len(c)] += c * 0.6
+    place(out, len(c) / SR - 0.05, lid_pop(), 1.0)
+    return out
+
+
+def theremin(root, semis, dur):
+    """Терменвокс: плавные глиссандо между нотами, вибрато нарастает."""
+    n = int(dur * SR)
+    t = _t(n)
+    seg = n // len(semis)
+    target = np.repeat([root * 2 ** (s / 12) for s in semis], seg)
+    target = np.r_[target, np.full(n - len(target), target[-1])]
+    f = signal.lfilter([0.0006], [1, -0.9994], target, zi=[target[0] * 0.9994])[0]
+    f = f * (1 + 0.009 * np.minimum(1, t / 0.6) * np.sin(2 * np.pi * 5.6 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
+    env = np.minimum(1, t / 0.18) * np.minimum(1, (dur - t) / 0.45)
+    return x * env * 0.5
+
+
+def toll(f, dur=5.0):
+    """Удар низкого колокола."""
+    n = int(dur * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    for k, a, tau in ((0.5, 0.8, 3.5), (1, 1.0, 2.6), (1.19, 0.5, 1.6), (1.5, 0.35, 1.2), (2.0, 0.4, 1.0),
+                      (2.5, 0.2, 0.6), (3.0, 0.15, 0.4)):
+        x += a * np.sin(2 * np.pi * f * k * t + k) * np.exp(-t / tau)
+    x[:300] += noise(300) * np.linspace(0.5, 0, 300)
+    return x * np.minimum(1, t / 0.002) * 0.3
+
+
+def wind(n):
+    """«Призрачный» ветер: шум с медленно гуляющей полосой."""
+    total = n / SR
+    return sweep(noise(n), lambda q: 520 + 330 * np.sin(2 * np.pi * q * total / 7.0)
+                 + 120 * np.sin(2 * np.pi * q * total / 2.3), 0.25) * 0.9
+
+
+def organ_pad(freqs, dur, attack=0.8, release=2.5):
+    n = int(dur * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    for f in freqs:
+        for h, a in ((0.5, 0.45), (1, 1.0), (2, 0.55), (3, 0.3), (4, 0.25), (6, 0.12)):
+            x += a * np.sin(2 * np.pi * f * h * t + _rng.uniform(0, 6.28))
+    x = bfilt(x, "lowpass", 3200) * (1 + 0.1 * np.sin(2 * np.pi * 5.8 * t))
+    env = np.minimum(1, t / attack) * np.minimum(1, (dur - t) / release)
+    return x * env / (len(freqs) * 3)
+
+
+LULLABY = (7, 8, 7, 3, 2, 3, -1, 0)         # «колыбельная» шкатулки: ми–фа–ми–до–си–до–соль#–ля
 
 
 def comic_whap(big=False):
@@ -262,8 +350,12 @@ def build_audio(D, path, params):
     act = np.interp(ts, ft, [f["activity"] for f in fr])
     final_t, intro_t = D["final_t"], D["intro_t"]
     notes, chord_k = SCALES.get(params.get("scale", "a_minor"), SCALES["a_minor"])
+    M = themes.get(D.get("theme"))["music"]           # аранжировка тематического сезона
+    layers = set(M["layers"])
     timbre = params.get("jingle_timbre", "pluck")
+    timbre = M["timbres"].get(timbre, timbre)
     jroot = 220.0 * chord_k
+    lid = lid_creak() if "creak" in layers else None
 
     drone, beat, sfx, hb, sk, music = (np.zeros(n) for _ in range(6))
     duck = np.ones(n)
@@ -281,6 +373,8 @@ def build_audio(D, path, params):
             drone += a / h ** 1.4 * np.sin(2 * np.pi * f * h * ts + h)
     drone = bfilt(drone, "lowpass", 700) * lfo * (0.35 + 0.65 * tension)
     drone += bfilt(noise(n), "bandpass", [80, 500]) * 0.25
+    if "wind" in layers:
+        drone += wind(n) * (0.5 + 0.3 * np.sin(2 * np.pi * ts / 9.0) ** 2)
     drone *= np.minimum(1, ts / 1.5)
 
     rate = np.clip(act, 0, 4) * 60
@@ -315,6 +409,9 @@ def build_audio(D, path, params):
         if s16 == 0 and bar % 8 == 4:
             for kk, s in enumerate((0, 3, 7, 12)):
                 place(beat, t + kk * stp, _note(jroot * 2 ** (s / 12), stp * 2.5, timbre), 0.22)
+        if "lullaby" in layers and s16 == 0 and bar % 8 == 0 and bar > 0:      # шкатулка между фразами
+            for kk, s in enumerate(LULLABY):
+                place(beat, t + kk * 2 * stp, _note(jroot * 2 * 2 ** (s / 12), stp * 4, "musicbox"), 0.16)
         k += 1
         t += stp
     beat_lp = bfilt(beat, "lowpass", 350)
@@ -337,10 +434,12 @@ def build_audio(D, path, params):
             place(sfx, t, kick(110, 55, 0.25, 0.05, 1.5, 0.3), 0.5)
             place(sfx, t, bell(1800, 0.15) * 0.4, 0.4)
         elif kind == "jingle":
-            place(music, t, jingle(jroot, timbre), 0.9)
+            place(music, t, jingle(jroot, timbre, lid), 0.9)
             add_duck(t, 0.5, 0.6)
+            if "bells" in layers and t < 1:
+                place(music, t + 0.02, toll(jroot / 2), 0.55)
         elif kind == "lid":
-            place(sfx, t, lid_pop(), 0.7)
+            place(sfx, t, lid if lid is not None else lid_pop(), 0.7)
         elif kind == "slam":
             place(sfx, t, impact(False), 0.8)
             add_duck(t)
@@ -348,6 +447,8 @@ def build_audio(D, path, params):
             place(sfx, t, impact(True), 0.9)
             place(sfx, t, crunch(), 0.4)
             add_duck(t, 0.8)
+            if "theremin" in layers:
+                place(music, t + 0.1, theremin(jroot * 2, (0, 8, 7, 6, 0), 1.9), 0.45)
         elif kind == "whoosh_in":
             place(sfx, t, whoosh(0.6, 300, 6000, 0.8), 0.5)
         elif kind == "whoosh_out":
@@ -383,12 +484,16 @@ def build_audio(D, path, params):
             place(sfx, t, impact(True), 0.85)
             place(sfx, t - 0.3, whoosh(0.5, 400, 7000, 0.85), 0.5)
             add_duck(t, 0.7)
+            if "theremin" in layers:
+                place(music, t + 0.15, theremin(jroot * 2, (12, 6, 7), 1.8), 0.4)
         elif kind == "reveal":
             place(sfx, t, impact(True), 0.7)
             bell_k = chord_k if chord_k >= 0.75 else chord_k * 2
             for k2, f in enumerate((880, 1318.5, 1760)):
                 place(music, t + 0.05 + k2 * 0.09, bell(f * bell_k), 0.35)
             add_duck(t, 0.5)
+            if "bells" in layers:
+                place(music, t, toll(jroot / 2), 0.6)
         elif kind == "tick":
             place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
 
@@ -397,8 +502,9 @@ def build_audio(D, path, params):
     rs = sweep(noise(m), lambda q: 250 * 24 ** q, 0.5) * p ** 2.2 * 1.4
     rs += np.sin(2 * np.pi * np.cumsum(140 * 6 ** p) / SR) * p ** 3 * 0.25
     place(sfx, final_t - 2.6, rs, 0.6)
-    chord = [f * chord_k for f in (110, 164.81, 220, 261.63, 329.63, 493.88)]
-    place(music, final_t + 0.05, pad(chord, total - final_t + 0.5, 1.5, 2.0), 0.9)
+    chord = [110.0 * 2 ** (sm / 12) * chord_k for sm in M["chord"]]
+    padf = organ_pad if M.get("pad") == "organ" else pad
+    place(music, final_t + 0.05, padf(chord, total - final_t + 0.5, 1.5, 2.0), 0.9)
 
     sfx_wet = reverb(sfx, 1.6, 0.25, 1)
     beat = reverb(beat, 0.9, 0.12, 2)

@@ -135,3 +135,216 @@ def starburst(cx, cy, r_px, spikes=12, rot=0.0, jitter=None, w_px=1080, h_px=192
             rr *= jitter[k % len(jitter)]
         pts.append((cx + rr * np.cos(ang) / w_px, cy + rr * np.sin(ang) / h_px))
     return pts
+
+
+# ------------------------------------------------------------------ костюмы тематических сезонов
+def _poly(pts, fc, ec, lw, z, al):
+    return Polygon(np.array(pts), closed=True, fc=(*fc[:3], al * (fc[3] if len(fc) > 3 else 1)),
+                   ec=(*ec[:3], al), lw=lw, zorder=z)
+
+
+def costume(kind, sid, c, rc, abd, size, d, n, head, al, lwz, phase=0.0, outline=None):
+    """Хэллоуинский костюм поверх паука (вместо аксессуара). c, rc — головогрудь; abd, size — брюшко.
+    lwz — пунктов на единицу координат; outline — толщина контуров (по умолчанию как у аксессуаров)."""
+    dark = (0.08, 0.05, 0.04)
+    lw = outline or max(0.6, 0.006 * lwz)
+    hd = np.degrees(head)
+    out = []
+    if kind == "pumpkin":                      # голова-тыква с вырезанным лицом
+        R = rc * 1.2
+        orange = (1.0, 0.50, 0.08)
+        out.append(Circle(c, R, fc=(*orange, al), ec=(*dark, al), lw=lw * 1.2, zorder=12.3))
+        for h_ in (1.15, 0.55):
+            out.append(Ellipse(c, R * 2, R * h_, angle=hd, fc="none", ec=(0.62, 0.25, 0.02, 0.8 * al),
+                               lw=lw, zorder=12.32))
+        st = c - d * R * 0.92
+        out.append(_poly([st + n * R * 0.16, st - n * R * 0.16, st - d * R * 0.45 - n * R * 0.08,
+                          st - d * R * 0.45 + n * R * 0.1], (0.22, 0.48, 0.12), dark, lw * 0.8, 12.31, al))
+        glow = (1.0, 0.88, 0.25)
+        for s in (-1, 1):
+            e = c + d * R * 0.22 + n * s * R * 0.38
+            out.append(_poly([e + d * R * 0.3, e - d * R * 0.08 + n * R * 0.18, e - d * R * 0.08 - n * R * 0.18],
+                             glow, dark, lw * 0.7, 12.4, al))
+        m0 = c + d * R * 0.62
+        mouth = [m0 - n * R * 0.55 - d * R * 0.08, m0 - n * R * 0.25, m0 - n * R * 0.12 - d * R * 0.1,
+                 m0 + n * R * 0.12, m0 + n * R * 0.25 - d * R * 0.1, m0 + n * R * 0.55 - d * R * 0.08,
+                 m0 + n * R * 0.3 + d * R * 0.2, m0 + d * R * 0.12, m0 - n * R * 0.3 + d * R * 0.2]
+        out.append(_poly(mouth, glow, dark, lw * 0.7, 12.4, al))
+    elif kind == "witch":                      # остроконечная шляпа (вид сверху) с пряжкой
+        cc = c - d * rc * 0.15
+        out.append(Circle(cc, rc * 1.6, fc=(0.10, 0.05, 0.14, al), ec=(*dark, al), lw=lw, zorder=12.3))
+        out.append(Circle(cc - d * rc * 0.1, rc * 0.98, fc=(0.61, 0.36, 1.0, al), ec=(*dark, al), lw=lw,
+                          zorder=12.35))
+        out.append(Circle(cc - d * rc * 0.18, rc * 0.82, fc=(0.16, 0.08, 0.22, al), ec="none", zorder=12.4))
+        base = cc - d * rc * 0.18
+        bend = 0.5 * np.sin(phase * 0.5)
+        out.append(_poly([base + n * rc * 0.5, base - n * rc * 0.5,
+                          base - d * rc * 1.9 + n * rc * (0.55 + bend)], (0.20, 0.10, 0.28), dark, lw, 12.45, al))
+        b = cc + d * rc * 0.78
+        out.append(_poly([b + n * rc * 0.16 + d * rc * 0.12, b - n * rc * 0.16 + d * rc * 0.12,
+                          b - n * rc * 0.16 - d * rc * 0.12, b + n * rc * 0.16 - d * rc * 0.12],
+                         (1.0, 0.80, 0.25), dark, lw * 0.7, 12.5, al))
+    elif kind == "vampire":                    # плащ с красной подкладкой и стоячим воротником
+        sh = c - d * rc * 0.25
+        hem = []
+        for k in range(7):
+            t = -1 + 2 * k / 6
+            depth = 1.05 + (0.18 if k % 2 else 0.0) - 0.12 * t * t
+            hem.append(abd - d * size * depth + n * size * 1.12 * t)
+        cape = [sh + n * rc * 0.85, abd + n * size * 1.15 + d * size * 0.25] + hem[::-1] \
+            + [abd - n * size * 1.15 + d * size * 0.25, sh - n * rc * 0.85]
+        cen = np.mean(np.array(cape), axis=0)
+        lining = [cen + (p - cen) * 1.09 for p in cape]
+        out.append(_poly(lining, (0.80, 0.08, 0.12), dark, lw * 0.6, 10.7, al))
+        out.append(_poly(cape, (0.07, 0.05, 0.10, 0.96), dark, lw, 10.8, al))
+        for s in (-1, 1):
+            out.append(_poly([c + n * s * rc * 0.62 - d * rc * 0.3, c + n * s * rc * 1.45 + d * rc * 0.25,
+                              c + n * s * rc * 0.72 + d * rc * 0.4], (0.80, 0.08, 0.12), dark, lw, 12.4, al))
+    elif kind == "devil":                      # рожки и хвост со стрелкой
+        red = (0.92, 0.12, 0.10)
+        for s in (-1, 1):
+            out.append(_poly([c + n * s * rc * 0.18 + d * rc * 0.15, c + n * s * rc * 0.78 - d * rc * 0.05,
+                              c + n * s * rc * 1.25 + d * rc * 0.7, c + n * s * rc * 1.05 + d * rc * 1.35,
+                              c + n * s * rc * 0.82 + d * rc * 0.62], red, dark, lw, 12.5, al))
+        ts = np.linspace(0, 1, 14)
+        sway = np.sin(phase * 0.6)
+        pts = [abd - d * size * (0.95 + 1.7 * t) + n * size * 0.55 * np.sin(2.6 * np.pi * t + sway) * t
+               for t in ts]
+        out.append(LineCollection([pts], colors=[(*red, al)], linewidths=lw * 2.2, capstyle="round", zorder=9.7))
+        tip, prev = pts[-1], pts[-2]
+        u = (tip - prev) / (np.linalg.norm(tip - prev) + 1e-9)
+        v = np.array([-u[1], u[0]])
+        out.append(_poly([tip + u * size * 0.45, tip + v * size * 0.3, tip - v * size * 0.3], red, dark, lw, 9.75, al))
+    elif kind == "skeleton":                   # рёбра на брюшке и череп на голове
+        bone = (0.96, 0.94, 0.86)
+        segs = [[abd + d * size * 0.75, abd - d * size * 0.8]]
+        for off, w in ((0.45, 0.72), (0.15, 0.88), (-0.15, 0.86), (-0.45, 0.68)):
+            for s in (-1, 1):
+                segs.append([abd + d * size * off, abd + d * size * (off - 0.08) + n * s * size * w * 0.55,
+                             abd + d * size * (off - 0.22) + n * s * size * w * 0.9])
+        out.append(LineCollection(segs, colors=[(*bone, 0.92 * al)], linewidths=max(0.6, 0.16 * size * lwz),
+                                  capstyle="round", joinstyle="round", zorder=10.6))
+        out.append(Circle(c + d * rc * 0.12, rc * 0.82, fc=(*bone, al), ec=(*dark, al), lw=lw, zorder=12.3))
+        for s in (-1, 1):
+            out.append(Circle(c + d * rc * 0.35 + n * s * rc * 0.32, rc * 0.22, fc=(*dark, al), ec="none",
+                              zorder=12.35))
+        out.append(_poly([c + d * rc * 0.62, c + d * rc * 0.5 + n * rc * 0.09, c + d * rc * 0.5 - n * rc * 0.09],
+                         dark, dark, lw * 0.5, 12.35, al))
+    elif kind == "mummy":                      # бинты поперёк брюшка и головы, глаза выглядывают
+        cream = (0.94, 0.90, 0.80)
+        segs = []
+        for k, off in enumerate((0.62, 0.3, 0.0, -0.3, -0.62)):
+            w = np.sqrt(max(0.0, 1 - off * off)) * 1.02
+            tilt = 0.14 if k % 2 else -0.14
+            segs.append([abd + d * size * (off + tilt) - n * size * w, abd + d * size * (off - tilt) + n * size * w])
+        lws = max(0.6, 0.24 * size * lwz)
+        out.append(LineCollection(segs, colors=[(*cream, 0.95 * al)], linewidths=lws, capstyle="butt", zorder=10.6))
+        tail = [abd - d * size * 0.9 + n * size * 0.3, abd - d * size * 1.3 + n * size * 0.55,
+                abd - d * size * 1.55 + n * size * 0.4]
+        out.append(LineCollection([tail], colors=[(*cream, 0.9 * al)], linewidths=lws * 0.8, capstyle="round",
+                                  zorder=9.8))
+        hsegs = [[c - d * rc * 0.2 - n * rc * 0.62, c - d * rc * 0.0 + n * rc * 0.62],
+                 [c + d * rc * 0.62 - n * rc * 0.42, c + d * rc * 0.72 + n * rc * 0.42]]
+        out.append(LineCollection(hsegs, colors=[(*cream, al)], linewidths=lws * 0.85, capstyle="butt",
+                                  zorder=12.3))
+        for s in (-1, 1):
+            e = c + d * rc * 0.36 + n * s * rc * 0.32
+            out.append(Circle(e, rc * 0.17, fc=(1.0, 0.95, 0.4, al), ec=(*dark, al), lw=lw * 0.6, zorder=12.4))
+    elif kind == "ghost":                      # простыня с прорезями для глаз
+        R = rc * 1.35
+        pts = [c + R * (np.cos(a) * d + np.sin(a) * n) for a in np.linspace(-np.pi / 2, np.pi / 2, 11)]
+        back = c - d * size * 1.25
+        hem =[back - n * size * 1.05 * t - d * (0.16 * size * (1 if k % 2 else -1) * np.cos(phase * 0.8))
+               for k, t in enumerate(np.linspace(-1, 1, 7))]
+        sheet = pts + hem
+        out.append(_poly(sheet, (0.97, 0.97, 1.0, 0.9), (0.55, 0.55, 0.62), lw, 12.3, al))
+        for s in (-1, 1):
+            out.append(Ellipse(c + d * rc * 0.45 + n * s * rc * 0.4, rc * 0.36, rc * 0.24, angle=hd,
+                               fc=(*dark, al), ec="none", zorder=12.4))
+        out.append(Circle(c + d * rc * 0.95, rc * 0.14, fc=(*dark, al), ec="none", zorder=12.4))
+    elif kind == "bat":                        # перепончатые крылья и ушки
+        wing = (0.20, 0.09, 0.28)
+        flap = 1.0 + 0.12 * np.sin(phase * 1.3)
+        for s in (-1, 1):
+            def P(a, b):
+                return c + n * s * rc * a * flap + d * rc * b
+            out.append(_poly([P(0.55, 0.2), P(1.8, 0.95), P(3.1, 0.45), P(2.7, -0.45), P(2.3, -0.05),
+                              P(1.9, -0.7), P(1.4, -0.15), P(1.0, -0.7), P(0.6, -0.3)], wing, dark, lw, 9.6, al))
+            out.append(_poly([c + d * rc * 0.45 + n * s * rc * 0.15, c + d * rc * 0.35 + n * s * rc * 0.62,
+                              c + d * rc * 1.1 + n * s * rc * 0.5], wing, dark, lw, 12.5, al))
+    elif kind == "cat":                        # кошачьи ушки, нос и усы
+        black = (0.10, 0.09, 0.12)
+        pink = (1.0, 0.55, 0.70)
+        for s in (-1, 1):
+            b1, b2 = c + d * rc * 0.2 + n * s * rc * 0.25, c + d * rc * 0.05 + n * s * rc * 0.9
+            apex = c + d * rc * 1.0 + n * s * rc * 0.75
+            out.append(_poly([b1, b2, apex], black, (1.0, 0.48, 0.10), lw, 12.5, al))
+            mid = (b1 + b2 + apex) / 3
+            out.append(_poly([mid + (p - mid) * 0.5 for p in (b1, b2, apex)], pink, pink, lw * 0.3, 12.52, al))
+        tip = c + d * rc * 0.85
+        out.append(_poly([tip + d * rc * 0.12, tip + n * rc * 0.12, tip - n * rc * 0.12], pink, dark, lw * 0.5,
+                         12.55, al))
+        wh = []
+        for s in (-1, 1):
+            for k in (-1, 0, 1):
+                a0 = tip + n * s * rc * 0.18
+                wh.append([a0, a0 + n * s * rc * 1.15 + d * rc * 0.22 * k])
+        out.append(LineCollection(wh, colors=[(0.95, 0.95, 0.95, 0.85 * al)], linewidths=lw * 0.8, zorder=12.55))
+    return out
+
+
+def jack_o_lantern(cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
+    """Тыква-фонарь в экранных координатах оверлея (для сетки и украшений)."""
+    sx, sy = r_px / w_px, r_px / h_px
+    dark = (0.10, 0.04, 0.0)
+    out = [Ellipse((cx, cy), 2.3 * sx, 1.9 * sy, fc=(1.0, 0.50, 0.08, al), ec=(*dark, al), lw=2, zorder=z)]
+    for w in (1.2, 0.5):
+        out.append(Ellipse((cx, cy), 2.3 * sx * w / 1.2 * 0.75, 1.9 * sy, fc="none",
+                           ec=(0.62, 0.25, 0.02, 0.8 * al), lw=1.5, zorder=z + 0.1))
+    out.append(Polygon([(cx - 0.12 * sx, cy + 0.9 * sy), (cx + 0.12 * sx, cy + 0.9 * sy),
+                        (cx + 0.2 * sx, cy + 1.35 * sy), (cx - 0.02 * sx, cy + 1.3 * sy)], closed=True,
+                       fc=(0.22, 0.48, 0.12, al), ec=(*dark, al), lw=1.2, zorder=z + 0.05))
+    glow = (1.0, 0.88, 0.25, al)
+    for s in (-1, 1):
+        out.append(Polygon([(cx + s * 0.45 * sx, cy + 0.45 * sy), (cx + s * 0.2 * sx, cy + 0.05 * sy),
+                            (cx + s * 0.7 * sx, cy + 0.05 * sy)], closed=True, fc=glow, ec="none", zorder=z + 0.2))
+    mouth = [(-0.7, -0.25), (-0.4, -0.35), (-0.25, -0.2), (-0.1, -0.38), (0.1, -0.2), (0.25, -0.38),
+             (0.45, -0.22), (0.7, -0.25), (0.45, -0.65), (0.0, -0.75), (-0.45, -0.65)]
+    out.append(Polygon([(cx + x * sx, cy + y * sy) for x, y in mouth], closed=True, fc=glow, ec="none",
+                       zorder=z + 0.2))
+    return out
+
+
+def bat_shape(cx, cy, span_px, flap, w_px=1080, h_px=1920, color=(0.10, 0.05, 0.14), al=1.0, z=41):
+    """Силуэт летучей мыши в экранных координатах; flap ∈ [-1, 1] — взмах крыльев."""
+    sx, sy = span_px / w_px / 2, span_px / h_px / 2
+    up = 0.35 * flap
+    pts = [(0, 0.12), (0.1, 0.25), (0.14, 0.1), (0.45, 0.15 + up), (1.0, 0.35 + 1.4 * up),
+           (0.8, 0.0 + up), (0.62, 0.06 + 0.6 * up), (0.48, -0.12 + 0.5 * up), (0.32, -0.02 + 0.3 * up),
+           (0.16, -0.2), (0, -0.12)]
+    full = pts + [(-x, y) for x, y in reversed(pts)]
+    return [Polygon([(cx + x * sx, cy + y * sy * 1.6) for x, y in full], closed=True,
+                    fc=(*color, al), ec=(0.55, 0.35, 0.75, 0.6 * al), lw=1.0, zorder=z)]
+
+
+def cobweb(corner, size_px, w_px=1080, h_px=1920, al=0.4, z=41):
+    """Паутина в углу кадра. corner — (0|1, 0|1): x и y угла в координатах оверлея."""
+    cx, cy = corner
+    sx, sy = size_px / w_px, size_px / h_px
+    dx, dy = (1 if cx == 0 else -1), (1 if cy == 0 else -1)
+    angs = np.linspace(0, np.pi / 2, 6)
+    spokes, rings = [], []
+    for a in angs:
+        spokes.append([(cx, cy), (cx + dx * sx * np.cos(a), cy + dy * sy * np.sin(a))])
+    for k, r in enumerate((0.2, 0.38, 0.56, 0.74, 0.92)):
+        pts = []
+        for j in range(len(angs) - 1):
+            a0, a1 = angs[j], angs[j + 1]
+            for t in np.linspace(0, 1, 6):
+                a = a0 + (a1 - a0) * t
+                rr = r * (1 - 0.12 * np.sin(np.pi * t))            # провисание между спицами
+                pts.append((cx + dx * sx * rr * np.cos(a), cy + dy * sy * rr * np.sin(a)))
+        rings.append(pts)
+    col = (0.95, 0.95, 1.0, al)
+    return [LineCollection(spokes, colors=[col], linewidths=1.6, zorder=z),
+            LineCollection(rings, colors=[col], linewidths=1.2, zorder=z)]

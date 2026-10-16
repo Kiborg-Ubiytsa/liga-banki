@@ -15,9 +15,11 @@
   * без спойлеров: до финального вылета ролик ничем не выделяет победителя (интро
     представляет паука, выбранного до боя, подписи и слоу-мо одинаковы для всех,
     размер победителя на старте случаен от эпизода к эпизоду);
-  * безопасный словарь (без крови и «трупов»), вариативные шутливые титры.
+  * безопасный словарь (без крови и «трупов»), вариативные шутливые титры;
+  * тематические сезоны (themes.py): костюмы, банки, титры, приёмы, оверлеи и цветокор
+    берутся из темы эпизода (EP["theme"]); без темы — обычное оформление.
 
-Ручной запуск:  python -m src.short_gen --demo [--preview] [--stage 1..5]
+Ручной запуск:  python -m src.short_gen --demo [--preview] [--stage 1..5] [--theme halloween]
 """
 from __future__ import annotations
 
@@ -38,10 +40,16 @@ from matplotlib.patches import Circle, Rectangle, Arc, Wedge, RegularPolygon, Po
 import matplotlib.patheffects as pe
 
 from . import spider_sim as sim
-from . import look
+from . import look, themes
 from .audio import build_audio
-from .brand import (BRAND, GOLD, RED, BLUE, ORANGE, CREAM, FINISHERS, FINISHER_FLUID, HIT_WORDS,
-                    KILL_WORDS, VERBS, LOCATIONS)
+from .brand import BRAND, GOLD, RED, BLUE, ORANGE, CREAM
+
+EP: dict = {}
+
+
+def TH() -> dict:
+    """Оформление текущего эпизода (тема сезона или обычное)."""
+    return themes.get(EP.get("theme"))
 
 # ------------------------------------------------------------------ настройки
 FPS = 30
@@ -276,12 +284,14 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
 
     rng = np.random.default_rng(5)
     rc = np.random.default_rng(cap_seed + 991)
+    th = TH()
+    TX = th["text"]
 
     def gx(i, m, f):
         return f if fem[i] else m
 
     def verb(i):
-        return pick(rc, VERBS)[1 if fem[i] else 0]
+        return pick(rc, th["verbs"])[1 if fem[i] else 0]
 
     # стороны VS-плашки — монеткой, цвета нейтральные: по плашке исход не угадать
     vs_pair = (champ, boss) if rc.random() < 0.5 else (boss, champ)
@@ -291,7 +301,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
              fatal=[], shrink={}, comic=[], action=[], names=names, champ=champ, boss=boss,
              rank=rank, rules=None, bracket=None, bk=EP.get("bracket"),
              loc=EP.get("location", "pickles"), spot=spot, spot_reason=reason,
-             vs_pair=vs_pair, duel_sizes=duel_sizes)
+             vs_pair=vs_pair, duel_sizes=duel_sizes, theme=EP.get("theme"))
     fi = 0
 
     def ev(kind, at=None, **kw):
@@ -389,7 +399,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     drop_t = {i: 0.35 + 0.1 * k for k, i in enumerate(order)}
     dropped = 0
     ev("jingle", at=0)
-    cap("12 ПАУКОВ", EP.get("intro_sub", "1 банка"), at=1, dur=1.75, sfx=False)
+    cap(TX["count"], EP.get("intro_sub", "1 банка"), at=1, dur=1.75, sfx=False)
     ev("slam", at=1)
     k_feed = 0
     for i in range(N):
@@ -401,8 +411,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             D["feed"].append((int(0.5 * FPS) + 14 * k_feed,
                               f"фанаты подкормили {acc[i]}: +{round(b * 100)}%", False, -1))
             k_feed += 1
-    hook_txt = {"one_left": "ОСТАНЕТСЯ\nТОЛЬКО ОДИН", "hungry": "ИХ НЕ КОРМИЛИ\n3 ДНЯ",
-                "bet": "НА КОГО\nСТАВИШЬ?"}[P_.get("hook", "one_left")]
+    hook_txt = TX["hooks"][P_.get("hook", "one_left")]
     if reason in SPOT_SUB:
         spot_sub = SPOT_SUB[reason][1 if fem[spot] else 0].format(
             bonus=round(slots[spot].get("fan_bonus", 0) * 100))
@@ -451,8 +460,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     fi = INTRO
     ev("drop")
     ev("lid", at=fi)
-    cap(pick(rc, ["ГОЛОД РАСТЁТ…", "ОБЕД ЧЕРЕЗ 3… 2…", "КРЫШКА ЗАКРЫТА"]),
-        pick(rc, ["кто сорвётся первым?", "сытых тут нет", "доставку не ждём"]), dur=1.5)
+    cap(pick(rc, TX["start_title"]), pick(rc, TX["start_sub"]), dur=1.5)
     D["rules"] = (INTRO + 4, INTRO + 4 + int(3.8 * FPS))
     # слоу-мо: первый вылет, всё начиная с тройки, любой второй+ вылет на счету паука
     # и всё, что касается паука из интро. Одинаково для всех — победителя так не вычислить.
@@ -539,7 +547,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 continue
             visible = spd <= 1.3 or rc.random() < (0.5 if rich else 0.3)
             if visible:
-                comic(pick(rc, HIT_WORDS), sk_["pos"])
+                comic(pick(rc, th["hit_words"]), sk_["pos"])
 
         # --- вылеты ---
         for idx, k in enumerate(kills):
@@ -552,12 +560,12 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             fin = slots[kl]["finisher"] if (big and kl >= 0) else None
             D["shocks"].append((fi, vpos.copy(), 2 if last else 1 if big else 0))
             spawn(vpos, 130 if last else 70 if big else 32, 2.2 if last else 1.5 if big else 1.0,
-                  slots[vc].get("color", "#8b5a2b"), FINISHER_FLUID.get(fin))
+                  slots[vc].get("color", "#8b5a2b"), th["finishers"][fin][2] if fin else None)
             D["flashes"].append((fi, "white" if big else GOLD,
                                  0.95 if last else 0.5 if big else 0.22))
             st["shake"] += 0.05 if last else 0.028 if big else 0.012
             st["punch"] += 0.2 if last else 0.1 if big else 0.04
-            comic(pick(rc, KILL_WORDS), vpos, big=big, force=big)
+            comic(pick(rc, th["kill_words"]), vpos, big=big, force=big)
             if big:
                 D["action"].append((fi, vpos.copy(), 2 if last else 1))
             if fin:
@@ -583,16 +591,16 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 outro_start = fi
                 D["freeze"] = (fi / FPS, (fi + freeze) / FPS)
             elif idx == 0:
-                cap(pick(rc, ["ПЕРВЫЙ ВЫЛЕТ", "СЧЁТ ОТКРЫТ", "ПЕРВЫЙ ПЕРЕКУС"]),
+                cap(pick(rc, TX["first_kill"]),
                     f"{names[kl]} {verb(kl)} {acc[vc]}" if kl >= 0 else "столкнулись лбами", color=RED, dur=1.4)
                 if vc == spot:
-                    cap(f"МИНУС {SP}", pick(rc, SPOT_OUT.get(reason, SPOT_OUT["any"])),
+                    cap(f"МИНУС {SP}", pick(rc, SPOT_OUT.get(reason, TX["spot_out_any"])),
                         color=RED, dur=1.5, at=fi + int(1.4 * FPS))
             elif vc == spot and k["alive_after"] > 3:
-                cap(pick(rc, [f"МИНУС {SP}", f"{SP} — ВСЁ"]), pick(rc, SPOT_OUT.get(reason, SPOT_OUT["any"])),
+                cap(pick(rc, [f"МИНУС {SP}", f"{SP} — ВСЁ"]), pick(rc, SPOT_OUT.get(reason, TX["spot_out_any"])),
                     color=RED, dur=1.5)
             elif idx == 2 and k["step"] - first_step < 40:
-                cap(pick(rc, ["ПОНЕСЛАСЬ", "ШВЕДСКИЙ СТОЛ ОТКРЫТ", "ЧЁРНАЯ ПЯТНИЦА"]), color=RED, dur=1.1)
+                cap(pick(rc, TX["rush"]), color=RED, dur=1.1)
             elif kl == spot and run_kills[kl] == 1 and k["alive_after"] > 3:
                 cap(pick(rc, [f"{SP} {gx(spot, 'ПРОСНУЛСЯ', 'ПРОСНУЛАСЬ')}",
                               f"{SP} {gx(spot, 'НЕ ТАК ПРОСТ', 'НЕ ТАК ПРОСТА')}",
@@ -601,11 +609,9 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             elif kl >= 0 and run_kills[kl] == 2 and k["alive_after"] > 3 and kl not in hot and len(hot) < 2:
                 hot.append(kl)
                 if len(hot) == 1:
-                    cap(f"{names[kl].upper()} В УДАРЕ", pick(rc, ["аппетит приходит во время еды", "уже двое в меню",
-                                                                 "кто следующий в меню?"]), dur=1.3)
+                    cap(f"{names[kl].upper()} В УДАРЕ", pick(rc, TX["hot_sub"]), dur=1.3)
                 else:
-                    cap(f"{names[kl].upper()} НЕ ОТСТАЁТ", pick(rc, ["двое в ударе", "гонка обжор началась",
-                                                                     "кто съест больше?"]), dur=1.3)
+                    cap(f"{names[kl].upper()} НЕ ОТСТАЁТ", pick(rc, TX["hot2_sub"]), dur=1.3)
             elif k["alive_after"] == 3:
                 three = [names[int(a)] for a in rc.permutation(alive_now)]
                 cap("ОСТАЛОСЬ ТРОЕ", f"{three[0]}, {three[1]} и {three[2]}", color=RED, dur=1.6)
@@ -619,7 +625,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 nd = 12 - k["alive_after"]
                 sec = max(1, round((k["step"] - first_step) * sim.DT))
                 cap(f"МИНУС {nd}", f"за {sec} {plural(sec, 'секунду', 'секунды', 'секунд')}. "
-                    + pick(rc, ["быстрее любой доставки", "без очереди", "как на распродаже"]),
+                    + pick(rc, TX["chaos_sub"]),
                     color=RED, dur=1.6, at=fi + 20)
 
         if (vs_wait_step is not None and vs_start is None and s_new >= vs_wait_step
@@ -627,11 +633,11 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             vs_start, vs_end = fi, fi + int(2.3 * FPS)
             ev("vs")
         if vs_start is not None and fi == vs_end and outro_start is None:
-            cap(pick(rc, ["КТО ПЕРВЫЙ?", "КТО КОГО?", "ОДИН НА ОДИН"]), dur=1.3)
+            cap(pick(rc, TX["vs"]), dur=1.3)
         if (vs_start is not None and fi > vs_end and not close_said and n_alive == 2
                 and dmin < 0.42 and outro_start is None):
             close_said = True
-            cap(pick(rc, ["СЕЙЧАС БУДЕТ…", "ДЕРЖИСЬ…", "ОДИН РЫВОК…"]), color=RED, dur=1.2)
+            cap(pick(rc, TX["close"]), color=RED, dur=1.2)
 
         step_particles(spd * sim.DT)
         s = s_new
@@ -673,16 +679,17 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         if outro_start is not None:
             o = fi - outro_start
             if o == int(0.9 * FPS):
-                cap(names[champ].upper(), EP.get("champ_sub", "ЧЕМПИОН БАНКИ"), color=GOLD, dur=2.1, big=True,
-                    sfx=False)
+                champ_sub = EP.get("champ_sub", "ЧЕМПИОН БАНКИ")
+                if TX.get("champ_final") and D["bk"] and D["bk"]["stage"] > 4:
+                    champ_sub = TX["champ_final"][1 if fem[champ] else 0]
+                cap(names[champ].upper(), champ_sub, color=GOLD, dur=2.1, big=True, sfx=False)
                 ev("reveal")
                 ev("jingle")
             if o == int(3.0 * FPS):
                 g = S["size"][-1][champ] / size0[champ]
                 gs = f"{g:.1f}".replace(".", ",")
                 cap(f"{gx(champ, 'СЛОПАЛ', 'СЛОПАЛА')} {champ_kills}",
-                    pick(rc, [f"и {gx(champ, 'вырос', 'выросла')} в {gs} раза",
-                              f"рост ×{gs}. без всяких курсов", f"кэшбэк ×{gs} к размеру"]),
+                    pick(rc, TX["growth"]).format(grew=gx(champ, "вырос", "выросла"), gs=gs),
                     color=GOLD, dur=1.6)
             if o == int(4.7 * FPS):
                 cta = P_.get("outro_cta", "bet")
@@ -781,8 +788,8 @@ def _stamp(img, X, Y, cx, cy, rx, ry, col, alpha, ang=0.0):
     img[:] = img * (1 - m[..., None]) + np.array(col) * m[..., None]
 
 
-def bake_location(loc_id: str):
-    L = LOCATIONS[loc_id]
+def bake_location(loc_id: str, theme: str | None = None):
+    L = themes.get(theme)["locations"][loc_id]
     bg = radial(300, 400, (0, 0.1), L["bg"][0], L["bg"][1], 1.1, (-3, 3, -4, 4), 2.6)
     rng = np.random.default_rng(3)
     n = 500
@@ -831,6 +838,71 @@ def bake_location(loc_id: str):
             cx, cy = rng.uniform(-0.95, 0.95, 2)
             r = rng.uniform(0.003, 0.008)
             _stamp(floor, X, Y, cx, cy, r, r, (1, 0.95, 0.7), 0.8)
+    elif deco == "pumpkin_seeds":              # тыквенные семечки и дольки тыквы
+        for _ in range(7):
+            cx, cy = rng.uniform(-0.72, 0.72, 2)
+            r = rng.uniform(0.08, 0.12)
+            _stamp(floor, X, Y, cx, cy, r, r * 0.82, (0.92, 0.42, 0.06), 0.5, rng.uniform(0, 3))
+            for k in (-0.45, 0.0, 0.45):
+                _stamp(floor, X, Y, cx + k * r, cy, r * 0.12, r * 0.75, (0.70, 0.28, 0.03), 0.35)
+        for _ in range(120):
+            cx, cy = rng.uniform(-0.95, 0.95, 2)
+            _stamp(floor, X, Y, cx, cy, 0.008, 0.016, (0.98, 0.94, 0.80), 0.75, rng.uniform(0, 3))
+    elif deco == "ghosts":                     # туман, бледные призраки и пузыри
+        for _ in range(14):
+            cx, cy = rng.uniform(-0.85, 0.85, 2)
+            _stamp(floor, X, Y, cx, cy, rng.uniform(0.12, 0.25), rng.uniform(0.05, 0.1), (0.9, 1.0, 0.98),
+                   0.12, rng.uniform(0, 3))
+        for _ in range(6):
+            cx, cy = rng.uniform(-0.65, 0.65, 2)
+            _stamp(floor, X, Y, cx, cy, 0.05, 0.065, (0.92, 0.98, 1.0), 0.32)
+            _stamp(floor, X, Y, cx, cy - 0.05, 0.05, 0.03, (0.92, 0.98, 1.0), 0.32)
+            for sx in (-0.018, 0.018):
+                _stamp(floor, X, Y, cx + sx, cy + 0.012, 0.008, 0.012, (0.15, 0.2, 0.25), 0.55)
+        for _ in range(30):
+            cx, cy = rng.uniform(-0.9, 0.9, 2)
+            r = rng.uniform(0.008, 0.02)
+            _stamp(floor, X, Y, cx, cy, r, r, (0.85, 1.0, 0.95), 0.35)
+    elif deco == "potion":                     # бурлящее зелье: свечение и пузыри
+        R = np.hypot(X, Y)
+        glow = np.clip(1 - R / 0.7, 0, 1) ** 1.5 * 0.45
+        floor[:] = floor * (1 - glow[..., None]) + np.array([0.6, 1.0, 0.4]) * glow[..., None]
+        for _ in range(90):
+            cx, cy = rng.uniform(-0.92, 0.92, 2)
+            r = rng.uniform(0.01, 0.035)
+            _stamp(floor, X, Y, cx, cy, r, r, (0.75, 1.0, 0.6), 0.3)
+            _stamp(floor, X, Y, cx - r * 0.3, cy + r * 0.3, r * 0.3, r * 0.3, (1, 1, 1), 0.5)
+    elif deco == "candy":                      # кэнди-корн, конфеты в обёртках и посыпка
+        for _ in range(26):
+            cx, cy = rng.uniform(-0.85, 0.85, 2)
+            a = rng.uniform(0, 6.28)
+            u = np.array([np.cos(a), np.sin(a)])
+            for k, col in enumerate(((1.0, 0.95, 0.85), (1.0, 0.55, 0.1), (1.0, 0.85, 0.2))):
+                c2 = np.array([cx, cy]) + u * (0.022 * (k - 1))
+                _stamp(floor, X, Y, c2[0], c2[1], 0.012 + 0.006 * k, 0.012, col, 0.85, a)
+        for _ in range(10):
+            cx, cy = rng.uniform(-0.8, 0.8, 2)
+            col = [(0.6, 0.35, 1.0), (0.3, 0.9, 0.5), (1.0, 0.3, 0.4)][rng.integers(0, 3)]
+            a = rng.uniform(0, 3)
+            _stamp(floor, X, Y, cx, cy, 0.04, 0.025, col, 0.75, a)
+            for sgn in (-1, 1):
+                _stamp(floor, X, Y, cx + sgn * 0.055 * np.cos(a), cy + sgn * 0.055 * np.sin(a), 0.02, 0.02,
+                       col, 0.6, a)
+        for _ in range(220):
+            cx, cy = rng.uniform(-0.95, 0.95, 2)
+            col = [(1, 1, 1), (1, 0.6, 0.1), (0.6, 0.35, 1.0), (0.4, 1.0, 0.5)][rng.integers(0, 4)]
+            _stamp(floor, X, Y, cx, cy, 0.004, 0.011, col, 0.8, rng.uniform(0, 3))
+    elif deco == "midnight":                   # полночь: золотые кольца, звёзды и полумесяц
+        R = np.hypot(X, Y)
+        for rr in (0.35, 0.62, 0.64):
+            m = np.clip(1 - np.abs(R - rr) / 0.006, 0, 1) * 0.6
+            floor[:] = floor * (1 - m[..., None]) + np.array([1.0, 0.62, 0.2]) * m[..., None]
+        moon = (np.hypot(X, Y) < 0.2) & (np.hypot(X - 0.08, Y - 0.06) > 0.17)
+        floor[moon] = floor[moon] * 0.3 + np.array([1.0, 0.85, 0.45]) * 0.7
+        for _ in range(140):
+            cx, cy = rng.uniform(-0.95, 0.95, 2)
+            r = rng.uniform(0.003, 0.009)
+            _stamp(floor, X, Y, cx, cy, r, r, (1.0, 0.92, 0.75), 0.85)
     floor *= (1 + 0.05 * rng.standard_normal((n, n, 1)))
     return bg, np.clip(floor, 0, 1)
 
@@ -838,20 +910,21 @@ def bake_location(loc_id: str):
 _LAYERS: dict = {}
 
 
-def static_layers(cache_dir: Path | None, loc_id: str):
+def static_layers(cache_dir: Path | None, loc_id: str, theme: str | None = None):
     """Фон и пол локации не меняются между роликами — считаются один раз и лежат в cache/."""
-    if loc_id in _LAYERS:
-        return _LAYERS[loc_id]
-    path = cache_dir / f"loc_{loc_id}.npz" if cache_dir else None
+    key = f"{theme}_{loc_id}" if theme else loc_id
+    if key in _LAYERS:
+        return _LAYERS[key]
+    path = cache_dir / f"loc_{key}.npz" if cache_dir else None
     if path and path.exists():
         z = np.load(path)
         res = (z["bg"], z["floor"])
     else:
-        res = bake_location(loc_id)
+        res = bake_location(loc_id, theme)
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
             np.savez_compressed(path, bg=res[0].astype(np.float32), floor=res[1].astype(np.float32))
-    _LAYERS[loc_id] = res
+    _LAYERS[key] = res
     return res
 
 
@@ -860,7 +933,8 @@ class Renderer:
     def __init__(self, S, D, cache_dir=None):
         self.S, self.D = S, D
         self.slots = EP["slots"]
-        L = LOCATIONS[D["loc"]]
+        self.th = TH()
+        L = self.th["locations"][D["loc"]]
         self.fig = plt.figure(figsize=(W_PX / DPI, H_PX / DPI), dpi=DPI)
         self.fig.patch.set_facecolor("#060608")
         ax = self.ax = self.fig.add_axes([0, 0, 1, 1])
@@ -872,7 +946,7 @@ class Renderer:
         ov.set_ylim(0, 1)
         ov.patch.set_alpha(0)
 
-        bg, floor = static_layers(cache_dir, D["loc"])
+        bg, floor = static_layers(cache_dir, D["loc"], EP.get("theme"))
         ax.imshow(bg, extent=(-3, 3, -4, 4), origin="lower", zorder=0, interpolation="bilinear")
         im = ax.imshow(floor, extent=(-1, 1, -1, 1), origin="lower", zorder=1,
                        interpolation="bilinear")
@@ -885,6 +959,12 @@ class Renderer:
         self.rim_hl2 = Arc((0, 0), 1.96, 1.96, theta1=-60, theta2=-35, ec=(1, 1, 1, 0.25), zorder=21)
         for p in (self.rim_shadow, self.rim, self.rim_outer, self.rim_hl, self.rim_hl2):
             ax.add_patch(p)
+        if "moon" in self.th["overlay"]:           # луна над банкой (видна, пока камера не наехала)
+            for r_, a_ in ((0.42, 0.06), (0.3, 0.1)):
+                ax.add_patch(Circle((-0.62, 1.52), r_, fc=(1.0, 0.75, 0.35), ec="none", alpha=a_, zorder=0.5))
+            ax.add_patch(Circle((-0.62, 1.52), 0.2, fc=(1.0, 0.86, 0.55), ec="none", zorder=0.6))
+            for (dx, dy, r_) in ((-0.06, 0.05, 0.04), (0.05, -0.04, 0.03), (0.07, 0.08, 0.022)):
+                ax.add_patch(Circle((-0.62 + dx, 1.52 + dy), r_, fc=(0.92, 0.72, 0.42), ec="none", zorder=0.7))
         self.dyn = []
         self.fp_black = font_manager.FontProperties(fname=FONT_BLACK)
         self.fp_bold = font_manager.FontProperties(fname=FONT_BOLD)
@@ -994,8 +1074,13 @@ class Renderer:
                 e = ceph + d * size * 0.45 + nrm * sgn * size * 0.22
                 self.add(Circle(e, size * 0.11, fc=(1, 1, 1, 0.95 * al), ec="none", zorder=12))
                 self.add(Circle(e + d * size * 0.03, size * 0.05, fc=(0, 0, 0, al), ec="none", zorder=12.1))
-            for a_ in look.gear(sl.get("gear", "none"), sl["id"], ceph, rc, d, nrm, head, al, lwz):
-                self.add(a_)
+            if sl.get("costume"):                                     # тематический сезон
+                for a_ in look.costume(sl["costume"], sl["id"], ceph, rc, abd, size, d, nrm, head, al, lwz,
+                                       phase):
+                    self.add(a_)
+            else:
+                for a_ in look.gear(sl.get("gear", "none"), sl["id"], ceph, rc, d, nrm, head, al, lwz):
+                    self.add(a_)
             if sl.get("crowned"):
                 for a_ in look.crown(ceph - d * rc * 0.1, rc * 0.8, d, nrm, al, lwz):
                     self.add(a_)
@@ -1045,7 +1130,7 @@ class Renderer:
             if not 0 <= age < 48:
                 continue
             q = age / 48
-            label, col = FINISHERS[kind]
+            label, col, _fluid = self.th["finishers"][kind]
             sz = I["size"][vc]
             if kind == "wrap":                        # заворачивает в лаваш
                 turns = 3.5 * ease(age / 20)
@@ -1058,20 +1143,21 @@ class Renderer:
                 for k in range(3):
                     if age >= 4 * k:
                         r = sz * (1.5 + 4 * ease((age - 4 * k) / 24))
-                        self.add(Circle(p, r, fc="none", ec="#ff6a2e", alpha=0.6 * (1 - q),
+                        self.add(Circle(p, r, fc="none", ec=col, alpha=0.6 * (1 - q),
                                         lw=0.008 * lwz * (1 - q), zorder=14))
             elif kind == "shred":                     # нарезка: три быстрых разреза
                 for k, a in enumerate((np.pi / 4, -np.pi / 4, np.pi / 2)):
                     if age >= 3 * k:
                         L = sz * 4.5 * ease((age - 3 * k) / 5)
                         dd = np.array([np.cos(a), np.sin(a)]) * L
-                        self.add(LineCollection([[p - dd, p + dd]], colors=[(1, 0.36, 0.54, 0.9 * (1 - q))],
+                        self.add(LineCollection([[p - dd, p + dd]],
+                                                colors=[(*matplotlib.colors.to_rgb(col), 0.9 * (1 - q))],
                                                 linewidths=0.01 * lwz * (1 - 0.5 * q), zorder=14))
             elif kind == "smoothie":                  # водоворот блендера
                 for k in range(3):
                     th0 = age * 0.5 + k * 2.1
                     self.add(Wedge(p, sz * (2.4 - 0.3 * k), np.degrees(th0), np.degrees(th0) + 70,
-                                   width=sz * 0.3, fc="#c77dff", ec="none", alpha=0.45 * (1 - q), zorder=14))
+                                   width=sz * 0.3, fc=col, ec="none", alpha=0.45 * (1 - q), zorder=14))
             if f0 != newest:                          # подпись — только у последнего приёма
                 continue
             a = min(1, age / 3) * min(1, (48 - age) / 8)
@@ -1088,14 +1174,15 @@ class Renderer:
         a = min(1, age / 6) * min(1, left / 8)
         y0 = 0.035 + 0.02 * (1 - ease(age / 6))
         self.add(Rectangle((0.05, y0), 0.9, 0.105, fc=(0, 0, 0, 0.72 * a), ec="none", zorder=62), self.ov)
-        self.add(Rectangle((0.05, y0 + 0.105), 0.9, 0.004, fc=GOLD, alpha=a, zorder=63), self.ov)
-        self.text(0.5, y0 + 0.125, "ПРАВИЛА БАНКИ", 15, GOLD, alpha=a, zorder=64, stroke=3)
+        acc = self.th["accent"]
+        self.add(Rectangle((0.05, y0 + 0.105), 0.9, 0.004, fc=acc, alpha=a, zorder=63), self.ov)
+        self.text(0.5, y0 + 0.125, self.th["text"]["rules_title"], 15, acc, alpha=a, zorder=64, stroke=3)
         for k, (lab, col) in enumerate((("охотится", ORANGE), ("удирает", BLUE), ("дерётся", RED))):
             x = 0.2 + 0.3 * k
             self.add(Ellipse((x - 0.075, y0 + 0.073), 0.03, 0.03 * W_PX / H_PX, fc=col, ec="white",
                              lw=1.5, alpha=a, zorder=64), self.ov)
             self.text(x + 0.01, y0 + 0.073, lab, 19, "white", alpha=a, bold=True, zorder=64, stroke=3)
-        self.text(0.5, y0 + 0.03, "голодный — злее · слопал — вырос · последний — чемпион", 15,
+        self.text(0.5, y0 + 0.03, self.th["text"]["rules_line"], 15,
                   CREAM, alpha=a, bold=True, zorder=64, stroke=3)
 
     def bracket(self, fi):
@@ -1108,7 +1195,13 @@ class Renderer:
         self.add(Rectangle((0, 0), 1, 1, fc=(0.02, 0.02, 0.03, 0.86 * a), ec="none", zorder=72), self.ov)
         self.logo(0.17, 0.875, scale=3.2, alpha=a, wordmark=False)
         self.text(0.58, 0.885, BRAND, 50, GOLD, alpha=a, zorder=74)
-        self.text(0.58, 0.845, f"СЕЗОН {bk['season']} · ТУРНИРНАЯ СЕТКА", 18, "white", alpha=a, bold=True, zorder=74)
+        TX, acc = self.th["text"], self.th["accent"]
+        self.text(0.58, 0.845, TX["bracket_head"].format(season=bk["season"]), 18,
+                  acc if self.th["id"] else "white", alpha=a, bold=True, zorder=74)
+        if self.th["id"] == "halloween":
+            for k_, (px, py, rr) in enumerate(((0.12, 0.2, 46), (0.88, 0.17, 38), (0.9, 0.42, 28))):
+                for a_ in look.jack_o_lantern(px, py + 0.006 * np.sin(age * 0.2 + k_), rr * a, al=a, z=74):
+                    self.add(a_, self.ov)
         champ_name = self.D["names"][self.D["champ"]]
         final = bk["stage"] > 4
         qual = list(bk["qualified"])
@@ -1123,7 +1216,7 @@ class Renderer:
             x = 0.27 - 0.6 * (1 - e)
             is_new = (not final and k == bk["stage"] - 1)
             done = k < len(qual)
-            ec = GOLD if is_new else (1, 1, 1, 0.8) if done else (0.5, 0.5, 0.5, 0.8)
+            ec = acc if is_new else (1, 1, 1, 0.8) if done else (0.5, 0.5, 0.5, 0.8)
             self.add(Rectangle((x - 0.21, y - 0.035), 0.42, 0.07, fc=(0.1, 0.09, 0.08, 0.95 * a),
                                ec=ec, lw=4 if is_new else 2, zorder=74), self.ov)
             self.text(x, y + 0.019, f"ОТБОР #{k + 1} · {bk['locations'][k]}", 12, (0.85, 0.85, 0.85),
@@ -1142,7 +1235,8 @@ class Renderer:
                 segs.append([(0.48, y), (0.48 + 0.07 * e, y)])
             segs.append([(0.55, 0.72), (0.55, 0.72 - 0.3 * e)])
             segs.append([(0.55, 0.57), (0.55 + 0.05 * e, 0.57)])
-            self.add(LineCollection(segs, colors=[(1, 0.78, 0.24, a)], linewidths=3, zorder=74), self.ov)
+            self.add(LineCollection(segs, colors=[(*matplotlib.colors.to_rgb(acc), a)], linewidths=3, zorder=74),
+                     self.ov)
         if age >= 32:
             e = ease((age - 32) / 6)
             self.add(Rectangle((0.6, 0.505), 0.36 * e + 0.001, 0.13, fc=(0.16, 0.05, 0.05, 0.95 * a),
@@ -1160,7 +1254,7 @@ class Renderer:
         if age >= 40:
             e = ease((age - 40) / 8)
             if final:
-                self.text(0.5, 0.3, "НОВЫЙ СЕЗОН — СКОРО", 34 * (0.8 + 0.2 * e), GOLD, alpha=a * e, zorder=75)
+                self.text(0.5, 0.3, TX["new_season"], 34 * (0.8 + 0.2 * e), GOLD, alpha=a * e, zorder=75)
                 self.text(0.5, 0.26, "за кого будешь болеть? пиши имя", 18, "white", alpha=a * e, bold=True, zorder=75)
             else:
                 self.text(0.5, 0.3, "КОГО ВЕРНУТЬ В ФИНАЛ?", 34 * (0.8 + 0.2 * e), GOLD, alpha=a * e, zorder=75)
@@ -1305,6 +1399,7 @@ class Renderer:
             self.add(Rectangle((0, 0), 1, 1, fc=flc, ec="none", alpha=min(fl, 0.9), zorder=70), ov)
 
         self.bracket(fi)
+        self.theme_overlay(fi)
 
         fade = 0.0
         if fi < 6:
@@ -1314,6 +1409,25 @@ class Renderer:
             fade = max(fade, 1 - tail / 20)
         if fade > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc="black", ec="none", alpha=fade, zorder=80), ov)
+
+    def theme_overlay(self, fi):
+        """Паутина по углам и летучие мыши (тематический сезон)."""
+        ov = self.th["overlay"]
+        if "cobwebs" in ov:
+            for corner, sz in (((1, 1), 230), ((0, 0), 260), ((1, 0), 200)):
+                for a_ in look.cobweb(corner, sz, W_PX, H_PX, al=0.38, z=41):
+                    self.add(a_, self.ov)
+        if "bats" in ov:
+            for k in range(3):
+                period = 150 + 40 * k                         # кадров на пролёт
+                t = ((fi + 57 * k) % (period * 2)) / period    # пролёт, затем пауза
+                if t > 1:
+                    continue
+                x = -0.15 + 1.3 * t if k % 2 == 0 else 1.15 - 1.3 * t
+                y = (0.83, 0.07, 0.62)[k] + 0.025 * np.sin(t * 9 + k)
+                flap = np.sin(fi * 0.9 + k * 2)
+                for a_ in look.bat_shape(x, y, 70 - 12 * k, flap, W_PX, H_PX, al=0.9, z=41.5):
+                    self.add(a_, self.ov)
 
     def frame_bytes(self, fi):
         self.draw(fi)
@@ -1383,6 +1497,8 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
         a, b = D.get("freeze", (0, 0))
         vf = (f"hue=s=0:enable='between(t,{a:.3f},{b:.3f})',"
               f"vignette=PI/4.2,noise=alls=4:allf=t+u,eq=contrast=1.06:saturation=1.08")
+        if TH()["grade"]:
+            vf += "," + TH()["grade"]
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-i", str(wav), "-vf", vf,
                         "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
@@ -1404,18 +1520,20 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
         "kills": kills_by, "eliminated": eaten,
         # паук из интро — известен до боя, поэтому годится для названия ролика
         "spotlight": {"id": slots[D["spot"]]["id"], "reason": D["spot_reason"], "sub": D["spot_sub"]},
-        "finishers": [FINISHERS[f[1]][0] for f in D["fatal"]],
+        "finishers": [TH()["finishers"][f[1]][0] for f in D["fatal"]],
     }
 
 
-def demo_episode(seed=0, stage=1) -> dict:
+def demo_episode(seed=0, stage=1, theme=None) -> dict:
     import yaml
     from .brand import STAGE_LOCATIONS
     roster = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "roster.yaml")
                             .read_text(encoding="utf-8"))["spiders"]
     rng = np.random.default_rng(seed)
     idx = rng.permutation(len(roster))[:12]
-    slots = [dict(roster[i], fan_bonus=0.0) for i in idx]
+    cost = themes.costume_map(theme, roster)
+    slots = [dict(roster[i], fan_bonus=0.0, costume=cost.get(roster[i]["id"])) for i in idx]
+    LOCATIONS = themes.get(theme)["locations"]
     slots[3]["fan_bonus"] = 0.12
     slots[5]["crowned"] = True
     loc = STAGE_LOCATIONS[stage - 1]
@@ -1431,7 +1549,8 @@ def demo_episode(seed=0, stage=1) -> dict:
                         else ["Кэшбэк", "Душнила", "Нейронка", "Сигма"]},
             "params": {"hook": "one_left", "pace": 1.0, "bpm": 140, "scale": "a_minor",
                        "jingle_timbre": "pluck", "comic": "normal", "outro_cta": "vote",
-                       "title_style": "story"}}
+                       "title_style": "story"},
+            "theme": theme}
 
 
 if __name__ == "__main__":
@@ -1442,8 +1561,9 @@ if __name__ == "__main__":
     ap.add_argument("--stage", type=int, default=2)
     ap.add_argument("--out", default="out/demo.mp4")
     ap.add_argument("--candidates", type=int, default=8)
+    ap.add_argument("--theme", default=None, help="тема сезона, например halloween")
     args = ap.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    res = generate(demo_episode(args.seed, args.stage), Path(args.out), Path("cache"),
+    res = generate(demo_episode(args.seed, args.stage, args.theme), Path(args.out), Path("cache"),
                    candidates=args.candidates, preview=args.preview)
     print(res)

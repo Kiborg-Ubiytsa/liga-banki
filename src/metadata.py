@@ -4,10 +4,16 @@
 из интро). Итог боя — кто победил, сколько слопал, насколько вырос — сюда не попадает.
 
 Словарь безопасный для рекламы и модерации: «вылет», «слопал», без крови и насилия.
+В тематическом сезоне (lab["theme"]) — эмодзи в заголовке, строка о теме, свои хэштеги и теги.
 """
 from __future__ import annotations
 
-from .brand import BRAND, LOCATIONS
+from . import themes
+from .brand import BRAND
+
+
+def _loc(lab: dict) -> str:
+    return themes.get(lab.get("theme"))["locations"][lab["location"]]["name"]
 
 
 def _story(spot: dict | None, by_id: dict[str, dict], final: bool) -> str:
@@ -28,7 +34,8 @@ def _story(spot: dict | None, by_id: dict[str, dict], final: bool) -> str:
 
 
 def title(style: str, lab: dict, spot: dict | None, by_id: dict[str, dict], final: bool) -> str:
-    loc = LOCATIONS[lab["location"]]["name"]
+    loc = _loc(lab)
+    prefix = themes.get(lab.get("theme"))["post"]["title_prefix"]
     if style == "story":
         t = _story(spot, by_id, final)
     elif style == "question":
@@ -36,15 +43,17 @@ def title(style: str, lab: dict, spot: dict | None, by_id: dict[str, dict], fina
     else:
         t = f"{lab['title_label']}: 12 лучших, останется один" if final \
             else f"{lab['title_label']}: из банки выйдет один"
-    return (t[:88] + " #shorts")[:100]
+    return (prefix + t[:88 - len(prefix)] + " #shorts")[:100]
 
 
 def description(lab: dict, slots: list[dict], standings: list[str], hashtags: list[str]) -> str:
     """standings — положение в сезоне ДО этого боя: после боя в нём уже стоял бы победитель."""
     cast = ", ".join(s["name"] for s in slots)
-    loc = LOCATIONS[lab["location"]]["name"]
+    loc = _loc(lab)
+    post = themes.get(lab.get("theme"))["post"]
     parts = [
         f"{BRAND} · {lab['title_label']} · локация: {loc}.",
+        *([post["desc"]] if post["desc"] else []),
         "12 голодных пауков в одной банке — останется только один.",
         f"Участники: {cast}.",
         "",
@@ -60,7 +69,7 @@ def description(lab: dict, slots: list[dict], standings: list[str], hashtags: li
         "",
         lab["next_label"],
         "",
-        " ".join(hashtags),
+        " ".join(list(hashtags) + post["hashtags"]),
     ]
     return "\n".join(parts)[:4900]
 
@@ -81,14 +90,15 @@ def fallback_description(episode_label: str, hashtags: list[str]) -> str:
     ])[:4900]
 
 
-def tags(slots: list[dict]) -> list[str]:
+def tags(slots: list[dict], theme: str | None = None) -> list[str]:
     base = ["лига банки", "пауки", "пауки в банке", "битва пауков", "симуляция", "spiders",
             "spider battle", "турнир", "анимация"]
-    return base + [s["name"] for s in slots[:6]]
+    return base + themes.get(theme)["post"]["tags"] + [s["name"] for s in slots[:6]]
 
 
 def first_comment(lab: dict, final: bool) -> str:
+    pre = themes.get(lab.get("theme"))["post"]["comment_prefix"]
     if final:
-        return "Новый сезон Лиги Банки скоро! За кого будешь болеть? Пиши имя — голоса дают подкормку в бою."
-    return (f"{lab['next_label']}. Кого из выбывших вернуть в финал сезона? "
-            "Пиши имя паука — голоса решают 8 wildcard-мест!")
+        return pre + "Новый сезон Лиги Банки скоро! За кого будешь болеть? Пиши имя — голоса дают подкормку в бою."
+    return pre + (f"{lab['next_label']}. Кого из выбывших вернуть в финал сезона? "
+                  "Пиши имя паука — голоса решают 8 wildcard-мест!")

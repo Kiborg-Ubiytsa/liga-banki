@@ -6,31 +6,39 @@
 
 Голоса болельщиков («болею за Кузю» в комментариях) копятся и перед ближайшим боем
 этого паука превращаются в «подкормку»: до +15% к размеру — это видно в ролике.
+
+Тема сезона (Хэллоуин и т. п.) берётся из расписания config/events.yaml при старте сезона
+и хранится в league.theme до его конца. Следующий сезон без записи — обычное оформление.
 """
 from __future__ import annotations
 
 import random
 
-from .brand import LOCATIONS, STAGE_LOCATIONS
+from . import themes
+from .brand import STAGE_LOCATIONS
 
 QUALIFIERS = 4
 SLOTS = 12
 FAN_BONUS_MAX = 0.15
 
 
-def new_season(number: int, roster: list[dict], rng: random.Random) -> dict:
+def new_season(number: int, roster: list[dict], rng: random.Random, theme: str | None = None) -> dict:
     ids = [s["id"] for s in roster]
     rng.shuffle(ids)
     return {"season": number, "episode": 1, "pool": ids, "qualified": [],
-            "season_kills": {}, "eliminated": [], "champion": None}
+            "season_kills": {}, "eliminated": [], "champion": None, "theme": theme}
 
 
-def ensure_league(state: dict, roster: list[dict], rng: random.Random) -> dict:
+def ensure_league(state: dict, roster: list[dict], rng: random.Random,
+                  schedule: dict[int, str] | None = None) -> dict:
+    """schedule — номер сезона → тема (из config/events.yaml); читается только при старте сезона."""
     lg = state.get("league")
     if lg is None or lg.get("champion"):
         number = (lg["season"] + 1) if lg else 1
-        lg = new_season(number, roster, rng)
+        theme = (schedule or {}).get(number)
+        lg = new_season(number, roster, rng, theme)
         state["league"] = lg
+        state.setdefault("season_themes", {})[str(number)] = theme
     state.setdefault("fan_votes", {})       # голоса до ближайшего боя паука
     state.setdefault("season_votes", {})    # голоса за сезон — для wildcard
     state.setdefault("career", {})
@@ -68,33 +76,37 @@ def episode_slots(lg: dict, state: dict, roster: list[dict], rng: random.Random)
             ids += rest[:SLOTS - len(ids)]
         wild = set(wild_ids)
     rng.shuffle(ids)
+    costumes = themes.costume_map(lg.get("theme"), roster)       # костюмы тематического сезона
     votes = state.get("fan_votes", {})
     total = sum(votes.get(s, 0) for s in ids)
     slots = []
     for sid in ids:
         bonus = FAN_BONUS_MAX * votes.get(sid, 0) / total if total else 0.0
         crowned = state.get("career", {}).get(sid, {}).get("titles", 0) > 0     # корона прошлых чемпионов
-        slots.append(dict(by_id[sid], fan_bonus=round(bonus, 3), wildcard=sid in wild, crowned=crowned))
+        slots.append(dict(by_id[sid], fan_bonus=round(bonus, 3), wildcard=sid in wild, crowned=crowned,
+                          costume=costumes.get(sid)))
     return slots
 
 
 def labels(lg: dict, names: dict[str, str] | None = None) -> dict:
     """Подписи эпизода, локация этапа и данные для анимированной сетки."""
     n, k = lg["season"], lg["episode"]
+    theme = lg.get("theme")
+    locs = themes.get(theme)["locations"]
     stage = min(k, QUALIFIERS + 1)
     loc = STAGE_LOCATIONS[stage - 1]
-    loc_name = LOCATIONS[loc]["name"]
+    loc_name = locs[loc]["name"]
     bracket = {"season": n, "stage": stage,
-               "locations": [LOCATIONS[l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]],
+               "locations": [locs[l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]],
                "qualified": [(names or {}).get(s, s) for s in lg["qualified"]]}
     if not is_final(lg):
         nxt = f"Дальше — отбор #{k + 1}" if k < QUALIFIERS else "Дальше — финал сезона"
         return {"label": f"сезон {n} · отбор #{k}", "title_label": f"Сезон {n} · отбор #{k}",
                 "intro_sub": f"{loc_name} · отбор #{k}", "location": loc, "bracket": bracket,
-                "champ_sub": "ПРОХОДИТ В ФИНАЛ СЕЗОНА", "next_label": nxt}
+                "champ_sub": "ПРОХОДИТ В ФИНАЛ СЕЗОНА", "next_label": nxt, "theme": theme}
     return {"label": f"финал сезона {n}", "title_label": f"Финал сезона {n}",
             "intro_sub": f"{loc_name} · финал сезона", "location": loc, "bracket": bracket,
-            "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}", "next_label": "Новый сезон — уже скоро"}
+            "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}", "next_label": "Новый сезон — уже скоро", "theme": theme}
 
 
 def add_votes(state: dict, votes: dict[str, int]) -> None:
