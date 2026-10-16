@@ -81,6 +81,12 @@ def publish_photo(image: Path, caption: str) -> dict:
     return {"message_id": res["message_id"]}
 
 
+def publish_text(text: str) -> dict:
+    res = _tg("sendMessage", data={"chat_id": os.environ["TG_CHANNEL"], "text": text[:4000],
+                                   "disable_web_page_preview": "true"})
+    return {"message_id": res["message_id"]}
+
+
 def notify_admin(text: str) -> None:
     chat = os.environ.get("TG_ADMIN_CHAT_ID")
     if not (chat and os.environ.get("TG_BOT_TOKEN")):

@@ -5,6 +5,7 @@
     python -m src.main report           # сезон, карьеры, оценки параметров, выводы Claude
     python -m src.main reupload         # догрузить на YouTube последний ролик, который туда не попал
     python -m src.main theme [halloween|off] [--season N]   # тема сезона (см. config/events.yaml)
+    python -m src.main post posts/<папка>   # разовый пост в Telegram (текст + картинка)
 """
 from __future__ import annotations
 
@@ -307,6 +308,24 @@ def cmd_theme(theme: str | None, season: int | None) -> None:
     print(msg)
 
 
+def cmd_post(folder: str, dry: bool) -> None:
+    """Разовый пост в Telegram-канал (анонсы, обновления): posts/<папка>/telegram.txt + image.png.
+    Из Telegram пост, как и ролики, забирает в Дзен @zen_sync_bot. Запуск — workflow «post»."""
+    from pathlib import Path
+    d = Path(folder)
+    text = (d / "telegram.txt").read_text(encoding="utf-8").strip()
+    img = next((d / n for n in ("image.png", "image.jpg") if (d / n).exists()), None)
+    if len(text) > 1024 and img:
+        raise SystemExit(f"подпись к картинке длиннее 1024 знаков ({len(text)}) — сократи текст")
+    print(f"пост {d.name}: {len(text)} знаков, картинка: {img.name if img else 'нет'}")
+    if dry:
+        print(text)
+        return
+    res = publishers.publish_photo(img, text) if img else publishers.publish_text(text)
+    print("опубликовано:", res)
+    publishers.notify_admin(f"📣 Лига Банки: пост «{d.name}» опубликован в Telegram")
+
+
 def cmd_report() -> None:
     state = load_state()
     roster = load_yaml("roster.yaml")["spiders"]
@@ -328,8 +347,8 @@ def cmd_report() -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "report", "check", "reupload", "theme"])
-    p.add_argument("theme", nargs="?", help="для theme: id темы или off")
+    p.add_argument("command", choices=["run", "report", "check", "reupload", "theme", "post"])
+    p.add_argument("arg", nargs="?", help="для theme: id темы или off; для post: папка поста")
     p.add_argument("--season", type=int, help="для theme: номер сезона (по умолчанию следующий)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--candidates", type=int, default=8, help="сколько вариантов боя перебирает режиссёр")
@@ -341,7 +360,11 @@ def main() -> None:
     elif args.command == "reupload":
         cmd_reupload()
     elif args.command == "theme":
-        cmd_theme(args.theme, args.season)
+        cmd_theme(args.arg, args.season)
+    elif args.command == "post":
+        if not args.arg:
+            p.error("post: укажи папку поста, например posts/2026-10-16-bez-spoilerov")
+        cmd_post(args.arg, args.dry_run)
     else:
         cmd_report()
 

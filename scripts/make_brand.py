@@ -399,6 +399,34 @@ def announce_themed(season, champ, name, theme, P):
     save(fig, name)
 
 
+def no_spoilers_card(ids, stage_label, name="no_spoilers_1080.png"):
+    """Пост об обновлении «без спойлеров»: 12 равных пауков по кругу и «НА КОГО СТАВИШЬ?» в центре.
+    ids — участники ближайшего боя, stage_label — подпись под заголовком («ОТБОР #4 · БАНКА ВАРЕНЬЯ»)."""
+    W = 1080
+    fig, ax = canvas(W, W)
+    cx, cy = W / 2, 470
+    backdrop(ax, W, W, cx, cy)
+    rays(ax, cx, cy, W, 28, (GOLD, RED), alpha=0.12)
+    halftone(ax, W, W, cx, cy, color=GOLD, step=28, rmax=6, alpha=0.3, inner=0.35)
+    wordmark(ax, cx, 1028, 52, rot=2)
+    pill(ax, cx, 962, "ОБНОВЛЕНИЕ", 24, fill=RED)
+    text(ax, cx, 885, "БЕЗ СПОЙЛЕРОВ", 82, CREAM, stroke=0.15)
+    burst(ax, cx, cy, 190, None, fill=CREAM, rot=-8, spikes=14, z=30)
+    text(ax, cx, cy + 34, "НА КОГО", 54, RED, stroke=0.12, shadow=False, rot=-4, z=32)
+    text(ax, cx, cy - 32, "СТАВИШЬ?", 54, RED, stroke=0.12, shadow=False, rot=-4, z=32)
+    rx, ry = 395, 268
+    for k, sid in enumerate(ids[:12]):
+        th = np.pi / 2 - 2 * np.pi * k / 12
+        x, y = cx + rx * np.cos(th), cy + ry * np.sin(th)
+        spider(ax, (x, y + 8), th + np.pi, 21, sid, phase=k * 0.8, z=12 + k)
+        nm = ROSTER[sid]["name"]
+        text(ax, x, y - 44, nm, 21 if len(nm) <= 9 else 18, "white", stroke=0.2, shadow=False, font=FONT_B, z=40)
+    text(ax, cx, 112, stage_label, 30, GOLD, stroke=0.16, shadow=False, font=FONT_B)
+    text(ax, cx, 52, "кто победит — узнаешь только на последнем вылете", 27, CREAM, stroke=0.18,
+         shadow=False, font=FONT_B)
+    save(fig, name)
+
+
 def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", theme=None):
     """Постер «Участники сезона N»: 4 банки по 12 пауков (1080×1350). pools — списки id по отборам.
     В тематическом сезоне — цвета темы и пауки в костюмах (подпись костюма под именем)."""

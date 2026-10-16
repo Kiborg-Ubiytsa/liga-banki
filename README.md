@@ -142,6 +142,10 @@ tests/    тесты (запускаются в GitHub Actions на каждый
 - **Раз в неделю, 10 минут:** перенос новых роликов в VK и Rutube из YouTube; `python -m src.main report`
   или `data/state.json` — что работает, что просят зрители; идеи из `new_option_ideas` вписать в
   `config/param_space.yaml` или `config/roster.yaml`.
+- **Анонсы и посты об обновлениях.** Папка `posts/<дата-тема>/`: `telegram.txt` (до 1024 знаков с
+  картинкой), `image.png`, `youtube.txt`. В Telegram (а оттуда в Дзен) — Actions → **post** → Run workflow
+  → папка поста. На YouTube записи публикуются только вручную (у API нет такой функции): приложение
+  YouTube → «+» → «Запись», картинка и текст из `youtube.txt`.
 
 ### Сбои
 

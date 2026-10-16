@@ -1,0 +1,46 @@
+name: post
+
+# Разовый пост в Telegram-канал (анонсы, обновления). Положите в репозиторий папку
+# posts/<имя>/ с telegram.txt (до 1024 знаков, если есть картинка) и image.png,
+# затем Actions → post → Run workflow → укажите папку. Дзен забирает пост из Telegram сам.
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Папка поста, например posts/2026-10-16-bez-spoilerov"
+        type: string
+        required: true
+      dry_run:
+        description: "Только проверить, не публиковать"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Опубликовать
+        env:
+          FOLDER: ${{ inputs.folder }}
+          DRY: ${{ inputs.dry_run }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+        run: |
+          if [ "$DRY" = "true" ]; then
+            python -m src.main post "$FOLDER" --dry-run
+          else
+            python -m src.main post "$FOLDER"
+          fi
