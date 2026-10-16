@@ -823,7 +823,7 @@ def target_rank(base_seed: int) -> int:
 
 
 def drama_score(D, target: int | None = None) -> float:
-    total = D["total"] / FPS
+    total = D["total"] / FPS - D.get("pre_t", 0.0)       # заставка события не съедает длину боя
     fit = 1 - abs(D["rank"] - (D["rank"] if target is None else target)) / (N - 1)
     duel = sum(1 for f in D["frames"] if f["mode"] == "sim" and f["alive"] == 2 and f["outro"] < 0) / FPS
     # вылеты финалистов — симметрично: у кого больше «в меню» на VS-плашке, не значит, кто победит

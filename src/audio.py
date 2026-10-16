@@ -694,6 +694,7 @@ def build_audio(D, path, params):
             place(sfx, t, whoosh(0.35, 5000, 400, 0.4), 0.45)
         elif kind == "lid_slam":
             place(sfx, t, lid_clank(), 0.85)
+            place(sfx, t, impact(True), 0.8)
             place(music, t, jingle(jroot, timbre, lid), 0.9)
             add_duck(t, 0.6, 0.5)
             if "bells" in layers:
@@ -705,6 +706,8 @@ def build_audio(D, path, params):
             place(sfx, t, cymbal(1.2)[::-1][-int(0.45 * SR):] * 0.6, 0.6)
         elif kind == "lid_pop":
             place(sfx, t, lid_pop(), 1.0)
+            place(sfx, t, cymbal(2.4), 0.5)
+            place(sfx, t, impact(False), 0.6)
             place(sfx, t, whoosh(0.5, 400, 7000, 0.35), 0.5)
             place(music, t + 0.03, sparkle(jroot), 0.5)
             add_duck(t, 0.5, 0.4)
