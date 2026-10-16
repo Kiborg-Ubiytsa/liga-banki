@@ -116,14 +116,15 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     slots = tournament.episode_slots(lg, state, roster, rng)
     params, explored = bandit.choose(state["bandit"], space, cfg["exploration_rate"], rng)
     episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab}
+    standings = tournament.standings_lines(state, names)   # до боя: иначе в «В финале» уже победитель
     OUT_DIR.mkdir(exist_ok=True)
     out = OUT_DIR / f"s{lg['season']}e{lg['episode']}.mp4"
     result = generate(episode, out, CACHE_DIR, candidates=candidates)
     tournament.record_episode(state, slots, result)
-    standings = tournament.standings_lines(state, names)
     by_id = {s["id"]: s for s in roster}
-    title = metadata.title(params["title_style"], lab, result, by_id, final)
-    desc = metadata.description(lab, result, slots, standings, chan["hashtags"])
+    # название и описание — только из того, что известно до боя
+    title = metadata.title(params["title_style"], lab, result.get("spotlight"), by_id, final)
+    desc = metadata.description(lab, slots, standings, chan["hashtags"])
     platforms = cfg.get("platforms", {})
     pub: dict[str, dict] = {}
 
@@ -237,7 +238,6 @@ def cmd_reupload() -> None:
     from .youtube_client import YouTube
     cfg = load_yaml("channel.yaml")
     chan = cfg["channel"]
-    names = {s["id"]: s["name"] for s in load_yaml("roster.yaml")["spiders"]}
     state = load_state()
     todo = [v for v in state["videos"] if not v.get("platforms", {}).get("youtube", {}).get("ok")
             and not str(v.get("video_id") or "").startswith("dry")]
@@ -252,8 +252,7 @@ def cmd_reupload() -> None:
             raise SystemExit(f"нет файла {path.name}: артефакт запуска не скачан или удалён (хранится 7 дней)")
         path = cand[0]
     up = rec.get("upload") or {}
-    winner = names.get(rec["result"]["winner"], rec["result"]["winner"])
-    desc = up.get("description") or metadata.fallback_description(rec["episode"], winner, chan["hashtags"])
+    desc = up.get("description") or metadata.fallback_description(rec["episode"], chan["hashtags"])
     tags = up.get("tags") or metadata.tags([])
     yt = YouTube()
     v = yt.upload(str(path), rec["title"], desc, tags, chan["category_id"],

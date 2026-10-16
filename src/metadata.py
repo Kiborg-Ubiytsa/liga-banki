@@ -1,4 +1,7 @@
-"""Заголовок, описание, теги и первый комментарий (строятся по итогам боя).
+"""Заголовок, описание, теги и первый комментарий.
+
+Без спойлеров: всё строится только из того, что известно до боя (участники, этап, паук
+из интро). Итог боя — кто победил, сколько слопал, насколько вырос — сюда не попадает.
 
 Словарь безопасный для рекламы и модерации: «вылет», «слопал», без крови и насилия.
 """
@@ -7,24 +10,27 @@ from __future__ import annotations
 from .brand import BRAND, LOCATIONS
 
 
-def _times(g: float) -> str:
-    return f"{g:.1f}".replace(".", ",")
+def _story(spot: dict | None, by_id: dict[str, dict], final: bool) -> str:
+    """Название про паука из интро. Он выбран до боя и побеждает не чаще остальных."""
+    if not spot or spot.get("id") not in by_id:
+        return "Кто станет чемпионом Лиги Банки?" if final else "12 голодных пауков в одной банке. Кто выйдет?"
+    s = by_id[spot["id"]]
+    name, fem = s["name"], s.get("g") == "f"
+    tail = "Станет чемпионом?" if final else "Выйдет из банки?"
+    t = {
+        "big": f"Самый крупный паук — {name}. {tail}",
+        "small": f"Самый мелкий паук — {name}. Есть шанс?",
+        "fan": f"{name} — {'любимица' if fem else 'любимец'} зрителей. {tail}",
+        "wild": f"{name} {'вернулась' if fem else 'вернулся'} в финал по голосам зрителей. Зря?",
+        "crown": f"{name} в короне против 11 голодных пауков. {tail}",
+    }.get(spot.get("reason"))
+    return t or f"{name} против 11 голодных пауков. {tail}"
 
 
-def title(style: str, lab: dict, result: dict, by_id: dict[str, dict], final: bool) -> str:
-    w = by_id[result["winner"]]
-    name, fem = w["name"], w.get("g") == "f"
-    ate = "слопала" if fem else "слопал"
+def title(style: str, lab: dict, spot: dict | None, by_id: dict[str, dict], final: bool) -> str:
     loc = LOCATIONS[lab["location"]]["name"]
     if style == "story":
-        if final:
-            t = f"{name} — {'чемпионка' if fem else 'чемпион'} Лиги Банки!"
-        elif result["champ_rank"] <= 1:
-            t = f"Самый мелкий в банке: {name} {ate} {result['champ_kills']}"
-        elif result["growth"] >= 2.0:
-            t = f"{name} {'выросла' if fem else 'вырос'} в {_times(result['growth'])} раза за один бой"
-        else:
-            t = f"{name} против 11 голодных пауков"
+        t = _story(spot, by_id, final)
     elif style == "question":
         t = "Кто станет чемпионом Лиги Банки?" if final else f"12 пауков, {loc}. Кто останется?"
     else:
@@ -33,7 +39,8 @@ def title(style: str, lab: dict, result: dict, by_id: dict[str, dict], final: bo
     return (t[:88] + " #shorts")[:100]
 
 
-def description(lab: dict, result: dict, slots: list[dict], standings: list[str], hashtags: list[str]) -> str:
+def description(lab: dict, slots: list[dict], standings: list[str], hashtags: list[str]) -> str:
+    """standings — положение в сезоне ДО этого боя: после боя в нём уже стоял бы победитель."""
     cast = ", ".join(s["name"] for s in slots)
     loc = LOCATIONS[lab["location"]]["name"]
     parts = [
@@ -58,12 +65,11 @@ def description(lab: dict, result: dict, slots: list[dict], standings: list[str]
     return "\n".join(parts)[:4900]
 
 
-def fallback_description(episode_label: str, winner: str, hashtags: list[str]) -> str:
+def fallback_description(episode_label: str, hashtags: list[str]) -> str:
     """Описание для повторной загрузки старого ролика, у которого не сохранилось исходное."""
     return "\n".join([
         f"{BRAND} · {episode_label}.",
         "12 голодных пауков в одной банке — останется только один.",
-        f"Победитель: {winner}.",
         "",
         "Правила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. "
         "Это компьютерная симуляция (агентная модель), живые животные не участвуют. "

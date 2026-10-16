@@ -12,6 +12,9 @@
   * кастомные пауки (цвет, узор, аксессуар, корона чемпиона), локации по этапам сезона;
   * анимированная турнирная сетка в конце, фирменный логотип и джингл;
   * режиссёр перебирает несколько сидов и берёт самый драматичный;
+  * без спойлеров: до финального вылета ролик ничем не выделяет победителя (интро
+    представляет паука, выбранного до боя, подписи и слоу-мо одинаковы для всех,
+    размер победителя на старте случаен от эпизода к эпизоду);
   * безопасный словарь (без крови и «трупов»), вариативные шутливые титры.
 
 Ручной запуск:  python -m src.short_gen --demo [--preview] [--stage 1..5]
@@ -210,6 +213,52 @@ def interp(S, s):
 
 
 # ------------------------------------------------------------------ режиссёр
+# Принцип: до финального вылета ролик ничем не выдаёт победителя. Всё, что видно в бою
+# (подписи, цвета, слоу-мо, камера, VS), строится по правилам, одинаковым для любого паука,
+# или по фактам, известным до боя. Победитель впервые выделяется в аутро.
+SPOT_SUB = {
+    "big": ("самый крупный. главный фаворит", "самая крупная. главный фаворит"),
+    "small": ("самый мелкий. шансов — ноль?", "самая мелкая. шансов — ноль?"),
+    "fan": ("любимец зрителей · +{bonus}% подкормки", "любимица зрителей · +{bonus}% подкормки"),
+    "wild": ("вернулся по голосам зрителей", "вернулась по голосам зрителей"),
+    "crown": ("чемпион прошлого сезона", "чемпионка прошлого сезона"),
+}
+SPOT_OUT = {                                   # подпись, если «запомненный» паук вылетел
+    "big": ["вот тебе и фаворит", "размер не помог"],
+    "small": ["чуда не случилось", "мелким тут тяжело"],
+    "fan": ["фанаты, держитесь", "подкормка не спасла"],
+    "wild": ["wildcard сгорел", "не зря ли вернули?"],
+    "crown": ["корона упала", "минус чемпион"],
+    "any": ["а мы в тебя верили", "не судьба"],
+}
+
+
+def spotlight_reason(slots: list[dict], seed: int) -> str:
+    """Кого представить в интро — решается по эпизоду, до боя и без знания исхода."""
+    reasons = ["big", "small", "any"]
+    if any(s.get("fan_bonus", 0) > 0.005 for s in slots):
+        reasons.append("fan")
+    if any(s.get("wildcard") for s in slots):
+        reasons.append("wild")
+    if any(s.get("crowned") for s in slots):
+        reasons.append("crown")
+    return pick(np.random.default_rng(int(seed) + 7), reasons)
+
+
+def spotlight_index(slots: list[dict], size0, reason: str, seed: int) -> int:
+    rng = np.random.default_rng(int(seed) + 8)
+    if reason == "big":
+        return int(np.argmax(size0))
+    if reason == "small":
+        return int(np.argmin(size0))
+    if reason == "fan":
+        return int(np.argmax([s.get("fan_bonus", 0) for s in slots]))
+    for key, flag in (("wild", "wildcard"), ("crown", "crowned")):
+        if reason == key:
+            return int(pick(rng, [i for i, s in enumerate(slots) if s.get(flag)]))
+    return int(rng.integers(0, len(slots)))
+
+
 def build_timeline(S, kills, size0, strikes, cap_seed=0):
     P_ = EP["params"]
     pace = float(P_.get("pace", 1.0))
@@ -220,8 +269,10 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     names = {i: slots[i]["name"] for i in range(N)}
     acc = {i: slots[i]["acc"] for i in range(N)}
     fem = {i: slots[i].get("g") == "f" for i in range(N)}
-    CH, BO = names[champ].upper(), names[boss].upper()
     rank = int(np.flatnonzero(np.argsort(size0) == champ)[0])
+    reason = spotlight_reason(slots, EP.get("seed", 0))
+    spot = spotlight_index(slots, size0, reason, EP.get("seed", 0))
+    SP = names[spot].upper()
 
     rng = np.random.default_rng(5)
     rc = np.random.default_rng(cap_seed + 991)
@@ -232,10 +283,15 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     def verb(i):
         return pick(rc, VERBS)[1 if fem[i] else 0]
 
+    # стороны VS-плашки — монеткой, цвета нейтральные: по плашке исход не угадать
+    vs_pair = (champ, boss) if rc.random() < 0.5 else (boss, champ)
+    duel_step = kills[-2]["step"]
+    duel_sizes = (float(S["size"][duel_step][champ]), float(S["size"][duel_step][boss]))
     D = dict(frames=[], ev=[], caps=[], feed=[], shocks=[], flashes=[], counter=[],
              fatal=[], shrink={}, comic=[], action=[], names=names, champ=champ, boss=boss,
              rank=rank, rules=None, bracket=None, bk=EP.get("bracket"),
-             loc=EP.get("location", "pickles"))
+             loc=EP.get("location", "pickles"), spot=spot, spot_reason=reason,
+             vs_pair=vs_pair, duel_sizes=duel_sizes)
     fi = 0
 
     def ev(kind, at=None, **kw):
@@ -329,9 +385,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
 
     # ---------------- ИНТРО ----------------
     INTRO = int(5.4 * FPS)
-    order = [int(i) for i in rng.permutation(N) if i != champ] + [champ]
+    order = [int(i) for i in np.random.default_rng(cap_seed + 13).permutation(N)]
     drop_t = {i: 0.35 + 0.1 * k for k, i in enumerate(order)}
-    drop_t[champ] += 0.12
     dropped = 0
     ev("jingle", at=0)
     cap("12 ПАУКОВ", EP.get("intro_sub", "1 банка"), at=1, dur=1.75, sfx=False)
@@ -347,16 +402,13 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                               f"фанаты подкормили {acc[i]}: +{round(b * 100)}%", False, -1))
             k_feed += 1
     hook_txt = {"one_left": "ОСТАНЕТСЯ\nТОЛЬКО ОДИН", "hungry": "ИХ НЕ КОРМИЛИ\n3 ДНЯ",
-                "bet": "ЗАПОМНИ\nОДНОГО"}[P_.get("hook", "one_left")]
-    tag = slots[champ].get("tag", "")
-    if rank == 0:
-        champ_sub = "самый мелкий. шансов — ноль"
-    elif rank <= 2:
-        champ_sub = pick(rc, [gx(champ, "один из самых мелких", "одна из самых мелких") + ". шансов мало", tag])
-    elif rank >= N - 1:
-        champ_sub = gx(champ, "самый крупный", "самая крупная") + ". главный фаворит"
+                "bet": "НА КОГО\nСТАВИШЬ?"}[P_.get("hook", "one_left")]
+    if reason in SPOT_SUB:
+        spot_sub = SPOT_SUB[reason][1 if fem[spot] else 0].format(
+            bonus=round(slots[spot].get("fan_bonus", 0) * 100))
     else:
-        champ_sub = tag or "просто запомни"
+        spot_sub = slots[spot].get("tag") or "запомни. посмотрим, как далеко зайдёт"
+    D["spot_sub"] = spot_sub
     pos0 = S["pos"][0]
     for fi in range(INTRO):
         t = fi / FPS
@@ -381,11 +433,11 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         if fi == int(3.25 * FPS):
             ev("whoosh_in")
         if fi == int(3.4 * FPS):
-            cap(f"ЭТО {CH}", champ_sub, color=GOLD, dur=1.6)
+            cap(f"ЭТО {SP}", spot_sub, color=CREAM, dur=1.6)
         if fi == int(5.0 * FPS):
             ev("whoosh_out")
         if 3.25 <= t < 5.0:
-            move_cam(pos0[champ] + np.array([0, 0.05]), 3.0, 0.16, 0.14)
+            move_cam(pos0[spot] + np.array([0, 0.05]), 3.0, 0.16, 0.14)
         elif t < 3.25:
             move_cam(HOME, 1.0, 0.05, 0.03)
         else:
@@ -402,9 +454,14 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     cap(pick(rc, ["ГОЛОД РАСТЁТ…", "ОБЕД ЧЕРЕЗ 3… 2…", "КРЫШКА ЗАКРЫТА"]),
         pick(rc, ["кто сорвётся первым?", "сытых тут нет", "доставку не ждём"]), dur=1.5)
     D["rules"] = (INTRO + 4, INTRO + 4 + int(3.8 * FPS))
-    key = []
+    # слоу-мо: первый вылет, всё начиная с тройки, любой второй+ вылет на счету паука
+    # и всё, что касается паука из интро. Одинаково для всех — победителя так не вычислить.
+    key, so_far = [], {}
     for i, k in enumerate(kills):
-        key.append(i == 0 or k["killer"] == champ or k["alive_after"] <= 3)
+        kl = k["killer"]
+        so_far[kl] = so_far.get(kl, 0) + 1
+        key.append(i == 0 or k["alive_after"] <= 3 or (kl >= 0 and so_far[kl] >= 2)
+                   or spot in (kl, k["victim"]))
     final_step = kills[-1]["step"]
     windows = []
     for k, kk in zip(kills, key):
@@ -415,6 +472,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     triggered = [False] * len(kills)
     first_step = kills[0]["step"]
     champ_kills = boss_kills = 0
+    run_kills = {}                               # счёт вылетов по ходу боя (для подписей)
+    hot = []                                     # кто уже получил подпись «в ударе»
     chaos_done = False
     vs_start = vs_end = None
     vs_wait_step = None
@@ -511,12 +570,14 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                     D["shrink"][vc] = fi
             D["counter"].append((fi, k["alive_after"]))
             if kl >= 0:
-                D["feed"].append((fi, f"{names[kl]} {verb(kl)} {acc[vc]}", kl == champ, kl))
+                D["feed"].append((fi, f"{names[kl]} {verb(kl)} {acc[vc]}", False, kl))
+                run_kills[kl] = run_kills.get(kl, 0) + 1
             ev("hit", big=big, final=last)
             if kl == champ:
                 champ_kills += 1
             if kl == boss:
                 boss_kills += 1
+            alive_now = np.flatnonzero(S["alive"][k["step"]])
             if last:
                 freeze = 26
                 outro_start = fi
@@ -524,19 +585,30 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             elif idx == 0:
                 cap(pick(rc, ["ПЕРВЫЙ ВЫЛЕТ", "СЧЁТ ОТКРЫТ", "ПЕРВЫЙ ПЕРЕКУС"]),
                     f"{names[kl]} {verb(kl)} {acc[vc]}" if kl >= 0 else "столкнулись лбами", color=RED, dur=1.4)
+                if vc == spot:
+                    cap(f"МИНУС {SP}", pick(rc, SPOT_OUT.get(reason, SPOT_OUT["any"])),
+                        color=RED, dur=1.5, at=fi + int(1.4 * FPS))
+            elif vc == spot and k["alive_after"] > 3:
+                cap(pick(rc, [f"МИНУС {SP}", f"{SP} — ВСЁ"]), pick(rc, SPOT_OUT.get(reason, SPOT_OUT["any"])),
+                    color=RED, dur=1.5)
             elif idx == 2 and k["step"] - first_step < 40:
                 cap(pick(rc, ["ПОНЕСЛАСЬ", "ШВЕДСКИЙ СТОЛ ОТКРЫТ", "ЧЁРНАЯ ПЯТНИЦА"]), color=RED, dur=1.1)
-            elif kl == boss and boss_kills == 2 and k["alive_after"] > 3:
-                cap(f"{BO} В УДАРЕ", pick(rc, ["аппетит приходит во время еды", "уже двое в меню",
-                                              "кто следующий в меню?"]), dur=1.3)
-            elif kl == champ and champ_kills == 1 and k["alive_after"] > 3:
-                cap(pick(rc, [f"{CH} {gx(champ, 'ПРОСНУЛСЯ', 'ПРОСНУЛАСЬ')}",
-                              f"{CH} {gx(champ, 'НЕ ТАК ПРОСТ', 'НЕ ТАК ПРОСТА')}",
-                              f"{CH} {gx(champ, 'ВКЛЮЧИЛСЯ', 'ВКЛЮЧИЛАСЬ')}"]),
-                    f"и {verb(champ)} {acc[vc]}", color=GOLD, dur=1.6)
+            elif kl == spot and run_kills[kl] == 1 and k["alive_after"] > 3:
+                cap(pick(rc, [f"{SP} {gx(spot, 'ПРОСНУЛСЯ', 'ПРОСНУЛАСЬ')}",
+                              f"{SP} {gx(spot, 'НЕ ТАК ПРОСТ', 'НЕ ТАК ПРОСТА')}",
+                              f"{SP} {gx(spot, 'ВКЛЮЧИЛСЯ', 'ВКЛЮЧИЛАСЬ')}"]),
+                    f"и {verb(spot)} {acc[vc]}", dur=1.6)
+            elif kl >= 0 and run_kills[kl] == 2 and k["alive_after"] > 3 and kl not in hot and len(hot) < 2:
+                hot.append(kl)
+                if len(hot) == 1:
+                    cap(f"{names[kl].upper()} В УДАРЕ", pick(rc, ["аппетит приходит во время еды", "уже двое в меню",
+                                                                 "кто следующий в меню?"]), dur=1.3)
+                else:
+                    cap(f"{names[kl].upper()} НЕ ОТСТАЁТ", pick(rc, ["двое в ударе", "гонка обжор началась",
+                                                                     "кто съест больше?"]), dur=1.3)
             elif k["alive_after"] == 3:
-                cap("ОСТАЛОСЬ ТРОЕ", f"{names[boss]}: уже {boss_kills} в меню" if boss_kills else "все голодные",
-                    color=RED, dur=1.6)
+                three = [names[int(a)] for a in rc.permutation(alive_now)]
+                cap("ОСТАЛОСЬ ТРОЕ", f"{three[0]}, {three[1]} и {three[2]}", color=RED, dur=1.6)
             elif k["alive_after"] == 2:
                 cap("ФИНАЛ", color=RED, dur=1.0, big=True)
                 vs_wait_step = k["step"] + 8
@@ -601,7 +673,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         if outro_start is not None:
             o = fi - outro_start
             if o == int(0.9 * FPS):
-                cap(CH, EP.get("champ_sub", "ЧЕМПИОН БАНКИ"), color=GOLD, dur=2.1, big=True, sfx=False)
+                cap(names[champ].upper(), EP.get("champ_sub", "ЧЕМПИОН БАНКИ"), color=GOLD, dur=2.1, big=True,
+                    sfx=False)
                 ev("reveal")
                 ev("jingle")
             if o == int(3.0 * FPS):
@@ -620,7 +693,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 elif cta == "next" and EP.get("next_label"):
                     cap(EP["next_label"].upper(), "болей в комментах — фанаты кормят", dur=2.4)
                 else:
-                    cap("А ТЫ НА КОГО\nПОСТАВИЛ БЫ?", "пиши в комментах", dur=2.4)
+                    cap("УГАДАЛ\nПОБЕДИТЕЛЯ?", "пиши в комментах, на кого ставил", dur=2.4)
             if o == int(7.2 * FPS) and D["bk"]:
                 D["bracket"] = (fi, fi + int(3.8 * FPS))
                 ev("jingle")
@@ -640,11 +713,22 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
 
 
 # ------------------------------------------------------------------ выбор сида
-def drama_score(D) -> float:
+def target_rank(base_seed: int) -> int:
+    """Каким по размеру на старте должен оказаться победитель: случайно и равновероятно
+    для каждого эпизода. Иначе режиссёр раз за разом выбирал бы, например, мелкого —
+    и зрители научились бы угадывать победителя по размеру."""
+    return int(np.random.default_rng(int(base_seed) + 4242).integers(0, N))
+
+
+def drama_score(D, target: int | None = None) -> float:
     total = D["total"] / FPS
-    underdog = 1 - D["rank"] / (N - 1)
+    fit = 1 - abs(D["rank"] - (D["rank"] if target is None else target)) / (N - 1)
     duel = sum(1 for f in D["frames"] if f["mode"] == "sim" and f["alive"] == 2 and f["outro"] < 0) / FPS
-    score = 2.0 * underdog + 0.6 * min(D["champ_kills"], 4) + (1.0 if D["boss_kills"] >= 2 else 0.0)
+    # вылеты финалистов — симметрично: у кого больше «в меню» на VS-плашке, не значит, кто победит
+    score = 3.0 * fit + 0.35 * min(D["champ_kills"], 4) + 0.35 * min(D["boss_kills"], 4)
+    a, b = D["duel_sizes"]
+    gap = abs(a - b) / max(a, b)                     # равные по силе финалисты — честная дуэль
+    score += 0.8 * (1 - min(gap / 0.3, 1.0))
     score += 1.0 - abs(duel - 6.0) / 6.0 if duel > 1.0 else -1.0
     score += 0.4 * len(D["fatal"]) + 0.05 * min(len(D["comic"]), 20)
     if total < 42:
@@ -656,6 +740,8 @@ def drama_score(D) -> float:
 
 def direct(base_seed: int, candidates: int = 8, log=print):
     best = None
+    target = target_rank(base_seed)
+    log(f"  цель режиссёра: победитель — {target + 1}-й по размеру из {N}")
     for k in range(candidates * 3):
         if best is not None and k >= candidates:
             break
@@ -665,7 +751,7 @@ def direct(base_seed: int, candidates: int = 8, log=print):
             continue
         S, kills, size0, strikes = res
         D = build_timeline(S, kills, size0, strikes, cap_seed=seed)
-        sc = drama_score(D)
+        sc = drama_score(D, target)
         log(f"  сид {seed}: {D['total'] / FPS:.1f} с, чемпион ранг {D['rank']}, слопал {D['champ_kills']}, "
             f"комикс {len(D['comic'])}, score {sc:.2f}")
         if best is None or sc > best[0]:
@@ -914,13 +1000,9 @@ class Renderer:
                 for a_ in look.crown(ceph - d * rc * 0.1, rc * 0.8, d, nrm, al, lwz):
                     self.add(a_)
             fs = float(np.clip(13 * z ** 0.75, 12, 30))
-            col = GOLD if i == D["champ"] else (1, 0.55, 0.5) if i == D["boss"] else "white"
-            self.text(pos[0], pos[1] - size * 2.9 - 0.02 / z ** 0.3, sl["name"], fs, col,
+            won = R.get("outro", -1) >= 0 and i == D["champ"]       # золото — только после финального вылета
+            self.text(pos[0], pos[1] - size * 2.9 - 0.02 / z ** 0.3, sl["name"], fs, GOLD if won else "white",
                       alpha=0.92 * al, bold=True, axes=self.ax, zorder=30, stroke=fs * 0.25)
-            if i == D["champ"]:
-                self.add(RegularPolygon((pos[0], pos[1] + size * 3.2 + 0.02 / z ** 0.3), 3,
-                                        radius=0.018 / z ** 0.3, orientation=np.pi,
-                                        fc=GOLD, ec="black", lw=1.2, zorder=30))
 
     # --- комикс-графика ---
     def comics(self, fi):
@@ -1186,24 +1268,24 @@ class Renderer:
 
         rules_on = D["rules"] is not None and D["rules"][0] <= fi < D["rules"][1]
         shown = [e for e in D["feed"] if 0 <= fi - e[0] < 120][-(1 if rules_on else 3):]
-        for k, (f0, txt, is_champ, _kl) in enumerate(reversed(shown)):
+        for k, (f0, txt, _hl, _kl) in enumerate(reversed(shown)):
             age = fi - f0
             a = min(1, age / 4) * min(1, (120 - age) / 25)
             self.text(0.5, 0.215 - 0.034 * k, txt, 22 if k == 0 else 18,
-                      GOLD if is_champ else "white", alpha=a * (1 - 0.25 * k), bold=True)
+                      "white", alpha=a * (1 - 0.25 * k), bold=True)
 
         self.rules(fi)
 
         if R.get("vs", 0) > 0.01:
             a, age = R["vs"], R["vs_age"]
             e = ease(age / 10)
-            boss = D["boss"]
+            left, right = D["vs_pair"]                 # стороны — монеткой, цвета не про исход
+            c_l, c_r = (1, 0.42, 0.36), (0.45, 0.76, 1)
             self.add(Rectangle((0, 0.385), 1, 0.23, fc="black", ec="none", alpha=0.72 * a, zorder=55), ov)
-            self.add(Rectangle((0, 0.385), 1, 0.004, fc=GOLD, alpha=a, zorder=56), ov)
-            self.add(Rectangle((0, 0.611), 1, 0.004, fc=RED, alpha=a, zorder=56), ov)
-            ck = sum(1 for f in D["feed"] if f[0] <= fi and f[3] == champ)
-            bk = sum(1 for f in D["feed"] if f[0] <= fi and f[3] == boss)
-            for (i, xc, col, kk, sgn) in ((champ, 0.25, GOLD, ck, -1), (boss, 0.75, (1, 0.4, 0.35), bk, 1)):
+            self.add(Rectangle((0, 0.385), 1, 0.004, fc=c_r, alpha=a, zorder=56), ov)
+            self.add(Rectangle((0, 0.611), 1, 0.004, fc=c_l, alpha=a, zorder=56), ov)
+            for (i, xc, col, sgn) in ((left, 0.25, c_l, -1), (right, 0.75, c_r, 1)):
+                kk = sum(1 for f in D["feed"] if f[0] <= fi and f[3] == i)
                 nm = D["names"][i].upper()
                 x = xc + sgn * 0.5 * (1 - e)
                 self.text(x, 0.535, nm, float(np.clip(46 * 7 / max(len(nm), 7), 24, 46)), col, alpha=a)
@@ -1320,6 +1402,8 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
         "duration": D["total"] / FPS, "seed": seed, "drama": round(score, 2),
         "champ_rank": D["rank"], "champ_kills": D["champ_kills"], "growth": round(D["growth"], 2),
         "kills": kills_by, "eliminated": eaten,
+        # паук из интро — известен до боя, поэтому годится для названия ролика
+        "spotlight": {"id": slots[D["spot"]]["id"], "reason": D["spot_reason"], "sub": D["spot_sub"]},
         "finishers": [FINISHERS[f[1]][0] for f in D["fatal"]],
     }
 

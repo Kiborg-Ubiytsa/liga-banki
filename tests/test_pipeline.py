@@ -89,17 +89,70 @@ def test_votes_ignore_common_words():
 
 @pytest.mark.parametrize("style", ["story", "question", "stakes"])
 @pytest.mark.parametrize("final", [False, True])
-def test_metadata_limits(style, final):
+@pytest.mark.parametrize("reason", ["big", "small", "fan", "wild", "crown", "any", None])
+def test_metadata_limits(style, final, reason):
     lab = {"title_label": "Финал сезона 1" if final else "Сезон 1 · отбор #2", "location": "aquarium",
            "next_label": "Дальше — отбор #3"}
-    res = {"winner": "pvz", "champ_rank": 0, "champ_kills": 4, "growth": 2.3}
-    t = metadata.title(style, lab, res, BY_ID, final)
+    spot = {"id": "pvz", "reason": reason} if reason else None
+    t = metadata.title(style, lab, spot, BY_ID, final)
     assert len(t) <= 100 and t.endswith("#shorts")
     slots = [dict(s) for s in ROSTER[:12]]
-    d = metadata.description(lab, res, slots, ["Сезон 1"] * 3, ["#shorts"])
+    d = metadata.description(lab, slots, ["Сезон 1"] * 3, ["#shorts"])
     assert len(d) <= 5000
+    for bad in ("кровь", "труп", "убил", "смерть", "чемпион лиги банки!", "слопал", "вырос"):
+        assert bad not in t.lower()
     for bad in ("кровь", "труп", "убил", "смерть"):
-        assert bad not in (t + d).lower()
+        assert bad not in d.lower()
+
+
+def test_standings_for_description_are_pre_fight():
+    """Описание и пост в Telegram берут таблицу до боя — победителя отбора там ещё нет."""
+    state = {}
+    lg = tournament.ensure_league(state, ROSTER, random.Random(1))
+    slots = tournament.episode_slots(lg, state, ROSTER, random.Random(2))
+    before = tournament.standings_lines(state, NAMES)
+    w = slots[0]["id"]
+    tournament.record_episode(state, slots, {"winner": w, "kills": {w: 3},
+                                             "eliminated": [s["id"] for s in slots if s["id"] != w]})
+    assert NAMES[w] not in "\n".join(before)
+    assert NAMES[w] in "\n".join(tournament.standings_lines(state, NAMES))
+
+
+def test_timeline_has_no_spoilers():
+    """До финального вылета ролик не выделяет победителя ничем: интро, подписи, лента, VS."""
+    from src import short_gen as g
+    for k in range(3):
+        ep = g.demo_episode(seed=10 + k, stage=1 + k)
+        g.EP = ep
+        res = None
+        for d in range(12):
+            res = g.simulate(ep["seed"] * 31 + d)
+            if res:
+                break
+        S, kills, size0, strikes = res
+        D = g.build_timeline(S, kills, size0, strikes, cap_seed=k)
+        # паук из интро выбирается до боя — по правилу, которое не знает победителя
+        reason = g.spotlight_reason(ep["slots"], ep["seed"])
+        assert D["spot"] == g.spotlight_index(ep["slots"], size0, reason, ep["seed"])
+        end = D["final_t"] * g.FPS
+        champ = D["names"][D["champ"]].upper()
+        for c in D["caps"]:
+            if c["f"] < end:
+                assert c["color"] != g.GOLD
+        assert all(not f[2] for f in D["feed"])                 # лента без подсветки
+        assert set(D["vs_pair"]) == {D["champ"], D["boss"]}
+        early = [c for c in D["caps"] if c["f"] < end and champ in c["text"]]
+        if D["spot"] != D["champ"]:                              # имя победителя — только по общим правилам
+            assert all(("В УДАРЕ" in c["text"] or "НЕ ОТСТАЁТ" in c["text"]) for c in early)
+
+
+def test_target_rank_uniform():
+    """Размер победителя на старте не должен подсказывать исход: цель режиссёра равновероятна."""
+    from src import short_gen as g
+    counts = [0] * g.N
+    for s in range(2400):
+        counts[g.target_rank(s)] += 1
+    assert min(counts) > 140 and max(counts) < 260
 
 
 def test_generator_preview(tmp_path):
@@ -144,8 +197,8 @@ def test_slot_guard():
 
 def test_fallback_description():
     from src import metadata
-    d = metadata.fallback_description("Сезон 1 · отбор #3", "Самозанятый", ["#shorts", "#лигабанки"])
-    assert "отбор #3" in d and "Самозанятый" in d and len(d) < 5000
+    d = metadata.fallback_description("Сезон 1 · отбор #3", ["#shorts", "#лигабанки"])
+    assert "отбор #3" in d and "Победитель" not in d and len(d) < 5000
 
 
 def test_season_posts(tmp_path):
