@@ -2050,7 +2050,7 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
     }
 
 
-def demo_episode(seed=0, stage=1, theme=None, kind=None) -> dict:
+def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2) -> dict:
     import yaml
     from .brand import STAGE_LOCATIONS
     roster = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "roster.yaml")
@@ -2069,15 +2069,16 @@ def demo_episode(seed=0, stage=1, theme=None, kind=None) -> dict:
     if final:                                   # в финале 8 мест — по голосам зрителей
         for s_ in slots[4:]:
             s_["wildcard"] = True
-    return {"seed": seed, "slots": slots, "location": loc, "kind": kind, "season": 2,
+    n = season
+    return {"seed": seed, "slots": slots, "location": loc, "kind": kind, "season": n,
             "prev_champ": "Капча" if kind == "premiere" else None,
-            "label": "финал сезона 2" if final else f"сезон 2 · отбор #{stage}",
+            "label": f"финал сезона {n}" if final else f"сезон {n} · отбор #{stage}",
             "intro_sub": "4 победителя отборов + 8 по голосам" if final
             else f"{LOCATIONS[loc]['name']} · отбор #{stage}" + (" из 4" if stage == 1 else ""),
-            "champ_sub": "ЧЕМПИОН СЕЗОНА 2" if final else "ПЕРВЫЙ ФИНАЛИСТ СЕЗОНА 2" if stage == 1
+            "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}" if final else f"ПЕРВЫЙ ФИНАЛИСТ СЕЗОНА {n}" if stage == 1
             else "ПРОХОДИТ В ФИНАЛ СЕЗОНА",
             "next_label": "Дальше — финал сезона" if stage == 4 else f"Дальше — отбор #{stage + 1}",
-            "bracket": {"season": 2, "stage": stage, "locations": locs[:4],
+            "bracket": {"season": n, "stage": stage, "locations": locs[:4],
                         "qualified": ["Кэшбэк", "Душнила", "Нейронка", "Сигма"][:stage - 1] if not final
                         else ["Кэшбэк", "Душнила", "Нейронка", "Сигма"]},
             "params": {"hook": "one_left", "pace": 1.0, "bpm": 140, "scale": "a_minor",
@@ -2097,8 +2098,10 @@ if __name__ == "__main__":
     ap.add_argument("--theme", default=None, help="тема сезона, например halloween")
     ap.add_argument("--kind", default=None, choices=["premiere", "qualifier", "final"],
                     help="вид выпуска (по умолчанию: этап 1 — премьера, 5 — финал)")
+    ap.add_argument("--season", type=int, default=2, help="номер сезона на заставке и в подписях")
     args = ap.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind), Path(args.out), Path("cache"),
+    res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind, args.season), Path(args.out),
+                   Path("cache"),
                    candidates=args.candidates, preview=args.preview)
     print(res)
