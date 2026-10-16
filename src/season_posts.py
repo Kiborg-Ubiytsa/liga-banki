@@ -1,9 +1,13 @@
-"""Два поста в Telegram в начале каждого сезона (перед первым отбором):
+"""Посты сезона в Telegram (оттуда их забирает в Дзен @zen_sync_bot). Ролики в Telegram не дублируются —
+канал ведёт зрителей на YouTube.
 
-1. «Сезон N — старт!»: картинка с банкой (действующий чемпион в короне) и правила лиги;
+В момент выхода первого отбора нового сезона (после загрузки на YouTube):
+0. «Итоги сезона N−1»: картинка с чемпионом и текст с результатами, ссылка на финал на YouTube.
+   Публикуется не сразу после финала, а следующим выпуском — чтобы не раскрыть победителя тем,
+   кто ещё не посмотрел финал. Данные сохраняются в state["season_results"] в момент финала;
+1. «Сезон N — старт!»: картинка с банкой (действующий чемпион в короне), правила лиги, ссылки на первый
+   бой сезона и на канал, призыв голосовать в комментариях на YouTube;
 2. «Участники сезона N»: постер 4 банок по 12 пауков и список участников по отборам.
-
-Из Telegram посты, как и ролики, забирает в Дзен @zen_sync_bot.
 
 В тематическом сезоне (league.theme) — свой заголовок, атмосферная строка, призыв, названия
 банок, постеры в цветах темы и список «кто в каком костюме». Первый обычный сезон после
@@ -39,7 +43,20 @@ def previous_champion(state: dict, season: int) -> str | None:
     return prev[-1]["champion"] if prev else None
 
 
-def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | None = None) -> tuple[str, str]:
+def youtube_lines(links: dict | None, first: bool = True) -> list[str]:
+    """Строки со ссылками на YouTube: первый бой сезона и канал."""
+    links = links or {}
+    out = []
+    if first and links.get("premiere"):
+        out.append(f"▶️ Первый бой сезона уже на YouTube: {links['premiere']}")
+    ch = links.get("channel")
+    out.append(f"📺 Все бои — на YouTube-канале «Лига Банки»{': ' + ch if ch else ''}")
+    return out
+
+
+def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | None = None,
+          links: dict | None = None) -> tuple[str, str]:
+    """links — {"premiere": ссылка на первый бой сезона, "channel": ссылка на канал} (что известно)."""
     n = lg["season"]
     theme = lg.get("theme")
     post = themes.get(theme)["post"]
@@ -53,9 +70,8 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
         titles = state.get("career", {}).get(champ, {}).get("titles", 1)
         crown = f"{titles}-кратный чемпион" if titles > 1 else "Действующий чемпион"
         head += [f"👑 {crown} — {names.get(champ, champ)}. Сможет защитить корону?", ""]
-    if post["announce_flavor"]:
-        head += post["announce_flavor"] + [""]
-    first = "\n".join(head + [
+    flavor = post["announce_flavor"] + [""] if post["announce_flavor"] else []
+    body = [
         "48 пауков. 12 в каждой банке. Из банки выходит только один.",
         "",
         "Как это работает:",
@@ -65,8 +81,12 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
         "",
         post["announce_call"],
         "",
-        "Бои каждый день в 09:00 и 19:00 по Москве. За кого болеешь? 👇",
-    ])
+        *youtube_lines(links),
+        "Новые бои — каждый день в 09:00 и 19:00 по Москве. За кого болеешь? 👇",
+    ]
+    first = "\n".join(head + flavor + body)
+    if len(first) > CAPTION_MAX:                  # подпись к фото ≤1024: сначала жертвуем атмосферной строкой
+        first = "\n".join(head + body)
     costumes, fem = {}, {}
     if theme:
         roster = roster or load_yaml("roster.yaml")["spiders"]
@@ -79,7 +99,8 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
                         for sid in ids)
         lines += [f"Отбор #{k + 1} · {loc[k]}:", who, ""]
     lines += ["Финал — 4 победителя + 8 wildcard по голосам зрителей.",
-              "Пиши имя своего паука в комментариях 👇"]
+              "Пиши имя своего паука в комментариях на YouTube 👇",
+              *youtube_lines(links)]
     second = "\n".join(lines)
     return first[:CAPTION_MAX], second
 
@@ -100,3 +121,87 @@ def render(lg: dict, state: dict, out_dir: Path) -> tuple[Path, Path]:
 
 def needed(lg: dict) -> bool:
     return lg["episode"] == 1 and not lg.get("announced")
+
+
+# ------------------------------------------------------------------ итоги сезона
+def save_results(state: dict, lg: dict, slots: list[dict], result: dict, fans: list[list]) -> dict:
+    """Снимок итогов в момент финала (после record_episode). fans — голоса за сезон, снятые ДО записи
+    финала (record_episode их обнуляет). Пост публикуется следующим выпуском (post_pending)."""
+    n = lg["season"]
+    eaters = sorted(((sid, k) for sid, k in lg.get("season_kills", {}).items() if k > 0), key=lambda x: -x[1])
+    champ = result["winner"]
+    res = {"season": n, "theme": lg.get("theme"), "champion": champ, "runner_up": result.get("runner_up"),
+           "champ_kills": result.get("champ_kills", 0), "growth": result.get("growth"),
+           "qualified": list(lg.get("qualified", [])), "wildcards": [s["id"] for s in slots if s.get("wildcard")],
+           "top_eaters": [list(x) for x in eaters[:3]], "fans": [list(x) for x in (fans or [])[:3]],
+           "titles": state.get("career", {}).get(champ, {}).get("titles", 1),
+           "final_video": None, "posted": False}
+    state.setdefault("season_results", {})[str(n)] = res
+    return res
+
+
+def top_fans(state: dict, k: int = 3) -> list[list]:
+    votes = state.get("season_votes", {})
+    return [[sid, v] for sid, v in sorted(votes.items(), key=lambda x: -x[1]) if v > 0][:k]
+
+
+def pending_results(state: dict) -> list[dict]:
+    return [r for _, r in sorted(state.get("season_results", {}).items(), key=lambda kv: int(kv[0]))
+            if not r.get("posted")]
+
+
+def _g(fem: bool, m: str, f: str) -> str:
+    return f if fem else m
+
+
+def results_text(res: dict, names: dict[str, str], roster: list[dict] | None = None,
+                 links: dict | None = None, next_season: bool = True) -> str:
+    """Текст поста «Итоги сезона N» (подпись к картинке, ≤1024 знаков)."""
+    roster = roster or load_yaml("roster.yaml")["spiders"]
+    fem = {s["id"]: s.get("g") == "f" for s in roster}
+    n, th = res["season"], themes.get(res.get("theme"))
+    loc = [th["locations"][l]["name"] for l in STAGE_LOCATIONS]
+    c = res["champion"]
+    cf = fem.get(c, False)
+    nm = lambda sid: names.get(sid, sid)                                      # noqa: E731
+    head = f"🏆 ИТОГИ СЕЗОНА {n}" + (f" · {th['name'].upper()}" if th["id"] else "")
+    lines = [head, "", f"👑 {_g(cf, 'Чемпион', 'Чемпионка')} сезона — {nm(c)}!"]
+    g = res.get("growth")
+    gs = f"{g:.1f}".replace(".", ",") if g else None
+    k = res.get("champ_kills") or 0
+    if k and gs:
+        lines.append(f"В финале {_g(cf, 'слопал', 'слопала')} {k} и {_g(cf, 'вырос', 'выросла')} в {gs} раза.")
+    elif gs:
+        lines.append(f"За финал {_g(cf, 'вырос', 'выросла')} в {gs} раза.")
+    if res.get("titles", 1) > 1:
+        lines.append(f"Это уже {res['titles']}-й титул в Лиге Банки.")
+    r = res.get("runner_up")
+    if r and r != c:
+        lines.append(f"🥈 До последней дуэли {_g(fem.get(r, False), 'дошёл', 'дошла')} {nm(r)}.")
+    lines.append("")
+    if res.get("qualified"):
+        lines.append("🏁 Победители отборов: " + ", ".join(
+            f"{nm(sid)} ({loc[i]})" for i, sid in enumerate(res["qualified"][:4])) + ".")
+    if res.get("top_eaters"):
+        sid, kk = res["top_eaters"][0]
+        lines.append(f"🍽 Главный обжора сезона — {nm(sid)}: {kk} за сезон.")
+    if res.get("fans"):
+        lines.append("❤️ Любимцы зрителей: " + ", ".join(nm(sid) for sid, _ in res["fans"]) + ".")
+    lines.append("")
+    links = links or {}
+    if links.get("final"):
+        lines.append(f"▶️ Финал целиком — на YouTube: {links['final']}")
+    lines += youtube_lines(links, first=False)
+    if next_season:
+        lines.append(f"Сезон {n + 1} стартует прямо сейчас — анонс ниже 👇")
+    return "\n".join(lines)[:CAPTION_MAX]
+
+
+def render_results(res: dict, out_dir: Path) -> Path:
+    mb = _brand_module()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = (out_dir / f"season{res['season']}_results.png").resolve()
+    th = themes.get(res.get("theme"))
+    locs = [th["locations"][l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]]
+    mb.season_results(res, locs, str(path), theme=res.get("theme"))
+    return path

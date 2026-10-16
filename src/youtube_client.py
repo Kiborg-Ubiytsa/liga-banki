@@ -139,6 +139,15 @@ class YouTube:
         names = [h["name"] for h in r["columnHeaders"]]
         return {k: v for k, v in zip(names, rows[0]) if k != "video"}
 
+    def channel_url(self) -> str:
+        """Ссылка на канал для постов: по хэндлу (@…), если он есть, иначе по id."""
+        r = self.yt.channels().list(part="snippet", mine=True).execute()
+        item = r["items"][0]
+        handle = (item.get("snippet") or {}).get("customUrl")
+        if handle:
+            return "https://www.youtube.com/" + (handle if handle.startswith("@") else "@" + handle)
+        return f"https://www.youtube.com/channel/{item['id']}"
+
     def channel_subscribers(self) -> int:
         r = self.yt.channels().list(part="statistics", mine=True).execute()
         return int(r["items"][0]["statistics"].get("subscriberCount", 0))

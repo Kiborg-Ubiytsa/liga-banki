@@ -8,12 +8,17 @@ channel:
   # явно нереалистична, поэтому false; в описании всё равно указано, что это симуляция.
   contains_synthetic_media: false
 
-# Площадки: youtube и telegram — полностью автоматически; vk — после одобрения права video.
-# Дзен забирает ролики из Telegram-канала через @zen_sync_bot, Rutube — переносом из YouTube.
+# Площадки: youtube — каждый ролик; telegram — только посты сезона (анонс со ссылками на YouTube
+# и итоги сезона), Дзен забирает их из Telegram-канала через @zen_sync_bot; vk — после одобрения права video.
+# telegram_videos: true — снова дублировать каждый ролик видеопостом в Telegram (и Дзен).
 platforms:
   youtube: true
   telegram: true
+  telegram_videos: false
   vk: false
+
+# Ссылка на YouTube-канал для постов. Пусто — берётся из YouTube API (хэндл @… или id канала).
+youtube_url: ""
 
 # Доля роликов со случайными параметрами (исследование), остальное выбирает бандит
 exploration_rate: 0.2

@@ -9,6 +9,7 @@
                   заставка финала, чемпион финала, сетка
   costumes.png    все костюмы темы крупно
   poster_start.png, poster_cast.png — посты анонса сезона в Telegram
+  poster_results.png — пост «Итоги сезона» (выходит в начале следующего сезона)
   posts.md        тексты: анонс, участники, заголовки YouTube, описание, первый комментарий, подпись Telegram
   sound.mp3       первые ~25 с звука (джингл, хук, крышка, бит с фирменной фразой)
   demo.mp4        полный ролик (только с --video)
@@ -29,7 +30,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from src import metadata, publishers, season_posts, short_gen as g, themes, tournament   # noqa: E402
+from src import metadata, season_posts, short_gen as g, themes, tournament   # noqa: E402
 from src.audio import build_audio                                                       # noqa: E402
 from src.state import CACHE_DIR, OUT_DIR, load_state, load_yaml                          # noqa: E402
 
@@ -154,10 +155,19 @@ def posts(theme: str, season: int | None, out: Path) -> None:
         champs.append({"season": n - 1, "champion": champs[-1]["champion"]})
     lg = tournament.new_season(n, roster, random.Random(n), theme)
     pv["league"] = lg
-    start, cast = season_posts.texts(lg, pv, names, roster)
+    links = {"premiere": "https://youtube.com/shorts/…", "channel": "https://www.youtube.com/@…"}
+    start, cast = season_posts.texts(lg, pv, names, roster, links=links)
     a, c = season_posts.render(lg, pv, out)
     a.replace(out / "poster_start.png")
     c.replace(out / "poster_cast.png")
+    # итоги этого сезона (выйдут в начале следующего): условный чемпион и статистика
+    pool = lg["pool"]
+    res = {"season": n, "theme": theme, "champion": pool[0], "runner_up": pool[13], "champ_kills": 4,
+           "growth": 1.8, "qualified": [pool[0], pool[12], pool[24], pool[36]], "wildcards": [],
+           "top_eaters": [[pool[0], 11], [pool[12], 7], [pool[24], 6]], "fans": [[pool[5], 9], [pool[17], 6]],
+           "titles": 1, "final_video": None, "posted": False}
+    season_posts.render_results(res, out).replace(out / "poster_results.png")
+    results = season_posts.results_text(res, names, roster, dict(links, final="https://youtube.com/shorts/…"))
     lab = tournament.labels(lg, names)
     slots = tournament.episode_slots(lg, pv, roster, random.Random(1))
     spot = {"id": slots[0]["id"], "reason": "big"}
@@ -169,10 +179,10 @@ def posts(theme: str, season: int | None, out: Path) -> None:
                 f"{n - 1}._", ""] if stand_in else []),
              "## Анонс сезона (пост 1, Telegram)", "", start, "",
              "## Участники (пост 2, Telegram)", "", cast, "",
+             "## Итоги сезона (в начале следующего сезона; чемпион и цифры условные)", "", results, "",
              "## Заголовки YouTube (стиль выбирает оптимизатор)", "", *[f"- {t}" for t in titles], "",
              "## Описание ролика (отбор #1)", "", desc, "",
              "## Первый комментарий", "", metadata.first_comment(lab, False), "",
-             "## Подпись к ролику в Telegram", "", publishers.telegram_caption(titles[0], lab, standings), "",
              "## Теги", "", ", ".join(metadata.tags(slots, theme))]
     (out / "posts.md").write_text("\n".join(lines), encoding="utf-8")
 

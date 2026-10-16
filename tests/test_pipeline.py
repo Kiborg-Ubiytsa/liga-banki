@@ -461,3 +461,82 @@ def test_event_frames_and_audio(stage, tmp_path):
     sr, x = wavfile.read(tmp_path / "a.wav")
     head = np.abs(x[: int(2.0 * sr)]).astype(float)
     assert head.max() > 12000                     # заставка звучит (крышка / фанфары), а не тишина
+
+
+# ------------------------------------------------------------------ посты сезона в Telegram
+def test_telegram_gets_only_season_posts(tmp_path):
+    """Полтора сезона через produce: ролики уходят только на YouTube; в Telegram — итоги сезона
+    (следующим выпуском после финала, со ссылкой на финал) и анонс нового сезона со ссылками."""
+    from src import main, publishers, short_gen
+
+    cfg = yaml.safe_load((ROOT / "config/channel.yaml").read_text(encoding="utf-8"))
+    assert cfg["platforms"]["telegram"] and not cfg["platforms"].get("telegram_videos")
+    sent, videos = [], []
+
+    class FakeYT:
+        n = 0
+
+        def upload(self, *a, **k):
+            FakeYT.n += 1
+            return f"vid{FakeYT.n}"
+
+        def post_comment(self, *a):
+            pass
+
+        def channel_url(self):
+            return "https://www.youtube.com/@ligabanki"
+
+    def fake_generate(episode, out, *a, **k):
+        slots = episode["slots"]
+        w = slots[0]["id"]
+        return {"winner": w, "runner_up": slots[1]["id"], "kills": {w: 3, slots[1]["id"]: 1}, "champ_kills": 3,
+                "growth": 1.6, "eliminated": [s["id"] for s in slots if s["id"] != w], "duration": 50.0,
+                "spotlight": {"id": slots[2]["id"], "reason": "big"}}
+
+    saved = (short_gen.generate, publishers.publish_photo, publishers.publish_telegram, main.OUT_DIR)
+    short_gen.generate = fake_generate
+    publishers.publish_photo = lambda img, txt: sent.append((Path(img).name, txt)) or {"message_id": 1}
+    publishers.publish_telegram = lambda *a: videos.append(a) or {}
+    main.OUT_DIR = tmp_path
+    try:
+        state = {"videos": [], "bandit": {}, "insights": [],
+                 "champions": [{"season": 0, "champion": "pvz"}], "career": {"pvz": {"fights": 1, "wins": 1,
+                                                                                     "kills": 3, "finals": 1, "titles": 1}}}
+        rng = random.Random(9)
+        log = []
+        for ep in range(7):
+            before = len(sent)
+            rec = main.produce(state, SPACE, cfg, cfg["channel"], ROSTER, FakeYT(), False, rng, 1)
+            log.append((rec["kind"], [n for n, _ in sent[before:]]))
+    finally:
+        short_gen.generate, publishers.publish_photo, publishers.publish_telegram, main.OUT_DIR = saved
+    assert not videos and all("telegram" not in v["platforms"] for v in state["videos"])
+    kinds = [k for k, _ in log]
+    assert kinds == ["premiere", "qualifier", "qualifier", "qualifier", "final", "premiere", "qualifier"]
+    assert log[0][1] == ["season1_start.png", "season1_cast.png"]                 # первый сезон — без итогов
+    assert all(not names for k, names in log[1:5])                               # финал — без постов (спойлер)
+    assert log[5][1] == ["season1_results.png", "season2_start.png", "season2_cast.png"]
+    assert log[6][1] == []
+    results = dict(sent)["season1_results.png"]
+    champ = state["champions"][-1]["champion"]
+    assert results.startswith("🏆 ИТОГИ СЕЗОНА 1") and NAMES[champ] in results
+    assert "https://youtube.com/shorts/vid5" in results and "@ligabanki" in results    # ссылка на финал
+    start = dict(sent)["season2_start.png"]
+    assert "https://youtube.com/shorts/vid6" in start and "@ligabanki" in start      # первый бой нового сезона
+    assert "на YouTube" in start and len(start) <= 1024
+    assert state["season_results"]["1"]["posted"] and state["season_results"]["1"]["final_video"] == "vid5"
+
+
+@pytest.mark.parametrize("theme", [None, "halloween", "pixel"])
+def test_results_poster_and_text(theme, tmp_path):
+    from src import season_posts
+    res = {"season": 4, "theme": theme, "champion": "captcha", "runner_up": "zoomer", "champ_kills": 4,
+           "growth": 1.83, "qualified": ["like", "bug", "skuf", "shlyopa"], "wildcards": [],
+           "top_eaters": [["bug", 11], ["like", 4]], "fans": [["bot", 7]], "titles": 2,
+           "final_video": "abc", "posted": False}
+    txt = season_posts.results_text(res, NAMES, ROSTER, {"final": "https://youtube.com/shorts/abc",
+                                                         "channel": "https://www.youtube.com/@x"})
+    assert len(txt) <= 1024 and "Капча" in txt and "2-й титул" in txt and "shorts/abc" in txt
+    assert ("Чемпионка" in txt) == (BY_ID["captcha"].get("g") == "f")
+    img = season_posts.render_results(res, tmp_path)
+    assert img.exists() and img.stat().st_size > 50_000

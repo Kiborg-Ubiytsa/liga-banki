@@ -481,6 +481,78 @@ def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", th
     pixelate(name, (P or {}).get("pixelate"))
 
 
+def season_results(res, loc_names, name="season_results.png", theme=None):
+    """Постер «Итоги сезона N» (1080×1350): чемпион в короне в банке, финалисты, обжора, любимцы зрителей.
+    res — снимок из season_posts.save_results; loc_names — названия 4 банок отборов."""
+    W, H = 1080, 1350
+    P = themes.get(theme)["post"]["poster"]
+    cost = themes.costume_map(theme, list(ROSTER.values()))
+    fig, ax = canvas(W, H)
+    c = W / 2
+    bg = P["bg"] if P else ("#2a170c", "#060406")
+    backdrop(ax, W, H, c, 860, *bg)
+    rays(ax, c, 860, H, 28, P["rays"] if P else (GOLD, RED), alpha=0.13)
+    halftone(ax, W, H, c, 860, color=P["dots"] if P else GOLD, step=28, rmax=6, alpha=0.3, inner=0.3)
+    if P:
+        theme_decor(ax, W, H, [d for d in P["decor"] if d != "icon"])
+    wordmark(ax, c, H - 66, 66, rot=2)
+    text(ax, c, H - 150, f"ИТОГИ СЕЗОНА {res['season']}", 64, CREAM, stroke=0.16)
+    if P:
+        pill(ax, c, H - 218, P["title"], 22, fill=P["pill"])
+    champ = res["champion"]
+    fem = ROSTER[champ].get("g") == "f"
+    ax.add_patch(Circle((c, 850), 250, fc=GOLD, alpha=0.10, ec="none", zorder=4))
+    jar(ax, c, 845, 420, champ, crown=True, lid=P["lid"] if P else RED, costume=cost.get(champ), label=False)
+    burst(ax, 850, 1000, 80, None, fill=GOLD, rot=-12, z=40)
+    text(ax, 850, 1000, "№1", 54, INK, stroke=0.0, shadow=False, rot=-6, z=41)
+    nm = ROSTER[champ]["name"].upper()
+    text(ax, c, 572, nm, 104 if len(nm) <= 9 else 84 if len(nm) <= 12 else 66, GOLD, stroke=0.14)
+    titles = res.get("titles", 1)
+    sub = ("ЧЕМПИОНКА" if fem else "ЧЕМПИОН") + f" СЕЗОНА {res['season']}"
+    if titles > 1:
+        sub += f" · {titles}-Й ТИТУЛ"
+    text(ax, c, 494, sub, 36, CREAM, stroke=0.16, shadow=False, font=FONT_B)
+    g, k = res.get("growth"), res.get("champ_kills") or 0
+    if g:
+        gs = f"{g:.1f}".replace(".", ",")
+        stat = (f"в финале {'слопала' if fem else 'слопал'} {k} · рост ×{gs}" if k else f"рост ×{gs} за финал")
+        text(ax, c, 446, stat, 28, "white", stroke=0.16, shadow=False, font=FONT_B)
+
+    def card(x0, w, title, rows):
+        ax.add_patch(FancyBboxPatch((x0, 96), w, 302, boxstyle="round,pad=0,rounding_size=20",
+                                    fc=(0.08, 0.06, 0.06, 0.85), ec=(1, 1, 1, 0.25), lw=2, zorder=30))
+        text(ax, x0 + w / 2, 370, title, 20, P["sub_color"] if P else GOLD, stroke=0.14, shadow=False,
+             font=FONT_B, z=31)
+        step = 232 / max(len(rows), 1)
+        for i, (main, small) in enumerate(rows):
+            y = 340 - step * (i + 0.5)
+            text(ax, x0 + w / 2, y + (8 if small else 0), main, 25 if len(main) <= 11 else 21, "white",
+                 stroke=0.14, shadow=False, font=FONT_B, z=31)
+            if small:
+                text(ax, x0 + w / 2, y - 18, small, 15, CREAM, stroke=0.12, shadow=False, font=FONT_B, z=31)
+
+    qual = [(ROSTER[sid]["name"], loc_names[i] if i < len(loc_names) else "")
+            for i, sid in enumerate(res.get("qualified", [])[:4])]
+    eat = res.get("top_eaters") or []
+    fans = res.get("fans") or []
+    cards = [("ПОБЕДИТЕЛИ ОТБОРОВ", qual)]
+    if eat:
+        sid, kk = eat[0]
+        rows = [(ROSTER[sid]["name"], f"слопал{'а' if ROSTER[sid].get('g') == 'f' else ''} {kk} за сезон")]
+        rows += [(ROSTER[s2]["name"], f"{k2} за сезон") for s2, k2 in eat[1:3]]
+        cards.append(("ГЛАВНЫЕ ОБЖОРЫ", rows))
+    if fans:
+        cards.append(("ЛЮБИМЦЫ ЗРИТЕЛЕЙ", [(ROSTER[s2]["name"], "") for s2, _ in fans[:3]]))
+    gap = 16
+    w = (W - 44 - gap * (len(cards) - 1)) / len(cards)
+    for i, (title, rows) in enumerate(cards):
+        card(22 + i * (w + gap), w, title, rows)
+    text(ax, c, 52, "финал целиком — на YouTube «Лига Банки»", 28, RED, stroke=0.16, shadow=False)
+    save(fig, name)
+    k = (P or {}).get("pixelate")
+    pixelate(name, max(2, k // 2) if k else None)      # мягче, чем у анонса: мелкие подписи должны читаться
+
+
 def pixelate(name, k):
     """Постер «в пикселях» (тема 8 бит): уменьшение с усреднением и увеличение без сглаживания."""
     if not k:
