@@ -43,8 +43,11 @@ def channel_link(state: dict, cfg: dict, yt) -> str | None:
     return None
 
 
-def post_results(state: dict, names: dict, roster: list[dict], platforms: dict, dry: bool, links: dict) -> None:
-    """«Итоги сезона» — следующим выпуском после финала (не сразу: пост раскрыл бы победителя)."""
+def post_results(state: dict, names: dict, roster: list[dict], platforms: dict, dry: bool,
+                 links: dict) -> list[str]:
+    """«Итоги сезона» — следующим выпуском после финала (не сразу: пост раскрыл бы победителя).
+    Возвращает, что опубликовано (для отчёта админу)."""
+    done = []
     for res in season_posts.pending_results(state):
         try:
             final_url = f"https://youtube.com/shorts/{res['final_video']}" if res.get("final_video") else None
@@ -56,13 +59,16 @@ def post_results(state: dict, names: dict, roster: list[dict], platforms: dict, 
                 continue
             if platforms.get("telegram"):
                 publishers.publish_photo(img, txt)
+                done.append(f"итоги сезона {res['season']}")
         except Exception as e:                   # итоги не должны мешать выпуску боя
             print("итоги сезона:", e)
             publishers.notify_admin(f"⚠️ Лига Банки: не удалось опубликовать итоги сезона {res['season']}.\n{e}")
         res["posted"] = True                     # не повторять в каждом выпуске
+    return done
 
 
-def announce_season(state: dict, lg: dict, names: dict, platforms: dict, dry: bool, links: dict | None = None) -> None:
+def announce_season(state: dict, lg: dict, names: dict, platforms: dict, dry: bool,
+                    links: dict | None = None) -> list[str]:
     """В первом отборе сезона, после загрузки на YouTube — два поста в Telegram: «старт сезона»
     (со ссылками на первый бой и на канал) и «участники»."""
     try:
@@ -72,15 +78,20 @@ def announce_season(state: dict, lg: dict, names: dict, platforms: dict, dry: bo
             (OUT_DIR / f"season{lg['season']}_posts.txt").write_text(t_start + "\n\n-----\n\n" + t_cast,
                                                                     encoding="utf-8")
             print(f"анонс сезона {lg['season']}: картинки и тексты в {OUT_DIR}")
-            return
+            return []
+        done = []
         if platforms.get("telegram"):
             publishers.publish_photo(img_start, t_start)
+            done.append(f"анонс сезона {lg['season']}")
             publishers.publish_photo(img_cast, t_cast)
+            done.append("участники")
         lg["announced"] = True
+        return done
     except Exception as e:                       # анонс не должен мешать выпуску боя
         print("анонс сезона:", e)
         publishers.notify_admin(f"⚠️ Лига Банки: не удалось опубликовать анонс сезона {lg['season']}.\n{e}")
         lg["announced"] = True                   # не повторять в каждом отборе
+        return []
 
 
 # ---------- 1. сбор метрик ----------
@@ -201,16 +212,19 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     yt_url = pub.get("youtube", {}).get("url") if pub.get("youtube", {}).get("ok") else None
     if season_res is not None and yt_url:
         season_res["final_video"] = vid
+    tg_posts = []
     if announce:                                   # итоги прошлого сезона, затем анонс — со ссылками
         links = {"premiere": yt_url, "channel": channel_link(state, cfg, yt)}
-        post_results(state, names, roster, platforms, dry, links)
-        announce_season(state, lg, names, platforms, dry, links)
+        tg_posts += post_results(state, names, roster, platforms, dry, links)
+        tg_posts += announce_season(state, lg, names, platforms, dry, links)
     rec = {"video_id": vid, "episode": lab["title_label"], "title": title, "params": params,
            "explored": explored, "result": result, "published": now().isoformat(), "file": str(out),
            "platforms": pub, "upload": upload}
     if lab.get("theme"):
         rec["theme"] = lab["theme"]
     rec["kind"] = lab["kind"]                      # premiere / qualifier / final — для разборов
+    if tg_posts:
+        rec["season_posts"] = tg_posts
     state["videos"].append(rec)
     return rec
 
@@ -252,6 +266,10 @@ def run_summary(state: dict, rec: dict) -> str:
     lines = [f"{themes.get(rec.get('theme'))['post']['emoji']} {rec['episode']}: {rec['title']}"]
     for name, p in rec["platforms"].items():
         lines.append(f"{'✅' if p.get('ok') else '❌'} {name}: {p.get('url') or p.get('error') or 'ok'}")
+    if rec.get("season_posts"):
+        lines.append("📣 Telegram: " + ", ".join(rec["season_posts"]))
+    elif rec.get("kind") == "final":
+        lines.append("📣 Telegram: итоги сезона выйдут следующим выпуском, перед анонсом")
     r = rec["result"]
     lines.append(f"Победил {r['winner']}, слопал {r['champ_kills']}, {r['duration']:.0f} с")
     subs = state.get("subscribers", [])

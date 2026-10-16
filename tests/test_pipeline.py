@@ -525,6 +525,11 @@ def test_telegram_gets_only_season_posts(tmp_path):
     assert "https://youtube.com/shorts/vid6" in start and "@ligabanki" in start      # первый бой нового сезона
     assert "на YouTube" in start and len(start) <= 1024
     assert state["season_results"]["1"]["posted"] and state["season_results"]["1"]["final_video"] == "vid5"
+    prem = state["videos"][5]                                   # отчёт админу перечисляет посты сезона
+    assert prem["season_posts"] == ["итоги сезона 1", "анонс сезона 2", "участники"]
+    assert "📣 Telegram: итоги сезона 1, анонс сезона 2, участники" in main.run_summary(state, prem)
+    assert "итоги сезона выйдут следующим выпуском" in main.run_summary(state, state["videos"][4])
+    assert "📣" not in main.run_summary(state, state["videos"][6])
 
 
 @pytest.mark.parametrize("theme", [None, "halloween", "pixel"])
