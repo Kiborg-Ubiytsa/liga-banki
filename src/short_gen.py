@@ -1198,9 +1198,10 @@ class Renderer:
         TX, acc = self.th["text"], self.th["accent"]
         self.text(0.58, 0.845, TX["bracket_head"].format(season=bk["season"]), 18,
                   acc if self.th["id"] else "white", alpha=a, bold=True, zorder=74)
-        if self.th["id"] == "halloween":
+        if self.th.get("icon"):                     # значок темы (тыквы и т. п.)
             for k_, (px, py, rr) in enumerate(((0.12, 0.2, 46), (0.88, 0.17, 38), (0.9, 0.42, 28))):
-                for a_ in look.jack_o_lantern(px, py + 0.006 * np.sin(age * 0.2 + k_), rr * a, al=a, z=74):
+                for a_ in look.icon(self.th["icon"], px, py + 0.006 * np.sin(age * 0.2 + k_), rr * a, W_PX, H_PX,
+                                    al=a, z=74):
                     self.add(a_, self.ov)
         champ_name = self.D["names"][self.D["champ"]]
         final = bk["stage"] > 4

@@ -6,13 +6,19 @@
 хэллоуинским, достаточно ещё одной строки в events.yaml (или `python -m src.main theme halloween`).
 
 Тема — переопределения поверх обычного оформления из brand.py:
-  locations — названия, палитры и декор банок по этапам;
-  costumes  — костюмы пауков (вместо аксессуара из ростера);
+  locations — названия, палитры и декор банок по этапам (декор рисует short_gen.bake_location);
+  costume_kinds — набор костюмов темы (рисует look.costume), costumes — костюм «по характеру» для id;
+  icon      — значок темы для турнирной сетки и постеров (look.ICONS);
   text      — титры ролика; finishers — подписи, цвета и «соусы» фирменных приёмов;
   music     — аранжировка: тембры джингла, финальный аккорд, дополнительные слои;
   overlay   — что поверх кадра (луна, летучие мыши, паутина); grade — цветокор ffmpeg;
   post      — эмодзи, хэштеги, строки для описаний, анонса сезона и постеров.
 Неуказанное берётся из обычного оформления.
+
+Новая тема: словарь по образцу HALLOWEEN + запись в THEMES. Новые костюмы — ветка в look.costume и
+строка в COSTUME_NAMES; новый декор банки — ветка в short_gen.bake_location; новый оверлей —
+short_gen.Renderer.theme_overlay; новый звуковой слой — audio.build_audio; значок — look.ICONS.
+Превью темы целиком: python scripts/theme_preview.py <id>.
 """
 from __future__ import annotations
 
@@ -36,7 +42,9 @@ DEFAULT = {
     "accent": GOLD,             # рамки сетки, плашка правил
     "accent2": RED,
     "locations": LOCATIONS,
-    "costumes": None,           # None — аксессуары из ростера
+    "costume_kinds": (),        # пусто — аксессуары из ростера
+    "costumes": {},
+    "icon": None,
     "finishers": {k: (label, col, FINISHER_FLUID[k]) for k, (label, col) in FINISHERS.items()},
     "hit_words": HIT_WORDS,
     "kill_words": KILL_WORDS,
@@ -82,7 +90,7 @@ DEFAULT = {
         "announce_call": "Ты решаешь: напиши в комментариях имя паука — и он получит подкормку в следующем бою.",
         "cast_head": "📋 Участники сезона {n}",
         "farewell": "",
-        "poster": None,         # None — обычные постеры
+        "poster": None,         # None — обычные постеры; иначе см. HALLOWEEN["post"]["poster"]
     },
 }
 
@@ -91,8 +99,7 @@ PUMPKIN = "#ff7a1a"
 WITCH = "#9b5cff"
 SLIME = "#7dff5a"
 
-COSTUMES = ("pumpkin", "witch", "vampire", "devil", "skeleton", "mummy", "ghost", "bat", "cat")
-COSTUME_NAMES = {                      # (м, ж) — для поста «кто в каком костюме»
+COSTUME_NAMES = {                      # все костюмы, которые умеет рисовать look.costume: (м, ж) для постов
     "pumpkin": ("тыква", "тыква"),
     "witch": ("колдун", "ведьма"),
     "vampire": ("вампир", "вампирша"),
@@ -103,12 +110,14 @@ COSTUME_NAMES = {                      # (м, ж) — для поста «кто
     "bat": ("летучая мышь", "летучая мышь"),
     "cat": ("чёрный кот", "чёрная кошка"),
 }
+COSTUMES = tuple(COSTUME_NAMES)
 
 HALLOWEEN = {
     "id": "halloween",
     "name": "Хэллоуин",
     "accent": PUMPKIN,
     "accent2": WITCH,
+    "icon": "pumpkin",
     "locations": {
         "pickles": dict(name="тыквенная банка", bg=("#2a1608", "#060302"), floor=("#f2a64e", "#7a3a0c"),
                         rim=(1.0, 0.62, 0.22), deco="pumpkin_seeds"),
@@ -121,6 +130,7 @@ HALLOWEEN = {
         "arena": dict(name="полночная банка", bg=("#160f2a", "#040308"), floor=("#5a4890", "#130e26"),
                       rim=(1.0, 0.72, 0.30), deco="midnight"),
     },
+    "costume_kinds": ("pumpkin", "witch", "vampire", "devil", "skeleton", "mummy", "ghost", "bat", "cat"),
     # Костюм по характеру персонажа; остальные — поровну по кругу
     "costumes": {
         "deadline": "skeleton", "zhdun": "skeleton",
@@ -192,7 +202,9 @@ HALLOWEEN = {
             "lid": PUMPKIN,
             "pill": WITCH,
             "sub_color": "#ffd9a8",
-            "decor": "halloween",
+            "sub": "сладость или гадость? болей в комментах",   # подпись, если нет действующего чемпиона
+            "burst": "БУ!",
+            "decor": ["cobwebs", "bats", "icon"],
         },
     },
 }
@@ -235,11 +247,11 @@ def costume_map(theme_id: str | None, roster: list[dict]) -> dict[str, str]:
     """id паука → костюм. Сначала костюмы «по характеру», остальные — поровну по кругу
     в порядке, который зависит только от id (не меняется от сезона к сезону)."""
     th = get(theme_id)
-    fixed = th.get("costumes")
-    if not fixed:
+    kinds = list(th.get("costume_kinds") or ())
+    if not kinds:
         return {}
-    kinds = [k for k in COSTUMES]
-    out = {sid: kind for sid, kind in fixed.items()}
+    ids = {s["id"] for s in roster}
+    out = {sid: kind for sid, kind in (th.get("costumes") or {}).items() if sid in ids}
     rest = sorted((s["id"] for s in roster if s["id"] not in out), key=lambda sid: zlib.crc32(sid.encode()))
     counts = {k: sum(1 for v in out.values() if v == k) for k in kinds}
     for sid in rest:

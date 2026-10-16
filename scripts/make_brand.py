@@ -335,16 +335,18 @@ def vertical_cover(name="vk_live_cover_1080x1920.png"):
     save(fig, name)
 
 
-def halloween_decor(ax, W, H, z=3):
-    """Паутина по углам, летучие мыши и тыквы-фонари (постеры хэллоуинского сезона)."""
-    for corner, s in (((0, H), 300), ((W, H), 260), ((0, 0), 220), ((W, 0), 240)):
-        for a in look.cobweb(corner, s, 1, 1, al=0.35, z=z):
-            ax.add_artist(a)
-    rng = np.random.default_rng(31)
-    for k in range(6):
-        x, y = rng.uniform(0.12, 0.88) * W, rng.uniform(0.55, 0.9) * H
-        for a in look.bat_shape(x, y, rng.uniform(50, 90), rng.uniform(-1, 1), 1, 1, al=0.85, z=z + 0.5):
-            ax.add_artist(a)
+def theme_decor(ax, W, H, decor, z=3):
+    """Декор постеров тематического сезона: decor — список из "cobwebs", "bats" (значки — отдельно)."""
+    if "cobwebs" in decor:
+        for corner, s in (((0, H), 300), ((W, H), 260), ((0, 0), 220), ((W, 0), 240)):
+            for a in look.cobweb(corner, s, 1, 1, al=0.35, z=z):
+                ax.add_artist(a)
+    if "bats" in decor:
+        rng = np.random.default_rng(31)
+        for k in range(6):
+            x, y = rng.uniform(0.12, 0.88) * W, rng.uniform(0.55, 0.9) * H
+            for a in look.bat_shape(x, y, rng.uniform(50, 90), rng.uniform(-1, 1), 1, 1, al=0.85, z=z + 0.5):
+                ax.add_artist(a)
 
 
 def announce(season=1, champ=None, name="announce_1080.png", theme=None):
@@ -378,24 +380,23 @@ def announce_themed(season, champ, name, theme, P):
     ax.add_patch(Circle((c, 560), 270, fc=(1.0, 0.82, 0.5), alpha=0.16, ec="none", zorder=1))
     rays(ax, c, c, W, 28, P["rays"], alpha=0.12)
     halftone(ax, W, W, c, c, color=P["dots"], step=28, rmax=7, alpha=0.3, inner=0.3)
-    if P["decor"] == "halloween":
-        halloween_decor(ax, W, W)
+    theme_decor(ax, W, W, P["decor"])
     cost = themes.costume_map(theme, list(ROSTER.values()))
     sid = champ or "neuronka"
     wordmark(ax, c, 945, 112, rot=3)
     text(ax, c, 850, P["title"], 46, P["dots"], stroke=0.16, shadow=False, font=FONT_B, rot=2)
     jar(ax, c, 520, 470, sid, crown=bool(champ), lid=P["lid"], costume=cost.get(sid))
     text(ax, c, 200, f"СЕЗОН {season} — СТАРТ!", 72, RED, stroke=0.16, shadow=False)
-    sub = (f"защитит ли корону {ROSTER[champ]['name']}?" if champ else "сладость или гадость? болей в комментах")
+    sub = (f"защитит ли корону {ROSTER[champ]['name']}?" if champ else P["sub"])
     text(ax, c, 115, sub, 36 if len(sub) <= 30 else 30, P["sub_color"], stroke=0.18, shadow=False, font=FONT_B)
     for k, (x, y, ang, sc) in enumerate([(150, 640, -30, 1.0), (930, 410, 150, 1.0)]):
         s2 = CAST[(k + 1) % len(CAST)]
         spider(ax, (x, y), np.radians(ang), 36 * sc, s2, phase=k * 0.9, z=12 + k, costume=cost.get(s2))
-    if P["decor"] == "halloween":
+    if "icon" in P["decor"]:
         for (x, y, r) in ((185, 330, 52), (900, 300, 40), (840, 690, 30)):
-            for a in look.jack_o_lantern(x, y, r, 1, 1, z=25):
+            for a in look.icon(themes.get(theme)["icon"], x, y, r, 1, 1, z=25):
                 ax.add_artist(a)
-    burst(ax, 900, 760, 80, "БУ!", fill=CREAM, rot=-10)
+    burst(ax, 900, 760, 80, P["burst"], fill=CREAM, rot=-10)
     save(fig, name)
 
 
@@ -436,7 +437,7 @@ def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", th
     fig, ax = canvas(W, H)
     backdrop(ax, W, H, W / 2, H / 2, *(P["bg"] if P else ("#2a170c", "#060406")))
     halftone(ax, W, H, W / 2, H / 2, color=P["dots"] if P else GOLD, step=26, rmax=5, alpha=0.3, inner=0.35)
-    if P and P["decor"] == "halloween":
+    if P and "cobwebs" in P["decor"]:
         for corner, s in (((0, H), 240), ((W, H), 240)):
             for a in look.cobweb(corner, s, 1, 1, al=0.35, z=3):
                 ax.add_artist(a)

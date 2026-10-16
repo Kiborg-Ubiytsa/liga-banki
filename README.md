@@ -46,7 +46,8 @@
   анонс «ХЭЛЛОУИНСКИЙ СЕЗОН N», постеры в цветах темы и список «кто в каком костюме»; первый обычный
   сезон после темы прощается с ней в анонсе.
 
-Как включить: `python -m src.main theme halloween` (следующий сезон) или Actions → **season-theme** →
+Перед включением — `python scripts/theme_preview.py halloween`: кадры по всем банкам, костюмы, постеры,
+тексты постов и звук в `out/theme_preview/halloween/`. Как включить: `python -m src.main theme halloween` (следующий сезон) или Actions → **season-theme** →
 Run workflow — пишет строку в `config/events.yaml`. Тема фиксируется при старте сезона, поэтому включать
 её стоит до финала текущего сезона. `python -m src.main theme` покажет, что идёт сейчас и что запланировано;
 `theme off --season N` снимет тему. Ролики тематического сезона помечаются `theme` в `state.json`,
@@ -175,6 +176,8 @@ pip install -r requirements.txt
 python -m src.short_gen --demo --preview --stage 2   # кадры-превью за 15 секунд (stage 1–5 = локации)
 python -m src.short_gen --demo --stage 5             # полный ролик финала в out/demo.mp4
 python -m src.short_gen --demo --preview --stage 3 --theme halloween   # превью в теме
+python scripts/theme_preview.py halloween   # превью темы целиком: кадры, костюмы, постеры, тексты, звук
+python scripts/run_tests.py               # тесты (без pytest — встроенным раннером)
 python -m src.main run --dry-run          # весь конвейер без YouTube
 python -m src.main report
 ```

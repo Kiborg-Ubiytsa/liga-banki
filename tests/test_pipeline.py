@@ -229,13 +229,32 @@ def test_themes_complete():
         assert set(th["finishers"]) == set(FINISHERS)
         assert set(SPACE["hook"]) <= set(th["text"]["hooks"])
         assert set(SPACE["jingle_timbre"]) <= set(th["music"]["timbres"]) or not th["music"]["timbres"]
+        kinds = th["costume_kinds"]
+        assert kinds and set(kinds) <= set(themes.COSTUMES)
         cost = themes.costume_map(tid, ROSTER)
-        assert set(cost) == set(BY_ID) and set(cost.values()) <= set(themes.COSTUMES)
-        assert max(list(cost.values()).count(k) for k in themes.COSTUMES) <= 7       # поровну, без перекоса
-        assert all(sid in BY_ID for sid in th["costumes"])
+        assert set(cost) == set(BY_ID) and set(cost.values()) <= set(kinds)
+        fair = -(-len(ROSTER) // len(kinds)) + 2
+        assert max(list(cost.values()).count(k) for k in kinds) <= fair               # поровну, без перекоса
+        assert all(sid in BY_ID for sid in th["costumes"]) and set(th["costumes"].values()) <= set(kinds)
+        for key in ("title", "bg", "rays", "dots", "lid", "pill", "sub_color", "sub", "burst", "decor"):
+            assert key in th["post"]["poster"], key
+        assert all(l in ("cobwebs", "bats", "icon") for l in th["post"]["poster"]["decor"])
     assert themes.costume_map(None, ROSTER) == {}
     assert themes.get("нет-такой") is themes.DEFAULT                                 # не срывать выпуск
     assert all(t in themes.THEMES for t in themes.schedule().values())              # config/events.yaml валиден
+
+
+def test_all_costumes_drawable():
+    """Каждый костюм из реестра рисуется (у новой темы не должно быть костюма без ветки в look.costume)."""
+    import numpy as np
+    from src import look, themes
+    d, n = np.array([1.0, 0.0]), np.array([0.0, 1.0])
+    for kind in themes.COSTUMES:
+        arts = look.costume(kind, "x", np.zeros(2), 0.03, -d * 0.04, 0.045, d, n, 0.0, 1.0, 300.0, 0.5)
+        assert arts, kind
+    for tid in themes.THEMES:
+        icon = themes.get(tid)["icon"]
+        assert icon is None or icon in look.ICONS
 
 
 def test_theme_schedule_roundtrip(tmp_path):

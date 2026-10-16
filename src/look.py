@@ -315,6 +315,14 @@ def jack_o_lantern(cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
     return out
 
 
+ICONS = {"pumpkin": jack_o_lantern}        # значки тем: функция (cx, cy, r_px, w_px, h_px, al, z)
+
+
+def icon(name, cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
+    fn = ICONS.get(name)
+    return fn(cx, cy, r_px, w_px, h_px, al=al, z=z) if fn else []
+
+
 def bat_shape(cx, cy, span_px, flap, w_px=1080, h_px=1920, color=(0.10, 0.05, 0.14), al=1.0, z=41):
     """Силуэт летучей мыши в экранных координатах; flap ∈ [-1, 1] — взмах крыльев."""
     sx, sy = span_px / w_px / 2, span_px / h_px / 2
