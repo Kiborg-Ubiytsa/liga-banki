@@ -69,9 +69,12 @@
         }
       },
       "metrics": {
-        "views": 753,
+        "views": 651,
         "likes": 6,
-        "comments": 2
+        "comments": 1,
+        "averageViewDuration": 27,
+        "averageViewPercentage": 47.97,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -103,6 +106,15 @@
           "views": 753,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2026-10-16T05:51:51.511508+00:00",
+          "views": 651,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 27,
+          "averageViewPercentage": 47.97,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -181,9 +193,12 @@
         }
       },
       "metrics": {
-        "views": 1262,
-        "likes": 12,
-        "comments": 1
+        "views": 711,
+        "likes": 7,
+        "comments": 0,
+        "averageViewDuration": 23,
+        "averageViewPercentage": 45.14,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -209,6 +224,15 @@
           "views": 1262,
           "likes": 12,
           "comments": 1
+        },
+        {
+          "at": "2026-10-16T05:51:51.716460+00:00",
+          "views": 711,
+          "likes": 7,
+          "comments": 0,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 45.14,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -287,9 +311,12 @@
         }
       },
       "metrics": {
-        "views": 1017,
-        "likes": 13,
-        "comments": 2
+        "views": 146,
+        "likes": 0,
+        "comments": 0,
+        "averageViewDuration": 31,
+        "averageViewPercentage": 54.58,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -309,6 +336,15 @@
           "views": 1017,
           "likes": 13,
           "comments": 2
+        },
+        {
+          "at": "2026-10-16T05:51:51.896502+00:00",
+          "views": 146,
+          "likes": 0,
+          "comments": 0,
+          "averageViewDuration": 31,
+          "averageViewPercentage": 54.58,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -406,8 +442,8 @@
         "comment": "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 999,
-        "likes": 8,
+        "views": 1158,
+        "likes": 13,
         "comments": 1
       },
       "snapshots": [
@@ -422,12 +458,19 @@
           "views": 999,
           "likes": 8,
           "comments": 1
+        },
+        {
+          "at": "2026-10-16T05:51:51.939888+00:00",
+          "views": 1158,
+          "likes": 13,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.5
     },
     {
       "video_id": "cDcTZXHFSDU",
@@ -518,8 +561,8 @@
         "comment": "Новый сезон Лиги Банки скоро! За кого будешь болеть? Пиши имя — голоса дают подкормку в бою."
       },
       "metrics": {
-        "views": 796,
-        "likes": 12,
+        "views": 1286,
+        "likes": 17,
         "comments": 4
       },
       "snapshots": [
@@ -528,8 +571,20 @@
           "views": 796,
           "likes": 12,
           "comments": 4
+        },
+        {
+          "at": "2026-10-16T05:51:52.026786+00:00",
+          "views": 1286,
+          "likes": 17,
+          "comments": 4
         }
-      ]
+      ],
+      "comments_sample": [
+        "Новый сезон Лиги Банки скоро! За кого будешь болеть? Пиши имя — голоса дают подкормку в бою.",
+        "🎉❤👍🫵👍",
+        "в чем смысл если выигрывают те, кого отмечают при начале раунда"
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "i7cqddCEhwQ",
@@ -619,14 +674,121 @@
           "Кэшбэк"
         ],
         "comment": "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      },
+      "metrics": {
+        "views": 167,
+        "likes": 3,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-16T05:51:52.326168+00:00",
+          "views": 167,
+          "likes": 3,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "lLEeYOae3rQ",
+      "episode": "Сезон 2 · отбор #2",
+      "title": "Сезон 2 · отбор #2: из банки выйдет один #shorts",
+      "params": {
+        "hook": "bet",
+        "pace": 1.0,
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "pluck",
+        "comic": "rich",
+        "outro_cta": "next",
+        "title_style": "stakes"
+      },
+      "explored": false,
+      "result": {
+        "winner": "bug",
+        "runner_up": "bot",
+        "duration": 63.7,
+        "seed": 864502,
+        "drama": 7.13,
+        "champ_rank": 4,
+        "champ_kills": 7,
+        "growth": 2.4,
+        "kills": {
+          "hype": 2,
+          "bug": 7,
+          "promokod": 1,
+          "pvz": 1
+        },
+        "eliminated": [
+          "deploy",
+          "zhdun",
+          "dushnila",
+          "marketplace",
+          "boomer",
+          "kriptan",
+          "crush",
+          "promokod",
+          "pvz",
+          "hype",
+          "bot"
+        ],
+        "finishers": [
+          "БЛИНЧИК!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!"
+        ]
+      },
+      "published": "2026-10-16T06:06:57.975201+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s2e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "lLEeYOae3rQ",
+          "url": "https://youtube.com/shorts/lLEeYOae3rQ"
+        },
+        "telegram": {
+          "ok": true,
+          "message_id": 14,
+          "size_mb": 16.5
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 2 · отбор #2 · локация: старый аквариум.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Ждун, Душнила, Краш, Пункт Выдачи, Хайп, Промокод, Баг, Бот, Деплой, Маркетплейс, Бумер, Криптан.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 2\nВ финале: Лайк, Баг\nБольше всех съели: Баг (7), Лайк (4), Джун (4)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "Ждун",
+          "Душнила",
+          "Краш",
+          "Пункт Выдачи",
+          "Хайп",
+          "Промокод"
+        ],
+        "comment": "Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       }
     }
   ],
   "bandit": {
     "hook": {
       "one_left": [
-        2.0,
-        2.0
+        2.5,
+        2.5
       ],
       "hungry": [
         1.0,
@@ -643,8 +805,8 @@
         1.75
       ],
       "1.0": [
-        1.5,
-        1.5
+        2.0,
+        2.0
       ],
       "1.15": [
         1.0,
@@ -657,8 +819,8 @@
         1.5
       ],
       "140": [
-        1.75,
-        1.25
+        2.25,
+        1.75
       ],
       "150": [
         1.5,
@@ -667,8 +829,8 @@
     },
     "scale": {
       "a_minor": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ],
       "e_phrygian": [
         1.75,
@@ -685,8 +847,8 @@
         1.0
       ],
       "brass": [
-        2.0,
-        2.0
+        2.5,
+        2.5
       ],
       "marimba": [
         1.75,
@@ -695,8 +857,8 @@
     },
     "comic": {
       "normal": [
-        2.75,
-        2.25
+        3.25,
+        2.75
       ],
       "rich": [
         1.0,
@@ -709,8 +871,8 @@
         2.25
       ],
       "vote": [
-        1.0,
-        1.0
+        1.5,
+        1.5
       ],
       "next": [
         1.0,
@@ -719,8 +881,8 @@
     },
     "title_style": {
       "story": [
-        1.5,
-        1.5
+        2.0,
+        2.0
       ],
       "question": [
         2.25,
@@ -735,7 +897,7 @@
   "insights": [],
   "league": {
     "season": 2,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "sozvon",
       "freelancer",
@@ -787,7 +949,8 @@
       "vibecoder"
     ],
     "qualified": [
-      "like"
+      "like",
+      "bug"
     ],
     "season_kills": {
       "timlid": 0,
@@ -801,7 +964,19 @@
       "sigma": 1,
       "like": 4,
       "hr": 0,
-      "jun": 4
+      "jun": 4,
+      "zhdun": 0,
+      "dushnila": 0,
+      "crush": 0,
+      "pvz": 1,
+      "hype": 2,
+      "promokod": 1,
+      "bug": 7,
+      "bot": 0,
+      "deploy": 0,
+      "marketplace": 0,
+      "boomer": 0,
+      "kriptan": 0
     },
     "eliminated": [
       "neuronka",
@@ -814,7 +989,18 @@
       "cashback",
       "komissiya",
       "coach",
-      "jun"
+      "jun",
+      "deploy",
+      "zhdun",
+      "dushnila",
+      "marketplace",
+      "boomer",
+      "kriptan",
+      "crush",
+      "promokod",
+      "pvz",
+      "hype",
+      "bot"
     ],
     "champion": null,
     "announced": true
@@ -823,9 +1009,9 @@
   "season_votes": {},
   "career": {
     "hype": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 3,
+      "kills": 5,
       "finals": 0,
       "titles": 0
     },
@@ -879,7 +1065,7 @@
       "titles": 0
     },
     "kriptan": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -900,7 +1086,7 @@
       "titles": 0
     },
     "deploy": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -970,7 +1156,7 @@
       "titles": 0
     },
     "zhdun": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -991,9 +1177,9 @@
       "titles": 0
     },
     "pvz": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
-      "kills": 1,
+      "kills": 2,
       "finals": 0,
       "titles": 0
     },
@@ -1012,7 +1198,7 @@
       "titles": 0
     },
     "boomer": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 1,
       "finals": 0,
@@ -1061,7 +1247,7 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -1082,21 +1268,21 @@
       "titles": 0
     },
     "bot": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 0,
       "finals": 0,
       "titles": 0
     },
     "bug": {
-      "fights": 1,
-      "wins": 0,
-      "kills": 1,
-      "finals": 0,
+      "fights": 2,
+      "wins": 1,
+      "kills": 8,
+      "finals": 1,
       "titles": 0
     },
     "crush": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -1124,9 +1310,9 @@
       "titles": 0
     },
     "promokod": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 4,
+      "kills": 5,
       "finals": 0,
       "titles": 0
     },
@@ -1152,7 +1338,7 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 1,
+      "fights": 2,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -1182,6 +1368,10 @@
     },
     {
       "at": "2026-10-15T16:58:09.680109+00:00",
+      "n": 3
+    },
+    {
+      "at": "2026-10-16T06:06:57.975244+00:00",
       "n": 3
     }
   ],
