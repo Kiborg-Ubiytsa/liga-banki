@@ -191,6 +191,15 @@ def _note(f, dur, timbre):
         x = (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t / 0.03)
              + 0.3 * np.sin(2 * np.pi * f * 9.2 * t) * np.exp(-t / 0.012)) * np.exp(-t / 0.12)
         x[:200] += noise(200) * np.linspace(0.4, 0, 200)
+    elif timbre in ("square", "pulse", "triangle"):   # приставочные тембры (8 бит)
+        ph = (f * t) % 1.0
+        if timbre == "square":
+            x = np.where(ph < 0.5, 1.0, -1.0) * 0.42
+        elif timbre == "pulse":
+            x = np.where(ph < 0.25, 0.75, -0.25) * 0.6
+        else:
+            x = (2 * np.abs(2 * ph - 1) - 1) * 0.8
+        x = bfilt(x, "lowpass", 7500) * np.exp(-t / 0.5)
     else:   # pluck
         x = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (3 + 4 * h)) / h for h in range(1, 7))
     return x * np.minimum(1, t / 0.003)
@@ -299,6 +308,49 @@ def organ_pad(freqs, dur, attack=0.8, release=2.5):
 LULLABY = (7, 8, 7, 3, 2, 3, -1, 0)         # «колыбельная» шкатулки: ми–фа–ми–до–си–до–соль#–ля
 
 
+def crush(x, bits=6, hold=3):
+    """«8-битное» звучание: понижение разрядности и частоты дискретизации."""
+    y = np.repeat(x[::hold], hold)[:len(x)]
+    m = np.abs(y).max() or 1.0
+    q = 2 ** (bits - 1)
+    return np.round(y / m * q) / q * m
+
+
+def coin():
+    """Монетка: два коротких квадратных писка вверх."""
+    out = np.zeros(int(0.4 * SR))
+    place(out, 0.0, _note(987.77, 0.07, "square"), 0.8)
+    place(out, 0.07, _note(1318.5, 0.3, "square"), 0.8)
+    return out
+
+
+def fanfare(root):
+    """Короткая победная фраза квадратной волной (своя мелодия)."""
+    out = np.zeros(int(1.6 * SR))
+    for tt, sm, d in ((0.0, 0, 0.1), (0.1, 4, 0.1), (0.2, 7, 0.1), (0.3, 12, 0.22), (0.55, 7, 0.1),
+                      (0.65, 12, 0.6)):
+        place(out, tt, _note(root * 2 ** (sm / 12), d + 0.15, "square"), 0.7)
+        place(out, tt, _note(root / 2 * 2 ** (sm / 12), d + 0.15, "triangle"), 0.5)
+    return out
+
+
+def chip_pad(freqs, dur, attack=0.05, release=1.5):
+    """Финальный аккорд по-приставочному: быстрое арпеджио по нотам аккорда."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    step = 0.0625
+    k = 0
+    tt = 0.0
+    while tt < dur - 0.05:
+        f = freqs[k % len(freqs)]
+        place(out, tt, _note(f * 2, step * 1.2, "square"), 1.0)
+        k += 1
+        tt += step
+    t = _t(n)
+    env = np.minimum(1, t / attack) * np.exp(-t / 3.0) * np.minimum(1, (dur - t) / release)
+    return out * env * 0.5         # «колыбельная» шкатулки: ми–фа–ми–до–си–до–соль#–ля
+
+
 def comic_whap(big=False):
     """Звук комикс-удара: хлопок + «бонк»."""
     n = int((0.28 if big else 0.18) * SR)
@@ -357,7 +409,7 @@ def build_audio(D, path, params):
     jroot = 220.0 * chord_k
     lid = lid_creak() if "creak" in layers else None
 
-    drone, beat, sfx, hb, sk, music = (np.zeros(n) for _ in range(6))
+    drone, beat, sfx, hb, sk, music, chip = (np.zeros(n) for _ in range(7))
     duck = np.ones(n)
 
     def add_duck(t, depth=0.6, tau=0.3):
@@ -409,11 +461,17 @@ def build_audio(D, path, params):
         if s16 == 0 and bar % 8 == 4:
             for kk, s in enumerate((0, 3, 7, 12)):
                 place(beat, t + kk * stp, _note(jroot * 2 ** (s / 12), stp * 2.5, timbre), 0.22)
+        if "arp" in layers and t >= intro_t + 0.5:     # чиптюн-арпеджио по шестнадцатым
+            ar = notes[bar % 4] * 8 * 2 ** ((0, 3, 7, 12)[s16 % 4] / 12)
+            place(chip, t, _note(ar, stp * 0.9, "square"), 0.45)
         if "lullaby" in layers and s16 == 0 and bar % 8 == 0 and bar > 0:      # шкатулка между фразами
             for kk, s in enumerate(LULLABY):
                 place(beat, t + kk * 2 * stp, _note(jroot * 2 * 2 ** (s / 12), stp * 4, "musicbox"), 0.16)
         k += 1
         t += stp
+    if "bitcrush" in layers:
+        beat = crush(beat, 6, 3)
+    beat = beat + chip                     # арпеджио — после биткраша, иначе тихие ноты съедаются
     beat_lp = bfilt(beat, "lowpass", 350)
     beat = beat * (1 - slow) + beat_lp * slow * 0.9
 
@@ -458,6 +516,8 @@ def build_audio(D, path, params):
             cr = bfilt(noise(int(2.5 * SR)), "highpass", 4000) * np.exp(-_t(int(2.5 * SR)) / 0.7)
             place(sfx, t, cr, 0.18)
             add_duck(t, 0.7)
+        elif kind == "pop" and "coin" in layers:
+            place(sfx, t, coin(), 0.16)
         elif kind == "pop":
             m = int(0.08 * SR)
             f = 750 * np.exp(-_t(m) / 0.04) + 300
@@ -494,6 +554,8 @@ def build_audio(D, path, params):
             add_duck(t, 0.5)
             if "bells" in layers:
                 place(music, t, toll(jroot / 2), 0.6)
+            if "fanfare" in layers:
+                place(music, t + 0.1, fanfare(jroot * 2), 0.5)
         elif kind == "tick":
             place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
 
@@ -503,7 +565,7 @@ def build_audio(D, path, params):
     rs += np.sin(2 * np.pi * np.cumsum(140 * 6 ** p) / SR) * p ** 3 * 0.25
     place(sfx, final_t - 2.6, rs, 0.6)
     chord = [110.0 * 2 ** (sm / 12) * chord_k for sm in M["chord"]]
-    padf = organ_pad if M.get("pad") == "organ" else pad
+    padf = {"organ": organ_pad, "chip": chip_pad}.get(M.get("pad"), pad)
     place(music, final_t + 0.05, padf(chord, total - final_t + 0.5, 1.5, 2.0), 0.9)
 
     sfx_wet = reverb(sfx, 1.6, 0.25, 1)

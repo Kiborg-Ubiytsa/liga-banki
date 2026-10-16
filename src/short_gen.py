@@ -788,10 +788,94 @@ def _stamp(img, X, Y, cx, cy, rx, ry, col, alpha, ang=0.0):
     img[:] = img * (1 - m[..., None]) + np.array(col) * m[..., None]
 
 
+def _tiles8(deco: str, L: dict, rng, g: int = 50) -> np.ndarray:
+    """Пиксельный пол «уровня»: сетка g×g клеток (потом растягивается без сглаживания)."""
+    c0 = np.array(matplotlib.colors.to_rgb(L["floor"][0]))
+    c1 = np.array(matplotlib.colors.to_rgb(L["floor"][1]))
+    I, J = np.meshgrid(np.arange(g), np.arange(g), indexing="ij")
+    R = np.hypot(I - g / 2 + 0.5, J - g / 2 + 0.5) / (g / 2)
+    shade = np.clip(R, 0, 1)[..., None] ** 1.6
+    img = c0 * (1 - shade) + c1 * shade
+    img = np.round(img * 8) / 8                                        # ступенчатый градиент — «палитра»
+
+    def put(i, j, col, a=1.0):
+        if 0 <= i < g and 0 <= j < g:
+            img[i, j] = img[i, j] * (1 - a) + np.array(col) * a
+
+    if deco == "grass8":                         # трава: шахматка, цветочки и монетки
+        img[(I + J) % 2 == 0] *= 0.92
+        for _ in range(70):
+            put(*rng.integers(0, g, 2), [(1, 1, 1), (1, 0.9, 0.2), (1, 0.35, 0.45)][rng.integers(0, 3)])
+        for _ in range(9):
+            i, j = rng.integers(4, g - 5, 2)
+            for di, dj in ((0, 0), (0, 1), (1, 0), (1, 1)):
+                put(i + di, j + dj, (1.0, 0.8, 0.2))
+            put(i, j, (1, 1, 0.75))
+    elif deco == "water8":                       # вода: волны полосами и пузыри-колечки
+        for i in range(0, g, 4):
+            for j in range(g):
+                if (j + i // 4 * 3) % 8 < 3:
+                    put(i, j, (0.75, 0.92, 1.0), 0.35)
+        for _ in range(14):
+            i, j = rng.integers(2, g - 3, 2)
+            for di, dj in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                put(i + di, j + dj, (0.85, 0.97, 1.0), 0.8)
+    elif deco == "dungeon8":                     # подземелье: кирпичная кладка и трещины
+        for i in range(g):
+            for j in range(g):
+                brick_row = i // 2
+                if i % 2 == 0 or (j + (brick_row % 2) * 2) % 4 == 0:
+                    img[i, j] *= 0.62                                   # швы
+        for _ in range(40):
+            put(*rng.integers(0, g, 2), (0.25, 0.22, 0.35), 0.8)
+        for _ in range(5):                       # отсветы факелов
+            ci, cj = rng.integers(6, g - 6, 2)
+            m = np.clip(1 - np.hypot(I - ci, J - cj) / 6, 0, 1)
+            img[:] = img * (1 - 0.35 * m[..., None]) + np.array([1.0, 0.7, 0.3]) * 0.35 * m[..., None]
+    elif deco == "lava8":                        # лава: тёмный кирпич и светящиеся реки
+        for i in range(g):
+            for j in range(g):
+                if i % 3 == 0 or (j + (i // 3 % 2) * 3) % 6 == 0:
+                    img[i, j] *= 0.55
+        for _ in range(4):
+            i, j = rng.integers(0, g, 2)
+            for _ in range(40):
+                put(i, j, (1.0, 0.55, 0.1))
+                put(i, j + 1, (1.0, 0.85, 0.25), 0.8)
+                i += rng.integers(-1, 2)
+                j += rng.integers(-1, 2)
+                i, j = int(np.clip(i, 0, g - 1)), int(np.clip(j, 0, g - 1))
+    elif deco == "boss8":                        # уровень босса: шахматный пол, неоновые кольца, звезда
+        img[(I + J) % 2 == 0] *= 0.7
+        for rr, col in ((0.92, (1.0, 0.24, 0.94)), (0.62, (0.16, 0.89, 1.0)), (0.35, (1.0, 0.8, 0.2))):
+            ring = np.abs(R - rr) < 0.025
+            img[ring] = img[ring] * 0.45 + np.array(col) * 0.55
+        star = ["....Y....", "...YYY...", "YYYYYYYYY", ".YYYYYYY.", "..YYYYY..", ".YY...YY.", "YY.....YY"]
+        for i, row in enumerate(star):
+            for j, ch in enumerate(row):
+                if ch == "Y":
+                    put(g // 2 - 3 + i, g // 2 - 4 + j, (1.0, 0.85, 0.25))
+    return np.clip(img, 0, 1)
+
+
+def _stars8(bg: np.ndarray, rng) -> None:
+    """Пиксельные звёзды на фоне вокруг банки."""
+    h, w = bg.shape[:2]
+    for _ in range(260):
+        i, j = rng.integers(0, h), rng.integers(0, w)
+        bg[i, j] = [(1, 1, 1), (0.6, 0.9, 1.0), (1.0, 0.7, 0.95)][rng.integers(0, 3)]
+
+
 def bake_location(loc_id: str, theme: str | None = None):
     L = themes.get(theme)["locations"][loc_id]
     bg = radial(300, 400, (0, 0.1), L["bg"][0], L["bg"][1], 1.1, (-3, 3, -4, 4), 2.6)
     rng = np.random.default_rng(3)
+    if L.get("pixel"):                           # пиксельные «уровни»: пол из клеток, фон в звёздах
+        bg = np.round(bg * 10) / 10
+        _stars8(bg, rng)
+        g = 50
+        floor = np.kron(_tiles8(L["deco"], L, rng, g), np.ones((10, 10, 1)))
+        return bg, np.clip(floor, 0, 1)
     n = 500
     floor = radial(n, n, (-0.25, 0.3), L["floor"][0], L["floor"][1], 1.6, (-1, 1, -1, 1), 1.45)
     x = np.linspace(-1, 1, n)
@@ -947,9 +1031,10 @@ class Renderer:
         ov.patch.set_alpha(0)
 
         bg, floor = static_layers(cache_dir, D["loc"], EP.get("theme"))
-        ax.imshow(bg, extent=(-3, 3, -4, 4), origin="lower", zorder=0, interpolation="bilinear")
+        interp_ = "nearest" if L.get("pixel") else "bilinear"       # пиксельные уровни — без сглаживания
+        ax.imshow(bg, extent=(-3, 3, -4, 4), origin="lower", zorder=0, interpolation=interp_)
         im = ax.imshow(floor, extent=(-1, 1, -1, 1), origin="lower", zorder=1,
-                       interpolation="bilinear")
+                       interpolation=interp_)
         im.set_clip_path(Circle((0, 0), 1.0, transform=ax.transData))
         rim = L["rim"]
         self.rim_shadow = Circle((0, 0), 0.975, fc="none", ec=(0, 0, 0, 0.28), zorder=2)
@@ -1412,8 +1497,20 @@ class Renderer:
             self.add(Rectangle((0, 0), 1, 1, fc="black", ec="none", alpha=fade, zorder=80), ov)
 
     def theme_overlay(self, fi):
-        """Паутина по углам и летучие мыши (тематический сезон)."""
+        """Оверлеи тематического сезона: паутина, летучие мыши, сканлайны, счёт."""
         ov = self.th["overlay"]
+        if "scanlines" in ov:                          # строки ЭЛТ-экрана: каждые 8 px (2 «пикселя» по 4)
+            ys = (np.arange(0, H_PX, 8) + 6) / H_PX
+            self.add(LineCollection([[(0, y), (1, y)] for y in ys], colors=[(0, 0, 0, 0.16)],
+                                    linewidths=2 * 72 / DPI, zorder=78), self.ov)
+        if "score" in ov:                              # аркадный счёт: 100 очков за каждый вылет
+            left = 12
+            for (f0, v) in self.D["counter"]:
+                if f0 <= fi:
+                    left = v
+            score = max(0, 12 - left) * 100 if fi >= self.D["intro_t"] * FPS else 0
+            self.text(0.9, 0.968, "SCORE", 13, self.th["accent"], alpha=0.95, zorder=61, stroke=3)
+            self.text(0.9, 0.948, f"{score:06d}", 17, "white", alpha=0.95, zorder=61, stroke=3)
         if "cobwebs" in ov:
             for corner, sz in (((1, 1), 230), ((0, 0), 260), ((1, 0), 200)):
                 for a_ in look.cobweb(corner, sz, W_PX, H_PX, al=0.38, z=41):
