@@ -9,7 +9,7 @@ import zlib
 
 import numpy as np
 import matplotlib
-from matplotlib.collections import LineCollection
+from matplotlib.collections import LineCollection, PolyCollection
 from matplotlib.patches import Circle, Polygon, Wedge, Arc, Ellipse
 
 from .brand import GEAR_COLORS, GOLD
@@ -146,6 +146,8 @@ def _poly(pts, fc, ec, lw, z, al):
 def costume(kind, sid, c, rc, abd, size, d, n, head, al, lwz, phase=0.0, outline=None):
     """Хэллоуинский костюм поверх паука (вместо аксессуара). c, rc — головогрудь; abd, size — брюшко.
     lwz — пунктов на единицу координат; outline — толщина контуров (по умолчанию как у аксессуаров)."""
+    if kind in PIXEL_SPRITES:                  # 8 бит: пиксельный спрайт, повёрнутый вместе с пауком
+        return pixel_costume(kind, c, rc, abd, size, d, n, al, phase)
     dark = (0.08, 0.05, 0.04)
     lw = outline or max(0.6, 0.006 * lwz)
     hd = np.degrees(head)
@@ -293,6 +295,91 @@ def costume(kind, sid, c, rc, abd, size, d, n, head, al, lwz, phase=0.0, outline
     return out
 
 
+# ------------------------------------------------------------------ 8 бит: спрайты
+PIX = {"K": (0.05, 0.05, 0.08), "W": (1.0, 1.0, 1.0), "G": (1.0, 0.80, 0.20), "L": (0.82, 0.85, 0.90),
+       "S": (0.52, 0.55, 0.62), "R": (0.92, 0.16, 0.20), "Y": (1.0, 0.90, 0.20), "C": (0.16, 0.89, 1.0),
+       "O": (1.0, 0.55, 0.10), "B": (0.25, 0.45, 1.0), "H": (0.48, 0.30, 0.14), "M": (1.0, 0.24, 0.94),
+       "N": (0.14, 0.14, 0.20), "E": (0.30, 0.85, 0.35)}
+
+
+def sprite(rows, center, d, n, cell, z, al=1.0, pal=PIX):
+    """Пиксельный спрайт в мировых координатах: первая строка — вперёд (d), столбцы — поперёк (n)."""
+    R, C = len(rows), max(len(r) for r in rows)
+    polys, cols = [], []
+    for i, row in enumerate(rows):
+        for j, ch in enumerate(row):
+            if ch == ".":
+                continue
+            cc = center + d * ((R - 1) / 2 - i) * cell + n * (j - (C - 1) / 2) * cell
+            h = cell * 0.5
+            polys.append([cc + d * h + n * h, cc + d * h - n * h, cc - d * h - n * h, cc - d * h + n * h])
+            cols.append((*pal[ch], al))
+    if not polys:
+        return []
+    return [PolyCollection(polys, facecolors=cols, edgecolors="none", zorder=z)]
+
+
+PIXEL_SPRITES = {
+    # kind: (строки, где: "head"/"body", смещение вдоль d в долях rc/size, клетка в долях rc/size, zorder)
+    "shades": (["KKKKKKKKKKK", ".KWKK.KWKK.", "..KK...KK.."], "head", 0.42, 0.23, 12.5),
+    "knight": ([".SSSSS.", "SSLLLSS", "SKKKKKS", "SSLLLSS", "SSSSSSS", ".SSSSS.", "..RRR..", "..RRR.."],
+               "head", -0.2, 0.34, 12.5),
+    "robot": (["...R...", "...S...", "SSSSSSS", "SCCSCCS", "SSSSSSS", "SKSKSKS", "SSSSSSS"], "head", 0.0, 0.34, 12.5),
+    "ninja": ([".KKKKK.", "KWWKWWK", "KKKKKKK", "RRRRRRR", ".KKKKK.", "..R.R..", ".R...R."],
+              "head", -0.15, 0.32, 12.5),
+    "jetpack": ([".SS.SS.", "SLLSLLS", "SLLSLLS", "SSSSSSS", ".OO.OO.", ".YO.YO.", "..Y..Y."], "body", 0.1, 0.28, 10.6),
+    "sword": ([".H.", ".H.", "GGG", ".L.", ".L.", ".L.", ".L.", ".L.", ".W."], "body", 0.25, 0.27, 10.6),
+    "joystick": (["..RR..", ".RRRR.", ".RRRR.", "..RR..", "..KK..", "KKKKKK", "KYKKCK", "KKKKKK"],
+                 "body", 0.1, 0.28, 10.6),
+    "propeller": ([".RRB.", "RRRBB", "RRKBB", "EEEYY", ".EEY."], "head", 0.0, 0.36, 12.5),
+}
+_FLAME_B = [".SS.SS.", "SLLSLLS", "SLLSLLS", "SSSSSSS", ".OY.OY.", ".Y...Y.", "......."]
+
+
+def pixel_costume(kind, c, rc, abd, size, d, n, al, phase=0.0):
+    rows, where, off, cell, z = PIXEL_SPRITES[kind]
+    if kind == "jetpack" and np.sin(phase * 2.0) > 0:          # пламя мерцает
+        rows = _FLAME_B
+    if where == "head":
+        center, cell = c + d * rc * off, rc * cell
+    else:
+        center, cell = abd + d * size * off, size * cell
+    out = sprite(rows, center, d, n, cell, z, al)
+    if kind == "propeller":                                      # лопасти крутятся: то вдоль, то поперёк
+        blade = ["YYYYKYYYY"] if np.sin(phase * 3.0) > 0 else ["Y", "Y", "Y", "Y", "K", "Y", "Y", "Y", "Y"]
+        out += sprite(blade, center, d, n, cell * 0.8, z + 0.05, al)
+    return out
+
+
+COIN = [".GGGG.", "GGYYGG", "GYGGWG", "GYGGWG", "GGYYGG", ".GGGG."]
+HEART = [".RR.RR.", "RRRRRWR", "RRRRRRR", ".RRRRR.", "..RRR..", "...R..."]
+
+
+def screen_sprite(rows, cx, cy, cell_px, w_px=1080, h_px=1920, al=1.0, z=60):
+    """Спрайт в экранных координатах оверлея (0..1), клетка — cell_px пикселей."""
+    return _screen_sprite(rows, cx, cy, cell_px, w_px, h_px, al, z)
+
+
+def _screen_sprite(rows, cx, cy, cell_px, w_px, h_px, al, z):
+    R, C = len(rows), max(len(r) for r in rows)
+    sx, sy = cell_px / w_px, cell_px / h_px
+    polys, cols = [], []
+    for i, row in enumerate(rows):
+        for j, ch in enumerate(row):
+            if ch == ".":
+                continue
+            x = cx + (j - (C - 1) / 2) * sx
+            y = cy + ((R - 1) / 2 - i) * sy
+            polys.append([(x - sx / 2, y - sy / 2), (x + sx / 2, y - sy / 2), (x + sx / 2, y + sy / 2),
+                          (x - sx / 2, y + sy / 2)])
+            cols.append((*PIX[ch], al))
+    return [PolyCollection(polys, facecolors=cols, edgecolors="none", zorder=z)] if polys else []
+
+
+def coin_icon(cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
+    return _screen_sprite(COIN, cx, cy, max(r_px, 1e-6) / 3, w_px, h_px, al, z)
+
+
 def jack_o_lantern(cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
     """Тыква-фонарь в экранных координатах оверлея (для сетки и украшений)."""
     sx, sy = r_px / w_px, r_px / h_px
@@ -315,7 +402,7 @@ def jack_o_lantern(cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
     return out
 
 
-ICONS = {"pumpkin": jack_o_lantern}        # значки тем: функция (cx, cy, r_px, w_px, h_px, al, z)
+ICONS = {"pumpkin": jack_o_lantern, "coin": coin_icon}        # значки тем: функция (cx, cy, r_px, w_px, h_px, al, z)
 
 
 def icon(name, cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):

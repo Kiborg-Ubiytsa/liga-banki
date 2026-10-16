@@ -238,7 +238,7 @@ def test_themes_complete():
         assert all(sid in BY_ID for sid in th["costumes"]) and set(th["costumes"].values()) <= set(kinds)
         for key in ("title", "bg", "rays", "dots", "lid", "pill", "sub_color", "sub", "burst", "decor"):
             assert key in th["post"]["poster"], key
-        assert all(l in ("cobwebs", "bats", "icon") for l in th["post"]["poster"]["decor"])
+        assert all(l in ("cobwebs", "bats", "pixels", "icon") for l in th["post"]["poster"]["decor"])
     assert themes.costume_map(None, ROSTER) == {}
     assert themes.get("нет-такой") is themes.DEFAULT                                 # не срывать выпуск
     assert all(t in themes.THEMES for t in themes.schedule().values())              # config/events.yaml валиден

@@ -336,7 +336,17 @@ def vertical_cover(name="vk_live_cover_1080x1920.png"):
 
 
 def theme_decor(ax, W, H, decor, z=3):
-    """Декор постеров тематического сезона: decor — список из "cobwebs", "bats" (значки — отдельно)."""
+    """Декор постеров тематического сезона: decor — список из "cobwebs", "bats", "pixels" (значки — отдельно)."""
+    if "pixels" in decor:                                    # россыпь цветных «пикселей» по краям
+        rng = np.random.default_rng(8)
+        cols = [(0.16, 0.89, 1.0), (1.0, 0.24, 0.94), (0.49, 1.0, 0.23), (1.0, 0.82, 0.24)]
+        for _ in range(140):
+            x, y = rng.uniform(0, W), rng.uniform(0, H)
+            if abs(x - W / 2) < W * 0.3 and abs(y - H / 2) < H * 0.32:
+                continue
+            s = rng.choice([12, 18, 24])
+            ax.add_patch(Rectangle((x - x % 12, y - y % 12), s, s, fc=cols[rng.integers(0, 4)],
+                                   alpha=rng.uniform(0.35, 0.9), ec="none", zorder=z))
     if "cobwebs" in decor:
         for corner, s in (((0, H), 300), ((W, H), 260), ((0, 0), 220), ((W, 0), 240)):
             for a in look.cobweb(corner, s, 1, 1, al=0.35, z=z):
@@ -398,6 +408,7 @@ def announce_themed(season, champ, name, theme, P):
                 ax.add_artist(a)
     burst(ax, 900, 760, 80, P["burst"], fill=CREAM, rot=-10)
     save(fig, name)
+    pixelate(name, P.get("pixelate"))
 
 
 def no_spoilers_card(ids, stage_label, name="no_spoilers_1080.png"):
@@ -467,6 +478,18 @@ def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", th
                      stroke=0.12, shadow=False, font=FONT_B, z=30)
     text(ax, W / 2, 50, "за кого болеешь? пиши имя в комментах", 30, RED, stroke=0.16, shadow=False)
     save(fig, name)
+    pixelate(name, (P or {}).get("pixelate"))
+
+
+def pixelate(name, k):
+    """Постер «в пикселях» (тема 8 бит): уменьшение с усреднением и увеличение без сглаживания."""
+    if not k:
+        return
+    from PIL import Image
+    path = Path(name) if Path(name).is_absolute() else OUT / name
+    im = Image.open(path)
+    w, h = im.size
+    im.resize((w // k, h // k), Image.BOX).resize((w // k * k, h // k * k), Image.NEAREST).resize((w, h)).save(path)
 
 
 def cast_sheet():

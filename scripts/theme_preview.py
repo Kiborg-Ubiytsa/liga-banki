@@ -56,10 +56,16 @@ def direct(theme: str, stage: int, seed: int):
 
 
 def frame(S, D, fi: int, path: Path) -> Path:
+    """Кадр в полном разрешении с цветокором темы (как в готовом ролике), уменьшенный для листа."""
     r = g.Renderer(S, D, CACHE_DIR)
     r.draw(min(max(fi, 0), D["total"] - 1))
-    r.fig.savefig(path, dpi=g.DPI / 2)
+    full = path.with_name(path.stem + "_full.png")
+    r.fig.savefig(full, dpi=g.DPI)
     g.plt.close(r.fig)
+    grade = g.TH()["grade"]
+    vf = (grade + "," if grade else "") + "scale=540:-1:flags=area"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(full), "-vf", vf, str(path)], check=True)
+    full.unlink()
     return path
 
 
