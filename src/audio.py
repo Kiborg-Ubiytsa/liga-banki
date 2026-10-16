@@ -267,7 +267,7 @@ def cymbal(dur=3.2):
     return x * 0.55
 
 
-def fanfare(root, timbre="brass", major=True):
+def event_fanfare(root, timbre="brass", major=True):
     """Фирменная фраза джингла, гармонизованная квинтами и октавами; на последней ноте — мажорный
     (в тематическом сезоне — тембр темы) аккорд с долгим звучанием."""
     out = np.zeros(int(2.8 * SR))
@@ -713,8 +713,10 @@ def build_audio(D, path, params):
             place(music, t, drumroll(0.27, jroot / 4 * 1.335), 0.8)
         elif kind == "fanfare":
             big = kw.get("big", False)
-            place(music, t, fanfare(jroot, M["timbres"].get("brass", "brass"),
-                                    major=not D.get("theme")), 1.0 if big else 0.95)
+            ff = event_fanfare(jroot, M["timbres"].get("brass", "brass"), major=not D.get("theme"))
+            if "bitcrush" in layers:                      # 8 бит: фанфара тоже «приставочная»
+                ff = crush(ff, 7, 2)
+            place(music, t, ff, 1.0 if big else 0.95)
             place(sfx, t, cymbal(3.2), 0.55)
             if not big:
                 place(sfx, t, impact(True), 0.9)

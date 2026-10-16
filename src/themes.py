@@ -296,6 +296,9 @@ PIXEL = {
         "rules_title": "ПРАВИЛА ИГРЫ",
         "bracket_head": "КАРТА УРОВНЕЙ · СЕЗОН {season}",
         "new_season": "CONTINUE? НОВЫЙ СЕЗОН",
+        "premiere_sub": "пиксельные пауки · уровни · чиптюн",
+        "count_final": "12 ИГРОКОВ",
+        "final_sub": "12 игроков · 1 корона",
     },
     "music": {                           # чиптюн: тембры приставки, арпеджио, «8-битный» бит, монетка
         "timbres": {"pluck": "square", "brass": "pulse", "marimba": "triangle"},
@@ -309,6 +312,8 @@ PIXEL = {
     "post": {
         "emoji": "🎮",
         "title_prefix": "🎮 ",
+        "premiere_prefix": "🎮 СЕЗОН {n} В 8 БИТ СТАРТУЕТ: ",
+        "final_prefix": "🎮🏆 ФИНАЛ СЕЗОНА {n}: ",
         "hashtags": ["#8бит", "#pixelart"],
         "tags": ["8 бит", "пиксель арт", "ретро игры", "чиптюн"],
         "desc": "🎮 Сезон в 8 бит: пиксельные пауки, уровни вместо банок и чиптюн вместо бита.",

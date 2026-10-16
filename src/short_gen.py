@@ -1899,6 +1899,8 @@ class Renderer:
         e = ease(age / 8)
         pop = 1 + 0.25 * np.exp(-age / 4)
         cx, cy = 0.845 + 0.2 * (1 - e), 0.962
+        if "score" in self.th["overlay"]:             # угол занят аркадным счётом (8 бит) — плашка под ним
+            cy = 0.912
         if kind == "final":
             label, fc, tc, w = self.th["text"]["final_title"], GOLD, "#1c1204", 0.2
         else:
