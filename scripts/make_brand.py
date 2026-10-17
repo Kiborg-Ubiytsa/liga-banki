@@ -336,7 +336,25 @@ def vertical_cover(name="vk_live_cover_1080x1920.png"):
 
 
 def theme_decor(ax, W, H, decor, z=3):
-    """Декор постеров тематического сезона: decor — список из "cobwebs", "bats", "pixels" (значки — отдельно)."""
+    """Декор постеров тематического сезона: decor — список из "cobwebs", "bats", "pixels", "filmstrip",
+    "spotlights" (значки — отдельно)."""
+    if "spotlights" in decor:                                # лучи прожекторов из нижних углов
+        for x0, ang in ((0.0, 62), (W, 118)):
+            for spread, al in ((14, 0.07), (8, 0.09)):
+                a1, a2 = np.radians(ang - spread), np.radians(ang + spread)
+                L = 1.6 * H
+                ax.add_patch(Polygon([(x0, 0), (x0 + L * np.cos(a1), L * np.sin(a1)),
+                                      (x0 + L * np.cos(a2), L * np.sin(a2))], closed=True,
+                                     fc=(1.0, 0.93, 0.75), alpha=al, ec="none", zorder=z - 0.5))
+    if "filmstrip" in decor:                                 # киноплёнка по левому и правому краю
+        sw, hole, pitch = 0.055 * W, 0.022 * W, 0.05 * W
+        for x0 in (0.0, W - sw):
+            ax.add_patch(Rectangle((x0, 0), sw, H, fc=(0.02, 0.02, 0.025), alpha=0.85, ec="none", zorder=z))
+            y = pitch * 0.3
+            while y < H:
+                ax.add_patch(FancyBboxPatch((x0 + sw * 0.28, y), sw * 0.44, hole, boxstyle="round,pad=0,rounding_size=4",
+                                            fc=(0.96, 0.93, 0.85), alpha=0.8, ec="none", zorder=z + 0.1))
+                y += pitch
     if "pixels" in decor:                                    # россыпь цветных «пикселей» по краям
         rng = np.random.default_rng(8)
         cols = [(0.16, 0.89, 1.0), (1.0, 0.24, 0.94), (0.49, 1.0, 0.23), (1.0, 0.82, 0.24)]

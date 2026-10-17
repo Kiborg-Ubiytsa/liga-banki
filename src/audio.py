@@ -202,6 +202,17 @@ def _note(f, dur, timbre):
         else:
             x = (2 * np.abs(2 * ph - 1) - 1) * 0.8
         x = bfilt(x, "lowpass", 7500) * np.exp(-t / 0.5)
+    elif timbre == "pizz":                     # пиццикато струнных: щипок с «корпусом»
+        x = sum(np.sin(2 * np.pi * f * h * t + h) * np.exp(-t * (7 + 5 * h)) / h ** 1.1 for h in range(1, 8))
+        x = bfilt(x, "lowpass", 3200) + 0.25 * np.sin(2 * np.pi * f * 0.5 * t) * np.exp(-t / 0.06)
+    elif timbre == "horn":                     # валторна: мягкая атака, тёплые обертоны, лёгкое вибрато
+        vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(1, t / 0.25)
+        ph = 2 * np.pi * f * np.cumsum(vib) / SR
+        x = sum(np.sin(ph * h) / h ** 1.5 for h in range(1, 8))
+        x = bfilt(x, "lowpass", 1700) * np.minimum(1, t / 0.06) * np.exp(-t / 0.9) * 1.1
+    elif timbre == "celesta":                  # челеста: «волшебный» колокольчик
+        x = (np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / 0.3)
+             + 0.2 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t / 0.1)) * np.exp(-t / 0.75)
     else:   # pluck
         x = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (3 + 4 * h)) / h for h in range(1, 7))
     return x * np.minimum(1, t / 0.003)
@@ -482,6 +493,73 @@ def chip_pad(freqs, dur, attack=0.05, release=1.5):
     return out * env * 0.5         # «колыбельная» шкатулки: ми–фа–ми–до–си–до–соль#–ля
 
 
+# ------------------------------------------------------------------ «Кинопробы»: звуки съёмочной площадки
+def projector(n):
+    """Стрекот кинопроектора: щелчки грейфера 24 раза в секунду и гул мотора."""
+    out = np.zeros(n)
+    k = int(0.004 * SR)
+    click = bfilt(noise(k), "bandpass", [1200, 5000]) * np.hanning(k)
+    step = SR / 24
+    i = 0.0
+    while i < n - k:
+        j = int(i)
+        out[j:j + k] += click * (0.7 + 0.3 * _rng.random())
+        i += step * (1 + 0.01 * _rng.standard_normal())
+    t = _t(n)
+    hum = 0.25 * np.sin(2 * np.pi * 100 * t) + 0.12 * np.sin(2 * np.pi * 200 * t)
+    return out * 0.6 + hum * 0.15
+
+
+def braam(root, dur=2.2):
+    """«Браам» из трейлеров: низкий медный кластер с перегрузом."""
+    n = int(dur * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    for sm, a in ((0, 1.0), (-12, 0.8), (7, 0.5), (12, 0.35), (3, 0.3)):
+        f = root * 2 ** (sm / 12)
+        x += a * sum(np.sin(2 * np.pi * f * h * t + h) / h ** 1.2 for h in range(1, 10))
+    x = np.tanh(x * 0.9)
+    x = bfilt(x, "lowpass", 900) * np.minimum(1, t / 0.05) * np.exp(-t / 1.0)
+    return x * 0.55
+
+
+def clapper_snap():
+    """Хлопушка: сухой деревянный щелчок и короткий «тук»."""
+    n = int(0.25 * SR)
+    t = _t(n)
+    x = bfilt(noise(n), "bandpass", [1500, 7000]) * np.exp(-t / 0.008) * 1.4
+    x += np.sin(2 * np.pi * 180 * t) * np.exp(-t / 0.03) * 0.6
+    return x
+
+
+def shutter_burst(seed=3, dur=1.6):
+    """Вспышки фотокамер на красной дорожке: россыпь щелчков затвора."""
+    r = np.random.default_rng(seed)
+    out = np.zeros(int((dur + 0.1) * SR))
+    m = int(0.03 * SR)
+    for _ in range(14):
+        tt = r.uniform(0, dur)
+        sh = bfilt(noise(m), "bandpass", [2000, 8000]) * np.exp(-_t(m) / 0.005)
+        place(out, tt, sh, r.uniform(0.3, 0.8))
+        place(out, tt + 0.045, sh * 0.6, r.uniform(0.2, 0.5))
+    return out
+
+
+def string_pad(freqs, dur, attack=1.5, release=2.0):
+    """Финальный аккорд «струнными»: широкий хорус, медленное вибрато."""
+    n = int(dur * SR)
+    t = _t(n)
+    x = np.zeros(n)
+    vib = 1 + 0.003 * np.sin(2 * np.pi * 5.0 * t)
+    for f in freqs:
+        for det in (-0.006, -0.002, 0.002, 0.006):
+            ph = 2 * np.pi * f * (1 + det) * np.cumsum(vib) / SR + _rng.uniform(0, 6.28)
+            x += sum(np.sin(ph * h) / h for h in range(1, 7))
+    x = bfilt(x, "lowpass", 2400)
+    env = np.minimum(1, t / attack) * np.minimum(1, (dur - t) / release)
+    return x * env / (len(freqs) * 4) * 1.2
+
+
 def comic_whap(big=False):
     """Звук комикс-удара: хлопок + «бонк»."""
     n = int((0.28 if big else 0.18) * SR)
@@ -558,6 +636,8 @@ def build_audio(D, path, params):
     drone += bfilt(noise(n), "bandpass", [80, 500]) * 0.25
     if "wind" in layers:
         drone += wind(n) * (0.5 + 0.3 * np.sin(2 * np.pi * ts / 9.0) ** 2)
+    if "projector" in layers:                  # стрекот кинопроектора под всем роликом
+        drone += projector(n) * 0.7
     drone *= np.minimum(1, ts / 1.5)
 
     rate = np.clip(act, 0, 4) * 60
@@ -595,6 +675,10 @@ def build_audio(D, path, params):
         if "arp" in layers and t >= intro_t + 0.5:     # чиптюн-арпеджио по шестнадцатым
             ar = notes[bar % 4] * 8 * 2 ** ((0, 3, 7, 12)[s16 % 4] / 12)
             place(chip, t, _note(ar, stp * 0.9, "square"), 0.45)
+        if "ostinato" in layers and t >= intro_t + 0.5:     # остинато струнных, как в трейлере
+            semi = (0, 0, 12, 0, 7, 0, 12, 7)[s16 % 8]
+            place(chip, t, _note(notes[bar % 4] * 4 * 2 ** (semi / 12), stp * 0.9, "pizz"),
+                  0.42 if s16 % 4 == 0 else 0.3)
         if "lullaby" in layers and s16 == 0 and bar % 8 == 0 and bar > 0:      # шкатулка между фразами
             for kk, s in enumerate(LULLABY):
                 place(beat, t + kk * 2 * stp, _note(jroot * 2 * 2 ** (s / 12), stp * 4, "musicbox"), 0.16)
@@ -625,6 +709,8 @@ def build_audio(D, path, params):
         elif kind == "jingle":
             place(music, t, jingle(jroot, timbre, lid), 0.9)
             add_duck(t, 0.5, 0.6)
+            if "clapper" in layers and t < 1:
+                place(sfx, max(0.0, t - 0.05), clapper_snap(), 0.8)
             if "bells" in layers and t < 1:
                 place(music, t + 0.02, toll(jroot / 2), 0.55)
         elif kind == "lid":
@@ -638,6 +724,8 @@ def build_audio(D, path, params):
             add_duck(t, 0.8)
             if "theremin" in layers:
                 place(music, t + 0.1, theremin(jroot * 2, (0, 8, 7, 6, 0), 1.9), 0.45)
+            if "braam" in layers:
+                place(music, t, braam(jroot / 4), 0.6)
         elif kind == "whoosh_in":
             place(sfx, t, whoosh(0.6, 300, 6000, 0.8), 0.5)
         elif kind == "whoosh_out":
@@ -677,6 +765,8 @@ def build_audio(D, path, params):
             add_duck(t, 0.7)
             if "theremin" in layers:
                 place(music, t + 0.15, theremin(jroot * 2, (12, 6, 7), 1.8), 0.4)
+            if "braam" in layers:
+                place(music, t, braam(jroot / 4), 0.55)
         elif kind == "reveal":
             place(sfx, t, impact(True), 0.7)
             bell_k = chord_k if chord_k >= 0.75 else chord_k * 2
@@ -687,6 +777,8 @@ def build_audio(D, path, params):
                 place(music, t, toll(jroot / 2), 0.6)
             if "fanfare" in layers:
                 place(music, t + 0.1, fanfare(jroot * 2), 0.5)
+            if "shutter" in layers:                   # вспышки фотокамер на звезду
+                place(sfx, t + 0.05, shutter_burst(int(t)), 0.45)
         elif kind == "tick":
             place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
         # --- премьера сезона: крышка ---
@@ -694,6 +786,8 @@ def build_audio(D, path, params):
             place(sfx, t, whoosh(0.35, 5000, 400, 0.4), 0.45)
         elif kind == "lid_slam":
             place(sfx, t, lid_clank(), 0.85)
+            if "clapper" in layers:
+                place(sfx, max(0.0, t - 0.04), clapper_snap(), 0.8)
             place(sfx, t, impact(True), 0.8)
             place(music, t, jingle(jroot, timbre, lid), 0.9)
             add_duck(t, 0.6, 0.5)
@@ -741,7 +835,7 @@ def build_audio(D, path, params):
     if D.get("kind") == "final" and not D.get("theme"):       # финал: торжественный мажор
         chord_semis = (0, 7, 12, 16, 19, 24)
     chord = [110.0 * 2 ** (sm / 12) * chord_k for sm in chord_semis]
-    padf = {"organ": organ_pad, "chip": chip_pad}.get(M.get("pad"), pad)
+    padf = {"organ": organ_pad, "chip": chip_pad, "strings": string_pad}.get(M.get("pad"), pad)
     place(music, final_t + 0.05, padf(chord, total - final_t + 0.5, 1.5, 2.0), 0.9)
 
     sfx_wet = reverb(sfx, 1.6, 0.25, 1)

@@ -961,6 +961,132 @@ def _stars8(bg: np.ndarray, rng) -> None:
         bg[i, j] = [(1, 1, 1), (0.6, 0.9, 1.0), (1.0, 0.7, 0.95)][rng.integers(0, 3)]
 
 
+def _blend(floor, m, col):
+    floor[:] = floor * (1 - m[..., None]) + np.array(col) * m[..., None]
+
+
+def _star_mask(X, Y, cx, cy, r_out, r_in, rot=np.pi / 2):
+    """Пятиконечная звезда: радиус границы меняется треугольником между вершинами и впадинами."""
+    th = np.arctan2(Y - cy, X - cx) - rot
+    q = np.abs(((th / (2 * np.pi / 5)) % 1.0) - 0.5) * 2         # 1 — на вершине, 0 — во впадине
+    rb = r_in + (r_out - r_in) * q
+    return np.hypot(X - cx, Y - cy) < rb
+
+
+def _set_desert(floor, X, Y, rng):
+    """Павильон вестерна: рябь песка, кактусы, перекати-поле и следы подков."""
+    rip = 0.5 + 0.5 * np.sin(X * 38 + 3 * np.sin(Y * 5))
+    _blend(floor, rip ** 6 * 0.18, (1.0, 0.92, 0.70))
+    for _ in range(6):                                            # кактусы
+        cx, cy = rng.uniform(-0.7, 0.7, 2)
+        g, h = (0.22, 0.55, 0.25), rng.uniform(0.08, 0.12)
+        _stamp(floor, X, Y, cx + 0.012, cy - 0.012, 0.03, h, (0.35, 0.20, 0.08), 0.35)
+        _stamp(floor, X, Y, cx, cy, 0.028, h, g, 0.9)
+        for s in (-1, 1):
+            ax_, ay_ = cx + s * 0.045, cy + s * 0.02 + 0.02
+            _stamp(floor, X, Y, ax_, ay_, 0.018, 0.045, g, 0.9)
+            _stamp(floor, X, Y, cx + s * 0.025, ay_ - 0.035, 0.03, 0.014, g, 0.9)
+        _stamp(floor, X, Y, cx - 0.008, cy + h * 0.3, 0.007, h * 0.55, (0.45, 0.78, 0.40), 0.6)
+    for _ in range(7):                                            # перекати-поле
+        cx, cy = rng.uniform(-0.8, 0.8, 2)
+        R = np.hypot(X - cx, Y - cy)
+        for rr in (0.045, 0.032, 0.02):
+            m = np.clip(1 - np.abs(R - rr) / 0.004, 0, 1) * 0.6
+            _blend(floor, m, (0.55, 0.35, 0.15))
+    for k in range(9):                                            # следы подков по дуге
+        a = -0.9 + k * 0.22
+        cx, cy = 0.62 * np.cos(a) - 0.1, 0.62 * np.sin(a) * 0.9
+        R = np.hypot(X - cx, Y - cy)
+        m = (np.clip(1 - np.abs(R - 0.022) / 0.005, 0, 1) * (Y - cy > -0.012)) * 0.35
+        _blend(floor, m, (0.45, 0.25, 0.08))
+    for _ in range(90):
+        cx, cy = rng.uniform(-0.95, 0.95, 2)
+        _stamp(floor, X, Y, cx, cy, 0.006, 0.005, (0.62, 0.42, 0.22), 0.6)
+
+
+def _set_sea(floor, X, Y, rng):
+    """Подводные съёмки: солнечные блики (каустика), песчаная рябь, морские звёзды и ракушки."""
+    c1 = np.abs(np.sin(X * 17 + 2.2 * np.sin(Y * 11)) * np.sin(Y * 15 + 2.0 * np.sin(X * 9)))
+    _blend(floor, np.clip((c1 - 0.72) * 3.0, 0, 1) * 0.45, (0.85, 1.0, 1.0))
+    for _ in range(7):
+        cx, cy = rng.uniform(-0.75, 0.75, 2)
+        r, a0 = rng.uniform(0.05, 0.075), rng.uniform(0, 6.28)
+        col = [(1.0, 0.50, 0.25), (1.0, 0.35, 0.45), (1.0, 0.75, 0.25)][rng.integers(0, 3)]
+        for k in range(5):
+            a = a0 + 2 * np.pi * k / 5
+            _stamp(floor, X, Y, cx + 0.5 * r * np.cos(a), cy + 0.5 * r * np.sin(a), r * 0.55, r * 0.2, col, 0.95, a)
+        _stamp(floor, X, Y, cx, cy, r * 0.25, r * 0.25, col, 1.0)
+    for _ in range(10):                                           # ракушки
+        cx, cy = rng.uniform(-0.85, 0.85, 2)
+        a = rng.uniform(0, 3)
+        _stamp(floor, X, Y, cx, cy, 0.03, 0.022, (0.98, 0.92, 0.85), 0.85, a)
+        for k in (-1, 0, 1):
+            _stamp(floor, X, Y, cx + 0.012 * k * np.cos(a), cy + 0.012 * k * np.sin(a), 0.004, 0.018,
+                   (0.85, 0.70, 0.62), 0.7, a + 0.3 * k)
+    for _ in range(40):
+        cx, cy = rng.uniform(-0.9, 0.9, 2)
+        r = rng.uniform(0.006, 0.016)
+        _stamp(floor, X, Y, cx, cy, r, r, (0.9, 1.0, 1.0), 0.3)
+
+
+def _set_noir(floor, X, Y, rng):
+    """Нуарный павильон: чёрно-белая плитка, полосы тени от жалюзи и пятно прожектора."""
+    chk = ((np.floor((X + 1) * 7) + np.floor((Y + 1) * 7)) % 2 == 0)
+    floor[chk] *= 0.66
+    blinds = (np.sin((X * 0.7 + Y) * 34) > 0.25) & (X + Y > -0.9)
+    floor[blinds] *= 0.55
+    R = np.hypot(X + 0.15, Y - 0.2)
+    _blend(floor, np.clip(1 - R / 0.75, 0, 1) ** 1.5 * 0.35, (1.0, 0.97, 0.88))
+    for _ in range(60):                                           # пылинки в луче
+        cx, cy = rng.uniform(-0.6, 0.5, 2)
+        _stamp(floor, X, Y, cx, cy, 0.004, 0.004, (1, 1, 1), 0.5)
+
+
+def _set_moon(floor, X, Y, rng):
+    """Космическая декорация: кратеры, следы ботинок и звёздная пыль."""
+    for _ in range(16):
+        cx, cy = rng.uniform(-0.85, 0.85, 2)
+        r = rng.uniform(0.04, 0.14)
+        _stamp(floor, X, Y, cx + r * 0.12, cy - r * 0.12, r * 1.05, r * 1.05, (0.95, 0.96, 1.0), 0.35)
+        _stamp(floor, X, Y, cx, cy, r, r, (0.42, 0.43, 0.55), 0.45)
+        _stamp(floor, X, Y, cx - r * 0.15, cy + r * 0.15, r * 0.7, r * 0.7, (0.30, 0.31, 0.42), 0.35)
+    for k in range(14):                                           # цепочка следов
+        t = -0.75 + k * 0.11
+        cx, cy = t, 0.25 * np.sin(t * 2.4) - 0.35 + (0.035 if k % 2 else -0.035)
+        _stamp(floor, X, Y, cx, cy, 0.03, 0.017, (0.30, 0.31, 0.42), 0.55, 0.3 * np.cos(t * 2.4))
+    for _ in range(120):
+        cx, cy = rng.uniform(-0.95, 0.95, 2)
+        r = rng.uniform(0.003, 0.007)
+        _stamp(floor, X, Y, cx, cy, r, r, (1.0, 1.0, 1.0), 0.7)
+
+
+def _set_carpet(floor, X, Y, rng):
+    """Красная дорожка финала: ворс, золотые кольца, звезда в центре и вспышки фотокамер."""
+    floor *= (1 + 0.06 * np.sin(Y * 220))[..., None]
+    R = np.hypot(X, Y)
+    for rr in (0.62, 0.64, 0.9):
+        _blend(floor, np.clip(1 - np.abs(R - rr) / 0.006, 0, 1) * 0.65, (1.0, 0.80, 0.35))
+    star = _star_mask(X, Y, 0, 0, 0.3, 0.13)
+    inner = _star_mask(X, Y, 0, 0, 0.25, 0.105)
+    floor[star] = np.array([1.0, 0.78, 0.30])
+    floor[inner] = floor[inner] * 0.3 + np.array([0.92, 0.12, 0.22]) * 0.7
+    for _ in range(26):                                           # вспышки
+        cx, cy = rng.uniform(-0.9, 0.9, 2)
+        if np.hypot(cx, cy) < 0.35:
+            continue
+        r = rng.uniform(0.012, 0.025)
+        _stamp(floor, X, Y, cx, cy, r * 2.2, r * 0.25, (1, 1, 1), 0.7)
+        _stamp(floor, X, Y, cx, cy, r * 0.25, r * 2.2, (1, 1, 1), 0.7)
+        _stamp(floor, X, Y, cx, cy, r * 0.6, r * 0.6, (1, 1, 0.9), 0.9)
+    for _ in range(200):
+        cx, cy = rng.uniform(-0.95, 0.95, 2)
+        _stamp(floor, X, Y, cx, cy, 0.004, 0.004, (1.0, 0.86, 0.5), 0.7)
+
+
+MOVIE_SETS = {"desert": _set_desert, "seaset": _set_sea, "noir": _set_noir, "moonset": _set_moon,
+              "redcarpet": _set_carpet}
+
+
 def bake_location(loc_id: str, theme: str | None = None):
     L = themes.get(theme)["locations"][loc_id]
     bg = radial(300, 400, (0, 0.1), L["bg"][0], L["bg"][1], 1.1, (-3, 3, -4, 4), 2.6)
@@ -1082,6 +1208,8 @@ def bake_location(loc_id: str, theme: str | None = None):
             cx, cy = rng.uniform(-0.95, 0.95, 2)
             r = rng.uniform(0.003, 0.009)
             _stamp(floor, X, Y, cx, cy, r, r, (1.0, 0.92, 0.75), 0.85)
+    elif deco in MOVIE_SETS:                   # «Кинопробы»: полы съёмочных павильонов
+        MOVIE_SETS[deco](floor, X, Y, rng)
     floor *= (1 + 0.05 * rng.standard_normal((n, n, 1)))
     return bg, np.clip(floor, 0, 1)
 
@@ -1939,6 +2067,27 @@ class Renderer:
             score = max(0, 12 - left) * 100 if fi >= self.D["intro_t"] * FPS else 0
             self.text(0.9, 0.968, "SCORE", 13, self.th["accent"], alpha=0.95, zorder=61, stroke=3)
             self.text(0.9, 0.948, f"{score:06d}", 17, "white", alpha=0.95, zorder=61, stroke=3)
+        if "filmstrip" in ov:                          # киноплёнка по бокам кадра, перфорация «едет» вниз
+            sw, hole_h, pitch = 30 / W_PX, 22 / H_PX, 58 / H_PX
+            off = (fi * 6 / H_PX) % pitch
+            holes = []
+            for x0 in (0.0, 1 - sw):
+                self.add(Rectangle((x0, 0), sw, 1, fc=(0.02, 0.02, 0.025, 0.62), ec="none", zorder=77), self.ov)
+                y = -pitch + off
+                while y < 1:
+                    holes.append([(x0 + sw * 0.25, y), (x0 + sw * 0.75, y), (x0 + sw * 0.75, y + hole_h),
+                                  (x0 + sw * 0.25, y + hole_h)])
+                    y += pitch
+            self.add(PolyCollection(holes, facecolors=[(0.96, 0.93, 0.85, 0.55)], edgecolors="none", zorder=77.5),
+                     self.ov)
+        if "rec" in ov and fi >= 6:                    # индикатор записи камеры и тайм-код под логотипом
+            sec = fi / FPS
+            if (fi // 15) % 2 == 0:
+                self.add(Ellipse((0.06, 0.93), 20 / W_PX, 20 / H_PX, fc=(1.0, 0.16, 0.2), ec="none", zorder=61),
+                         self.ov)
+            self.text(0.078, 0.93, "REC", 13, "white", alpha=0.95, zorder=61, stroke=3, ha="left")
+            tc = f"00:{int(sec // 60):02d}:{int(sec % 60):02d}:{fi % FPS:02d}"
+            self.text(0.152, 0.93, tc, 12, "white", alpha=0.85, bold=True, zorder=61, stroke=3, ha="left")
         if "cobwebs" in ov:
             for corner, sz in (((1, 1), 230), ((0, 0), 260), ((1, 0), 200)):
                 for a_ in look.cobweb(corner, sz, W_PX, H_PX, al=0.38, z=41):
