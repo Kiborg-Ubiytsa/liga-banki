@@ -521,6 +521,15 @@
           "averageViewDuration": 38,
           "averageViewPercentage": 58.42,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-10-17T15:51:23.113230+00:00",
+          "views": 887,
+          "likes": 6,
+          "comments": 0,
+          "averageViewDuration": 38,
+          "averageViewPercentage": 58.42,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -618,8 +627,8 @@
         "comment": "Новый сезон Лиги Банки скоро! За кого будешь болеть? Пиши имя — голоса дают подкормку в бою."
       },
       "metrics": {
-        "views": 1549,
-        "likes": 18,
+        "views": 1599,
+        "likes": 20,
         "comments": 4
       },
       "snapshots": [
@@ -645,6 +654,12 @@
           "at": "2026-10-17T05:51:55.391114+00:00",
           "views": 1549,
           "likes": 18,
+          "comments": 4
+        },
+        {
+          "at": "2026-10-17T15:51:23.170308+00:00",
+          "views": 1599,
+          "likes": 20,
           "comments": 4
         }
       ],
@@ -746,9 +761,9 @@
         "comment": "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1168,
-        "likes": 19,
-        "comments": 1
+        "views": 1480,
+        "likes": 21,
+        "comments": 2
       },
       "snapshots": [
         {
@@ -768,6 +783,12 @@
           "views": 1168,
           "likes": 19,
           "comments": 1
+        },
+        {
+          "at": "2026-10-17T15:51:23.235556+00:00",
+          "views": 1480,
+          "likes": 21,
+          "comments": 2
         }
       ],
       "comments_sample": [
@@ -866,8 +887,8 @@
         "comment": "Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 917,
-        "likes": 5,
+        "views": 1115,
+        "likes": 8,
         "comments": 1
       },
       "snapshots": [
@@ -882,12 +903,19 @@
           "views": 917,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-10-17T15:51:23.292196+00:00",
+          "views": 1115,
+          "likes": 8,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.3333
     },
     {
       "video_id": "N-hCxSXD1C0",
@@ -977,9 +1005,9 @@
         "comment": "Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1324,
-        "likes": 14,
-        "comments": 2
+        "views": 1557,
+        "likes": 18,
+        "comments": 3
       },
       "snapshots": [
         {
@@ -987,6 +1015,12 @@
           "views": 1324,
           "likes": 14,
           "comments": 2
+        },
+        {
+          "at": "2026-10-17T15:51:23.350920+00:00",
+          "views": 1557,
+          "likes": 18,
+          "comments": 3
         }
       ],
       "comments_sample": [
@@ -1084,7 +1118,120 @@
         ],
         "comment": "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
-      "kind": "qualifier"
+      "kind": "qualifier",
+      "metrics": {
+        "views": 381,
+        "likes": 5,
+        "comments": 2
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-17T15:51:23.407257+00:00",
+          "views": 381,
+          "likes": 5,
+          "comments": 2
+        }
+      ],
+      "comments_sample": [
+        "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!",
+        "Я СТАВИЛ НА МЕРКУРИЯ👺"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "_AP6LNaWDik",
+      "episode": "Финал сезона 2",
+      "title": "🏆 ФИНАЛ СЕЗОНА 2: Кто заберёт корону Лиги Банки? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 0.85,
+        "bpm": 128,
+        "scale": "a_minor",
+        "jingle_timbre": "pluck",
+        "comic": "rich",
+        "outro_cta": "vote",
+        "title_style": "question"
+      },
+      "explored": false,
+      "result": {
+        "winner": "zoomer",
+        "runner_up": "cashback",
+        "duration": 66.3,
+        "seed": 572350,
+        "drama": 6.66,
+        "champ_rank": 8,
+        "champ_kills": 3,
+        "growth": 1.93,
+        "kills": {
+          "hype": 1,
+          "toxic": 1,
+          "jun": 2,
+          "zoomer": 3,
+          "cashback": 4
+        },
+        "eliminated": [
+          "skuf",
+          "like",
+          "selfemp",
+          "hater",
+          "hype",
+          "bug",
+          "toxic",
+          "spam",
+          "sigma",
+          "jun",
+          "cashback"
+        ],
+        "spotlight": {
+          "id": "toxic",
+          "reason": "small",
+          "sub": "самый мелкий. шансов — ноль?"
+        },
+        "finishers": [
+          "БЛИНЧИК!",
+          "ОСТРЫЙ СОУС!",
+          "ШИНКОВКА!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "БЛИНЧИК!",
+          "СМУЗИ!",
+          "ШИНКОВКА!"
+        ]
+      },
+      "published": "2026-10-17T16:06:05.487533+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s2e5.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "_AP6LNaWDik",
+          "url": "https://youtube.com/shorts/_AP6LNaWDik"
+        }
+      },
+      "upload": {
+        "description": "🏆 ФИНАЛ СЕЗОНА 2 — золотая банка. Победители отборов и любимцы зрителей в одной банке, корона — одна.\nЛИГА БАНКИ · Финал сезона 2 · локация: золотая банка.\n12 голодных пауков в одной банке — останется только один.\nПобедители отборов: Хейтер, Скуф, Баг, Лайк.\nПо голосам зрителей: Токсик, Спам, Джун, Кэшбэк, Самозанятый, Зумер, Сигма, Хайп.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 2\nВ финале: Лайк, Баг, Скуф, Хейтер\nБольше всех съели: Баг (7), Лайк (4), Джун (4)\n\nСезон 3 — уже в следующем выпуске\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "финал",
+          "финал сезона",
+          "чемпион",
+          "Хейтер",
+          "Токсик",
+          "Спам",
+          "Джун",
+          "Скуф",
+          "Кэшбэк"
+        ],
+        "comment": "🏆 Финал сезона 2! Кто достоин короны? Сезон 3 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою."
+      },
+      "kind": "final"
     }
   ],
   "bandit": {
@@ -1098,8 +1245,8 @@
         1.375
       ],
       "bet": [
-        2.25,
-        1.75
+        2.5833,
+        2.4167
       ]
     },
     "pace": {
@@ -1108,8 +1255,8 @@
         1.75
       ],
       "1.0": [
-        2.625,
-        2.375
+        2.9583,
+        3.0417
       ],
       "1.15": [
         1.5,
@@ -1122,8 +1269,8 @@
         1.875
       ],
       "140": [
-        2.25,
-        1.75
+        2.5833,
+        2.4167
       ],
       "150": [
         2.0,
@@ -1136,8 +1283,8 @@
         1.875
       ],
       "e_phrygian": [
-        1.75,
-        1.25
+        2.0833,
+        1.9167
       ],
       "d_minor": [
         2.5,
@@ -1146,8 +1293,8 @@
     },
     "jingle_timbre": {
       "pluck": [
-        1.625,
-        1.375
+        1.9583,
+        2.0417
       ],
       "brass": [
         3.0,
@@ -1164,8 +1311,8 @@
         3.625
       ],
       "rich": [
-        1.0,
-        1.0
+        1.3333,
+        1.6667
       ]
     },
     "outro_cta": {
@@ -1178,8 +1325,8 @@
         1.875
       ],
       "next": [
-        1.0,
-        1.0
+        1.3333,
+        1.6667
       ]
     },
     "title_style": {
@@ -1192,15 +1339,15 @@
         2.125
       ],
       "stakes": [
-        1.5,
-        1.5
+        1.8333,
+        2.1667
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 2,
-    "episode": 5,
+    "episode": 6,
     "pool": [
       "sozvon",
       "freelancer",
@@ -1263,18 +1410,18 @@
       "komissiya": 0,
       "autopay": 0,
       "sozvon": 0,
-      "cashback": 1,
+      "cashback": 5,
       "freelancer": 0,
       "neuronka": 0,
       "sigma": 1,
       "like": 4,
       "hr": 0,
-      "jun": 4,
+      "jun": 6,
       "zhdun": 0,
       "dushnila": 0,
       "crush": 0,
       "pvz": 1,
-      "hype": 2,
+      "hype": 3,
       "promokod": 1,
       "bug": 7,
       "bot": 0,
@@ -1285,7 +1432,7 @@
       "selfemp": 4,
       "energetik": 0,
       "ipotechnik": 0,
-      "zoomer": 2,
+      "zoomer": 5,
       "numerolog": 0,
       "streamer": 0,
       "itshnik": 1,
@@ -1295,7 +1442,7 @@
       "senior": 0,
       "cringe": 0,
       "deadline": 0,
-      "toxic": 4,
+      "toxic": 5,
       "merkuriy": 1,
       "miner": 0,
       "hater": 2,
@@ -1351,18 +1498,29 @@
       "shlyopa",
       "ficha",
       "spam",
-      "toxic"
+      "toxic",
+      "skuf",
+      "like",
+      "selfemp",
+      "hater",
+      "hype",
+      "bug",
+      "toxic",
+      "spam",
+      "sigma",
+      "jun",
+      "cashback"
     ],
-    "champion": null,
+    "champion": "zoomer",
     "announced": true
   },
   "fan_votes": {},
   "season_votes": {},
   "career": {
     "hype": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
-      "kills": 5,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -1395,9 +1553,9 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 5,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -1409,7 +1567,7 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -1451,9 +1609,9 @@
       "titles": 0
     },
     "jun": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 4,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -1486,7 +1644,7 @@
       "titles": 0
     },
     "hater": {
-      "fights": 3,
+      "fights": 4,
       "wins": 1,
       "kills": 4,
       "finals": 1,
@@ -1500,9 +1658,9 @@
       "titles": 0
     },
     "cashback": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 1,
+      "kills": 5,
       "finals": 0,
       "titles": 0
     },
@@ -1514,11 +1672,11 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 3,
-      "wins": 0,
-      "kills": 5,
+      "fights": 4,
+      "wins": 1,
+      "kills": 8,
       "finals": 0,
-      "titles": 0
+      "titles": 1
     },
     "shlyopa": {
       "fights": 2,
@@ -1563,7 +1721,7 @@
       "titles": 0
     },
     "selfemp": {
-      "fights": 3,
+      "fights": 4,
       "wins": 2,
       "kills": 11,
       "finals": 1,
@@ -1626,7 +1784,7 @@
       "titles": 0
     },
     "bug": {
-      "fights": 2,
+      "fights": 3,
       "wins": 1,
       "kills": 8,
       "finals": 1,
@@ -1654,7 +1812,7 @@
       "titles": 0
     },
     "spam": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -1668,7 +1826,7 @@
       "titles": 0
     },
     "like": {
-      "fights": 2,
+      "fights": 3,
       "wins": 1,
       "kills": 4,
       "finals": 1,
@@ -1682,7 +1840,7 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 3,
+      "fights": 4,
       "wins": 2,
       "kills": 8,
       "finals": 2,
@@ -1732,12 +1890,64 @@
     {
       "at": "2026-10-17T06:03:24.004204+00:00",
       "n": 12
+    },
+    {
+      "at": "2026-10-17T16:06:05.487590+00:00",
+      "n": 12
     }
   ],
   "champions": [
     {
       "season": 1,
       "champion": "selfemp"
+    },
+    {
+      "season": 2,
+      "champion": "zoomer"
     }
-  ]
+  ],
+  "season_results": {
+    "2": {
+      "season": 2,
+      "theme": null,
+      "champion": "zoomer",
+      "runner_up": "cashback",
+      "champ_kills": 3,
+      "growth": 1.93,
+      "qualified": [
+        "like",
+        "bug",
+        "skuf",
+        "hater"
+      ],
+      "wildcards": [
+        "toxic",
+        "spam",
+        "jun",
+        "cashback",
+        "selfemp",
+        "zoomer",
+        "sigma",
+        "hype"
+      ],
+      "top_eaters": [
+        [
+          "bug",
+          7
+        ],
+        [
+          "jun",
+          6
+        ],
+        [
+          "cashback",
+          5
+        ]
+      ],
+      "fans": [],
+      "titles": 1,
+      "final_video": "_AP6LNaWDik",
+      "posted": false
+    }
+  }
 }
