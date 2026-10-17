@@ -29,8 +29,8 @@ from pathlib import Path
 
 import yaml
 
-from .brand import (CREAM, FINISHER_FLUID, FINISHERS, GOLD, HIT_WORDS, KILL_WORDS, LOCATIONS, RED,
-                    VERBS)
+from . import lexicon
+from .brand import CREAM, FINISHER_FLUID, FINISHERS, GOLD, LOCATIONS, RED
 
 ROOT = Path(__file__).resolve().parent.parent
 EVENTS_PATH = ROOT / "config" / "events.yaml"
@@ -46,27 +46,20 @@ DEFAULT = {
     "costumes": {},
     "icon": None,
     "finishers": {k: (label, col, FINISHER_FLUID[k]) for k, (label, col) in FINISHERS.items()},
-    "hit_words": HIT_WORDS,
-    "kill_words": KILL_WORDS,
-    "verbs": VERBS,
+    # реакции и подписи «на грани» — src/lexicon.py (мат со звёздочками — только в пиковые моменты)
+    "hit_words": list(lexicon.EDGE_HIT),
+    "kill_words": list(lexicon.EDGE_KILL),
+    "peak_kill_words": list(lexicon.PEAK_KILL),
+    "verbs": list(lexicon.EDGE_VERBS),
     "text": {
         "count": "12 ПАУКОВ",
-        "hooks": {"one_left": "ОСТАНЕТСЯ\nТОЛЬКО ОДИН", "hungry": "ИХ НЕ КОРМИЛИ\n3 ДНЯ",
-                  "bet": "НА КОГО\nСТАВИШЬ?"},
-        "start_title": ["ГОЛОД РАСТЁТ…", "ОБЕД ЧЕРЕЗ 3… 2…", "КРЫШКА ЗАКРЫТА"],
-        "start_sub": ["кто сорвётся первым?", "сытых тут нет", "доставку не ждём"],
-        "first_kill": ["ПЕРВЫЙ ВЫЛЕТ", "СЧЁТ ОТКРЫТ", "ПЕРВЫЙ ПЕРЕКУС"],
-        "rush": ["ПОНЕСЛАСЬ", "ШВЕДСКИЙ СТОЛ ОТКРЫТ", "ЧЁРНАЯ ПЯТНИЦА"],
-        "hot_sub": ["аппетит приходит во время еды", "уже двое в меню", "кто следующий в меню?"],
-        "hot2_sub": ["двое в ударе", "гонка обжор началась", "кто съест больше?"],
-        "chaos_sub": ["быстрее любой доставки", "без очереди", "как на распродаже"],
-        "vs": ["КТО ПЕРВЫЙ?", "КТО КОГО?", "ОДИН НА ОДИН"],
-        "close": ["СЕЙЧАС БУДЕТ…", "ДЕРЖИСЬ…", "ОДИН РЫВОК…"],
-        "growth": ["и {grew} в {gs} раза", "рост ×{gs}. без всяких курсов", "кэшбэк ×{gs} к размеру"],
-        "spot_out_any": ["а мы в тебя верили", "не судьба"],
+        "hooks": {"one_left": "ОСТАНЕТСЯ ОДИН.\nОСТАЛЬНЫМ ХАНА", "hungry": "НЕ ЖРАЛИ 3 ДНЯ.\nБУДЕТ ЖЕСТЬ",
+                  "bet": "НА КОГО,\nБЛИН, СТАВИШЬ?"},
+        **{k: list(v) for k, v in lexicon.EDGE_TEXT.items()},
+        **{k: list(v) for k, v in lexicon.PEAK_TEXT.items()},
         "champ_final": None,    # (м, ж) — подпись чемпиона в финале сезона вместо «ЧЕМПИОН СЕЗОНА N»
         "rules_title": "ПРАВИЛА БАНКИ",
-        "rules_line": "голодный — злее · слопал — вырос · последний — чемпион",
+        "rules_line": "голодный — злее · сожрал — вырос · последний — чемпион",
         "bracket_head": "СЕЗОН {season} · ТУРНИРНАЯ СЕТКА",
         "new_season": "НОВЫЙ СЕЗОН — СКОРО",
         # премьера сезона (заставка-крышка) и финал (заставка-арена)
@@ -488,7 +481,7 @@ def _get(theme_id: str | None) -> dict:
         return DEFAULT
     if theme_id not in THEMES:
         raise KeyError(f"нет темы «{theme_id}», есть: {', '.join(THEMES)}")
-    return _merge(DEFAULT, THEMES[theme_id])
+    return lexicon.spice(_merge(DEFAULT, THEMES[theme_id]))
 
 
 def get(theme_id: str | None) -> dict:

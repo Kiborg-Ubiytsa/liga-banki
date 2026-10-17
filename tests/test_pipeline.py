@@ -546,3 +546,39 @@ def test_results_poster_and_text(theme, tmp_path):
     assert ("Чемпионка" in txt) == (BY_ID["captcha"].get("g") == "f")
     img = season_posts.render_results(res, tmp_path)
     assert img.exists() and img.stat().st_size > 50_000
+
+
+# ------------------------------------------------------------------ лексика «на грани»
+def test_edgy_lexicon_peaks_only_late_and_never_in_metadata():
+    """Мат со звёздочками — только в ролике, только после PEAK_MIN_T и в напряжённые моменты; финальный вылет —
+    всегда пиковая реакция; одно матное слово — один раз за ролик; в названии/описании/комментарии — нет."""
+    from src import lexicon, metadata, short_gen as g, themes
+    for w in lexicon.PEAK_KILL + [x for v in lexicon.PEAK_TEXT.values() for x in v]:
+        root = lexicon.peak_root(w)
+        assert root and root[0] != "*" and root[-1] != "*"                       # звёздочки — в середине слова
+    for tid in [None, *themes.THEMES]:
+        th = themes.get(tid)
+        assert set(lexicon.EDGE_HIT) <= set(th["hit_words"]) and th["peak_kill_words"]
+        assert not any(lexicon.is_peak(w) for w in th["hit_words"] + th["kill_words"])   # обычные реакции — без мата
+        assert not any(lexicon.is_peak(v) for v in th["text"]["hooks"].values())
+    for seed in range(4):
+        ep = g.demo_episode(seed=seed, stage=1 + seed, theme=[None, "casting", "pixel", "halloween"][seed])
+        ep["params"] = {"hook": "bet", "comic": "rich", "outro_cta": "vote", "title_style": "story"}
+        g.EP = ep
+        res = None
+        for d in range(12):
+            res = g.simulate(seed * 41 + 3 + d)
+            if res:
+                break
+        D = g.build_timeline(*res, cap_seed=seed)
+        peaks = [(c["f"], c["text"]) for c in D["caps"] if lexicon.is_peak(c["text"])] + \
+                [(c["f"], c["word"]) for c in D["comic"] if lexicon.is_peak(c["word"])]
+        assert all(f / g.FPS >= lexicon.PEAK_MIN_T for f, _ in peaks)
+        roots = [lexicon.peak_root(w) for _, w in peaks]
+        assert len(roots) == len(set(roots))
+        last = max(D["comic"], key=lambda c: c["f"])
+        assert lexicon.is_peak(last["word"])                                         # финальный вылет
+    # названия, описания, комментарии, посты и постеры строятся без словаря «на грани»
+    for src in ("src/metadata.py", "src/season_posts.py", "scripts/make_brand.py"):
+        code = (ROOT / src).read_text(encoding="utf-8")
+        assert "lexicon" not in code and "peak_kill_words" not in code, src

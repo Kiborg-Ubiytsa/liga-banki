@@ -47,7 +47,7 @@ from matplotlib.path import Path as MPath
 import matplotlib.patheffects as pe
 
 from . import spider_sim as sim
-from . import look, themes
+from . import lexicon, look, themes
 from .audio import build_audio
 from .brand import BRAND, GOLD, RED, BLUE, ORANGE, CREAM
 
@@ -274,14 +274,7 @@ SPOT_SUB = {
     "wild": ("вернулся по голосам зрителей", "вернулась по голосам зрителей"),
     "crown": ("чемпион прошлого сезона", "чемпионка прошлого сезона"),
 }
-SPOT_OUT = {                                   # подпись, если «запомненный» паук вылетел
-    "big": ["вот тебе и фаворит", "размер не помог"],
-    "small": ["чуда не случилось", "мелким тут тяжело"],
-    "fan": ["фанаты, держитесь", "подкормка не спасла"],
-    "wild": ["wildcard сгорел", "не зря ли вернули?"],
-    "crown": ["корона упала", "минус чемпион"],
-    "any": ["а мы в тебя верили", "не судьба"],
-}
+SPOT_OUT = lexicon.SPOT_OUT                    # подпись, если «запомненный» паук вылетел
 
 
 def spotlight_reason(slots: list[dict], seed: int) -> str:
@@ -335,6 +328,26 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
 
     def verb(i):
         return pick(rc, th["verbs"])[1 if fem[i] else 0]
+
+    def gpick(key, i, **kw):
+        """Подпись с родом: варианты в TX[key] — пары (м, ж) с {N} — имя капсом."""
+        return pick(rc, TX[key])[1 if fem[i] else 0].format(N=names[i].upper(), **kw)
+
+    used_peak = set()                        # матное слово звучит в ролике один раз
+
+    def peak_ok():
+        return fi / FPS >= lexicon.PEAK_MIN_T
+
+    def peak_pick(pool):
+        w = pick(rc, lexicon.fresh(pool, used_peak))
+        used_peak.add(lexicon.peak_root(w))
+        return w
+
+    def peaky(key, chance):
+        """Момент особого напряжения: с вероятностью chance — мат со звёздочками (TX[key + '_peak'])."""
+        if rc.random() < chance and peak_ok():
+            return peak_pick(TX[key + "_peak"])
+        return pick(rc, TX[key])
 
     # стороны VS-плашки — монеткой, цвета нейтральные: по плашке исход не угадать
     vs_pair = (champ, boss) if rc.random() < 0.5 else (boss, champ)
@@ -642,7 +655,11 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                                  0.95 if last else 0.5 if big else 0.22))
             st["shake"] += 0.05 if last else 0.028 if big else 0.012
             st["punch"] += 0.2 if last else 0.1 if big else 0.04
-            comic(pick(rc, th["kill_words"]), vpos, big=big, force=big)
+            word = pick(rc, th["kill_words"])        # финальный и поздние вылеты — пиковая реакция
+            if peak_ok() and (last or (big and k["alive_after"] <= 3
+                                       and rc.random() < lexicon.PEAK_P["late_kill"])):
+                word = peak_pick(th["peak_kill_words"])
+            comic(word, vpos, big=big, force=big)
             if big:
                 D["action"].append((fi, vpos.copy(), 2 if last else 1))
             if fin:
@@ -674,29 +691,26 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                     cap(f"МИНУС {SP}", pick(rc, SPOT_OUT.get(reason, TX["spot_out_any"])),
                         color=RED, dur=1.5, at=fi + int(1.4 * FPS))
             elif vc == spot and k["alive_after"] > 3:
-                cap(pick(rc, [f"МИНУС {SP}", f"{SP} — ВСЁ"]), pick(rc, SPOT_OUT.get(reason, TX["spot_out_any"])),
+                cap(gpick("spot_out_title", spot), pick(rc, SPOT_OUT.get(reason, TX["spot_out_any"])),
                     color=RED, dur=1.5)
             elif idx == 2 and k["step"] - first_step < 40:
                 cap(pick(rc, TX["rush"]), color=RED, dur=1.1)
             elif kl == spot and run_kills[kl] == 1 and k["alive_after"] > 3:
-                cap(pick(rc, [f"{SP} {gx(spot, 'ПРОСНУЛСЯ', 'ПРОСНУЛАСЬ')}",
-                              f"{SP} {gx(spot, 'НЕ ТАК ПРОСТ', 'НЕ ТАК ПРОСТА')}",
-                              f"{SP} {gx(spot, 'ВКЛЮЧИЛСЯ', 'ВКЛЮЧИЛАСЬ')}"]),
-                    f"и {verb(spot)} {acc[vc]}", dur=1.6)
+                cap(gpick("spot_up", spot), f"и {verb(spot)} {acc[vc]}", dur=1.6)
             elif kl >= 0 and run_kills[kl] == 2 and k["alive_after"] > 3 and kl not in hot and len(hot) < 2:
                 hot.append(kl)
                 if len(hot) == 1:
-                    cap(f"{names[kl].upper()} В УДАРЕ", pick(rc, TX["hot_sub"]), dur=1.3)
+                    cap(gpick("hot_title", kl), pick(rc, TX["hot_sub"]), dur=1.3)
                 else:
-                    cap(f"{names[kl].upper()} НЕ ОТСТАЁТ", pick(rc, TX["hot2_sub"]), dur=1.3)
+                    cap(gpick("hot2_title", kl), pick(rc, TX["hot2_sub"]), dur=1.3)
             elif k["alive_after"] == 3:
                 three = [names[int(a)] for a in rc.permutation(alive_now)]
-                cap("ОСТАЛОСЬ ТРОЕ", f"{three[0]}, {three[1]} и {three[2]}", color=RED, dur=1.6)
+                cap(pick(rc, TX["three"]), f"{three[0]}, {three[1]} и {three[2]}", color=RED, dur=1.6)
             elif k["alive_after"] == 2:
                 if final_ep:
                     cap(TX["crown_fight"], color=RED, dur=1.2, big=True)
                 else:
-                    cap("ФИНАЛ", color=RED, dur=1.0, big=True)
+                    cap(peaky("two_left", lexicon.PEAK_P["two_left"]), color=RED, dur=1.0, big=True)
                 vs_wait_step = k["step"] + 8
             if (not chaos_done and idx >= 3 and k["alive_after"] > 3
                     and k["step"] - first_step < 100
@@ -713,11 +727,11 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             vs_start, vs_end = fi, fi + int(2.3 * FPS)
             ev("vs")
         if vs_start is not None and fi == vs_end and outro_start is None:
-            cap(pick(rc, TX["vs"]), dur=1.3)
+            cap(peaky("vs", lexicon.PEAK_P["vs"]), dur=1.3)
         if (vs_start is not None and fi > vs_end and not close_said and n_alive == 2
                 and dmin < 0.42 and outro_start is None):
             close_said = True
-            cap(pick(rc, TX["close"]), color=RED, dur=1.2)
+            cap(peaky("close", lexicon.PEAK_P["close"]), color=RED, dur=1.2)
 
         step_particles(spd * sim.DT)
         s = s_new
@@ -783,7 +797,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             if o == int(3.0 * FPS):
                 g = S["size"][-1][champ] / size0[champ]
                 gs = f"{g:.1f}".replace(".", ",")
-                cap(f"{gx(champ, 'СЛОПАЛ', 'СЛОПАЛА')} {champ_kills}",
+                cap(f"{verb(champ).upper()} {champ_kills}",
                     pick(rc, TX["growth"]).format(grew=gx(champ, "вырос", "выросла"), gs=gs),
                     color=GOLD, dur=1.6)
             if o == int(4.7 * FPS):
@@ -1423,8 +1437,9 @@ class Renderer:
             pts = look.starburst(sx, sy, r_px, 12, c["rot"], c["jit"], W_PX, H_PX)
             fill = RED if c["big"] else CREAM
             self.add(Polygon(pts, closed=True, fc=fill, ec=(0, 0, 0, a), lw=4, alpha=a, zorder=57), self.ov)
-            self.text(sx, sy, c["word"], (34 if c["big"] else 24) * pop, GOLD if c["big"] else RED,
-                      alpha=a, zorder=58, rot=c["rot"] * 0.6, stroke=(34 if c["big"] else 24) * 0.2)
+            fs = (34 if c["big"] else 24) * min(1.0, 6.5 / max(len(c["word"]), 1))
+            self.text(sx, sy, c["word"], fs * pop, GOLD if c["big"] else RED,
+                      alpha=a, zorder=58, rot=c["rot"] * 0.6, stroke=fs * 0.2)
         for (f0, p, lvl) in self.D["action"]:          # линии действия
             age = fi - f0
             if not 0 <= age < 12:
