@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src import metadata, season_posts, short_gen as g, themes, tournament   # noqa: E402
+from src import roster as rosters                                             # noqa: E402
 from src.audio import build_audio                                                       # noqa: E402
 from src.state import CACHE_DIR, OUT_DIR, load_state, load_yaml                          # noqa: E402
 
@@ -102,7 +103,7 @@ def costumes_sheet(theme: str, out: Path) -> Path | None:
     kinds = list(th["costume_kinds"])
     if not kinds:
         return None
-    roster = load_yaml("roster.yaml")["spiders"]
+    roster = rosters.active()
     cmap = themes.costume_map(theme, roster)
     example = {k: next((s for s in roster if cmap.get(s["id"]) == k), roster[0]) for k in kinds}
     cols = 3
@@ -144,10 +145,11 @@ def costumes_sheet(theme: str, out: Path) -> Path | None:
 
 def posts(theme: str, season: int | None, out: Path) -> None:
     state = load_state()
-    roster = load_yaml("roster.yaml")["spiders"]
-    names = {s["id"]: s["name"] for s in roster}
-    by_id = {s["id"]: s for s in roster}
+    everyone = rosters.everyone()
+    names = {s["id"]: s["name"] for s in everyone}
+    by_id = {s["id"]: s for s in everyone}
     n = season or themes.next_season_number(state)
+    roster = rosters.active(n, state)                  # состав этого сезона с учётом ротации
     pv = copy.deepcopy(state)                          # копия: data/state.json не трогаем
     champs = pv.get("champions", [])
     stand_in = bool(champs) and not any(c["season"] == n - 1 for c in champs)

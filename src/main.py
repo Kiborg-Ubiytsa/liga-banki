@@ -15,6 +15,7 @@ import json
 import random
 
 from . import analyst, bandit, metadata, publishers, season_posts, themes, tournament
+from . import roster as rosters
 from .state import CACHE_DIR, OUT_DIR, load_state, load_yaml, save_state
 
 
@@ -156,14 +157,18 @@ def learn(state: dict, space: dict, cfg: dict, roster: list[dict], new_comments:
 # ---------- 3–4. генерация и загрузка ----------
 def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict], yt, dry: bool,
             rng: random.Random, candidates: int) -> dict:
+    """roster — все персонажи (и ушедшие: их имена нужны в итогах). Состав сезона — league.pool."""
     from .short_gen import generate                    # тяжёлый импорт (matplotlib) — только тут
     names = {s["id"]: s["name"] for s in roster}
-    lg = tournament.ensure_league(state, roster, rng, themes.schedule())
+    lg = tournament.ensure_league(state, roster, rng, themes.schedule(),
+                                  roster_for=lambda n: rosters.active(n, state))   # ротация — на старте сезона
+    by_id = {s["id"]: s for s in roster}
+    season_roster = [by_id[sid] for sid in lg["pool"] if sid in by_id]
     announce = season_posts.needed(lg)                 # первый отбор нового сезона
     final = tournament.is_final(lg)
     prev = season_posts.previous_champion(state, lg["season"]) if lg["episode"] == 1 else None
     lab = tournament.labels(lg, names, prev_champ=names.get(prev) if prev else None)
-    slots = tournament.episode_slots(lg, state, roster, rng)
+    slots = tournament.episode_slots(lg, state, season_roster, rng)
     params, explored = bandit.choose(state["bandit"], space, cfg["exploration_rate"], rng)
     episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab}   # lab несёт тему
     standings = tournament.standings_lines(state, names)   # до боя: иначе в «В финале» уже победитель
@@ -173,7 +178,6 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     fans = season_posts.top_fans(state) if final else None     # record_episode обнулит голоса сезона
     tournament.record_episode(state, slots, result)
     season_res = season_posts.save_results(state, lg, slots, result, fans) if final else None
-    by_id = {s["id"]: s for s in roster}
     # название и описание — только из того, что известно до боя
     title = metadata.title(params["title_style"], lab, result.get("spotlight"), by_id, final)
     desc = metadata.description(lab, slots, standings, chan["hashtags"])
@@ -233,8 +237,9 @@ def cmd_run(dry: bool, candidates: int) -> None:
     cfg = load_yaml("channel.yaml")
     chan = cfg["channel"]
     space = load_yaml("param_space.yaml")
-    roster = load_yaml("roster.yaml")["spiders"]
     state = load_state()
+    everyone = rosters.everyone()                  # все персонажи, включая ушедших
+    roster = rosters.for_state(state)              # состав идущего (или следующего) сезона
     rng = random.Random()
     yt = None
     if not dry:
@@ -248,7 +253,7 @@ def cmd_run(dry: bool, candidates: int) -> None:
         if not dry:
             publishers.notify_admin(f"⚠️ Лига Банки: сбор метрик упал, ролик всё равно выходит.\n{e}")
     save_state(state)
-    rec = produce(state, space, cfg, chan, roster, yt, dry, rng, candidates)
+    rec = produce(state, space, cfg, chan, everyone, yt, dry, rng, candidates)
     if yt:
         try:
             state.setdefault("subscribers", []).append({"at": now().isoformat(), "n": yt.channel_subscribers()})
@@ -391,8 +396,7 @@ def cmd_post(folder: str, dry: bool) -> None:
 
 def cmd_report() -> None:
     state = load_state()
-    roster = load_yaml("roster.yaml")["spiders"]
-    names = {s["id"]: s["name"] for s in roster}
+    names = {s["id"]: s["name"] for s in rosters.everyone()}
     if state.get("league"):
         print("\n".join(tournament.standings_lines(state, names)))
     career = state.get("career", {})
@@ -410,7 +414,7 @@ def cmd_report() -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("command", choices=["run", "report", "check", "reupload", "theme", "post"])
+    p.add_argument("command", choices=["run", "report", "check", "reupload", "theme", "post", "roster"])
     p.add_argument("arg", nargs="?", help="для theme: id темы или off; для post: папка поста")
     p.add_argument("--season", type=int, help="для theme: номер сезона (по умолчанию следующий)")
     p.add_argument("--dry-run", action="store_true")
@@ -424,6 +428,12 @@ def main() -> None:
         cmd_reupload()
     elif args.command == "theme":
         cmd_theme(args.arg, args.season)
+    elif args.command == "roster":
+        print(rosters.report(load_state()))
+        errs = rosters.validate()
+        print("\nКонфиг ротаций: " + ("ок" if not errs else "ОШИБКИ:\n  " + "\n  ".join(errs)))
+        if errs:
+            raise SystemExit(1)
     elif args.command == "post":
         if not args.arg:
             p.error("post: укажи папку поста, например posts/2026-10-16-bez-spoilerov")

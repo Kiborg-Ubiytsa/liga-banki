@@ -6,6 +6,14 @@
 #                shred (ШИНКОВКА!), smoothie (СМУЗИ!)
 #   color      — цвет тела; pattern — узор на брюшке: none, stripes, dots, cross, hourglass, zigzag
 #   gear       — аксессуар: none, glasses, cap, tophat, headband, bow, chain, headphones, mustache, mohawk
+#   since      — только у новичков: первый сезон в лиге (см. rotations)
+#
+# Ротация (src/roster.py): каждые 5 сезонов — перед сезонами 6, 11, 16… — три наименее актуальных паука
+# уходят, три новых приходят. Ушедшие остаются в этом списке (их имена и титулы нужны в истории).
+#   rotations:
+#     6: {out: [a, b, c], reserve: [d, e], in: [x, y, z], why: "почему"}
+# reserve — если кто-то из out выиграет сезон 5, он останется, а вместо него уйдёт первый из reserve.
+# Проверка и данные для решения: python -m src.main roster
 spiders:
   - {id: deadline,    name: Дедлайн,      acc: Дедлайна,      g: m, tag: "приходит неожиданно",          finisher: pancake,  color: "#8b2e2e", pattern: stripes,   gear: none}
   - {id: cashback,    name: Кэшбэк,       acc: Кэшбэка,       g: m, tag: "всегда возвращается",          finisher: smoothie, color: "#2e7d4f", pattern: dots,      gear: chain}
@@ -55,3 +63,5 @@ spiders:
   - {id: energetik,   name: Энергетик,    acc: Энергетика,    g: m, tag: "не спит третьи сутки",         finisher: sauce,    color: "#a0c22e", pattern: stripes,   gear: headband}
   - {id: marketplace, name: Маркетплейс,  acc: Маркетплейса,  g: m, tag: "привезёт всё. завтра",         finisher: wrap,     color: "#8a3ab0", pattern: none,      gear: cap}
   - {id: pvz,         name: Пункт Выдачи, acc: Пункт Выдачи,  g: m, tag: "закрыт на обед",               finisher: pancake,  color: "#5a6a3a", pattern: cross,     gear: none}
+
+rotations: {}

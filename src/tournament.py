@@ -30,13 +30,14 @@ def new_season(number: int, roster: list[dict], rng: random.Random, theme: str |
 
 
 def ensure_league(state: dict, roster: list[dict], rng: random.Random,
-                  schedule: dict[int, str] | None = None) -> dict:
-    """schedule — номер сезона → тема (из config/events.yaml); читается только при старте сезона."""
+                  schedule: dict[int, str] | None = None, roster_for=None) -> dict:
+    """schedule — номер сезона → тема (из config/events.yaml); читается только при старте сезона.
+    roster_for(number) — состав нового сезона с учётом ротации (src/roster.py); иначе — roster."""
     lg = state.get("league")
     if lg is None or lg.get("champion"):
         number = (lg["season"] + 1) if lg else 1
         theme = (schedule or {}).get(number)
-        lg = new_season(number, roster, rng, theme)
+        lg = new_season(number, roster_for(number) if roster_for else roster, rng, theme)
         state["league"] = lg
         state.setdefault("season_themes", {})[str(number)] = theme
     state.setdefault("fan_votes", {})       # голоса до ближайшего боя паука
@@ -129,6 +130,9 @@ def add_votes(state: dict, votes: dict[str, int]) -> None:
     for sid, v in votes.items():
         state["fan_votes"][sid] = state["fan_votes"].get(sid, 0) + int(v)
         state["season_votes"][sid] = state["season_votes"].get(sid, 0) + int(v)
+        c = state.setdefault("career", {}).setdefault(sid, {"fights": 0, "wins": 0, "kills": 0, "finals": 0,
+                                                            "titles": 0})
+        c["votes"] = c.get("votes", 0) + int(v)       # за всё время — для ротации ростера
 
 
 def record_episode(state: dict, slots: list[dict], result: dict) -> None:

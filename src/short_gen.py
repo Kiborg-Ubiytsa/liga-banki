@@ -2215,10 +2215,9 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
 
 
 def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2) -> dict:
-    import yaml
     from .brand import STAGE_LOCATIONS
-    roster = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "roster.yaml")
-                            .read_text(encoding="utf-8"))["spiders"]
+    from . import roster as rosters
+    roster = rosters.active()                     # состав лиги с учётом всех запланированных ротаций
     rng = np.random.default_rng(seed)
     idx = rng.permutation(len(roster))[:12]
     cost = themes.costume_map(theme, roster)

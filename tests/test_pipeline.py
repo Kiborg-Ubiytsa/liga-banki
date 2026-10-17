@@ -10,16 +10,17 @@ from src.analyst import keyword_votes
 from src.brand import FINISHERS, LOCATIONS, STAGE_LOCATIONS
 
 ROOT = Path(__file__).resolve().parent.parent
-ROSTER = yaml.safe_load((ROOT / "config/roster.yaml").read_text(encoding="utf-8"))["spiders"]
+ALL = yaml.safe_load((ROOT / "config/roster.yaml").read_text(encoding="utf-8"))["spiders"]   # и ушедшие
+ROSTER = __import__("src.roster", fromlist=["active"]).active()          # состав лиги после всех ротаций
 SPACE = yaml.safe_load((ROOT / "config/param_space.yaml").read_text(encoding="utf-8"))
 BY_ID = {s["id"]: s for s in ROSTER}
 NAMES = {s["id"]: s["name"] for s in ROSTER}
 
 
 def test_roster_valid():
-    ids = [s["id"] for s in ROSTER]
-    assert len(ids) == len(set(ids)) >= 48
-    for s in ROSTER:
+    ids = [s["id"] for s in ALL]
+    assert len(ids) == len(set(ids)) >= 48 and len(ROSTER) == 48
+    for s in ALL:
         assert s["g"] in ("m", "f")
         assert s["finisher"] in FINISHERS
         assert s["pattern"] in ("none", "stripes", "dots", "cross", "hourglass", "zigzag")
@@ -237,7 +238,7 @@ def test_themes_complete():
         assert set(cost) == set(BY_ID) and set(cost.values()) <= set(kinds)
         fair = -(-len(ROSTER) // len(kinds)) + 2
         assert max(list(cost.values()).count(k) for k in kinds) <= fair               # поровну, без перекоса
-        assert all(sid in BY_ID for sid in th["costumes"]) and set(th["costumes"].values()) <= set(kinds)
+        assert all(sid in {s["id"] for s in ALL} for sid in th["costumes"]) and set(th["costumes"].values()) <= set(kinds)
         for key in ("title", "bg", "rays", "dots", "lid", "pill", "sub_color", "sub", "burst", "decor"):
             assert key in th["post"]["poster"], key
         assert all(l in ("cobwebs", "bats", "pixels", "filmstrip", "spotlights", "icon")
@@ -582,3 +583,52 @@ def test_edgy_lexicon_peaks_only_late_and_never_in_metadata():
     for src in ("src/metadata.py", "src/season_posts.py", "scripts/make_brand.py"):
         code = (ROOT / src).read_text(encoding="utf-8")
         assert "lexicon" not in code and "peak_kill_words" not in code, src
+
+
+# ------------------------------------------------------------------ ротация ростера
+def test_roster_rotation():
+    """Раз в 5 сезонов 3 паука уходят и 3 приходят: вступает на старте сезона, идущий сезон не трогает,
+    действующий чемпион остаётся (вместо него уходит запасной), анонс называет новичков."""
+    import random
+    from src import roster as R, season_posts
+    assert R.validate() == []                                                    # реальный config/roster.yaml
+    assert [n for n in range(1, 22) if R.is_rotation_season(n)] == [6, 11, 16, 21]
+    assert R.next_rotation(3) == 6 and R.next_rotation(6) == 6 and R.next_rotation(7) == 11
+    orig = [dict(s) for s in ALL if not s.get("since")][:48]
+    ids = [s["id"] for s in orig]
+    new = [dict(orig[0], id=f"new{k}", name=f"Новичок{k}", acc=f"Новичка{k}", since=6) for k in range(3)]
+    data = {"spiders": orig + new,
+            "rotations": {6: {"out": ids[:3], "reserve": [ids[3], ids[4]], "in": [s["id"] for s in new]}}}
+    assert R.validate(data) == []
+    assert [s["id"] for s in R.active(5, None, data)] == ids
+    a6 = {s["id"] for s in R.active(6, None, data)}
+    assert len(a6) == 48 and {"new0", "new1", "new2"} <= a6 and not set(ids[:3]) & a6
+    state = {"champions": [{"season": 5, "champion": ids[1]}]}                   # уходящий выиграл сезон 5
+    a6c = {s["id"] for s in R.active(6, state, data)}
+    assert len(a6c) == 48 and ids[1] in a6c and ids[3] not in a6c
+    left, joined = R.changes(6, state, data)
+    assert {s["id"] for s in left} == {ids[0], ids[2], ids[3]} and {s["id"] for s in joined} == {"new0", "new1", "new2"}
+    # идущий сезон 5 не меняется, новый сезон 6 собирается из ротации
+    lg5 = tournament.new_season(5, R.active(5, None, data), random.Random(1))
+    st = {"league": lg5, "champions": []}
+    assert {s["id"] for s in R.for_state(st, data)} == set(ids)
+    lg5["champion"] = ids[7]
+    st["champions"].append({"season": 5, "champion": ids[7]})
+    lg6 = tournament.ensure_league(st, orig + new, random.Random(2), roster_for=lambda n: R.active(n, st, data))
+    assert lg6["season"] == 6 and set(lg6["pool"]) == a6
+    # ошибки конфигурации ловятся
+    bad = {"spiders": data["spiders"], "rotations": {7: data["rotations"][6]}}
+    assert any("ротация только" in e for e in R.validate(bad))
+    bad = {"spiders": data["spiders"], "rotations": {6: dict(data["rotations"][6], reserve=[])}}
+    assert any("reserve" in e for e in R.validate(bad))
+    # анонс сезона с ротацией: новички и ушедшие
+    names = {s["id"]: s["name"] for s in data["spiders"]}
+    texts_mod = season_posts.rosters
+    season_posts.rosters = type("R", (), {"changes": staticmethod(lambda n, s: R.changes(n, s, data)),
+                                          "everyone": staticmethod(lambda: data["spiders"])})
+    try:
+        start, cast = season_posts.texts(lg6, st, names)
+    finally:
+        season_posts.rosters = texts_mod
+    assert "Новички лиги: Новичок0" in start and "Покинули лигу" in start and "🆕 Новичок" in cast
+    assert len(start) <= 1024

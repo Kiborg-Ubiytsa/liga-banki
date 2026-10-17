@@ -377,12 +377,18 @@ def theme_decor(ax, W, H, decor, z=3):
                 ax.add_artist(a)
 
 
-def announce(season=1, champ=None, name="announce_1080.png", theme=None):
+def _costumes(theme, ids=None):
+    """Костюмы темы — по составу сезона (как в роликах): распределение зависит от того, кто играет."""
+    pool = [ROSTER[i] for i in (ids or []) if i in ROSTER] or list(ROSTER.values())
+    return themes.costume_map(theme, pool)
+
+
+def announce(season=1, champ=None, name="announce_1080.png", theme=None, ids=None):
     """Квадратная картинка «Сезон N — старт!» для Telegram, VK, Дзен. champ — id действующего чемпиона.
     theme — тема сезона: свои цвета, декор, костюмы и подписи."""
     P = themes.get(theme)["post"]["poster"]
     if P:
-        return announce_themed(season, champ, name, theme, P)
+        return announce_themed(season, champ, name, theme, P, ids)
     W = 1080
     fig, ax = canvas(W, W)
     c = W / 2
@@ -399,7 +405,7 @@ def announce(season=1, champ=None, name="announce_1080.png", theme=None):
     save(fig, name)
 
 
-def announce_themed(season, champ, name, theme, P):
+def announce_themed(season, champ, name, theme, P, ids=None):
     W = 1080
     fig, ax = canvas(W, W)
     c = W / 2
@@ -409,7 +415,7 @@ def announce_themed(season, champ, name, theme, P):
     rays(ax, c, c, W, 28, P["rays"], alpha=0.12)
     halftone(ax, W, W, c, c, color=P["dots"], step=28, rmax=7, alpha=0.3, inner=0.3)
     theme_decor(ax, W, W, P["decor"])
-    cost = themes.costume_map(theme, list(ROSTER.values()))
+    cost = _costumes(theme, ids)
     sid = champ or "neuronka"
     wordmark(ax, c, 945, 112, rot=3)
     text(ax, c, 850, P["title"], 46, P["dots"], stroke=0.16, shadow=False, font=FONT_B, rot=2)
@@ -462,7 +468,7 @@ def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", th
     В тематическом сезоне — цвета темы и пауки в костюмах (подпись костюма под именем)."""
     W, H = 1080, 1350
     P = themes.get(theme)["post"]["poster"]
-    cost = themes.costume_map(theme, list(ROSTER.values()))
+    cost = _costumes(theme, [sid for ids in pools for sid in ids])
     fig, ax = canvas(W, H)
     backdrop(ax, W, H, W / 2, H / 2, *(P["bg"] if P else ("#2a170c", "#060406")))
     halftone(ax, W, H, W / 2, H / 2, color=P["dots"] if P else GOLD, step=26, rmax=5, alpha=0.3, inner=0.35)
@@ -504,7 +510,7 @@ def season_results(res, loc_names, name="season_results.png", theme=None):
     res — снимок из season_posts.save_results; loc_names — названия 4 банок отборов."""
     W, H = 1080, 1350
     P = themes.get(theme)["post"]["poster"]
-    cost = themes.costume_map(theme, list(ROSTER.values()))
+    cost = _costumes(theme, res.get("pool"))
     fig, ax = canvas(W, H)
     c = W / 2
     bg = P["bg"] if P else ("#2a170c", "#060406")

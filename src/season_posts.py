@@ -18,6 +18,7 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 
+from . import roster as rosters
 from . import themes
 from .brand import STAGE_LOCATIONS
 from .state import load_yaml
@@ -70,6 +71,10 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
         titles = state.get("career", {}).get(champ, {}).get("titles", 1)
         crown = f"{titles}-кратный чемпион" if titles > 1 else "Действующий чемпион"
         head += [f"👑 {crown} — {names.get(champ, champ)}. Сможет защитить корону?", ""]
+    left, joined = rosters.changes(n, state)        # ротация ростера раз в 5 сезонов
+    if joined:
+        head += ["🆕 Новички лиги: " + ", ".join(f"{s['name']} («{s['tag']}»)" for s in joined) + ".",
+                 "👋 Покинули лигу: " + ", ".join(s["name"] for s in left) + ".", ""]
     flavor = post["announce_flavor"] + [""] if post["announce_flavor"] else []
     body = [
         "48 пауков. 12 в каждой банке. Из банки выходит только один.",
@@ -88,13 +93,15 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
     if len(first) > CAPTION_MAX:                  # подпись к фото ≤1024: сначала жертвуем атмосферной строкой
         first = "\n".join(head + body)
     costumes, fem = {}, {}
+    new_ids = {s["id"] for s in joined}
     if theme:
-        roster = roster or load_yaml("roster.yaml")["spiders"]
-        costumes = themes.costume_map(theme, roster)
+        roster = roster or rosters.everyone()
+        by = {s["id"]: s for s in roster}
+        costumes = themes.costume_map(theme, [by[i] for i in lg["pool"] if i in by])   # как в роликах сезона
         fem = {s["id"]: s.get("g") == "f" for s in roster}
     lines = [post["cast_head"].format(n=n), ""]
     for k, ids in enumerate(pools(lg)):
-        who = ", ".join(("👑 " if sid == champ else "") + names.get(sid, sid)
+        who = ", ".join(("👑 " if sid == champ else "") + ("🆕 " if sid in new_ids else "") + names.get(sid, sid)
                         + (f" ({themes.costume_name(costumes[sid], fem.get(sid, False))})" if sid in costumes else "")
                         for sid in ids)
         lines += [f"Отбор #{k + 1} · {loc[k]}:", who, ""]
@@ -114,7 +121,7 @@ def render(lg: dict, state: dict, out_dir: Path) -> tuple[Path, Path]:
     c = (out_dir / f"season{n}_cast.png").resolve()
     theme = lg.get("theme")
     locs = themes.get(theme)["locations"]
-    mb.announce(n, champ, str(a), theme=theme)
+    mb.announce(n, champ, str(a), theme=theme, ids=lg.get("pool"))
     mb.season_cast(n, pools(lg), [locs[l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]], champ, str(c), theme=theme)
     return a, c
 
@@ -135,7 +142,7 @@ def save_results(state: dict, lg: dict, slots: list[dict], result: dict, fans: l
            "qualified": list(lg.get("qualified", [])), "wildcards": [s["id"] for s in slots if s.get("wildcard")],
            "top_eaters": [list(x) for x in eaters[:3]], "fans": [list(x) for x in (fans or [])[:3]],
            "titles": state.get("career", {}).get(champ, {}).get("titles", 1),
-           "final_video": None, "posted": False}
+           "final_video": None, "posted": False, "pool": list(lg.get("pool", []))}
     state.setdefault("season_results", {})[str(n)] = res
     return res
 
@@ -157,7 +164,7 @@ def _g(fem: bool, m: str, f: str) -> str:
 def results_text(res: dict, names: dict[str, str], roster: list[dict] | None = None,
                  links: dict | None = None, next_season: bool = True) -> str:
     """Текст поста «Итоги сезона N» (подпись к картинке, ≤1024 знаков)."""
-    roster = roster or load_yaml("roster.yaml")["spiders"]
+    roster = roster or rosters.everyone()
     fem = {s["id"]: s.get("g") == "f" for s in roster}
     n, th = res["season"], themes.get(res.get("theme"))
     loc = [th["locations"][l]["name"] for l in STAGE_LOCATIONS]
