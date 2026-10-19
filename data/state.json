@@ -793,12 +793,12 @@
         "comment": "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 255,
-        "likes": 4,
+        "views": 1317,
+        "likes": 19,
         "comments": 0,
-        "averageViewDuration": 25,
-        "averageViewPercentage": 48.36,
-        "subscribersGained": 0
+        "averageViewDuration": 23,
+        "averageViewPercentage": 46.12,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -842,13 +842,23 @@
           "averageViewDuration": 25,
           "averageViewPercentage": 48.36,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-19T05:51:40.107628+00:00",
+          "views": 1317,
+          "likes": 19,
+          "comments": 0,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 46.12,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       ],
       "votes_counted": true,
-      "reward": 0.5
+      "reward": 0.5,
+      "final": true
     },
     {
       "video_id": "lLEeYOae3rQ",
@@ -940,9 +950,12 @@
         "comment": "Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1133,
-        "likes": 10,
-        "comments": 1
+        "views": 1020,
+        "likes": 5,
+        "comments": 0,
+        "averageViewDuration": 29,
+        "averageViewPercentage": 45.83,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -974,6 +987,15 @@
           "views": 1133,
           "likes": 10,
           "comments": 1
+        },
+        {
+          "at": "2026-10-19T05:51:40.304225+00:00",
+          "views": 1020,
+          "likes": 5,
+          "comments": 0,
+          "averageViewDuration": 29,
+          "averageViewPercentage": 45.83,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -1070,9 +1092,12 @@
         "comment": "Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1694,
-        "likes": 19,
-        "comments": 3
+        "views": 1523,
+        "likes": 14,
+        "comments": 0,
+        "averageViewDuration": 33,
+        "averageViewPercentage": 56.87,
+        "subscribersGained": 5
       },
       "snapshots": [
         {
@@ -1098,6 +1123,15 @@
           "views": 1694,
           "likes": 19,
           "comments": 3
+        },
+        {
+          "at": "2026-10-19T05:51:40.495088+00:00",
+          "views": 1523,
+          "likes": 14,
+          "comments": 0,
+          "averageViewDuration": 33,
+          "averageViewPercentage": 56.87,
+          "subscribersGained": 5
         }
       ],
       "comments_sample": [
@@ -1220,6 +1254,12 @@
           "views": 390,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2026-10-19T05:51:40.536807+00:00",
+          "views": 390,
+          "likes": 6,
+          "comments": 2
         }
       ],
       "comments_sample": [
@@ -1324,7 +1364,7 @@
       },
       "kind": "final",
       "metrics": {
-        "views": 22,
+        "views": 24,
         "likes": 1,
         "comments": 1
       },
@@ -1340,12 +1380,19 @@
           "views": 22,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-10-19T05:51:40.624525+00:00",
+          "views": 24,
+          "likes": 1,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 2! Кто достоин короны? Сезон 3 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.0556
     },
     {
       "video_id": "4Ubyi4QlRAQ",
@@ -1461,6 +1508,12 @@
           "views": 9,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-10-19T05:51:40.699086+00:00",
+          "views": 9,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -1564,6 +1617,120 @@
         "comment": "🎮 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "theme": "pixel",
+      "kind": "qualifier",
+      "metrics": {
+        "views": 15,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-19T05:51:40.762325+00:00",
+          "views": 15,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🎮 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "j3Zw83G4X5Q",
+      "episode": "Сезон 3 · отбор #3",
+      "title": "🎮 Самый мелкий паук — Меркурий. Есть шанс? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 1.0,
+        "bpm": 150,
+        "scale": "d_minor",
+        "jingle_timbre": "pluck",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "title_style": "story"
+      },
+      "explored": false,
+      "result": {
+        "winner": "like",
+        "runner_up": "pvz",
+        "duration": 52.36666666666667,
+        "seed": 810562,
+        "drama": 8.17,
+        "champ_rank": 5,
+        "champ_kills": 2,
+        "growth": 1.96,
+        "kills": {
+          "dushnila": 1,
+          "marketplace": 1,
+          "pvz": 4,
+          "deadline": 1,
+          "merkuriy": 2,
+          "like": 2
+        },
+        "eliminated": [
+          "tarolog",
+          "shlyopa",
+          "dushnila",
+          "zoomer",
+          "toxic",
+          "energetik",
+          "marketplace",
+          "deadline",
+          "deploy",
+          "merkuriy",
+          "pvz"
+        ],
+        "spotlight": {
+          "id": "merkuriy",
+          "reason": "small",
+          "sub": "самый мелкий. шансов — ноль?"
+        },
+        "finishers": [
+          "ЗАГРУЗКА!",
+          "ВОЛНА!",
+          "ВОЛНА!",
+          "ПРЫЖОК!",
+          "ПРЫЖОК!",
+          "ПРЫЖОК!",
+          "ТЕЛЕПОРТ!"
+        ]
+      },
+      "published": "2026-10-19T06:01:15.582712+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s3e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "j3Zw83G4X5Q",
+          "url": "https://youtube.com/shorts/j3Zw83G4X5Q"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 3 · отбор #3 · локация: подземелье.\n🎮 Сезон в 8 бит: пиксельные пауки, уровни вместо банок и чиптюн вместо бита.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Деплой, Дедлайн, Таролог, Маркетплейс, Зумер, Пункт Выдачи, Лайк, Энергетик, Меркурий, Токсик, Душнила, Шлёпа.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 3\nВ финале: Дипфейк, Комиссия\nБольше всех съели: Дипфейк (5), Комиссия (4), Краш (2)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция #8бит #pixelart",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "8 бит",
+          "пиксель арт",
+          "ретро игры",
+          "чиптюн",
+          "Деплой",
+          "Дедлайн",
+          "Таролог",
+          "Маркетплейс",
+          "Зумер",
+          "Пункт Выдачи"
+        ],
+        "comment": "🎮 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      },
+      "theme": "pixel",
       "kind": "qualifier"
     }
   ],
@@ -1574,8 +1741,8 @@
         2.5
       ],
       "hungry": [
-        2.1964,
-        1.8035999999999999
+        2.2520000000000002,
+        2.7479999999999998
       ],
       "bet": [
         2.7708,
@@ -1584,8 +1751,8 @@
     },
     "pace": {
       "0.85": [
-        2.4375,
-        2.5625
+        2.4931,
+        3.5069
       ],
       "1.0": [
         3.5297,
@@ -1598,8 +1765,8 @@
     },
     "bpm": {
       "128": [
-        2.125,
-        1.875
+        2.1806,
+        2.8194
       ],
       "140": [
         3.3422,
@@ -1612,8 +1779,8 @@
     },
     "scale": {
       "a_minor": [
-        2.125,
-        1.875
+        2.1806,
+        2.8194
       ],
       "e_phrygian": [
         2.8422,
@@ -1626,8 +1793,8 @@
     },
     "jingle_timbre": {
       "pluck": [
-        1.9583,
-        2.0417
+        2.0139,
+        2.9861
       ],
       "brass": [
         3.0,
@@ -1644,8 +1811,8 @@
         4.4375
       ],
       "rich": [
-        1.9047,
-        2.0953
+        1.9603000000000002,
+        3.0397
       ]
     },
     "outro_cta": {
@@ -1654,8 +1821,8 @@
         2.75
       ],
       "vote": [
-        2.3125,
-        2.6875
+        2.3681,
+        3.6319
       ],
       "next": [
         1.9047,
@@ -1668,8 +1835,8 @@
         2.4286
       ],
       "question": [
-        2.875,
-        2.125
+        2.9306,
+        3.0694
       ],
       "stakes": [
         2.0208,
@@ -1680,7 +1847,7 @@
   "insights": [],
   "league": {
     "season": 3,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "sigma",
       "hater",
@@ -1733,7 +1900,8 @@
     ],
     "qualified": [
       "deepfake",
-      "komissiya"
+      "komissiya",
+      "like"
     ],
     "season_kills": {
       "senior": 1,
@@ -1759,7 +1927,19 @@
       "vibecoder": 1,
       "hype": 1,
       "spam": 1,
-      "komissiya": 4
+      "komissiya": 4,
+      "deploy": 0,
+      "deadline": 1,
+      "tarolog": 0,
+      "marketplace": 1,
+      "zoomer": 0,
+      "pvz": 4,
+      "like": 2,
+      "energetik": 0,
+      "merkuriy": 2,
+      "toxic": 0,
+      "dushnila": 1,
+      "shlyopa": 0
     },
     "eliminated": [
       "hater",
@@ -1783,7 +1963,18 @@
       "vibecoder",
       "hype",
       "bug",
-      "neuronka"
+      "neuronka",
+      "tarolog",
+      "shlyopa",
+      "dushnila",
+      "zoomer",
+      "toxic",
+      "energetik",
+      "marketplace",
+      "deadline",
+      "deploy",
+      "merkuriy",
+      "pvz"
     ],
     "champion": null,
     "theme": "pixel",
@@ -1828,7 +2019,7 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -1870,16 +2061,16 @@
       "titles": 0
     },
     "deploy": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
       "kills": 0,
       "finals": 0,
       "titles": 0
     },
     "deadline": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 1,
+      "kills": 2,
       "finals": 0,
       "titles": 0
     },
@@ -1905,9 +2096,9 @@
       "titles": 0
     },
     "merkuriy": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 1,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -1947,23 +2138,23 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 4,
+      "fights": 5,
       "wins": 1,
       "kills": 8,
       "finals": 0,
       "titles": 1
     },
     "shlyopa": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
       "kills": 2,
       "finals": 0,
       "titles": 0
     },
     "pvz": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 2,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -2017,7 +2208,7 @@
       "titles": 0
     },
     "energetik": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -2031,14 +2222,14 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
-      "kills": 6,
+      "kills": 7,
       "finals": 0,
       "titles": 0
     },
     "tarolog": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
       "kills": 1,
       "finals": 0,
@@ -2101,10 +2292,10 @@
       "titles": 0
     },
     "like": {
-      "fights": 3,
-      "wins": 1,
-      "kills": 4,
-      "finals": 1,
+      "fights": 4,
+      "wins": 2,
+      "kills": 6,
+      "finals": 2,
       "titles": 0
     },
     "captcha": {
@@ -2122,9 +2313,9 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 2,
+      "fights": 3,
       "wins": 0,
-      "kills": 0,
+      "kills": 1,
       "finals": 0,
       "titles": 0
     }
@@ -2176,6 +2367,10 @@
     },
     {
       "at": "2026-10-18T16:03:47.920193+00:00",
+      "n": 12
+    },
+    {
+      "at": "2026-10-19T06:01:15.582808+00:00",
       "n": 12
     }
   ],
