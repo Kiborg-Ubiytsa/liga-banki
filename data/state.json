@@ -1307,6 +1307,15 @@
           "averageViewDuration": 24,
           "averageViewPercentage": 42.88,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-20T15:51:37.793521+00:00",
+          "views": 387,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 42.88,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -1314,7 +1323,8 @@
         "Я СТАВИЛ НА МЕРКУРИЯ👺"
       ],
       "votes_counted": true,
-      "reward": 0.1875
+      "reward": 0.1875,
+      "final": true
     },
     {
       "video_id": "_AP6LNaWDik",
@@ -1445,6 +1455,15 @@
         },
         {
           "at": "2026-10-20T05:51:29.164268+00:00",
+          "views": 20,
+          "likes": 1,
+          "comments": 0,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 35.61,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-20T15:51:38.133989+00:00",
           "views": 20,
           "likes": 1,
           "comments": 0,
@@ -1591,6 +1610,12 @@
           "views": 11,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-10-20T15:51:38.189982+00:00",
+          "views": 11,
+          "likes": 1,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -1719,6 +1744,12 @@
           "views": 16,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-10-20T15:51:38.265088+00:00",
+          "views": 16,
+          "likes": 1,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -1824,8 +1855,8 @@
       "theme": "pixel",
       "kind": "qualifier",
       "metrics": {
-        "views": 71,
-        "likes": 3,
+        "views": 86,
+        "likes": 5,
         "comments": 1
       },
       "snapshots": [
@@ -1840,12 +1871,19 @@
           "views": 71,
           "likes": 3,
           "comments": 1
+        },
+        {
+          "at": "2026-10-20T15:51:38.324519+00:00",
+          "views": 86,
+          "likes": 5,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🎮 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.125
     },
     {
       "video_id": "f_qunuDw3JE",
@@ -1945,7 +1983,7 @@
       "theme": "pixel",
       "kind": "qualifier",
       "metrics": {
-        "views": 55,
+        "views": 61,
         "likes": 1,
         "comments": 1
       },
@@ -1953,6 +1991,12 @@
         {
           "at": "2026-10-20T05:51:29.589411+00:00",
           "views": 55,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-20T15:51:38.407332+00:00",
+          "views": 61,
           "likes": 1,
           "comments": 1
         }
@@ -2060,7 +2104,124 @@
         "comment": "🎮 🏆 Финал сезона 3! Кто достоин короны? Сезон 4 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою."
       },
       "theme": "pixel",
-      "kind": "final"
+      "kind": "final",
+      "metrics": {
+        "views": 300,
+        "likes": 2,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-20T15:51:38.461299+00:00",
+          "views": 300,
+          "likes": 2,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🎮 🏆 Финал сезона 3! Кто достоин короны? Сезон 4 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "Qwnk1Tf0zeQ",
+      "episode": "Сезон 4 · отбор #1",
+      "title": "🆕 СЕЗОН 4 СТАРТУЕТ: Самый мелкий паук — Ждун. Есть шанс? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 0.85,
+        "bpm": 128,
+        "scale": "a_minor",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "outro_cta": "next",
+        "title_style": "story"
+      },
+      "explored": false,
+      "result": {
+        "winner": "coach",
+        "runner_up": "tarolog",
+        "duration": 65.86666666666666,
+        "seed": 600431,
+        "drama": 6.4,
+        "champ_rank": 9,
+        "champ_kills": 2,
+        "growth": 1.61,
+        "kills": {
+          "numerolog": 1,
+          "zoomer": 2,
+          "jun": 1,
+          "energetik": 1,
+          "coach": 2,
+          "cringe": 2,
+          "tarolog": 2
+        },
+        "eliminated": [
+          "ficha",
+          "zhdun",
+          "numerolog",
+          "miner",
+          "freelancer",
+          "jun",
+          "zoomer",
+          "energetik",
+          "cringe",
+          "toxic",
+          "tarolog"
+        ],
+        "spotlight": {
+          "id": "zhdun",
+          "reason": "small",
+          "sub": "самый мелкий. шансов — ноль?"
+        },
+        "finishers": [
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "БЛИНЧИК!"
+        ]
+      },
+      "published": "2026-10-20T16:05:34.704752+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s4e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "Qwnk1Tf0zeQ",
+          "url": "https://youtube.com/shorts/Qwnk1Tf0zeQ"
+        }
+      },
+      "upload": {
+        "description": "🆕 Сезон 4 стартует! Отбор #1 из 4 — банка из-под огурцов.\n👑 Действующий чемпион — Нейронка.\nЛИГА БАНКИ · Сезон 4 · отбор #1 · локация: банка из-под огурцов.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Ждун, Нумеролог, Таролог, Токсик, Кринж, Зумер, Энергетик, Фрилансер, Джун, Фича, Майнер, Коуч.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 4\n\nДальше — отбор #2\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "новый сезон",
+          "старт сезона",
+          "Ждун",
+          "Нумеролог",
+          "Таролог",
+          "Токсик",
+          "Кринж",
+          "Зумер"
+        ],
+        "comment": "🆕 Сезон 4 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал."
+      },
+      "kind": "premiere",
+      "season_posts": [
+        "итоги сезона 3",
+        "анонс сезона 4",
+        "участники"
+      ]
     }
   ],
   "bandit": {
@@ -2070,8 +2231,8 @@
         3.2955
       ],
       "hungry": [
-        2.2520000000000002,
-        2.7479999999999998
+        2.3770000000000002,
+        3.6229999999999998
       ],
       "bet": [
         2.9708,
@@ -2084,8 +2245,8 @@
         3.5069
       ],
       "1.0": [
-        3.5297,
-        3.4703
+        3.6547,
+        4.3453
       ],
       "1.15": [
         1.9044999999999999,
@@ -2102,8 +2263,8 @@
         3.6578
       ],
       "150": [
-        2.2,
-        2.8
+        2.325,
+        3.675
       ]
     },
     "scale": {
@@ -2116,14 +2277,14 @@
         3.1578
       ],
       "d_minor": [
-        2.7045,
-        3.2955
+        2.8295,
+        4.1705000000000005
       ]
     },
     "jingle_timbre": {
       "pluck": [
-        2.4184,
-        4.5816
+        2.5434,
+        5.4566
       ],
       "brass": [
         3.0,
@@ -2136,8 +2297,8 @@
     },
     "comic": {
       "normal": [
-        4.7625,
-        5.2375
+        4.8875,
+        6.1125
       ],
       "rich": [
         2.1648,
@@ -2146,8 +2307,8 @@
     },
     "outro_cta": {
       "bet": [
-        3.45,
-        3.55
+        3.575,
+        4.425
       ],
       "vote": [
         2.5726,
@@ -2160,8 +2321,8 @@
     },
     "title_style": {
       "story": [
-        2.5714,
-        2.4286
+        2.6964,
+        3.3036
       ],
       "question": [
         3.3351,
@@ -2175,173 +2336,90 @@
   },
   "insights": [],
   "league": {
-    "season": 3,
-    "episode": 6,
+    "season": 4,
+    "episode": 2,
     "pool": [
+      "toxic",
+      "freelancer",
+      "zoomer",
+      "jun",
+      "tarolog",
+      "numerolog",
+      "coach",
+      "energetik",
+      "cringe",
+      "miner",
+      "zhdun",
+      "ficha",
+      "timlid",
+      "shlyopa",
+      "ipotechnik",
+      "vibecoder",
+      "spam",
+      "deploy",
+      "kriptan",
+      "dushnila",
+      "marketplace",
       "sigma",
       "hater",
-      "kriptan",
-      "freelancer",
-      "senior",
-      "miner",
-      "itshnik",
-      "captcha",
-      "deepfake",
-      "crush",
-      "cringe",
-      "courier",
-      "spam",
-      "hype",
-      "coach",
-      "timlid",
       "bug",
-      "autopay",
-      "neuronka",
-      "streamer",
-      "komissiya",
-      "vibecoder",
+      "itshnik",
       "skuf",
-      "zhdun",
-      "shlyopa",
-      "zoomer",
-      "toxic",
-      "marketplace",
-      "deadline",
-      "tarolog",
-      "deploy",
-      "energetik",
       "like",
-      "merkuriy",
-      "dushnila",
-      "pvz",
-      "jun",
-      "selfemp",
-      "numerolog",
-      "ipotechnik",
-      "hr",
-      "cashback",
       "sozvon",
+      "deadline",
+      "hype",
+      "captcha",
+      "hr",
+      "selfemp",
+      "cashback",
+      "podpiska",
+      "crush",
+      "neuronka",
+      "senior",
+      "deepfake",
+      "pvz",
+      "boomer",
       "promokod",
       "bot",
-      "podpiska",
-      "boomer",
-      "ficha"
+      "komissiya",
+      "streamer",
+      "merkuriy",
+      "autopay",
+      "courier"
     ],
     "qualified": [
-      "deepfake",
-      "komissiya",
-      "like",
-      "podpiska"
+      "coach"
     ],
     "season_kills": {
-      "senior": 3,
-      "freelancer": 1,
-      "hater": 0,
-      "sigma": 0,
-      "miner": 0,
-      "deepfake": 5,
-      "cringe": 0,
-      "courier": 0,
-      "itshnik": 0,
-      "kriptan": 3,
-      "captcha": 1,
-      "crush": 5,
-      "bug": 1,
-      "autopay": 0,
-      "timlid": 0,
-      "streamer": 1,
-      "neuronka": 5,
       "zhdun": 0,
-      "skuf": 0,
-      "coach": 0,
-      "vibecoder": 1,
-      "hype": 1,
-      "spam": 1,
-      "komissiya": 4,
-      "deploy": 0,
-      "deadline": 1,
-      "tarolog": 0,
-      "marketplace": 1,
-      "zoomer": 0,
-      "pvz": 5,
-      "like": 2,
-      "energetik": 0,
-      "merkuriy": 2,
+      "numerolog": 1,
+      "tarolog": 2,
       "toxic": 0,
-      "dushnila": 1,
-      "shlyopa": 0,
-      "bot": 2,
-      "ficha": 1,
-      "podpiska": 4,
-      "cashback": 0,
-      "jun": 2,
-      "sozvon": 1,
-      "boomer": 1,
-      "ipotechnik": 0,
-      "hr": 0,
-      "numerolog": 0,
-      "selfemp": 0,
-      "promokod": 0
+      "cringe": 2,
+      "zoomer": 2,
+      "energetik": 1,
+      "freelancer": 0,
+      "jun": 1,
+      "ficha": 0,
+      "miner": 0,
+      "coach": 2
     },
     "eliminated": [
-      "hater",
-      "sigma",
-      "courier",
-      "senior",
-      "cringe",
-      "kriptan",
-      "captcha",
-      "itshnik",
-      "freelancer",
-      "miner",
-      "crush",
-      "skuf",
-      "zhdun",
-      "coach",
-      "timlid",
-      "spam",
-      "streamer",
-      "autopay",
-      "vibecoder",
-      "hype",
-      "bug",
-      "neuronka",
-      "tarolog",
-      "shlyopa",
-      "dushnila",
-      "zoomer",
-      "toxic",
-      "energetik",
-      "marketplace",
-      "deadline",
-      "deploy",
-      "merkuriy",
-      "pvz",
-      "numerolog",
-      "boomer",
-      "selfemp",
-      "ipotechnik",
-      "cashback",
       "ficha",
-      "hr",
-      "promokod",
-      "bot",
-      "sozvon",
+      "zhdun",
+      "numerolog",
+      "miner",
+      "freelancer",
       "jun",
-      "komissiya",
-      "jun",
-      "like",
-      "merkuriy",
-      "deepfake",
-      "podpiska",
-      "crush",
-      "bot",
-      "pvz",
-      "kriptan",
-      "senior"
+      "zoomer",
+      "energetik",
+      "cringe",
+      "toxic",
+      "tarolog"
     ],
-    "champion": "neuronka",
-    "theme": "pixel",
+    "champion": null,
+    "theme": null,
     "announced": true
   },
   "fan_votes": {},
@@ -2362,7 +2440,7 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
       "kills": 1,
       "finals": 0,
@@ -2383,7 +2461,7 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -2439,16 +2517,16 @@
       "titles": 0
     },
     "jun": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
-      "kills": 8,
+      "kills": 9,
       "finals": 0,
       "titles": 0
     },
     "numerolog": {
-      "fights": 4,
+      "fights": 5,
       "wins": 1,
-      "kills": 2,
+      "kills": 3,
       "finals": 1,
       "titles": 0
     },
@@ -2467,7 +2545,7 @@
       "titles": 0
     },
     "ficha": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
       "kills": 3,
       "finals": 0,
@@ -2495,16 +2573,16 @@
       "titles": 0
     },
     "zhdun": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
       "kills": 0,
       "finals": 0,
       "titles": 0
     },
     "zoomer": {
-      "fights": 5,
+      "fights": 6,
       "wins": 1,
-      "kills": 8,
+      "kills": 10,
       "finals": 0,
       "titles": 1
     },
@@ -2544,7 +2622,7 @@
       "titles": 0
     },
     "miner": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -2572,9 +2650,9 @@
       "titles": 0
     },
     "energetik": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
-      "kills": 0,
+      "kills": 1,
       "finals": 0,
       "titles": 0
     },
@@ -2593,9 +2671,9 @@
       "titles": 0
     },
     "tarolog": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
-      "kills": 1,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -2628,16 +2706,16 @@
       "titles": 0
     },
     "coach": {
-      "fights": 3,
-      "wins": 0,
-      "kills": 1,
-      "finals": 0,
+      "fights": 4,
+      "wins": 1,
+      "kills": 3,
+      "finals": 1,
       "titles": 0
     },
     "cringe": {
-      "fights": 3,
+      "fights": 4,
       "wins": 0,
-      "kills": 1,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -2744,6 +2822,10 @@
     {
       "at": "2026-10-20T06:06:07.563888+00:00",
       "n": 12
+    },
+    {
+      "at": "2026-10-20T16:05:34.704800+00:00",
+      "n": 12
     }
   ],
   "champions": [
@@ -2843,7 +2925,7 @@
       "fans": [],
       "titles": 1,
       "final_video": "ApbFCHy5wts",
-      "posted": false,
+      "posted": true,
       "pool": [
         "sigma",
         "hater",
@@ -2897,7 +2979,8 @@
     }
   },
   "season_themes": {
-    "3": "pixel"
+    "3": "pixel",
+    "4": null
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki"
 }
