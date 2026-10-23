@@ -2293,13 +2293,23 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 22.08,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-23T15:51:38.773080+00:00",
+          "views": 279,
+          "likes": 2,
+          "comments": 0,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 22.08,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🎮 🏆 Финал сезона 3! Кто достоин короны? Сезон 4 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою."
       ],
       "votes_counted": true,
-      "reward": 0.1786
+      "reward": 0.1786,
+      "final": true
     },
     {
       "video_id": "Qwnk1Tf0zeQ",
@@ -2441,6 +2451,15 @@
           "averageViewDuration": 31,
           "averageViewPercentage": 47.43,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-23T15:51:38.967509+00:00",
+          "views": 87,
+          "likes": 1,
+          "comments": 0,
+          "averageViewDuration": 31,
+          "averageViewPercentage": 47.43,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -2542,7 +2561,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 92,
+        "views": 103,
         "likes": 0,
         "comments": 1
       },
@@ -2568,6 +2587,12 @@
         {
           "at": "2026-10-23T05:51:28.434247+00:00",
           "views": 92,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-23T15:51:39.010406+00:00",
+          "views": 103,
           "likes": 0,
           "comments": 1
         }
@@ -2670,7 +2695,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 142,
+        "views": 194,
         "likes": 1,
         "comments": 2
       },
@@ -2690,6 +2715,12 @@
         {
           "at": "2026-10-23T05:51:28.508939+00:00",
           "views": 142,
+          "likes": 1,
+          "comments": 2
+        },
+        {
+          "at": "2026-10-23T15:51:39.052225+00:00",
+          "views": 194,
           "likes": 1,
           "comments": 2
         }
@@ -2791,7 +2822,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 1148,
+        "views": 1157,
         "likes": 12,
         "comments": 2
       },
@@ -2807,13 +2838,20 @@
           "views": 1148,
           "likes": 12,
           "comments": 2
+        },
+        {
+          "at": "2026-10-23T15:51:39.085619+00:00",
+          "views": 1157,
+          "likes": 12,
+          "comments": 2
         }
       ],
       "comments_sample": [
         "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!",
         "Автоплатежа"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.4167
     },
     {
       "video_id": "bK1OEDeP7fk",
@@ -2910,8 +2948,8 @@
       },
       "kind": "final",
       "metrics": {
-        "views": 195,
-        "likes": 2,
+        "views": 847,
+        "likes": 5,
         "comments": 1
       },
       "snapshots": [
@@ -2919,6 +2957,12 @@
           "at": "2026-10-23T05:51:28.645705+00:00",
           "views": 195,
           "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-23T15:51:39.114191+00:00",
+          "views": 847,
+          "likes": 5,
           "comments": 1
         }
       ],
@@ -3032,14 +3076,130 @@
         "итоги сезона 4",
         "анонс сезона 5",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 366,
+        "likes": 0,
+        "comments": 2
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-23T15:51:39.152950+00:00",
+          "views": 366,
+          "likes": 0,
+          "comments": 2
+        }
+      ],
+      "comments_sample": [
+        "🎬 🆕 Сезон 5 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.",
+        "А я думал пабедить што зумер"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "PnvkhPcDTeo",
+      "episode": "Сезон 5 · отбор #2",
+      "title": "🎬 Самозанятый в короне против 11 голодных пауков. Выйдет из банки? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 1.15,
+        "bpm": 140,
+        "scale": "d_minor",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "title_style": "story"
+      },
+      "explored": true,
+      "result": {
+        "winner": "senior",
+        "runner_up": "sozvon",
+        "duration": 60.166666666666664,
+        "seed": 354077,
+        "drama": 8.5,
+        "champ_rank": 3,
+        "champ_kills": 4,
+        "growth": 2.23,
+        "kills": {
+          "marketplace": 1,
+          "cringe": 1,
+          "sozvon": 2,
+          "toxic": 2,
+          "selfemp": 1,
+          "senior": 4
+        },
+        "eliminated": [
+          "promokod",
+          "freelancer",
+          "marketplace",
+          "bot",
+          "cringe",
+          "zhdun",
+          "captcha",
+          "selfemp",
+          "courier",
+          "toxic",
+          "sozvon"
+        ],
+        "spotlight": {
+          "id": "selfemp",
+          "reason": "crown",
+          "sub": "чемпион прошлого сезона"
+        },
+        "finishers": [
+          "СНЯТО!",
+          "МОНТАЖ!",
+          "ГРИМ!",
+          "КАСКАДЁР!",
+          "МОНТАЖ!",
+          "МОНТАЖ!",
+          "МОНТАЖ!"
+        ]
+      },
+      "published": "2026-10-23T16:06:21.748703+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s5e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "PnvkhPcDTeo",
+          "url": "https://youtube.com/shorts/PnvkhPcDTeo"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 5 · отбор #2 · локация: подводные съёмки.\n🎬 Сезон кинопроб: пауки пробуются на роли — ковбой, пират, детектив, супергерой и не только. Главная роль достанется одному.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Токсик, Фрилансер, Бот, Маркетплейс, Промокод, Самозанятый, Созвон, Капча, Сеньор, Ждун, Кринж, Курьер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 5\nВ финале: Коуч\nБольше всех съели: Коуч (3), Зумер (3), Криптан (2)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция #кинопробы #пробынароль",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "кинопробы",
+          "актерские пробы",
+          "пробы на роль",
+          "пауки в костюмах",
+          "кино",
+          "Токсик",
+          "Фрилансер",
+          "Бот",
+          "Маркетплейс",
+          "Промокод",
+          "Самозанятый"
+        ],
+        "comment": "🎬 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      },
+      "theme": "casting",
+      "kind": "qualifier"
     }
   ],
   "bandit": {
     "hook": {
       "one_left": [
-        2.8199,
-        4.1801
+        3.2366,
+        4.763400000000001
       ],
       "hungry": [
         2.7556000000000003,
@@ -3056,8 +3216,8 @@
         5.892999999999999
       ],
       "1.0": [
-        3.6547,
-        4.3453
+        4.0714,
+        4.928599999999999
       ],
       "1.15": [
         2.2074,
@@ -3066,8 +3226,8 @@
     },
     "bpm": {
       "128": [
-        2.9358000000000004,
-        6.0642
+        3.3525000000000005,
+        6.647499999999999
       ],
       "140": [
         3.7083,
@@ -3084,8 +3244,8 @@
         6.0055
       ],
       "e_phrygian": [
-        2.8422,
-        3.1578
+        3.2589,
+        3.7411
       ],
       "d_minor": [
         3.1324,
@@ -3098,8 +3258,8 @@
         5.4566
       ],
       "brass": [
-        3.5507000000000004,
-        5.449299999999999
+        3.9674000000000005,
+        6.032599999999999
       ],
       "marimba": [
         2.875,
@@ -3112,8 +3272,8 @@
         8.6185
       ],
       "rich": [
-        2.5876,
-        5.4124
+        3.0043,
+        5.995699999999999
       ]
     },
     "outro_cta": {
@@ -3122,8 +3282,8 @@
         5.1897
       ],
       "vote": [
-        2.7512,
-        5.248799999999999
+        3.1679,
+        5.832099999999999
       ],
       "next": [
         2.4076000000000004,
@@ -3136,8 +3296,8 @@
         5.8096
       ],
       "question": [
-        3.5704000000000002,
-        5.429599999999999
+        3.9871000000000003,
+        6.012899999999998
       ],
       "stakes": [
         2.2083,
@@ -3148,7 +3308,7 @@
   "insights": [],
   "league": {
     "season": 5,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "zoomer",
       "merkuriy",
@@ -3200,7 +3360,8 @@
       "dushnila"
     ],
     "qualified": [
-      "coach"
+      "coach",
+      "senior"
     ],
     "season_kills": {
       "miner": 0,
@@ -3214,7 +3375,19 @@
       "deadline": 1,
       "zoomer": 3,
       "hater": 1,
-      "bug": 0
+      "bug": 0,
+      "toxic": 2,
+      "freelancer": 0,
+      "bot": 0,
+      "marketplace": 1,
+      "promokod": 0,
+      "selfemp": 1,
+      "sozvon": 2,
+      "captcha": 0,
+      "senior": 4,
+      "zhdun": 0,
+      "cringe": 1,
+      "courier": 0
     },
     "eliminated": [
       "energetik",
@@ -3227,7 +3400,18 @@
       "kriptan",
       "boomer",
       "deadline",
-      "zoomer"
+      "zoomer",
+      "promokod",
+      "freelancer",
+      "marketplace",
+      "bot",
+      "cringe",
+      "zhdun",
+      "captcha",
+      "selfemp",
+      "courier",
+      "toxic",
+      "sozvon"
     ],
     "champion": null,
     "theme": "casting",
@@ -3251,30 +3435,30 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
       "kills": 1,
       "finals": 0,
       "titles": 0
     },
     "senior": {
-      "fights": 5,
-      "wins": 0,
-      "kills": 4,
-      "finals": 0,
+      "fights": 6,
+      "wins": 1,
+      "kills": 8,
+      "finals": 1,
       "titles": 0
     },
     "sozvon": {
-      "fights": 6,
+      "fights": 7,
       "wins": 2,
-      "kills": 9,
+      "kills": 11,
       "finals": 2,
       "titles": 0
     },
     "toxic": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
-      "kills": 6,
+      "kills": 8,
       "finals": 0,
       "titles": 0
     },
@@ -3384,7 +3568,7 @@
       "titles": 0
     },
     "zhdun": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -3441,9 +3625,9 @@
       "titles": 0
     },
     "selfemp": {
-      "fights": 6,
+      "fights": 7,
       "wins": 2,
-      "kills": 12,
+      "kills": 13,
       "finals": 1,
       "titles": 1
     },
@@ -3469,7 +3653,7 @@
       "titles": 0
     },
     "courier": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -3497,7 +3681,7 @@
       "titles": 0
     },
     "bot": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -3525,9 +3709,9 @@
       "titles": 0
     },
     "cringe": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
-      "kills": 4,
+      "kills": 5,
       "finals": 0,
       "titles": 0
     },
@@ -3539,7 +3723,7 @@
       "titles": 0
     },
     "promokod": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 5,
       "finals": 0,
@@ -3553,7 +3737,7 @@
       "titles": 0
     },
     "captcha": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 5,
       "finals": 0,
@@ -3567,9 +3751,9 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
-      "kills": 1,
+      "kills": 2,
       "finals": 0,
       "titles": 0
     }
@@ -3658,6 +3842,10 @@
     {
       "at": "2026-10-23T05:59:56.605656+00:00",
       "n": 13
+    },
+    {
+      "at": "2026-10-23T16:06:21.748797+00:00",
+      "n": 15
     }
   ],
   "champions": [
