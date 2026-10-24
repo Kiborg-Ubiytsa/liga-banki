@@ -337,7 +337,7 @@ def vertical_cover(name="vk_live_cover_1080x1920.png"):
 
 def theme_decor(ax, W, H, decor, z=3):
     """Декор постеров тематического сезона: decor — список из "cobwebs", "bats", "pixels", "filmstrip",
-    "spotlights" (значки — отдельно)."""
+    "spotlights", "petals" (значки — отдельно)."""
     if "spotlights" in decor:                                # лучи прожекторов из нижних углов
         for x0, ang in ((0.0, 62), (W, 118)):
             for spread, al in ((14, 0.07), (8, 0.09)):
@@ -365,6 +365,15 @@ def theme_decor(ax, W, H, decor, z=3):
             s = rng.choice([12, 18, 24])
             ax.add_patch(Rectangle((x - x % 12, y - y % 12), s, s, fc=cols[rng.integers(0, 4)],
                                    alpha=rng.uniform(0.35, 0.9), ec="none", zorder=z))
+    if "petals" in decor:                                    # лепестки сакуры по краям постера
+        rng = np.random.default_rng(17)
+        for _ in range(46):
+            x, y = rng.uniform(0, W), rng.uniform(0, H)
+            if abs(x - W / 2) < W * 0.3 and abs(y - H / 2) < H * 0.3:
+                continue
+            for a in look.petal_shape(x, y, rng.uniform(26, 52), rng.uniform(0, 6.28), 1, 1,
+                                      al=rng.uniform(0.6, 0.95), z=z):
+                ax.add_artist(a)
     if "cobwebs" in decor:
         for corner, s in (((0, H), 300), ((W, H), 260), ((0, 0), 220), ((W, 0), 240)):
             for a in look.cobweb(corner, s, 1, 1, al=0.35, z=z):

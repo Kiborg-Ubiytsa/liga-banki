@@ -219,9 +219,28 @@ def _note(f, dur, timbre):
     elif timbre == "celesta":                  # челеста: «волшебный» колокольчик
         x = (np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / 0.3)
              + 0.2 * np.sin(2 * np.pi * f * 3.01 * t) * np.exp(-t / 0.1)) * np.exp(-t / 0.75)
+    elif timbre == "koto":                     # кото: яркий щипок с лёгким «подтягом» высоты
+        bend = 1 + 0.012 * np.exp(-t / 0.05)
+        ph = 2 * np.pi * f * np.cumsum(bend) / SR
+        x = sum(np.sin(ph * h + 0.3 * h) * np.exp(-t * (2.5 + 3.2 * h)) / h ** 0.9 for h in range(1, 9))
+        x = bfilt(x, "highpass", 180) * 0.9
+    elif timbre == "guitar":                   # перегруженная гитара: квинтаккорд, как в опенинге
+        x = sum(sum(np.sin(2 * np.pi * f * r * h * t) / h for h in range(1, 7)) for r in (1.0, 1.4983, 2.0))
+        x = np.tanh(3.2 * x / 3) * np.exp(-t / 0.45) * np.minimum(1, t / 0.008)
+        x = bfilt(x, "lowpass", 3800) * 0.55
     else:   # pluck
         x = sum(np.sin(2 * np.pi * f * h * t) * np.exp(-t * (3 + 4 * h)) / h for h in range(1, 7))
     return x * np.minimum(1, t / 0.003)
+
+
+def taiko(f=62.0, dur=0.9):
+    """Барабан тайко: низкий удар мембраны с «шлепком» палочки."""
+    n = int(dur * SR)
+    t = _t(n)
+    ph = 2 * np.pi * np.cumsum(f * (1 + 0.6 * np.exp(-t / 0.03))) / SR
+    x = (np.sin(ph) + 0.35 * np.sin(1.58 * ph)) * np.exp(-t / 0.28)
+    x[:400] += bfilt(noise(400), "bandpass", [200, 1800]) * np.linspace(0.9, 0, 400)
+    return np.tanh(1.6 * x) * 0.8
 
 
 def lid_pop():
@@ -685,6 +704,10 @@ def build_audio(D, path, params):
             semi = (0, 0, 12, 0, 7, 0, 12, 7)[s16 % 8]
             place(chip, t, _note(notes[bar % 4] * 4 * 2 ** (semi / 12), stp * 0.9, "pizz"),
                   0.42 if s16 % 4 == 0 else 0.3)
+        if "taiko" in layers and t >= intro_t + 0.5 and bar % 2 == 1 and s16 in (0, 6, 12):   # тайко
+            place(beat, t, taiko(), 0.5 if s16 == 0 else 0.36)
+        if "riff" in layers and t >= intro_t + 0.5 and bar % 2 == 0 and s16 in (0, 3, 6, 10):   # гитарный рифф
+            place(chip, t, _note(notes[bar % 4] * 2, stp * (5 if s16 == 10 else 2.6), "guitar"), 0.3)
         if "lullaby" in layers and s16 == 0 and bar % 8 == 0 and bar > 0:      # шкатулка между фразами
             for kk, s in enumerate(LULLABY):
                 place(beat, t + kk * 2 * stp, _note(jroot * 2 * 2 ** (s / 12), stp * 4, "musicbox"), 0.16)
@@ -732,6 +755,9 @@ def build_audio(D, path, params):
                 place(music, t + 0.1, theremin(jroot * 2, (0, 8, 7, 6, 0), 1.9), 0.45)
             if "braam" in layers:
                 place(music, t, braam(jroot / 4), 0.6)
+            if "taiko" in layers:
+                place(sfx, t, taiko(55.0, 1.2), 0.9)
+                place(sfx, t + 0.18, taiko(70.0, 0.8), 0.6)
         elif kind == "whoosh_in":
             place(sfx, t, whoosh(0.6, 300, 6000, 0.8), 0.5)
         elif kind == "whoosh_out":
@@ -773,6 +799,9 @@ def build_audio(D, path, params):
                 place(music, t + 0.15, theremin(jroot * 2, (12, 6, 7), 1.8), 0.4)
             if "braam" in layers:
                 place(music, t, braam(jroot / 4), 0.55)
+            if "taiko" in layers:                     # VS: дробь тайко
+                for k2 in range(4):
+                    place(sfx, t + 0.12 * k2, taiko(60.0 + 6 * k2, 0.7), 0.55 + 0.1 * k2)
         elif kind == "reveal":
             place(sfx, t, impact(True), 0.7)
             bell_k = chord_k if chord_k >= 0.75 else chord_k * 2

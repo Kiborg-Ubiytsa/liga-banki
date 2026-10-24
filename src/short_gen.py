@@ -1127,6 +1127,138 @@ MOVIE_SETS = {"desert": _set_desert, "seaset": _set_sea, "noir": _set_noir, "moo
               "redcarpet": _set_carpet}
 
 
+# --- «Аниме-сезон»: арены турнирной арки
+def _set_rooftop(floor, X, Y, rng):
+    """Школьная крыша на закате: бетонные плиты, тень сетчатого забора, тёплый свет, лужи и лепестки."""
+    gx = np.abs(((X + 1) * 6) % 1 - 0.5) > 0.47
+    gy = np.abs(((Y + 1) * 6) % 1 - 0.5) > 0.47
+    floor[gx | gy] *= 0.78
+    for _ in range(18):                                           # пятна на бетоне
+        cx, cy = rng.uniform(-0.85, 0.85, 2)
+        _stamp(floor, X, Y, cx, cy, rng.uniform(0.04, 0.1), rng.uniform(0.03, 0.06), (0.55, 0.52, 0.5), 0.18,
+               rng.uniform(0, 3))
+    fence = (np.abs(np.sin((X + Y) * 26)) < 0.12) | (np.abs(np.sin((X - Y) * 26)) < 0.12)
+    shade = fence & (X - Y > 0.55)
+    floor[shade] *= 0.62                                          # тень сетчатого забора в углу
+    sun = np.clip(1 - np.hypot(X + 0.9, Y - 0.9) / 1.6, 0, 1) ** 1.3
+    _blend(floor, sun * 0.35, (1.0, 0.62, 0.35))                  # закатный свет
+    for _ in range(4):                                            # лужи с отражением неба
+        cx, cy = rng.uniform(-0.6, 0.6, 2)
+        _stamp(floor, X, Y, cx, cy, rng.uniform(0.07, 0.12), rng.uniform(0.04, 0.07), (0.62, 0.55, 0.78), 0.45,
+               rng.uniform(0, 3))
+    for _ in range(26):
+        cx, cy = rng.uniform(-0.9, 0.9, 2)
+        _stamp(floor, X, Y, cx, cy, 0.014, 0.0065, (1.0, 0.72, 0.84), 0.9, rng.uniform(0, 6.28))
+
+
+def _set_koi(floor, X, Y, rng):
+    """Пруд с карпами: блики на воде, круги ряби, кувшинки и карпы кои (бело-оранжевые)."""
+    c1 = np.abs(np.sin(X * 14 + 2.0 * np.sin(Y * 9)) * np.sin(Y * 13 + 1.8 * np.sin(X * 8)))
+    _blend(floor, np.clip((c1 - 0.75) * 3.0, 0, 1) * 0.35, (0.8, 1.0, 0.95))
+    for _ in range(6):                                            # круги ряби
+        cx, cy = rng.uniform(-0.7, 0.7, 2)
+        R = np.hypot(X - cx, Y - cy)
+        for rr in (0.05, 0.09, 0.13):
+            _blend(floor, np.clip(1 - np.abs(R - rr) / 0.004, 0, 1) * 0.35, (0.85, 1.0, 0.97))
+    for _ in range(8):                                            # кои
+        cx, cy = rng.uniform(-0.72, 0.72, 2)
+        a = rng.uniform(0, 6.28)
+        u = np.array([np.cos(a), np.sin(a)])
+        body = (1.0, 0.97, 0.92)
+        _stamp(floor, X, Y, cx, cy, 0.075, 0.03, body, 0.9, a)
+        for k, off in enumerate((0.03, -0.025)):
+            p = np.array([cx, cy]) + u * off
+            _stamp(floor, X, Y, p[0], p[1], 0.03, 0.022, (1.0, 0.42, 0.12) if k == 0 else (0.95, 0.25, 0.1), 0.9,
+                   a + 0.4 * k)
+        t = np.array([cx, cy]) - u * 0.085
+        _stamp(floor, X, Y, t[0], t[1], 0.025, 0.03, body, 0.75, a)
+    for _ in range(9):                                            # кувшинки с вырезом
+        cx, cy = rng.uniform(-0.8, 0.8, 2)
+        r = rng.uniform(0.045, 0.075)
+        R, A = np.hypot(X - cx, Y - cy), np.arctan2(Y - cy, X - cx)
+        a0 = rng.uniform(-np.pi, np.pi)
+        cut = np.abs(np.angle(np.exp(1j * (A - a0)))) < 0.3
+        m = (R < r) & ~cut
+        floor[m] = floor[m] * 0.15 + np.array([0.30, 0.62, 0.25]) * 0.85
+        if rng.random() < 0.4:
+            _stamp(floor, X, Y, cx, cy, r * 0.35, r * 0.35, (1.0, 0.75, 0.86), 0.95)
+
+
+def _set_ramen(floor, X, Y, rng):
+    """Миска рамена: бульон с каплями масла, лапша волнами, половинки яиц, нори и зелёный лук."""
+    R = np.hypot(X, Y)
+    _blend(floor, np.clip(1 - R / 0.9, 0, 1) * 0.25, (1.0, 0.85, 0.55))
+    for k in range(16):                                           # лапша
+        y0 = -0.75 + k * 0.1
+        wave = np.abs(Y - (y0 + 0.035 * np.sin(X * 22 + k))) < 0.009
+        band = wave & (np.abs(X + 0.15 * np.sin(k)) < 0.62)
+        floor[band] = floor[band] * 0.2 + np.array([1.0, 0.92, 0.66]) * 0.8
+    for (cx, cy, a) in ((0.42, 0.35, 0.4), (-0.45, -0.3, 2.1), (0.15, -0.55, -0.6)):   # яйца
+        _stamp(floor, X, Y, cx, cy, 0.12, 0.085, (0.99, 0.98, 0.94), 1.0, a)
+        _stamp(floor, X, Y, cx, cy, 0.06, 0.05, (1.0, 0.62, 0.12), 1.0, a)
+        _stamp(floor, X, Y, cx - 0.01, cy + 0.01, 0.025, 0.02, (1.0, 0.82, 0.4), 0.8, a)
+    for (cx, cy, a) in ((-0.62, 0.42, 0.3), (-0.5, 0.58, 0.5)):  # нори у края
+        m = (np.abs((X - cx) * np.cos(a) + (Y - cy) * np.sin(a)) < 0.1) & \
+            (np.abs(-(X - cx) * np.sin(a) + (Y - cy) * np.cos(a)) < 0.16)
+        floor[m] = floor[m] * 0.1 + np.array([0.08, 0.16, 0.10]) * 0.9
+    for (cx, cy) in ((0.5, -0.2), (-0.15, 0.45)):                 # кусочки мяса
+        _stamp(floor, X, Y, cx, cy, 0.1, 0.08, (0.78, 0.45, 0.35), 0.95, 0.3)
+        _stamp(floor, X, Y, cx, cy, 0.07, 0.05, (0.92, 0.66, 0.55), 0.9, 0.3)
+    for _ in range(40):                                           # зелёный лук колечками
+        cx, cy = rng.uniform(-0.8, 0.8, 2)
+        Rr = np.hypot(X - cx, Y - cy)
+        _blend(floor, np.clip(1 - np.abs(Rr - 0.014) / 0.005, 0, 1) * 0.9, (0.35, 0.72, 0.25))
+    for _ in range(70):                                           # капли масла
+        cx, cy = rng.uniform(-0.9, 0.9, 2)
+        r = rng.uniform(0.006, 0.02)
+        _stamp(floor, X, Y, cx, cy, r, r, (1.0, 0.86, 0.35), 0.45)
+
+
+def _set_sakura(floor, X, Y, rng):
+    """Сад сакуры: розовый ковёр из лепестков, цветки, каменная дорожка."""
+    for k in range(7):                                            # плиты дорожки по диагонали
+        t = -0.75 + k * 0.25
+        _stamp(floor, X, Y, t, t * 0.6 - 0.1, 0.085, 0.06, (0.80, 0.76, 0.74), 0.85, 0.6)
+    for _ in range(320):                                          # лепестки
+        cx, cy = rng.uniform(-0.95, 0.95, 2)
+        col = [(1.0, 0.82, 0.90), (1.0, 0.66, 0.80), (0.98, 0.93, 0.95)][rng.integers(0, 3)]
+        _stamp(floor, X, Y, cx, cy, 0.016, 0.008, col, 0.9, rng.uniform(0, 6.28))
+    for _ in range(14):                                           # цветки
+        cx, cy = rng.uniform(-0.8, 0.8, 2)
+        a0 = rng.uniform(0, 6.28)
+        for k in range(5):
+            a = a0 + 2 * np.pi * k / 5
+            _stamp(floor, X, Y, cx + 0.022 * np.cos(a), cy + 0.022 * np.sin(a), 0.022, 0.013, (1.0, 0.75, 0.86),
+                   0.95, a)
+        _stamp(floor, X, Y, cx, cy, 0.009, 0.009, (1.0, 0.85, 0.3), 1.0)
+
+
+def _set_tourney(floor, X, Y, rng):
+    """Арена турнира: каменные плиты, трещины от ударов из центра, кольцо ринга и следы энергии."""
+    R, A = np.hypot(X, Y), np.arctan2(Y, X)
+    gx = np.abs(((X + 1) * 5) % 1 - 0.5) > 0.475
+    gy = np.abs(((Y + 1) * 5) % 1 - 0.5) > 0.475
+    floor[gx | gy] *= 0.7
+    for _ in range(9):                                            # трещины лучами из центра
+        a = rng.uniform(-np.pi, np.pi)
+        r1 = rng.uniform(0.35, 0.7)
+        crack = (np.abs(np.angle(np.exp(1j * (A - a - 0.08 * np.sin(R * 30))))) * R < 0.006) & (R > 0.08) & (R < r1)
+        floor[crack] *= 0.35
+    for rr in (0.62, 0.64):
+        _blend(floor, np.clip(1 - np.abs(R - rr) / 0.006, 0, 1) * 0.7, (0.45, 0.78, 1.0))
+    crater = np.clip(1 - R / 0.16, 0, 1)
+    _blend(floor, crater * 0.45, (0.30, 0.27, 0.24))
+    _blend(floor, np.clip(1 - np.abs(R - 0.2) / 0.02, 0, 1) * 0.35, (0.55, 0.85, 1.0))
+    for _ in range(120):                                          # искры энергии
+        cx, cy = rng.uniform(-0.95, 0.95, 2)
+        r = rng.uniform(0.003, 0.008)
+        _stamp(floor, X, Y, cx, cy, r, r, (0.75, 0.92, 1.0), 0.8)
+
+
+ANIME_SETS = {"rooftop": _set_rooftop, "koi": _set_koi, "ramen": _set_ramen, "sakura": _set_sakura,
+              "tourney": _set_tourney}
+
+
 def bake_location(loc_id: str, theme: str | None = None):
     L = themes.get(theme)["locations"][loc_id]
     bg = radial(300, 400, (0, 0.1), L["bg"][0], L["bg"][1], 1.1, (-3, 3, -4, 4), 2.6)
@@ -1250,6 +1382,8 @@ def bake_location(loc_id: str, theme: str | None = None):
             _stamp(floor, X, Y, cx, cy, r, r, (1.0, 0.92, 0.75), 0.85)
     elif deco in MOVIE_SETS:                   # «Кинопробы»: полы съёмочных павильонов
         MOVIE_SETS[deco](floor, X, Y, rng)
+    elif deco in ANIME_SETS:                   # «Аниме-сезон»: арены турнирной арки
+        ANIME_SETS[deco](floor, X, Y, rng)
     floor *= (1 + 0.05 * rng.standard_normal((n, n, 1)))
     return bg, np.clip(floor, 0, 1)
 
@@ -2339,6 +2473,30 @@ class Renderer:
             self.text(0.078, 0.93, "REC", 13, "white", alpha=0.95, zorder=61, stroke=3, ha="left")
             tc = f"00:{int(sec // 60):02d}:{int(sec % 60):02d}:{fi % FPS:02d}"
             self.text(0.152, 0.93, tc, 12, "white", alpha=0.85, bold=True, zorder=61, stroke=3, ha="left")
+        if "halftone" in ov:                           # манга-скринтон: точки по нижним углам
+            if not hasattr(self, "_tone"):
+                pts, rs = [], []
+                for (cx0, dx) in ((0.0, 1), (1.0, -1)):
+                    for i in range(14):
+                        for j in range(9):
+                            x, y = cx0 + dx * (i + 0.5 * (j % 2)) * 0.026, 0.004 + j * 0.0146
+                            r = max(0.0, 1 - np.hypot(i / 13, j / 8.5)) * 7.5
+                            if r > 0.6:
+                                pts.append((x, y))
+                                rs.append(r)
+                self._tone = (np.array(pts), np.array(rs))
+            pts, rs = self._tone
+            self.dyn.append(self.ov.scatter(pts[:, 0], pts[:, 1], s=(2 * rs * 72 / DPI) ** 2,
+                                            c=[matplotlib.colors.to_rgba(self.th["accent"], 0.45)],
+                                            linewidths=0, zorder=41))
+        if "petals" in ov:                             # лепестки сакуры падают через кадр
+            for k in range(9):
+                period = 170 + 23 * k
+                t = ((fi + 61 * k) % period) / period
+                x = (0.08 + 0.105 * k + 0.07 * np.sin(t * 6 + k)) % 1.0
+                y = 1.04 - 1.1 * t
+                for a_ in look.petal_shape(x, y, 34 - 2 * (k % 4), fi * 0.05 + k, W_PX, H_PX, al=0.85, z=41.5):
+                    self.add(a_, self.ov)
         if "cobwebs" in ov:
             for corner, sz in (((1, 1), 230), ((0, 0), 260), ((1, 0), 200)):
                 for a_ in look.cobweb(corner, sz, W_PX, H_PX, al=0.38, z=41):

@@ -241,7 +241,7 @@ def test_themes_complete():
         assert all(sid in {s["id"] for s in ALL} for sid in th["costumes"]) and set(th["costumes"].values()) <= set(kinds)
         for key in ("title", "bg", "rays", "dots", "lid", "pill", "sub_color", "sub", "burst", "decor"):
             assert key in th["post"]["poster"], key
-        assert all(l in ("cobwebs", "bats", "pixels", "filmstrip", "spotlights", "icon")
+        assert all(l in ("cobwebs", "bats", "pixels", "filmstrip", "spotlights", "petals", "icon")
                    for l in th["post"]["poster"]["decor"])
     assert themes.costume_map(None, ROSTER) == {}
     assert themes.get("нет-такой") is themes.DEFAULT                                 # не срывать выпуск
@@ -534,7 +534,7 @@ def test_telegram_gets_only_season_posts(tmp_path):
     assert "📣" not in main.run_summary(state, state["videos"][6])
 
 
-@pytest.mark.parametrize("theme", [None, "halloween", "pixel", "casting"])
+@pytest.mark.parametrize("theme", [None, "halloween", "pixel", "casting", "anime"])
 def test_results_poster_and_text(theme, tmp_path):
     from src import season_posts
     res = {"season": 4, "theme": theme, "champion": "captcha", "runner_up": "zoomer", "champ_kills": 4,

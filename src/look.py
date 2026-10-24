@@ -294,6 +294,8 @@ def costume(kind, sid, c, rc, abd, size, d, n, head, al, lwz, phase=0.0, outline
         out.append(LineCollection(wh, colors=[(0.95, 0.95, 0.95, 0.85 * al)], linewidths=lw * 0.8, zorder=12.55))
     elif kind in MOVIE_ROLES:
         out += movie_costume(kind, c, rc, abd, size, d, n, hd, al, lw, phase)
+    elif kind in ANIME_LOOKS:
+        out += anime_costume(kind, c, rc, abd, size, d, n, hd, al, lw, phase)
     return out
 
 
@@ -513,6 +515,196 @@ def movie_costume(kind, c, rc, abd, size, d, n, hd, al, lw, phase=0.0):
     return out
 
 
+# ------------------------------------------------------------------ Аниме: образы бойцов
+# Обобщённые аниме-тропы (без узнаваемых персонажей и франшиз): повязка бойца, острая причёска героя,
+# неко-ушки, катана за спиной, маска лисы, матроска, очки с бликом, длинный шарф, огромный бант.
+ANIME_LOOKS = ("headband", "spiky", "neko", "katana", "kitsune", "sailor", "megane", "scarf", "bigbow")
+
+
+def _flutter(base, back, side, size, phase, k, length=1.6, width=0.22, waves=1.4):
+    """Развевающаяся лента от точки base назад (back — единичный вектор назад, side — поперёк)."""
+    ts = np.linspace(0, 1, 12)
+    spine = [base + back * size * length * t + side * size * (0.35 * t + 0.28 * np.sin(phase * 1.7 + k + waves * 6 * t) * t)
+             for t in ts]
+    left, right = [], []
+    for i, p in enumerate(spine):
+        q = spine[min(i + 1, len(spine) - 1)] - spine[max(i - 1, 0)]
+        q = q / (np.linalg.norm(q) + 1e-9)
+        nv = np.array([-q[1], q[0]])
+        w = size * width * (1 - 0.45 * ts[i])
+        left.append(p + nv * w)
+        right.append(p - nv * w)
+    return left + right[::-1]
+
+
+def anime_costume(kind, c, rc, abd, size, d, n, hd, al, lw, phase=0.0):
+    """Образ «Аниме-сезона» (вид сверху). Крупный силуэт + 1–2 детали: читается в мелком масштабе."""
+    dark = (0.07, 0.05, 0.06)
+    out = []
+
+    def P(pts, fc, z, ec=dark, lw_=None):
+        if isinstance(ec, str):                                  # без контура
+            out.append(Polygon(np.array(pts), closed=True, fc=(*fc[:3], al), ec="none", zorder=z))
+        else:
+            out.append(_poly(pts, fc, ec, lw if lw_ is None else lw_, z, al))
+
+    def E(cen, w, h, fc, z, ec=dark, lw_=None, ang=hd):
+        out.append(Ellipse(cen, w, h, angle=ang, fc=(*fc[:3], al * (fc[3] if len(fc) > 3 else 1)),
+                           ec=(*ec, al) if ec != "none" else "none", lw=lw if lw_ is None else lw_, zorder=z))
+
+    def ring(cen, R, a0, a1, k=18):
+        return [cen + R * (np.cos(a) * d + np.sin(a) * n) for a in np.linspace(a0, a1, k)]
+
+    if kind == "headband":                      # белая повязка на лбу, синие полосы, длинные хвосты по ветру
+        white, blue = (0.97, 0.97, 0.95), (0.20, 0.45, 0.95)
+        for k, sgn in enumerate((-1, 1)):
+            P(_flutter(c - d * rc * 0.95 + n * sgn * rc * 0.15, -d, n * sgn, size, phase, k, 1.9, 0.2),
+              white, 10.95, lw_=lw * 0.7)
+        band = ring(c, rc * 1.08, -np.pi * 0.5, np.pi * 0.5, 14) + ring(c, rc * 0.78, np.pi * 0.5, -np.pi * 0.5, 14)
+        P(band, white, 12.5)
+        out.append(Arc(c, rc * 1.86, rc * 1.86, angle=hd, theta1=-75, theta2=75, ec=(*blue, al), lw=lw * 2.2,
+                       zorder=12.55))
+        out.append(Circle(c - d * rc * 0.95, rc * 0.24, fc=(*white, al), ec=(*dark, al), lw=lw * 0.7, zorder=12.6))
+    elif kind == "spiky":                       # огромная острая причёска героя: шипы назад и в стороны, лицо открыто
+        hair, hl = (0.16, 0.20, 0.42), (0.42, 0.55, 0.95)
+        sway = 0.06 * np.sin(phase * 1.1)
+        hc = c - d * rc * 0.35
+        pts = []
+        for k in range(15):                     # чётные — впадины, нечётные — шипы; лоб и глаза не закрыты
+            a = np.radians(70 + 220 * k / 14) + sway * (k % 2)
+            r = rc * (0.8 if k % 2 == 0 else 2.0 + 0.35 * abs(np.sin(a)))
+            pts.append(hc + r * (np.cos(a) * d + np.sin(a) * n))
+        P(pts, hair, 12.3)
+        for k in (3, 7, 11):
+            a = np.radians(70 + 220 * k / 14) + sway
+            tip = hc + rc * 1.75 * (np.cos(a) * d + np.sin(a) * n)
+            out.append(LineCollection([[hc, tip]], colors=[(*hl, 0.9 * al)], linewidths=lw * 1.4,
+                                      capstyle="round", zorder=12.35))
+        for s_ in (-1, 1):                      # две пряди-«антенны» у висков
+            b = c + d * rc * 0.05 + n * s_ * rc * 0.62
+            P([b - d * rc * 0.2, b + n * s_ * rc * 0.25, b + d * rc * 0.75 + n * s_ * rc * 0.35], hair, 12.32,
+              lw_=lw * 0.6)
+    elif kind == "neko":                        # белые неко-ушки с розовым и красный ошейник с колокольчиком
+        white, pink = (0.98, 0.97, 0.98), (1.0, 0.55, 0.72)
+        twitch = 0.08 * max(0.0, np.sin(phase * 2.3)) ** 6
+        for s_ in (-1, 1):
+            b1, b2 = c + d * rc * 0.15 + n * s_ * rc * 0.2, c - d * rc * 0.05 + n * s_ * rc * 0.98
+            apex = c + d * rc * (1.25 + twitch) + n * s_ * rc * 0.95
+            P([b1, b2, apex], white, 12.5)
+            mid = (b1 + b2 + apex) / 3
+            P([mid + (q - mid) * 0.55 for q in (b1, b2, apex)], pink, 12.52, ec="none")
+        col = c - d * rc * 0.95
+        out.append(LineCollection([[col + n * rc * 0.85, col - n * rc * 0.85]], colors=[(0.88, 0.12, 0.2, al)],
+                                  linewidths=lw * 3.2, capstyle="round", zorder=10.9))
+        out.append(Circle(col - d * rc * 0.18, rc * 0.3, fc=(1.0, 0.82, 0.22, al), ec=(*dark, al), lw=lw * 0.8,
+                          zorder=10.95))
+        out.append(LineCollection([[col - d * rc * 0.18, col - d * rc * 0.44]], colors=[(*dark, al)],
+                                  linewidths=lw, zorder=10.96))
+    elif kind == "katana":                      # катана за спиной по диагонали: рукоять над плечом, цуба, клинок
+        ax_ = d * 0.62 + n * 0.78
+        ax_ = ax_ / np.linalg.norm(ax_)
+        nx = np.array([-ax_[1], ax_[0]])
+        guard = c - d * rc * 0.35 + n * rc * 0.55
+        tip = guard - ax_ * size * 2.7
+        bw = size * 0.13
+        P([guard + nx * bw, guard - nx * bw, tip - nx * bw * 0.2 - ax_ * size * 0.05, tip + nx * bw * 0.6],
+          (0.86, 0.88, 0.92), 10.7)
+        out.append(LineCollection([[guard - ax_ * size * 0.2 + nx * bw * 0.35, tip + nx * bw * 0.3]],
+                                  colors=[(1, 1, 1, 0.9 * al)], linewidths=lw * 0.9, zorder=10.72))
+        E(guard, rc * 0.8, rc * 0.55, (0.82, 0.62, 0.20), 10.8, ang=np.degrees(np.arctan2(ax_[1], ax_[0])) + 90)
+        hilt = [guard + ax_ * rc * 0.12 + nx * bw * 1.1, guard + ax_ * rc * 0.12 - nx * bw * 1.1,
+                guard + ax_ * rc * 1.55 - nx * bw * 1.0, guard + ax_ * rc * 1.55 + nx * bw * 1.0]
+        P(hilt, (0.10, 0.08, 0.10), 12.6)
+        for k in range(4):                      # оплётка рукояти ромбами
+            m = guard + ax_ * rc * (0.35 + 0.33 * k)
+            P([m + ax_ * rc * 0.13, m + nx * bw * 0.8, m - ax_ * rc * 0.13, m - nx * bw * 0.8], (0.85, 0.12, 0.18),
+              12.62, ec="none")
+    elif kind == "kitsune":                     # белая маска лисы: острые ушки, красные узоры, кисточка сзади
+        white, red = (0.98, 0.97, 0.94), (0.90, 0.12, 0.16)
+        snout = c + d * rc * 1.65
+        P([snout] + ring(c, rc * 1.05, np.pi * 0.35, np.pi * 1.65, 18), white, 12.4)
+        for s_ in (-1, 1):
+            b1, b2 = c + d * rc * 0.35 + n * s_ * rc * 0.35, c - d * rc * 0.15 + n * s_ * rc * 0.98
+            apex = c + d * rc * 0.55 + n * s_ * rc * 1.45
+            P([b1, b2, apex], white, 12.45)
+            mid = (b1 + b2 + apex) / 3
+            P([mid + (q - mid) * 0.5 for q in (b1, b2, apex)], red, 12.47, ec="none")
+            e = c + d * rc * 0.62 + n * s_ * rc * 0.32
+            P([e + d * rc * 0.12 - n * s_ * rc * 0.18, e - d * rc * 0.08 + n * s_ * rc * 0.22,
+               e - d * rc * 0.02 - n * s_ * rc * 0.05], red, 12.5, lw_=lw * 0.4)
+        out.append(Circle(snout - d * rc * 0.12, rc * 0.12, fc=(*dark, al), ec="none", zorder=12.52))
+        out.append(LineCollection([[c + d * rc * 1.0, c + d * rc * 0.25]], colors=[(*red, al)], linewidths=lw * 1.6,
+                                  zorder=12.5))
+        sw = 0.3 * np.sin(phase * 1.3)          # кисточка покачивается
+        P(_flutter(c - d * rc * 0.95, -d, n, size, phase, 0.5, 1.1, 0.16, 1.0), red, 10.95, lw_=lw * 0.6)
+        out.append(Circle(c - d * rc * 0.95 + n * rc * sw * 0.2, rc * 0.2, fc=(1.0, 0.82, 0.22, al),
+                          ec=(*dark, al), lw=lw * 0.6, zorder=10.97))
+    elif kind == "sailor":                      # матросский воротник на спине (синий с белыми полосами) и красный бант
+        navy, white, red = (0.12, 0.18, 0.45), (0.97, 0.97, 0.97), (0.92, 0.12, 0.2)
+        top = abd + d * size * 0.95
+        col = [top + n * size * 0.9, top - n * size * 0.9, abd - d * size * 0.35 - n * size * 0.95,
+               abd - d * size * 0.35 + n * size * 0.95]
+        P(col, navy, 10.6)
+        cen = np.mean(np.array(col), axis=0)
+        P([cen + (q - cen) * 0.8 for q in col], navy, 10.62, ec=white, lw_=lw * 1.6)
+        P([cen + (q - cen) * 0.66 for q in col], navy, 10.64, ec=white, lw_=lw * 1.2)
+        knot = abd + d * size * 1.05
+        for s_ in (-1, 1):
+            P([knot, knot + n * s_ * size * 0.62 + d * size * 0.32, knot + n * s_ * size * 0.62 - d * size * 0.28],
+              red, 10.95, lw_=lw * 0.7)
+            P([knot, knot - d * size * 0.75 + n * s_ * size * (0.28 + 0.06 * np.sin(phase * 1.5 + s_)),
+               knot - d * size * 0.62 + n * s_ * size * 0.05], red, 10.9, lw_=lw * 0.6)
+        out.append(Circle(knot, size * 0.16, fc=(*red, al), ec=(*dark, al), lw=lw * 0.6, zorder=10.97))
+    elif kind == "megane":                      # огромные круглые очки; линзы вспыхивают «аниме-бликом»
+        flash = max(0.0, np.sin(phase * 0.9)) ** 8
+        g0 = c + d * rc * 0.5
+        for s_ in (-1, 1):
+            e = g0 + n * s_ * rc * 0.5
+            out.append(Circle(e, rc * 0.52, fc=(0.85, 0.95, 1.0, (0.55 + 0.45 * flash) * al), ec=(*dark, al),
+                              lw=lw * 2.6, zorder=12.5))
+            for k, (u, v, L) in enumerate(((0.15, -0.3, 0.42), (-0.12, -0.05, 0.28))):
+                a0 = e + d * rc * u + n * rc * v
+                out.append(LineCollection([[a0, a0 + (d * 0.55 + n * 0.85) * rc * L]],
+                                          colors=[(1, 1, 1, (0.65 + 0.35 * flash) * al)],
+                                          linewidths=lw * (1.8 - 0.6 * k), capstyle="round", zorder=12.55))
+        out.append(LineCollection([[g0 + n * rc * 0.06, g0 - n * rc * 0.06]], colors=[(*dark, al)],
+                                  linewidths=lw * 2.0, zorder=12.5))
+        for s_ in (-1, 1):
+            out.append(LineCollection([[g0 + n * s_ * rc * 0.95, c - d * rc * 0.2 + n * s_ * rc * 0.98]],
+                                      colors=[(*dark, al)], linewidths=lw * 1.6, zorder=12.45))
+    elif kind == "scarf":                       # толстый красный шарф на шее и два очень длинных хвоста по ветру
+        red, dk = (0.88, 0.10, 0.14), (0.62, 0.05, 0.08)
+        neck = c - d * rc * 0.95
+        for k, sgn in enumerate((-1, 1)):
+            P(_flutter(neck + n * sgn * rc * 0.3, -d, n * sgn, size, phase + k, k * 2, 2.6, 0.32, 1.2), red, 9.65,
+              lw_=lw * 0.7)
+        E(neck, rc * 0.9, rc * 2.1, red, 10.95)
+        for k in (-1, 0, 1):
+            out.append(LineCollection([[neck + n * rc * 0.32 * k + d * rc * 0.3, neck + n * rc * 0.32 * k - d * rc * 0.3]],
+                                      colors=[(*dk, al)], linewidths=lw * 1.2, zorder=10.97))
+    elif kind == "bigbow":                      # огромный розовый бант на затылке и искорки рядом
+        pink, dp = (1.0, 0.45, 0.70), (0.85, 0.22, 0.50)
+        m = c - d * rc * 0.85
+        bob = 1 + 0.06 * np.sin(phase * 1.8)
+        for s_ in (-1, 1):
+            loop = [m + n * s_ * rc * 0.15, m + n * s_ * rc * 1.3 * bob + d * rc * 0.85,
+                    m + n * s_ * rc * 1.75 * bob + d * rc * 0.2, m + n * s_ * rc * 1.6 * bob - d * rc * 0.55,
+                    m + n * s_ * rc * 0.15]
+            P(loop, pink, 12.5)
+            P([m + n * s_ * rc * 0.4 + d * rc * 0.05, m + n * s_ * rc * 1.15 * bob + d * rc * 0.4,
+               m + n * s_ * rc * 1.1 * bob - d * rc * 0.2], dp, 12.52, ec="none")
+            P([m, m - d * rc * 1.3 + n * s_ * rc * 0.7, m - d * rc * 1.1 + n * s_ * rc * 0.25], pink, 12.45,
+              lw_=lw * 0.7)
+        out.append(Circle(m, rc * 0.32, fc=(*dp, al), ec=(*dark, al), lw=lw, zorder=12.55))
+        tw = 0.5 + 0.5 * np.sin(phase * 2.2)
+        for k, (u, v) in enumerate(((0.9, 1.6), (-0.2, -1.9))):
+            sp = c + d * rc * u + n * rc * v
+            r = rc * (0.32 if k == 0 else 0.24) * (0.6 + 0.4 * (tw if k == 0 else 1 - tw))
+            P([sp + d * r, sp + n * r * 0.3, sp - d * r, sp - n * r * 0.3], (1.0, 0.95, 0.6), 12.6, ec="none")
+            P([sp + n * r, sp + d * r * 0.3, sp - n * r, sp - d * r * 0.3], (1.0, 0.95, 0.6), 12.6, ec="none")
+    return out
+
+
 # ------------------------------------------------------------------ 8 бит: спрайты
 PIX = {"K": (0.05, 0.05, 0.08), "W": (1.0, 1.0, 1.0), "G": (1.0, 0.80, 0.20), "L": (0.82, 0.85, 0.90),
        "S": (0.52, 0.55, 0.62), "R": (0.92, 0.16, 0.20), "Y": (1.0, 0.90, 0.20), "C": (0.16, 0.89, 1.0),
@@ -654,8 +846,40 @@ def clapper(cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
     return arts
 
 
+def sakura(cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):
+    """Цветок сакуры (значок «Аниме-сезона»): пять лепестков с вырезом и жёлтая серединка."""
+    sx, sy = r_px / w_px, r_px / h_px
+    arts = []
+    for k in range(5):
+        a = np.pi / 2 + 2 * np.pi * k / 5
+        u, v = np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)])
+        left = [u * (0.12 + 0.88 * t) + v * np.sin(np.pi * t) ** 0.8 * 0.42 for t in np.linspace(0, 1, 9)]
+        right = [u * (0.12 + 0.88 * t) - v * np.sin(np.pi * t) ** 0.8 * 0.42 for t in np.linspace(1, 0, 9)]
+        notch = [u * 1.02 + v * 0.16, u * 0.86, u * 1.02 - v * 0.16]          # вырез на кончике лепестка
+        petal = left[:8] + notch + right[1:]
+        arts.append(Polygon([(cx + x * sx, cy + y * sy) for x, y in petal], closed=True,
+                            fc=(1.0, 0.72, 0.84, al), ec=(0.75, 0.25, 0.48, al), lw=1.6, zorder=z))
+    arts.append(Ellipse((cx, cy), 0.36 * sx, 0.36 * sy, fc=(1.0, 0.85, 0.3, al), ec=(0.75, 0.25, 0.48, al), lw=1.2,
+                        zorder=z + 0.1))
+    for k in range(5):
+        a = np.pi / 2 + 2 * np.pi * (k + 0.5) / 5
+        arts.append(Ellipse((cx + 0.3 * np.cos(a) * sx, cy + 0.3 * np.sin(a) * sy), 0.08 * sx, 0.08 * sy,
+                            fc=(0.85, 0.25, 0.45, al), ec="none", zorder=z + 0.2))
+    return arts
+
+
+def petal_shape(cx, cy, s_px, ang, w_px=1080, h_px=1920, al=1.0, z=41.5, col=(1.0, 0.74, 0.86)):
+    """Лепесток сакуры в экранных координатах (падающие лепестки поверх кадра и на постерах)."""
+    t = np.linspace(0, 1, 10)
+    side = np.c_[t, np.sin(np.pi * t) ** 0.9 * 0.38]
+    pts = np.r_[side, [(1.0, 0.1), (0.9, 0.0), (1.0, -0.1)], side[::-1] * [1, -1]] - [0.5, 0]
+    ca, sa = np.cos(ang), np.sin(ang)
+    xy = [(cx + (x * ca - y * sa) * s_px / w_px, cy + (x * sa + y * ca) * s_px / h_px) for x, y in pts]
+    return [Polygon(xy, closed=True, fc=(*col, al), ec=(0.85, 0.42, 0.6, 0.8 * al), lw=1.0, zorder=z)]
+
+
 ICONS = {"pumpkin": jack_o_lantern, "coin": coin_icon,
-         "clapper": clapper}        # значки тем: функция (cx, cy, r_px, w_px, h_px, al, z)
+         "clapper": clapper, "sakura": sakura}   # значки тем: функция (cx, cy, r_px, w_px, h_px, al, z)
 
 
 def icon(name, cx, cy, r_px, w_px=1080, h_px=1920, al=1.0, z=60):

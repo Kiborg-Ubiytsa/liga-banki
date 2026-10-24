@@ -8,7 +8,7 @@ on:
       theme:
         description: "Тема (off — обычное оформление)"
         type: choice
-        options: [halloween, pixel, casting, "off"]
+        options: [halloween, pixel, casting, anime, "off"]
         default: halloween
       season:
         description: "Номер сезона (пусто — следующий)"
