@@ -2411,11 +2411,11 @@
         "участники"
       ],
       "metrics": {
-        "views": 87,
+        "views": 91,
         "likes": 1,
         "comments": 0,
-        "averageViewDuration": 31,
-        "averageViewPercentage": 47.43,
+        "averageViewDuration": 32,
+        "averageViewPercentage": 49.2,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -2460,13 +2460,23 @@
           "averageViewDuration": 31,
           "averageViewPercentage": 47.43,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-24T05:51:36.740604+00:00",
+          "views": 91,
+          "likes": 1,
+          "comments": 0,
+          "averageViewDuration": 32,
+          "averageViewPercentage": 49.2,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🆕 Сезон 4 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал."
       ],
       "votes_counted": true,
-      "reward": 0.2
+      "reward": 0.2,
+      "final": true
     },
     {
       "video_id": "Hd4XKWxCXYk",
@@ -2561,9 +2571,12 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 103,
+        "views": 5,
         "likes": 0,
-        "comments": 1
+        "comments": 0,
+        "averageViewDuration": 25,
+        "averageViewPercentage": 50.66,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -2595,6 +2608,15 @@
           "views": 103,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-10-24T05:51:36.894859+00:00",
+          "views": 5,
+          "likes": 0,
+          "comments": 0,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 50.66,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -2695,9 +2717,12 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 194,
-        "likes": 1,
-        "comments": 2
+        "views": 20,
+        "likes": 0,
+        "comments": 0,
+        "averageViewDuration": 29,
+        "averageViewPercentage": 43.57,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -2723,6 +2748,15 @@
           "views": 194,
           "likes": 1,
           "comments": 2
+        },
+        {
+          "at": "2026-10-24T05:51:37.059155+00:00",
+          "views": 20,
+          "likes": 0,
+          "comments": 0,
+          "averageViewDuration": 29,
+          "averageViewPercentage": 43.57,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -2822,7 +2856,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 1157,
+        "views": 1159,
         "likes": 12,
         "comments": 2
       },
@@ -2842,6 +2876,12 @@
         {
           "at": "2026-10-23T15:51:39.085619+00:00",
           "views": 1157,
+          "likes": 12,
+          "comments": 2
+        },
+        {
+          "at": "2026-10-24T05:51:37.112565+00:00",
+          "views": 1159,
           "likes": 12,
           "comments": 2
         }
@@ -2948,7 +2988,7 @@
       },
       "kind": "final",
       "metrics": {
-        "views": 847,
+        "views": 963,
         "likes": 5,
         "comments": 1
       },
@@ -2964,12 +3004,19 @@
           "views": 847,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-10-24T05:51:37.159559+00:00",
+          "views": 963,
+          "likes": 5,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 4! Кто достоин короны? Сезон 5 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.3421
     },
     {
       "video_id": "5Djeyp3mghk",
@@ -3078,8 +3125,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 366,
-        "likes": 0,
+        "views": 620,
+        "likes": 1,
         "comments": 2
       },
       "snapshots": [
@@ -3087,6 +3134,12 @@
           "at": "2026-10-23T15:51:39.152950+00:00",
           "views": 366,
           "likes": 0,
+          "comments": 2
+        },
+        {
+          "at": "2026-10-24T05:51:37.225059+00:00",
+          "views": 620,
+          "likes": 1,
           "comments": 2
         }
       ],
@@ -3192,6 +3245,121 @@
         "comment": "🎬 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "theme": "casting",
+      "kind": "qualifier",
+      "metrics": {
+        "views": 418,
+        "likes": 2,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-24T05:51:37.272603+00:00",
+          "views": 418,
+          "likes": 2,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🎬 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "2jOhFHbHSjg",
+      "episode": "Сезон 5 · отбор #3",
+      "title": "🎬 Сезон 5 · отбор #3: из банки выйдет один #shorts",
+      "params": {
+        "hook": "one_left",
+        "pace": 1.0,
+        "bpm": 128,
+        "scale": "a_minor",
+        "jingle_timbre": "pluck",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "title_style": "stakes"
+      },
+      "explored": true,
+      "result": {
+        "winner": "sigma",
+        "runner_up": "skuf",
+        "duration": 58.53333333333333,
+        "seed": 513039,
+        "drama": 8.95,
+        "champ_rank": 11,
+        "champ_kills": 3,
+        "growth": 1.78,
+        "kills": {
+          "hype": 1,
+          "skuf": 4,
+          "komissiya": 2,
+          "sigma": 3,
+          "neuronka": 1
+        },
+        "eliminated": [
+          "shlyopa",
+          "ipotechnik",
+          "hype",
+          "crush",
+          "streamer",
+          "komissiya",
+          "cashback",
+          "numerolog",
+          "hr",
+          "neuronka",
+          "skuf"
+        ],
+        "spotlight": {
+          "id": "neuronka",
+          "reason": "crown",
+          "sub": "чемпионка прошлого сезона"
+        },
+        "finishers": [
+          "КАСКАДЁР!",
+          "КАСКАДЁР!",
+          "ПОПКОРН!",
+          "СНЯТО!",
+          "МОНТАЖ!",
+          "КАСКАДЁР!",
+          "КАСКАДЁР!",
+          "МОНТАЖ!"
+        ]
+      },
+      "published": "2026-10-24T06:04:59.032388+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s5e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "2jOhFHbHSjg",
+          "url": "https://youtube.com/shorts/2jOhFHbHSjg"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 5 · отбор #3 · локация: нуарный павильон.\n🎬 Сезон кинопроб: пауки пробуются на роли — ковбой, пират, детектив, супергерой и не только. Главная роль достанется одному.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Нумеролог, Сигма, Скуф, Шлёпа, Эйчар, Комиссия, Нейронка, Кэшбэк, Краш, Стример, Ипотечник, Хайп.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\nСезон 5\nВ финале: Коуч, Сеньор\nБольше всех съели: Сеньор (4), Коуч (3), Зумер (3)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция #кинопробы #пробынароль",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "кинопробы",
+          "актерские пробы",
+          "пробы на роль",
+          "пауки в костюмах",
+          "кино",
+          "Нумеролог",
+          "Сигма",
+          "Скуф",
+          "Шлёпа",
+          "Эйчар",
+          "Комиссия"
+        ],
+        "comment": "🎬 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
+      },
+      "theme": "casting",
       "kind": "qualifier"
     }
   ],
@@ -3202,8 +3370,8 @@
         4.763400000000001
       ],
       "hungry": [
-        2.7556000000000003,
-        5.2444
+        3.0977,
+        5.902299999999999
       ],
       "bet": [
         3.3936,
@@ -3216,8 +3384,8 @@
         5.892999999999999
       ],
       "1.0": [
-        4.0714,
-        4.928599999999999
+        4.4135,
+        5.586499999999999
       ],
       "1.15": [
         2.2074,
@@ -3234,8 +3402,8 @@
         5.2917
       ],
       "150": [
-        2.325,
-        3.675
+        2.6671,
+        4.3328999999999995
       ]
     },
     "scale": {
@@ -3248,8 +3416,8 @@
         3.7411
       ],
       "d_minor": [
-        3.1324,
-        5.8676
+        3.4745,
+        6.5255
       ]
     },
     "jingle_timbre": {
@@ -3258,8 +3426,8 @@
         5.4566
       ],
       "brass": [
-        3.9674000000000005,
-        6.032599999999999
+        4.309500000000001,
+        6.690499999999998
       ],
       "marimba": [
         2.875,
@@ -3268,8 +3436,8 @@
     },
     "comic": {
       "normal": [
-        5.381500000000001,
-        8.6185
+        5.723600000000001,
+        9.276399999999999
       ],
       "rich": [
         3.0043,
@@ -3278,8 +3446,8 @@
     },
     "outro_cta": {
       "bet": [
-        3.8103000000000002,
-        5.1897
+        4.1524,
+        5.8476
       ],
       "vote": [
         3.1679,
@@ -3296,8 +3464,8 @@
         5.8096
       ],
       "question": [
-        3.9871000000000003,
-        6.012899999999998
+        4.3292,
+        6.670799999999998
       ],
       "stakes": [
         2.2083,
@@ -3308,7 +3476,7 @@
   "insights": [],
   "league": {
     "season": 5,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "zoomer",
       "merkuriy",
@@ -3361,7 +3529,8 @@
     ],
     "qualified": [
       "coach",
-      "senior"
+      "senior",
+      "sigma"
     ],
     "season_kills": {
       "miner": 0,
@@ -3387,7 +3556,19 @@
       "senior": 4,
       "zhdun": 0,
       "cringe": 1,
-      "courier": 0
+      "courier": 0,
+      "numerolog": 0,
+      "sigma": 3,
+      "skuf": 4,
+      "shlyopa": 0,
+      "hr": 0,
+      "komissiya": 2,
+      "neuronka": 1,
+      "cashback": 0,
+      "crush": 0,
+      "streamer": 0,
+      "ipotechnik": 0,
+      "hype": 1
     },
     "eliminated": [
       "energetik",
@@ -3411,7 +3592,18 @@
       "selfemp",
       "courier",
       "toxic",
-      "sozvon"
+      "sozvon",
+      "shlyopa",
+      "ipotechnik",
+      "hype",
+      "crush",
+      "streamer",
+      "komissiya",
+      "cashback",
+      "numerolog",
+      "hr",
+      "neuronka",
+      "skuf"
     ],
     "champion": null,
     "theme": "casting",
@@ -3421,9 +3613,9 @@
   "season_votes": {},
   "career": {
     "hype": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
-      "kills": 8,
+      "kills": 9,
       "finals": 0,
       "titles": 0
     },
@@ -3470,10 +3662,10 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 5,
-      "wins": 0,
-      "kills": 2,
-      "finals": 0,
+      "fights": 6,
+      "wins": 1,
+      "kills": 5,
+      "finals": 1,
       "titles": 0
     },
     "kriptan": {
@@ -3491,7 +3683,7 @@
       "titles": 0
     },
     "hr": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -3519,14 +3711,14 @@
       "titles": 0
     },
     "numerolog": {
-      "fights": 5,
+      "fights": 6,
       "wins": 1,
       "kills": 3,
       "finals": 1,
       "titles": 0
     },
     "streamer": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 4,
       "finals": 0,
@@ -3554,14 +3746,14 @@
       "titles": 0
     },
     "ipotechnik": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
       "kills": 1,
       "finals": 0,
       "titles": 0
     },
     "cashback": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -3582,7 +3774,7 @@
       "titles": 1
     },
     "shlyopa": {
-      "fights": 4,
+      "fights": 5,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -3604,9 +3796,9 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 6,
+      "fights": 7,
       "wins": 2,
-      "kills": 11,
+      "kills": 12,
       "finals": 1,
       "titles": 1
     },
@@ -3674,9 +3866,9 @@
       "titles": 0
     },
     "komissiya": {
-      "fights": 5,
+      "fights": 6,
       "wins": 1,
-      "kills": 4,
+      "kills": 6,
       "finals": 1,
       "titles": 0
     },
@@ -3695,7 +3887,7 @@
       "titles": 0
     },
     "crush": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -3744,9 +3936,9 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 6,
+      "fights": 7,
       "wins": 2,
-      "kills": 8,
+      "kills": 12,
       "finals": 2,
       "titles": 0
     },
@@ -3845,6 +4037,10 @@
     },
     {
       "at": "2026-10-23T16:06:21.748797+00:00",
+      "n": 15
+    },
+    {
+      "at": "2026-10-24T06:04:59.032463+00:00",
       "n": 15
     }
   ],
