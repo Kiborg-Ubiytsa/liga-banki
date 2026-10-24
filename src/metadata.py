@@ -12,7 +12,7 @@
 """
 from __future__ import annotations
 
-from . import themes
+from . import cta, themes
 from .brand import BRAND
 
 
@@ -86,8 +86,10 @@ def _fit(t: str, limit: int) -> str:
     return cut + "…"
 
 
-def description(lab: dict, slots: list[dict], standings: list[str], hashtags: list[str]) -> str:
-    """standings — положение в сезоне ДО этого боя: после боя в нём уже стоял бы победитель."""
+def description(lab: dict, slots: list[dict], standings: list[str], hashtags: list[str],
+                goal: dict | None = None) -> str:
+    """standings — положение в сезоне ДО этого боя: после боя в нём уже стоял бы победитель.
+    goal — cta.goal(...): лайк = подкормка, подписка и «1000 подписчиков → новый режим»."""
     loc = _loc(lab)
     post = themes.get(lab.get("theme"))["post"]
     k, n = kind(lab), season_no(lab)
@@ -119,6 +121,8 @@ def description(lab: dict, slots: list[dict], standings: list[str], hashtags: li
         "Болей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку "
         "(до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard "
         "в финал сезона.",
+        "",
+        *cta.description_lines(goal or cta.goal(None)),
         "",
         *standings,
         "",
@@ -154,7 +158,12 @@ def tags(slots: list[dict], theme: str | None = None, kind: str | None = None) -
     return base + EVENT_TAGS.get(kind, []) + themes.get(theme)["post"]["tags"] + [s["name"] for s in slots[:6]]
 
 
-def first_comment(lab: dict, final: bool) -> str:
+def first_comment(lab: dict, final: bool, goal: dict | None = None) -> str:
+    """Первый комментарий: голосование + лайк = подкормка и «1000 подписчиков → новый режим»."""
+    return _comment(lab, final) + "\n\n" + cta.comment_line(goal or cta.goal(None))
+
+
+def _comment(lab: dict, final: bool) -> str:
     pre = themes.get(lab.get("theme"))["post"]["comment_prefix"]
     k, n = kind(lab, final), season_no(lab)
     if k == "final":

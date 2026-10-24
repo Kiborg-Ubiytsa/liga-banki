@@ -165,6 +165,12 @@ def reverb(x, decay=1.8, mix=0.3, seed=0):
     return x * (1 - mix) + wet * mix * 2.5
 
 
+def ding(f, dur=0.5):
+    """Короткий колокольчик без щелчка на обрыве (лайк, подписка)."""
+    x = bell(f, dur)
+    return x * np.linspace(1, 0, len(x)) ** 2
+
+
 def place(buf, t, x, g=1.0):
     i = int(round(t * SR))
     if i < 0 or i >= len(buf):
@@ -781,6 +787,17 @@ def build_audio(D, path, params):
                 place(sfx, t + 0.05, shutter_burst(int(t)), 0.45)
         elif kind == "tick":
             place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
+        # --- призыв (src/cta.py): паук жмёт лайк и подписку ---
+        elif kind == "cta_like":
+            m = int(0.06 * SR)
+            place(sfx, t, np.sin(2 * np.pi * np.cumsum(500 + 900 * _t(m) / 0.06) / SR) * np.exp(-_t(m) / 0.02), 0.3)
+            for k2, f in enumerate((1318.5, 1760.0)):
+                place(music, t + 0.03 + 0.07 * k2, ding(f, 0.5), 0.22)
+        elif kind == "cta_sub":
+            m = int(0.05 * SR)
+            place(sfx, t, np.sin(2 * np.pi * 900 * _t(m)) * np.exp(-_t(m) / 0.012), 0.3)
+            for k2 in range(3):                                     # колокольчик уведомлений
+                place(music, t + 0.08 + 0.11 * k2, ding(2093.0 if k2 % 2 == 0 else 1975.5, 0.45), 0.2)
         # --- премьера сезона: крышка ---
         elif kind == "lid_drop":
             place(sfx, t, whoosh(0.35, 5000, 400, 0.4), 0.45)

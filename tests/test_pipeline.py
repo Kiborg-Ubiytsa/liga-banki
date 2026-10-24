@@ -632,3 +632,113 @@ def test_roster_rotation():
         season_posts.rosters = texts_mod
     assert "Новички лиги: Новичок0" in start and "Покинули лигу" in start and "🆕 Новичок" in cast
     assert len(start) <= 1024
+
+
+# ------------------------------------------------------------------ призыв: лайк = подкормка, подписка, 1000
+def test_like_feed_bonus_goes_to_winner_next_fight():
+    """Лайки ролика — подкормка его победителю в следующем бою: +0,5% за лайк, до +12%, один раз."""
+    from src import cta
+    state = {"videos": []}
+    lg = tournament.ensure_league(state, ROSTER, random.Random(3))
+    slots = tournament.episode_slots(lg, state, ROSTER, random.Random(4))
+    assert all(s["like_bonus"] == 0.0 for s in slots)
+    w = slots[0]["id"]
+    tournament.record_episode(state, slots, {"winner": w, "kills": {w: 3},
+                                             "eliminated": [s["id"] for s in slots if s["id"] != w]})
+    tournament.feed_likes(state, w, "vid1")
+    state["videos"].append({"video_id": "vid1", "metrics": {"likes": 9}})
+    assert tournament.like_bonus(state, w) == 0.045
+    state["videos"][-1]["metrics"]["likes"] = 500
+    assert tournament.like_bonus(state, w) == cta.LIKE_BONUS_MAX
+    while not tournament.is_final(lg):                       # три отбора — победитель #1 ждёт финала
+        sl = tournament.episode_slots(lg, state, ROSTER, random.Random(lg["episode"]))
+        assert w not in [s["id"] for s in sl]
+        ww = sl[1]["id"]
+        tournament.record_episode(state, sl, {"winner": ww, "kills": {},
+                                              "eliminated": [s["id"] for s in sl if s["id"] != ww]})
+    fin = tournament.episode_slots(lg, state, ROSTER, random.Random(9))
+    assert next(s for s in fin if s["id"] == w)["like_bonus"] == cta.LIKE_BONUS_MAX
+    tournament.record_episode(state, fin, {"winner": fin[0]["id"], "kills": {},
+                                           "eliminated": [s["id"] for s in fin[1:]]})
+    assert tournament.like_bonus(state, w) == 0.0              # подкормка израсходована
+    assert tournament.like_bonus(state, "nobody") == 0.0
+
+
+def test_cta_goal_lines():
+    from src import cta
+    assert cta.goal(None)["left"] is None and "секрет" in cta.goal_lines(cta.goal(None))[1]
+    g = cta.goal(15)
+    assert g["left"] == 985 and not g["bar"] and not g["reached"]
+    assert cta.goal_lines(g) == ("1000 ПОДПИСЧИКОВ → НОВЫЙ РЕЖИМ ЛИГИ", "в первой тысяче осталось 985 мест")
+    assert cta.goal_lines(cta.goal(999))[1].endswith("осталось 1 место")
+    assert cta.goal(420)["bar"]
+    assert cta.goal(1000)["reached"] and "СКОРО" in cta.goal_lines(cta.goal(1203))[0]
+    assert cta.goal_text(cta.goal(1000)).startswith("🔓")
+    assert cta.like_lines("final", "Капча", True, 7)[1] == "Капча начнёт сезон 8 сытой"
+    assert cta.like_lines("qualifier", "Скуф", False, 7)[1] == "Скуф придёт в финал сытым"
+    for v in cta.SUB_VARIANTS:
+        for stage in range(1, 6):
+            lines = cta.sub_lines(v, stage, 7)
+            assert all(len(t) <= 24 for t, _ in lines.values())
+    assert set(cta.SUB_VARIANTS) == set(SPACE["sub_cta"])
+
+
+def test_cta_in_timeline_after_reveal():
+    """Плашка лайка — только после финального вылета (имя чемпиона не спойлер), подписка — на сетке,
+    видео длиннее ровно на сетку с призывом, а режиссёр не считает призыв длиной боя."""
+    from src import short_gen as g
+    for k, stage in enumerate((2, 5)):
+        ep = g.demo_episode(seed=20 + k, stage=stage)
+        ep["subs"] = 15
+        g.EP = ep
+        res = None
+        for d in range(12):
+            res = g.simulate(ep["seed"] * 31 + d)
+            if res:
+                break
+        D = g.build_timeline(*res, cap_seed=k)
+        end = D["final_t"] * g.FPS
+        L, S = D["like_cta"], D["sub_cta"]
+        assert end < L["f0"] < L["press"] < L["f1"] == D["bracket"][0]
+        champ = D["names"][D["champ"]]
+        assert L["lines"][1].startswith(champ)
+        assert ("сезон" in L["lines"][1]) == (stage == 5)
+        assert D["bracket"][0] < S["f0"] < S["press"] < D["total"] - 20
+        assert D["goal"]["left"] == 985 and D["cta_t"] == g.CTA_EXT
+        kinds = [e[1] for e in D["ev"]]
+        assert "cta_like" in kinds and "cta_sub" in kinds
+
+
+def test_cta_frames_and_audio(tmp_path):
+    from src import short_gen as g
+    from src.audio import build_audio
+    ep = g.demo_episode(seed=6, stage=3)
+    ep["subs"] = 1500                                       # цель взята — замок открыт
+    ep["params"]["sub_cta"] = "lid"
+    g.EP = ep
+    _, _, S, _, _, D = g.direct(6, 1, log=lambda *a: None)
+    r = g.Renderer(S, D)
+    for fi in (D["like_cta"]["f0"] + 5, D["like_cta"]["press"] + 3, D["sub_cta"]["f0"] - 4,
+               D["sub_cta"]["press"] + 6, D["total"] - 1):
+        r.draw(fi)
+        r.fig.canvas.draw()
+    build_audio(D, str(tmp_path / "a.wav"), ep["params"])
+    assert (tmp_path / "a.wav").stat().st_size > 100_000
+
+
+def test_cta_in_metadata_and_goal_notice():
+    from src import cta, main
+    state = {}
+    lg = tournament.ensure_league(state, ROSTER, random.Random(1))
+    lab = tournament.labels(lg, NAMES)
+    slots = tournament.episode_slots(lg, state, ROSTER, random.Random(2))
+    desc = metadata.description(lab, slots, [], ["#shorts"], cta.goal(15))
+    assert "👍 Лайк = подкормка" in desc and "Осталось 985" in desc and len(desc) < 4900
+    com = metadata.first_comment(lab, False, cta.goal(15))
+    assert "Лайк = подкормка" in com and "1000 подписчиков" in com
+    cfg = {"subscriber_goal": 1000}
+    st = {"subscribers": [{"at": "x", "n": 999}]}
+    assert main.check_goal(st, cfg) is None
+    st["subscribers"].append({"at": "y", "n": 1001})
+    assert "цель 1000 взята" in main.check_goal(st, cfg)
+    assert main.check_goal(st, cfg) is None                    # уведомление — один раз

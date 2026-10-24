@@ -47,7 +47,7 @@ from matplotlib.path import Path as MPath
 import matplotlib.patheffects as pe
 
 from . import spider_sim as sim
-from . import lexicon, look, themes
+from . import cta, lexicon, look, themes
 from .audio import build_audio
 from .brand import BRAND, GOLD, RED, BLUE, ORANGE, CREAM
 
@@ -117,6 +117,11 @@ def bounce(x):
 
 # ------------------------------------------------------------------ события сезона
 OPENER_T = {"premiere": 2.0, "final": 2.0}     # длина заставки до сброса пауков, с
+# призыв (src/cta.py): плашка «ЛАЙК = ПОДКОРМКА» после чемпиона, кнопка подписки на сетке
+LIKE_T = (1.6, 2.7)                             # плашка появляется / паук жмёт лайк (с от чемпиона)
+BRACKET_T = 3.8                                 # турнирная сетка без призыва
+CTA_EXT = 1.8                                   # на столько дольше сетка: подписка и «1000 подписчиков»
+SUB_AGE, SUB_PRESS = 80, 28                     # кадров от начала сетки до блока подписки / до нажатия
 CROWN_LAND = 16                                 # кадров от «чемпиона» до приземления короны
 LID = dict(slam=0.30, twist=1.15, pop=1.60)     # премьера: крышка падает, откручивается, слетает
 FIN = dict(slam=0.27)                           # финал: удар «ФИНАЛ»
@@ -204,8 +209,8 @@ def make_jar(seed):
     j.pos = np.array(pts)
     j.hunger[:] = rng.uniform(0, 0.12, N)
     j.size[:] = rng.uniform(0.034, 0.058, N)
-    bonus = np.array([s.get("fan_bonus", 0.0) for s in EP["slots"]])
-    j.size[:] *= 1 + bonus                     # подкормка болельщиков
+    bonus = np.array([s.get("fan_bonus", 0.0) + s.get("like_bonus", 0.0) for s in EP["slots"]])
+    j.size[:] *= 1 + bonus                     # подкормка болельщиков: голоса в комментах + лайки
     return j
 
 
@@ -358,7 +363,9 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
              rank=rank, rules=None, bracket=None, bk=EP.get("bracket"),
              loc=EP.get("location", "pickles"), spot=spot, spot_reason=reason,
              vs_pair=vs_pair, duel_sizes=duel_sizes, theme=EP.get("theme"),
-             crown_drop=None, confetti=[], fireworks=[])
+             crown_drop=None, confetti=[], fireworks=[], like_cta=None, sub_cta=None,
+             cta_t=CTA_EXT if EP.get("bracket") else 0.0,
+             goal=cta.goal(EP.get("subs"), EP.get("subs_goal") or cta.SUBS_GOAL))
     kind = episode_kind()
     final_ep = kind == "final"
     PRE = OPENER_T.get(kind, 0.0)
@@ -487,12 +494,18 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
     k_feed = 0
     for i in range(N):
         b = slots[i].get("fan_bonus", 0.0)
+        bl = slots[i].get("like_bonus", 0.0)
         if slots[i].get("wildcard"):
             D["feed"].append((P0 + int(0.5 * FPS) + 14 * k_feed, f"{names[i]} — wildcard от зрителей", False, -1))
             k_feed += 1
-        elif b > 0.005:
-            D["feed"].append((P0 + int(0.5 * FPS) + 14 * k_feed,
-                              f"фанаты подкормили {acc[i]}: +{round(b * 100)}%", False, -1))
+        elif b > 0.005 or bl > 0.0:
+            if b > 0.005 and bl > 0.0:
+                line = f"{names[i]}: +{cta.pct(b + bl)}% от фанатов и лайков"
+            elif bl > 0.0:
+                line = f"лайки подкормили {acc[i]}: +{cta.pct(bl)}%"
+            else:
+                line = f"фанаты подкормили {acc[i]}: +{round(b * 100)}%"
+            D["feed"].append((P0 + int(0.5 * FPS) + 14 * k_feed, line, False, -1))
             k_feed += 1
     hook_txt = TX["hooks"][P_.get("hook", "one_left")]
     if reason in SPOT_SUB:
@@ -791,6 +804,12 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                         ev("firework", at=f_fw)
                 else:
                     ev("jingle")
+            if o == int(LIKE_T[0] * FPS):           # «ЛАЙК = ПОДКОРМКА»: паук спускается и жмёт лайк
+                press = fi + int((LIKE_T[1] - LIKE_T[0]) * FPS)
+                D["like_cta"] = dict(f0=fi, press=press, f1=None,
+                                     lines=cta.like_lines(kind, names[champ], fem[champ], EP.get("season")))
+                ev("whoosh_in", at=press - 14)
+                ev("cta_like", at=press)
             if final_ep and D["crown_drop"] is not None and fi == D["crown_drop"] + CROWN_LAND:
                 D["shocks"].append((fi, interp(S, s)["pos"][champ].copy(), 1))
                 ev("crown_land")
@@ -801,21 +820,28 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                     pick(rc, TX["growth"]).format(grew=gx(champ, "вырос", "выросла"), gs=gs),
                     color=GOLD, dur=1.6)
             if o == int(4.7 * FPS):
-                cta = P_.get("outro_cta", "bet")
-                if D["bk"] and D["bk"]["stage"] > 4 and cta != "bet":
-                    cta = "bet"                   # в финале сезона возвращать уже некого
-                if cta == "vote":
+                octa = P_.get("outro_cta", "bet")
+                if D["bk"] and D["bk"]["stage"] > 4 and octa != "bet":
+                    octa = "bet"                   # в финале сезона возвращать уже некого
+                if octa == "vote":
                     cap("КОГО ВЕРНУТЬ\nВ ФИНАЛ?", "пиши имя в комментах", dur=2.4)
-                elif cta == "next" and EP.get("next_label"):
+                elif octa == "next" and EP.get("next_label"):
                     cap(EP["next_label"].upper(), "болей в комментах — фанаты кормят", dur=2.4)
                 else:
                     cap("УГАДАЛ\nПОБЕДИТЕЛЯ?", "пиши в комментах, на кого ставил", dur=2.4)
             if o == int(7.2 * FPS) and D["bk"]:
-                D["bracket"] = (fi, fi + int(3.8 * FPS))
+                D["bracket"] = (fi, fi + int((BRACKET_T + CTA_EXT) * FPS))
+                if D["like_cta"]:
+                    D["like_cta"]["f1"] = fi
                 ev("jingle")
                 for kk in range(4):
                     ev("tick", at=fi + 4 + 5 * kk)
-            end_o = (11.0 if D["bk"] else 7.4) + (0.6 if final_ep else 0.0)
+                stage = D["bk"]["stage"]
+                D["sub_cta"] = dict(f0=fi + SUB_AGE, press=fi + SUB_AGE + SUB_PRESS,
+                                    lines=cta.sub_lines(P_.get("sub_cta", "spider"), stage, EP.get("season")))
+                ev("whoosh_in", at=fi + SUB_AGE + SUB_PRESS - 14)
+                ev("cta_sub", at=fi + SUB_AGE + SUB_PRESS)
+            end_o = (11.0 + CTA_EXT if D["bk"] else 7.4) + (0.6 if final_ep else 0.0)
             if o >= int(end_o * FPS):
                 break
 
@@ -837,7 +863,7 @@ def target_rank(base_seed: int) -> int:
 
 
 def drama_score(D, target: int | None = None) -> float:
-    total = D["total"] / FPS - D.get("pre_t", 0.0)       # заставка события не съедает длину боя
+    total = D["total"] / FPS - D.get("pre_t", 0.0) - D.get("cta_t", 0.0)   # заставка и призыв — не бой
     fit = 1 - abs(D["rank"] - (D["rank"] if target is None else target)) / (N - 1)
     duel = sum(1 for f in D["frames"] if f["mode"] == "sim" and f["alive"] == 2 and f["outro"] < 0) / FPS
     # вылеты финалистов — симметрично: у кого больше «в меню» на VS-плашке, не значит, кто победит
@@ -1532,8 +1558,10 @@ class Renderer:
         TX, acc = self.th["text"], self.th["accent"]
         self.text(0.58, 0.845, TX["bracket_head"].format(season=bk["season"]), 18,
                   acc if self.th["id"] else "white", alpha=a, bold=True, zorder=74)
-        if self.th.get("icon"):                     # значок темы (тыквы и т. п.)
-            for k_, (px, py, rr) in enumerate(((0.12, 0.2, 46), (0.88, 0.17, 38), (0.9, 0.42, 28))):
+        if self.th.get("icon"):                     # значок темы (тыквы и т. п.); низ кадра занят подпиской
+            spots = ((0.12, 0.2, 46), (0.88, 0.17, 38), (0.9, 0.42, 28)) if not self.D.get("sub_cta") else \
+                ((0.1, 0.115, 40), (0.9, 0.105, 34), (0.9, 0.43, 28))
+            for k_, (px, py, rr) in enumerate(spots):
                 for a_ in look.icon(self.th["icon"], px, py + 0.006 * np.sin(age * 0.2 + k_), rr * a, W_PX, H_PX,
                                     al=a, z=74):
                     self.add(a_, self.ov)
@@ -1586,14 +1614,221 @@ class Renderer:
                 else:
                     self.text(0.78, 0.565, "4 + 8 WILDCARD", 21, "white", alpha=a, zorder=75)
                     self.text(0.78, 0.528, "8 мест решают зрители", 13, CREAM, alpha=a, bold=True, zorder=75, stroke=2)
-        if age >= 40:
+        sub = self.D.get("sub_cta")
+        if sub and fi >= sub["f0"] - 8:
+            self.sub_cta(fi)
+        if age >= 40 and not (sub and fi >= sub["f0"]):
             e = ease((age - 40) / 8)
+            if sub:
+                e *= 1 - ease((fi - (sub["f0"] - 8)) / 8)
             if final:
                 self.text(0.5, 0.3, TX["new_season"], 34 * (0.8 + 0.2 * e), GOLD, alpha=a * e, zorder=75)
                 self.text(0.5, 0.26, "за кого будешь болеть? пиши имя", 18, "white", alpha=a * e, bold=True, zorder=75)
             else:
                 self.text(0.5, 0.3, "КОГО ВЕРНУТЬ В ФИНАЛ?", 34 * (0.8 + 0.2 * e), GOLD, alpha=a * e, zorder=75)
                 self.text(0.5, 0.26, "имя в комментах = подкормка +15%", 18, "white", alpha=a * e, bold=True, zorder=75)
+
+    # ------------------------------------------------ призыв: лайк = подкормка, подписка, 1000 подписчиков
+    def text_w(self, s, size, bold=False):
+        """Ширина надписи в долях кадра (для значков рядом с текстом по центру)."""
+        from matplotlib.textpath import TextPath
+        fp = (self.fp_bold if bold else self.fp_black).copy()
+        fp.set_size(size)
+        return TextPath((0, 0), s, prop=fp).get_extents().width * DPI / 72 / W_PX
+
+    @staticmethod
+    def rrect(cx, cy, w, h, r, n=7):
+        """Скруглённый прямоугольник в пикселях кадра → точки многоугольника."""
+        r = min(r, w / 2, h / 2)
+        pts = []
+        for (ox, oy, a0) in ((cx + w / 2 - r, cy + h / 2 - r, 0), (cx - w / 2 + r, cy + h / 2 - r, 90),
+                             (cx - w / 2 + r, cy - h / 2 + r, 180), (cx + w / 2 - r, cy - h / 2 + r, 270)):
+            for t in np.radians(np.linspace(a0, a0 + 90, n)):
+                pts.append((ox + r * np.cos(t), oy + r * np.sin(t)))
+        return np.array(pts)
+
+    def poly_px(self, pts, fc, ec="black", lw=2.0, al=1.0, z=76):
+        self.add(Polygon(self.pxp(pts), closed=True, fc=fc, ec=ec, lw=lw, alpha=al, zorder=z), self.ov)
+
+    def thumb(self, x, y, s, fc, al=1.0, z=77, rot=0.0):
+        """Значок «лайк» (большой палец вверх) с центром (x, y) в долях кадра, s — размер в пикселях."""
+        cx, cy = x * W_PX, y * H_PX
+        c, sn = np.cos(np.radians(rot)), np.sin(np.radians(rot))
+
+        def tf(pts):
+            pts = np.asarray(pts, float)
+            return np.c_[cx + pts[:, 0] * c - pts[:, 1] * sn, cy + pts[:, 0] * sn + pts[:, 1] * c]
+        ec = (0.05, 0.04, 0.03)
+        self.poly_px(tf(self.rrect(-0.62 * s, -0.2 * s, 0.34 * s, 1.0 * s, 0.08 * s)), fc, ec, 2.2, al, z)
+        th = self.rrect(0, 0, 0.38 * s, 0.86 * s, 0.18 * s)
+        a = np.radians(-22)
+        th = np.c_[th[:, 0] * np.cos(a) - th[:, 1] * np.sin(a), th[:, 0] * np.sin(a) + th[:, 1] * np.cos(a)]
+        self.poly_px(tf(th + np.array([-0.02 * s, 0.5 * s])), fc, ec, 2.2, al, z)
+        self.poly_px(tf(self.rrect(0.14 * s, -0.24 * s, 0.98 * s, 0.9 * s, 0.2 * s)), fc, ec, 2.2, al, z + 0.1)
+        segs = [tf([(0.22 * s, yy * s), (0.6 * s, yy * s)]) for yy in (-0.47, -0.24, -0.01)]
+        self.add(LineCollection([self.pxp(sg) for sg in segs], colors=[(*ec, al)], linewidths=2.0, zorder=z + 0.2),
+                 self.ov)
+
+    def mascot(self, x, y, s, al=1.0, z=78, wiggle=0.0):
+        """Паучок на паутинке (головой вниз): x, y — центр брюшка в долях кадра, s — размер в пикселях."""
+        cx, cy = x * W_PX, y * H_PX
+        legs = []
+        for side in (-1, 1):
+            for k in range(4):
+                a = np.radians(-40 + 32 * k) + 0.15 * wiggle * (1 if k % 2 else -1)
+                hip = np.array([cx, cy - 0.55 * s])
+                knee = hip + np.array([side * 1.25 * s * np.cos(a), 1.0 * s * np.sin(a) + 0.35 * s])
+                foot = knee + np.array([side * 0.55 * s, -1.0 * s])
+                legs.append(self.pxp([hip, knee, foot]))
+        self.add(LineCollection(legs, colors=[(0.06, 0.05, 0.05, al)], linewidths=3.2, zorder=z,
+                                capstyle="round", joinstyle="round"), self.ov)
+        self.add(LineCollection(legs, colors=[(0.95, 0.9, 0.8, 0.55 * al)], linewidths=1.0, zorder=z + 0.05),
+                 self.ov)
+        self.add(Ellipse((x, (cy + 0.15 * s) / H_PX), 1.5 * s / W_PX, 1.8 * s / H_PX, fc=(0.08, 0.07, 0.07),
+                         ec=(0.95, 0.9, 0.8), lw=1.6, alpha=al, zorder=z + 0.1), self.ov)
+        self.add(Ellipse((x, (cy - 0.9 * s) / H_PX), 1.0 * s / W_PX, 0.9 * s / H_PX, fc=(0.12, 0.1, 0.1),
+                         ec=(0.95, 0.9, 0.8), lw=1.4, alpha=al, zorder=z + 0.2), self.ov)
+        for sd in (-1, 1):
+            self.add(Ellipse(((cx + sd * 0.2 * s) / W_PX, (cy - 1.05 * s) / H_PX), 0.22 * s / W_PX,
+                             0.22 * s / H_PX, fc="white", ec="none", alpha=al, zorder=z + 0.3), self.ov)
+        self.add(Ellipse((x, (cy + 0.25 * s) / H_PX), 0.5 * s / W_PX, 0.5 * s / H_PX, fc=RED, ec="none",
+                         alpha=0.9 * al, zorder=z + 0.25), self.ov)              # красная «метка» лиги
+
+    def dangle(self, x, y_top, f0, f_press, fi, y_hit, s=26, al=1.0):
+        """Паук спускается на нити к y_hit, «жмёт» в кадре f_press и уползает обратно наверх."""
+        down = ease_io((fi - f0) / max(f_press - f0, 1))
+        up = ease_io((fi - f_press - 16) / 20)
+        if up >= 1:
+            return
+        dip = 0.006 * np.exp(-max(fi - f_press, 0) / 4) if fi >= f_press else 0.0
+        y = y_top + (y_hit - y_top) * down * (1 - up) - dip
+        self.add(Rectangle((x - 0.6 / W_PX, y + 0.012), 1.2 / W_PX, max(y_top - y - 0.012, 0.0),
+                           fc=(1, 1, 1, 0.75 * al), ec="none", zorder=77.8), self.ov)
+        self.mascot(x, y + 0.012, s, al, wiggle=np.sin(fi * 0.9))
+
+    def burst(self, x, y, age, col, z=77.5, n=10, r0=40, r1=110):
+        if not 0 <= age < 14:
+            return
+        q = age / 14
+        segs = []
+        for k in range(n):
+            a = 2 * np.pi * k / n + 0.3
+            ra, rb = r0 + (r1 - r0) * q, r0 + (r1 - r0) * min(1, q + 0.35)
+            segs.append([(x + ra * np.cos(a) / W_PX, y + ra * np.sin(a) / H_PX),
+                         (x + rb * np.cos(a) / W_PX, y + rb * np.sin(a) / H_PX)])
+        self.add(LineCollection(segs, colors=[(*matplotlib.colors.to_rgb(col), 1 - q)], linewidths=4,
+                                capstyle="round", zorder=z), self.ov)
+
+    def like_cta(self, fi):
+        """После чемпиона: плашка «ЛАЙК = ПОДКОРМКА», паук на паутинке жмёт лайк."""
+        L = self.D.get("like_cta")
+        if not L or fi < L["f0"] or (L["f1"] is not None and fi >= L["f1"]):
+            return
+        age = fi - L["f0"]
+        left = (L["f1"] - fi) if L["f1"] is not None else self.D["total"] - fi
+        a = ease(age / 7) * min(1, left / 6)
+        cy = 0.302 - 0.025 * (1 - ease(age / 7))
+        w, h = 0.84, 0.082
+        self.add(FancyBboxPatch((0.5 - w / 2, cy - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.03",
+                                mutation_aspect=W_PX / H_PX, fc=(0.05, 0.04, 0.035, 0.86 * a),
+                                ec=(*matplotlib.colors.to_rgb(GOLD), a), lw=3, zorder=76), self.ov)
+        bx = 0.5 - w / 2 + 0.095
+        pressed = fi >= L["press"]
+        pa = fi - L["press"]
+        pop = 1 + (0.35 * np.exp(-pa / 4) * np.cos(pa * 0.6) if pressed else 0.0)
+        R_ = 56 * pop
+        self.add(Ellipse((bx, cy), 2 * R_ / W_PX, 2 * R_ / H_PX, fc=GOLD if pressed else (0.2, 0.2, 0.22),
+                         ec="white", lw=2.5, alpha=a, zorder=76.5), self.ov)
+        self.thumb(bx + 3 / W_PX, cy - 2 / H_PX, 44 * pop, "white" if not pressed else (0.13, 0.1, 0.06), a, 77,
+                   rot=(8 * np.sin(pa * 0.8) * np.exp(-pa / 8) if pressed else 0.0))
+        if pressed:
+            self.burst(bx, cy, pa, GOLD)
+            if pa < 30:
+                q = pa / 30
+                self.text(bx + 0.05, cy + 0.04 + 0.05 * q, "+1", 30, GOLD, alpha=a * (1 - q), zorder=79)
+        title, who, small = L["lines"]
+        tx = bx + 0.085
+        self.text(tx, cy + 0.02, title, 27, GOLD, alpha=a, ha="left", zorder=77, stroke=3)
+        self.text(tx, cy - 0.008, who, 17 * min(1.0, 34 / max(len(who), 1)), "white", alpha=a, bold=True,
+                  ha="left", zorder=77, stroke=2.5)
+        self.text(tx, cy - 0.029, small, 12, CREAM, alpha=0.9 * a, bold=True, ha="left", zorder=77, stroke=2)
+        if fi < L["press"] + 40:
+            self.dangle(bx, 1.02, L["f0"] + 4, L["press"], fi, cy + R_ / H_PX + 0.006, s=32, al=a)
+
+    def lock(self, x, y, s, opened, col, al=1.0, z=76):
+        cx, cy = x * W_PX, y * H_PX
+        t = np.radians(np.linspace(0, 180, 16))
+        lift = 0.45 * s if opened else 0.0
+        arc = np.c_[cx + 0.42 * s * np.cos(t) + (0.5 * s if opened else 0), cy + 0.25 * s + lift + 0.5 * s * np.sin(t)]
+        legs = [[(arc[0][0], arc[0][1]), (arc[0][0], cy + 0.1 * s + lift)],
+                [(arc[-1][0], arc[-1][1]), (arc[-1][0], cy + 0.1 * s + (lift if opened else 0))]]
+        self.add(LineCollection([self.pxp(arc)] + [self.pxp(l) for l in legs],
+                                colors=[(*matplotlib.colors.to_rgb(col), al)], linewidths=4.5, capstyle="round",
+                                zorder=z), self.ov)
+        self.poly_px(self.rrect(cx, cy - 0.25 * s, 1.25 * s, 0.95 * s, 0.14 * s), col, "black", 2, al, z + 0.1)
+        self.add(Ellipse((x, (cy - 0.2 * s) / H_PX), 0.24 * s / W_PX, 0.24 * s / H_PX, fc=(0.1, 0.08, 0.05),
+                         ec="none", alpha=al, zorder=z + 0.2), self.ov)
+
+    def bell(self, x, y, s, rot, al=1.0, z=77):
+        cx, cy = x * W_PX, y * H_PX
+        t = np.linspace(0, 1, 12)
+        side = np.c_[0.18 + 0.32 * t ** 1.6, 0.55 - 0.95 * t]
+        pts = np.r_[side, [(0.62, -0.42), (-0.62, -0.42)], side[::-1] * [-1, 1]] * s
+        c, sn = np.cos(np.radians(rot)), np.sin(np.radians(rot))
+        pts = np.c_[cx + pts[:, 0] * c - pts[:, 1] * sn, cy + pts[:, 0] * sn + pts[:, 1] * c]
+        self.poly_px(pts, "white", "black", 2, al, z)
+        self.add(Ellipse(((cx - 0.52 * s * sn) / W_PX, (cy - 0.52 * s * c) / H_PX), 0.3 * s / W_PX,
+                         0.3 * s / H_PX, fc="white", ec="black", lw=1.5, alpha=al, zorder=z - 0.1), self.ov)
+
+    def sub_cta(self, fi):
+        """На турнирной сетке: кнопка «ПОДПИСАТЬСЯ», которую жмёт паук, и замок «1000 подписчиков»."""
+        sub = self.D["sub_cta"]
+        age = fi - sub["f0"]
+        a = ease((age + 8) / 10)
+        pressed = fi >= sub["press"]
+        pa = fi - sub["press"]
+        title, line = sub["lines"]["after" if pressed else "before"]
+        y0 = 0.15 if self.D["goal"]["bar"] else 0.166
+        self.add(FancyBboxPatch((0.06, y0), 0.88, 0.378 - y0, boxstyle="round,pad=0,rounding_size=0.03",
+                                mutation_aspect=W_PX / H_PX, fc=(0.03, 0.03, 0.04, 0.93 * a),
+                                ec=(*matplotlib.colors.to_rgb(self.th["accent"]), 0.55 * a), lw=2, zorder=74.5),
+                 self.ov)
+        pop_t = 1 + (0.18 * np.exp(-pa / 4) if pressed and sub["lines"]["after"] != sub["lines"]["before"] else 0)
+        self.text(0.5, 0.352, title, 31 * min(1.0, 21 / max(len(title), 1)) * pop_t, GOLD, alpha=a, zorder=79)
+        self.text(0.5, 0.318, line, 17, "white", alpha=a, bold=True, zorder=79, stroke=3)   # поверх паучка
+        pop = 1 + (0.22 * np.exp(-pa / 4) * np.cos(pa * 0.7) if pressed else 0.0)
+        bw, bh, by = 0.5 * pop, 0.047 * pop, 0.266
+        fc = (0.24, 0.24, 0.26) if pressed else (0.86, 0.1, 0.1)
+        self.add(FancyBboxPatch((0.5 - bw / 2, by - bh / 2), bw, bh, boxstyle="round,pad=0,rounding_size=0.0235",
+                                mutation_aspect=W_PX / H_PX, fc=fc, ec="white", lw=2.5, alpha=a, zorder=75), self.ov)
+        if pressed:
+            self.text(0.5 - 0.02, by, "ПОДПИСАН ✓", 23 * pop, (0.85, 0.85, 0.85), alpha=a, zorder=76, stroke=0.01)
+            ring = 26 * np.sin(pa * 0.9) * np.exp(-pa / 12)
+            self.bell(0.5 + bw / 2 - 0.05, by + 0.002, 34 * pop, ring, a, 77)
+            self.burst(0.5 + 0.17, by + bh / 2, pa, "white", n=9, r0=24, r1=80)
+        else:
+            self.text(0.5, by, "ПОДПИСАТЬСЯ", 24, "white", alpha=a, zorder=76, stroke=0.01)
+        if fi < sub["press"] + 40:
+            self.dangle(0.5 + 0.17, 0.505, sub["f0"] - 2, sub["press"], fi, by + bh / 2 + 0.005, s=30, al=a)
+        g = self.D["goal"]
+        head, small = cta.goal_lines(g)
+        gy = 0.212
+        size = 15 * min(1.0, 34 / max(len(head), 1))
+        wt = self.text_w(head, size)
+        lx = 0.5 - (wt + 0.045) / 2
+        col = GOLD if g["reached"] else CREAM
+        shake = 2.0 * np.sin(fi * 1.7) if (not g["reached"] and (fi // 20) % 3 == 0) else 0.0
+        self.lock(lx + 0.012 + shake / W_PX, gy + 0.002, 26, g["reached"], GOLD, a, 76)
+        self.text(lx + 0.045, gy, head, size, col, alpha=a, ha="left", zorder=76, stroke=2.5)
+        if g["bar"]:
+            w = 0.42
+            self.add(Rectangle((0.5 - w / 2, gy - 0.03), w, 0.009, fc=(1, 1, 1, 0.18 * a), ec="none", zorder=75),
+                     self.ov)
+            self.add(Rectangle((0.5 - w / 2, gy - 0.03), w * g["frac"], 0.009, fc=GOLD, alpha=a, ec="none",
+                               zorder=75.5), self.ov)
+            self.text(0.5, gy - 0.047, small, 12, "white", alpha=0.85 * a, bold=True, zorder=76, stroke=2)
+        else:
+            self.text(0.5, gy - 0.03, small, 12, "white", alpha=0.85 * a, bold=True, zorder=76, stroke=2)
 
     def draw(self, fi):
         S, D, R = self.S, self.D, self.D["frames"][fi]
@@ -1707,6 +1942,7 @@ class Renderer:
                       "white", alpha=a * (1 - 0.25 * k), bold=True)
 
         self.rules(fi)
+        self.like_cta(fi)
 
         if R.get("vs", 0) > 0.01:
             a, age = R["vs"], R["vs_age"]

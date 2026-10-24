@@ -6,6 +6,8 @@
 
 Голоса болельщиков («болею за Кузю» в комментариях) копятся и перед ближайшим боем
 этого паука превращаются в «подкормку»: до +15% к размеру — это видно в ролике.
+Лайки ролика — тоже подкормка, для его победителя в следующем бою (src/cta.py: +0,5% за лайк,
+до +12%): победитель отбора получает её в финале, чемпион — в первом бою следующего сезона.
 
 Тема сезона (Хэллоуин и т. п.) берётся из расписания config/events.yaml при старте сезона
 и хранится в league.theme до его конца. Следующий сезон без записи — обычное оформление.
@@ -14,7 +16,7 @@ from __future__ import annotations
 
 import random
 
-from . import themes
+from . import cta, themes
 from .brand import STAGE_LOCATIONS
 
 QUALIFIERS = 4
@@ -84,9 +86,25 @@ def episode_slots(lg: dict, state: dict, roster: list[dict], rng: random.Random)
     for sid in ids:
         bonus = FAN_BONUS_MAX * votes.get(sid, 0) / total if total else 0.0
         crowned = state.get("career", {}).get(sid, {}).get("titles", 0) > 0     # корона прошлых чемпионов
-        slots.append(dict(by_id[sid], fan_bonus=round(bonus, 3), wildcard=sid in wild, crowned=crowned,
-                          costume=costumes.get(sid)))
+        slots.append(dict(by_id[sid], fan_bonus=round(bonus, 3), like_bonus=like_bonus(state, sid),
+                          wildcard=sid in wild, crowned=crowned, costume=costumes.get(sid)))
     return slots
+
+
+def like_bonus(state: dict, sid: str) -> float:
+    """Подкормка от лайков ролика, который этот паук выиграл последним (state.like_feed: id → video_id)."""
+    vid = state.get("like_feed", {}).get(sid)
+    if not vid:
+        return 0.0
+    likes = next((v.get("metrics", {}).get("likes", 0) for v in reversed(state.get("videos", []))
+                  if v.get("video_id") == vid), 0)
+    return cta.like_bonus(likes)
+
+
+def feed_likes(state: dict, winner: str, video_id: str | None) -> None:
+    """Лайки этого ролика накормят его победителя перед следующим боем."""
+    if video_id:
+        state.setdefault("like_feed", {})[winner] = video_id
 
 
 def episode_kind(lg: dict) -> str:
@@ -144,6 +162,7 @@ def record_episode(state: dict, slots: list[dict], result: dict) -> None:
         c["kills"] += result["kills"].get(s["id"], 0)
         lg["season_kills"][s["id"]] = lg["season_kills"].get(s["id"], 0) + result["kills"].get(s["id"], 0)
         state["fan_votes"].pop(s["id"], None)           # подкормка израсходована
+        state.get("like_feed", {}).pop(s["id"], None)
     w = result["winner"]
     career[w]["wins"] += 1
     lg["eliminated"] += [sid for sid in result["eliminated"] if sid != w]

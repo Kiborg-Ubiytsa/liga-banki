@@ -19,7 +19,7 @@ import importlib.util
 from pathlib import Path
 
 from . import roster as rosters
-from . import themes
+from . import cta, themes
 from .brand import STAGE_LOCATIONS
 from .state import load_yaml
 from .tournament import QUALIFIERS, SLOTS
@@ -89,8 +89,12 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
         *youtube_lines(links),
         "Новые бои — каждый день в 09:00 и 19:00 по Москве. За кого болеешь? 👇",
     ]
-    first = "\n".join(head + flavor + body)
+    subs = state.get("subscribers") or []
+    teaser = ["", cta.goal_text(cta.goal(subs[-1]["n"] if subs else None))]   # «1000 подписчиков → новый режим»
+    first = "\n".join(head + flavor + body + teaser)
     if len(first) > CAPTION_MAX:                  # подпись к фото ≤1024: сначала жертвуем атмосферной строкой
+        first = "\n".join(head + body + teaser)
+    if len(first) > CAPTION_MAX:                  # затем строкой про 1000 подписчиков
         first = "\n".join(head + body)
     costumes, fem = {}, {}
     new_ids = {s["id"] for s in joined}

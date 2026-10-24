@@ -14,7 +14,7 @@ import datetime as dt
 import json
 import random
 
-from . import analyst, bandit, metadata, publishers, season_posts, themes, tournament
+from . import analyst, bandit, cta, metadata, publishers, season_posts, themes, tournament
 from . import roster as rosters
 from .state import CACHE_DIR, OUT_DIR, load_state, load_yaml, save_state
 
@@ -155,9 +155,15 @@ def learn(state: dict, space: dict, cfg: dict, roster: list[dict], new_comments:
 
 
 # ---------- 3–4. генерация и загрузка ----------
+def last_subscribers(state: dict) -> int | None:
+    subs = state.get("subscribers") or []
+    return subs[-1]["n"] if subs else None
+
+
 def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict], yt, dry: bool,
             rng: random.Random, candidates: int) -> dict:
-    """roster — все персонажи (и ушедшие: их имена нужны в итогах). Состав сезона — league.pool."""
+    """roster — все персонажи (и ушедшие: их имена нужны в итогах). Состав сезона — league.pool.
+    Число подписчиков для призыва «1000 → новый режим» — последнее известное (cmd_run берёт свежее)."""
     from .short_gen import generate                    # тяжёлый импорт (matplotlib) — только тут
     names = {s["id"]: s["name"] for s in roster}
     lg = tournament.ensure_league(state, roster, rng, themes.schedule(),
@@ -170,7 +176,10 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     lab = tournament.labels(lg, names, prev_champ=names.get(prev) if prev else None)
     slots = tournament.episode_slots(lg, state, season_roster, rng)
     params, explored = bandit.choose(state["bandit"], space, cfg["exploration_rate"], rng)
-    episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab}   # lab несёт тему
+    target = int(cfg.get("subscriber_goal") or cta.SUBS_GOAL)
+    goal = cta.goal(last_subscribers(state), target)
+    episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab,   # lab несёт тему
+               "subs": goal["subs"], "subs_goal": target}
     standings = tournament.standings_lines(state, names)   # до боя: иначе в «В финале» уже победитель
     OUT_DIR.mkdir(exist_ok=True)
     out = OUT_DIR / f"s{lg['season']}e{lg['episode']}.mp4"
@@ -180,7 +189,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     season_res = season_posts.save_results(state, lg, slots, result, fans) if final else None
     # название и описание — только из того, что известно до боя
     title = metadata.title(params["title_style"], lab, result.get("spotlight"), by_id, final)
-    desc = metadata.description(lab, slots, standings, chan["hashtags"])
+    desc = metadata.description(lab, slots, standings, chan["hashtags"], goal)
     platforms = cfg.get("platforms", {})
     pub: dict[str, dict] = {}
 
@@ -193,7 +202,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
 
     vid = None
     upload = {"description": desc, "tags": metadata.tags(slots, lab.get("theme"), lab.get("kind")),
-              "comment": metadata.first_comment(lab, final)}
+              "comment": metadata.first_comment(lab, final, goal)}
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"
     else:
@@ -214,6 +223,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
         if platforms.get("vk"):
             attempt("vk", lambda: publishers.publish_vk(out, title.replace(" #shorts", ""), desc))
     yt_url = pub.get("youtube", {}).get("url") if pub.get("youtube", {}).get("ok") else None
+    tournament.feed_likes(state, result["winner"], vid)      # лайки ролика — подкормка его победителю
     if season_res is not None and yt_url:
         season_res["final_video"] = vid
     tg_posts = []
@@ -252,19 +262,33 @@ def cmd_run(dry: bool, candidates: int) -> None:
         print("сбор/обучение:", e)
         if not dry:
             publishers.notify_admin(f"⚠️ Лига Банки: сбор метрик упал, ролик всё равно выходит.\n{e}")
-    save_state(state)
-    rec = produce(state, space, cfg, chan, everyone, yt, dry, rng, candidates)
-    if yt:
+    if yt:                                    # до ролика: число подписчиков нужно для «1000 → новый режим»
         try:
             state.setdefault("subscribers", []).append({"at": now().isoformat(), "n": yt.channel_subscribers()})
         except Exception as e:
             print("subscribers:", e)
     save_state(state)
+    rec = produce(state, space, cfg, chan, everyone, yt, dry, rng, candidates)
+    goal_msg = check_goal(state, cfg)
+    save_state(state)
     print(json.dumps(rec, ensure_ascii=False, indent=2, default=str))
     if not dry:
         publishers.notify_admin(run_summary(state, rec))
+        if goal_msg:
+            publishers.notify_admin(goal_msg)
         if not any(p.get("ok") for p in rec["platforms"].values()):
             raise SystemExit("ни одна площадка не приняла ролик")
+
+
+def check_goal(state: dict, cfg: dict) -> str | None:
+    """Один раз, когда подписчиков стало ≥ цели: замок в роликах уже открылся, пора включать новый режим."""
+    target = int(cfg.get("subscriber_goal") or cta.SUBS_GOAL)
+    n = last_subscribers(state)
+    if n is None or n < target or state.get("subs_goal_reached"):
+        return None
+    state["subs_goal_reached"] = {"at": now().isoformat(), "n": n, "goal": target}
+    return (f"🎉 Лига Банки: {n} подписчиков на YouTube — цель {target} взята! В роликах замок уже открыт: "
+            "«НОВЫЙ РЕЖИМ — СКОРО». Пора включать новый режим — напиши Claude, каким он будет.")
 
 
 def run_summary(state: dict, rec: dict) -> str:
@@ -279,7 +303,9 @@ def run_summary(state: dict, rec: dict) -> str:
     lines.append(f"Победил {r['winner']}, слопал {r['champ_kills']}, {r['duration']:.0f} с")
     subs = state.get("subscribers", [])
     if subs:
-        lines.append(f"Подписчиков YouTube: {subs[-1]['n']}")
+        g = cta.goal(subs[-1]["n"])
+        lines.append(f"Подписчиков YouTube: {subs[-1]['n']}"
+                     + ("" if g["reached"] else f" (до {g['target']} — {g['left']})"))
     if state.get("insights"):
         lines.append("Claude: " + str(state["insights"][-1].get("notes", ""))[:600])
     return "\n".join(lines)
