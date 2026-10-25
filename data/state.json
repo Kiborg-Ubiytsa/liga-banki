@@ -2931,6 +2931,15 @@
           "averageViewDuration": 29,
           "averageViewPercentage": 46.54,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-10-25T15:51:33.870441+00:00",
+          "views": 1135,
+          "likes": 12,
+          "comments": 1,
+          "averageViewDuration": 29,
+          "averageViewPercentage": 46.54,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -2938,7 +2947,8 @@
         "Автоплатежа"
       ],
       "votes_counted": true,
-      "reward": 0.4167
+      "reward": 0.4167,
+      "final": true
     },
     {
       "video_id": "bK1OEDeP7fk",
@@ -3075,6 +3085,15 @@
           "averageViewDuration": 23,
           "averageViewPercentage": 45.27,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-25T15:51:34.035389+00:00",
+          "views": 296,
+          "likes": 2,
+          "comments": 0,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 45.27,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -3190,7 +3209,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 887,
+        "views": 927,
         "likes": 2,
         "comments": 2
       },
@@ -3216,6 +3235,12 @@
         {
           "at": "2026-10-25T05:51:34.179032+00:00",
           "views": 887,
+          "likes": 2,
+          "comments": 2
+        },
+        {
+          "at": "2026-10-25T15:51:34.091357+00:00",
+          "views": 927,
           "likes": 2,
           "comments": 2
         }
@@ -3325,7 +3350,7 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 542,
+        "views": 582,
         "likes": 3,
         "comments": 1
       },
@@ -3345,6 +3370,12 @@
         {
           "at": "2026-10-25T05:51:34.234536+00:00",
           "views": 542,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-25T15:51:34.181430+00:00",
+          "views": 582,
           "likes": 3,
           "comments": 1
         }
@@ -3453,7 +3484,7 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 733,
+        "views": 755,
         "likes": 4,
         "comments": 2
       },
@@ -3469,13 +3500,20 @@
           "views": 733,
           "likes": 4,
           "comments": 2
+        },
+        {
+          "at": "2026-10-25T15:51:34.236274+00:00",
+          "views": 755,
+          "likes": 4,
+          "comments": 2
         }
       ],
       "comments_sample": [
         "🎬 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!",
         "Очень круто! Мне нравятся ваши видео!! Почему у этого канала так мало подписчиков?"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.3636
     },
     {
       "video_id": "yZ6BrjaDtKc",
@@ -3576,8 +3614,8 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 131,
-        "likes": 3,
+        "views": 176,
+        "likes": 4,
         "comments": 1
       },
       "snapshots": [
@@ -3585,6 +3623,12 @@
           "at": "2026-10-25T05:51:34.335284+00:00",
           "views": 131,
           "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-25T15:51:34.311169+00:00",
+          "views": 176,
+          "likes": 4,
           "comments": 1
         }
       ],
@@ -3692,14 +3736,130 @@
         "comment": "🎬 🏆 Финал сезона 5! Кто достоин короны? Сезон 6 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
       },
       "theme": "casting",
-      "kind": "final"
+      "kind": "final",
+      "metrics": {
+        "views": 42,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-25T15:51:34.370414+00:00",
+          "views": 42,
+          "likes": 1,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🎬 🏆 Финал сезона 5! Кто достоин короны? Сезон 6 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "Al4M2Or6CD4",
+      "episode": "Сезон 6 · отбор #1",
+      "title": "🆕 СЕЗОН 6 СТАРТУЕТ: 12 пауков, банка из-под огурцов. Кто первым пройдёт в финал? #shorts",
+      "params": {
+        "hook": "one_left",
+        "pace": 1.0,
+        "bpm": 128,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "sub_cta": "spider",
+        "title_style": "question"
+      },
+      "explored": true,
+      "result": {
+        "winner": "timlid",
+        "runner_up": "spam",
+        "duration": 66.63333333333334,
+        "seed": 188072,
+        "drama": 7.29,
+        "champ_rank": 6,
+        "champ_kills": 5,
+        "growth": 2.0,
+        "kills": {
+          "komissiya": 1,
+          "timlid": 5,
+          "cashback": 1,
+          "spam": 3,
+          "bot": 1
+        },
+        "eliminated": [
+          "itshnik",
+          "freelancer",
+          "miner",
+          "promokod",
+          "boomer",
+          "komissiya",
+          "hr",
+          "cashback",
+          "energetik",
+          "bot",
+          "spam"
+        ],
+        "spotlight": {
+          "id": "miner",
+          "reason": "any",
+          "sub": "греет банку"
+        },
+        "finishers": [
+          "СМУЗИ!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ОСТРЫЙ СОУС!",
+          "ШАУРМА!",
+          "ОСТРЫЙ СОУС!",
+          "ШАУРМА!"
+        ]
+      },
+      "published": "2026-10-25T16:06:15.241673+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s6e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "Al4M2Or6CD4",
+          "url": "https://youtube.com/shorts/Al4M2Or6CD4"
+        }
+      },
+      "upload": {
+        "description": "🆕 Сезон 6 стартует! Отбор #1 из 4 — банка из-под огурцов.\n👑 Действующий чемпион — Зумер.\nЛИГА БАНКИ · Сезон 6 · отбор #1 · локация: банка из-под огурцов.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Бот, Фрилансер, Комиссия, Спам, Бумер, Промокод, Майнер, Тимлид, Энергетик, Эйчар, Айтишник, Кэшбэк.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\n👍 Лайк = подкормка: каждый лайк этого ролика даёт его победителю +0,5% к размеру в следующем бою (до +12%).\n🔔 Подпишись, чтобы не пропустить финал сезона: новые бои каждый день в 09:00 и 19:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984.\n\nСезон 6\nЛюбимцы зрителей: Лайк (1)\n\nДальше — отбор #2\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "новый сезон",
+          "старт сезона",
+          "Бот",
+          "Фрилансер",
+          "Комиссия",
+          "Спам",
+          "Бумер",
+          "Промокод"
+        ],
+        "comment": "🆕 Сезон 6 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
+      },
+      "kind": "premiere",
+      "season_posts": [
+        "итоги сезона 5",
+        "анонс сезона 6",
+        "участники"
+      ]
     }
   ],
   "bandit": {
     "hook": {
       "one_left": [
-        3.5366,
-        5.463400000000001
+        3.9002,
+        6.099800000000001
       ],
       "hungry": [
         3.3834,
@@ -3716,8 +3876,8 @@
         5.892999999999999
       ],
       "1.0": [
-        4.4135,
-        5.586499999999999
+        4.7771,
+        6.222899999999999
       ],
       "1.15": [
         2.7930999999999995,
@@ -3726,8 +3886,8 @@
     },
     "bpm": {
       "128": [
-        3.6525000000000003,
-        7.347499999999999
+        4.016100000000001,
+        7.983899999999999
       ],
       "140": [
         3.9939999999999998,
@@ -3740,8 +3900,8 @@
     },
     "scale": {
       "a_minor": [
-        2.9945000000000004,
-        6.0055
+        3.3581000000000003,
+        6.6419
       ],
       "e_phrygian": [
         3.2589,
@@ -3754,8 +3914,8 @@
     },
     "jingle_timbre": {
       "pluck": [
-        2.5434,
-        5.4566
+        2.907,
+        6.093
       ],
       "brass": [
         4.895200000000001,
@@ -3768,8 +3928,8 @@
     },
     "comic": {
       "normal": [
-        6.009300000000001,
-        9.990699999999999
+        6.372900000000001,
+        10.627099999999999
       ],
       "rich": [
         3.3043,
@@ -3778,8 +3938,8 @@
     },
     "outro_cta": {
       "bet": [
-        4.7381,
-        7.2619
+        5.1017,
+        7.8983
       ],
       "vote": [
         3.1679,
@@ -3800,8 +3960,8 @@
         7.370799999999998
       ],
       "stakes": [
-        2.2083,
-        3.7917
+        2.5719,
+        4.428100000000001
       ]
     },
     "sub_cta": {
@@ -3821,177 +3981,98 @@
   },
   "insights": [],
   "league": {
-    "season": 5,
-    "episode": 6,
+    "season": 6,
+    "episode": 2,
     "pool": [
-      "zoomer",
-      "merkuriy",
-      "spam",
-      "miner",
-      "hater",
-      "energetik",
-      "bug",
-      "deadline",
-      "deploy",
-      "boomer",
-      "coach",
-      "kriptan",
-      "courier",
-      "cringe",
-      "bot",
-      "marketplace",
-      "captcha",
-      "selfemp",
-      "freelancer",
-      "toxic",
-      "promokod",
-      "senior",
-      "zhdun",
-      "sozvon",
-      "hr",
-      "numerolog",
-      "neuronka",
-      "crush",
-      "hype",
-      "ipotechnik",
-      "skuf",
-      "shlyopa",
-      "sigma",
-      "cashback",
-      "komissiya",
-      "streamer",
-      "timlid",
-      "podpiska",
-      "tarolog",
-      "vibecoder",
-      "jun",
-      "ficha",
-      "deepfake",
-      "autopay",
-      "like",
       "itshnik",
+      "promokod",
+      "cashback",
+      "hr",
+      "komissiya",
+      "spam",
+      "bot",
+      "boomer",
+      "freelancer",
+      "miner",
+      "energetik",
+      "timlid",
+      "captcha",
+      "hater",
+      "dushnila",
+      "marketplace",
+      "hype",
+      "autopay",
+      "jun",
+      "crush",
+      "deadline",
+      "senior",
+      "bug",
+      "numerolog",
+      "deepfake",
+      "deploy",
+      "shlyopa",
+      "coach",
+      "like",
+      "toxic",
+      "zoomer",
+      "selfemp",
+      "merkuriy",
+      "streamer",
+      "tarolog",
+      "sozvon",
+      "zhdun",
+      "ipotechnik",
+      "courier",
       "pvz",
-      "dushnila"
+      "cringe",
+      "kriptan",
+      "ficha",
+      "neuronka",
+      "podpiska",
+      "skuf",
+      "vibecoder",
+      "sigma"
     ],
     "qualified": [
-      "coach",
-      "senior",
-      "sigma",
-      "dushnila"
+      "timlid"
     ],
     "season_kills": {
-      "miner": 0,
-      "deploy": 0,
-      "boomer": 1,
-      "energetik": 0,
-      "merkuriy": 0,
-      "spam": 0,
-      "coach": 3,
-      "kriptan": 2,
-      "deadline": 1,
-      "zoomer": 6,
-      "hater": 1,
-      "bug": 0,
-      "toxic": 2,
+      "bot": 1,
       "freelancer": 0,
-      "bot": 0,
-      "marketplace": 1,
+      "komissiya": 1,
+      "spam": 3,
+      "boomer": 0,
       "promokod": 0,
-      "selfemp": 1,
-      "sozvon": 2,
-      "captcha": 0,
-      "senior": 5,
-      "zhdun": 0,
-      "cringe": 1,
-      "courier": 0,
-      "numerolog": 0,
-      "sigma": 5,
-      "skuf": 5,
-      "shlyopa": 0,
+      "miner": 0,
+      "timlid": 5,
+      "energetik": 0,
       "hr": 0,
-      "komissiya": 6,
-      "neuronka": 1,
-      "cashback": 0,
-      "crush": 0,
-      "streamer": 0,
-      "ipotechnik": 0,
-      "hype": 1,
-      "ficha": 0,
-      "vibecoder": 1,
       "itshnik": 0,
-      "pvz": 0,
-      "tarolog": 1,
-      "like": 0,
-      "deepfake": 0,
-      "timlid": 0,
-      "podpiska": 3,
-      "jun": 0,
-      "dushnila": 6,
-      "autopay": 0
+      "cashback": 1
     },
     "eliminated": [
-      "energetik",
-      "bug",
-      "deploy",
-      "hater",
-      "merkuriy",
-      "spam",
-      "miner",
-      "kriptan",
-      "boomer",
-      "deadline",
-      "zoomer",
-      "promokod",
-      "freelancer",
-      "marketplace",
-      "bot",
-      "cringe",
-      "zhdun",
-      "captcha",
-      "selfemp",
-      "courier",
-      "toxic",
-      "sozvon",
-      "shlyopa",
-      "ipotechnik",
-      "hype",
-      "crush",
-      "streamer",
-      "komissiya",
-      "cashback",
-      "numerolog",
-      "hr",
-      "neuronka",
-      "skuf",
-      "jun",
-      "like",
-      "timlid",
-      "vibecoder",
-      "deepfake",
-      "ficha",
-      "pvz",
-      "autopay",
       "itshnik",
-      "tarolog",
-      "podpiska",
-      "like",
-      "sozvon",
-      "toxic",
-      "skuf",
-      "podpiska",
-      "dushnila",
-      "kriptan",
-      "sigma",
-      "coach",
-      "senior",
-      "komissiya"
+      "freelancer",
+      "miner",
+      "promokod",
+      "boomer",
+      "komissiya",
+      "hr",
+      "cashback",
+      "energetik",
+      "bot",
+      "spam"
     ],
-    "champion": "zoomer",
-    "theme": "casting",
+    "champion": null,
+    "theme": null,
     "announced": true
   },
-  "fan_votes": {},
-  "season_votes": {},
+  "fan_votes": {
+    "like": 1
+  },
+  "season_votes": {
+    "like": 1
+  },
   "career": {
     "hype": {
       "fights": 7,
@@ -4001,14 +4082,14 @@
       "titles": 0
     },
     "itshnik": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
       "kills": 5,
       "finals": 0,
       "titles": 0
     },
     "freelancer": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 1,
       "finals": 0,
@@ -4064,7 +4145,7 @@
       "titles": 0
     },
     "hr": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -4134,9 +4215,9 @@
       "titles": 0
     },
     "cashback": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
-      "kills": 6,
+      "kills": 7,
       "finals": 0,
       "titles": 0
     },
@@ -4184,14 +4265,14 @@
       "titles": 1
     },
     "boomer": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 3,
       "finals": 0,
       "titles": 0
     },
     "miner": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -4205,10 +4286,10 @@
       "titles": 1
     },
     "timlid": {
-      "fights": 6,
-      "wins": 1,
-      "kills": 5,
-      "finals": 1,
+      "fights": 7,
+      "wins": 2,
+      "kills": 10,
+      "finals": 2,
       "titles": 0
     },
     "podpiska": {
@@ -4219,7 +4300,7 @@
       "titles": 0
     },
     "energetik": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 1,
       "finals": 0,
@@ -4247,16 +4328,16 @@
       "titles": 0
     },
     "komissiya": {
-      "fights": 7,
+      "fights": 8,
       "wins": 1,
-      "kills": 10,
+      "kills": 11,
       "finals": 1,
       "titles": 0
     },
     "bot": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
-      "kills": 2,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -4289,14 +4370,14 @@
       "titles": 0
     },
     "spam": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
-      "kills": 4,
+      "kills": 7,
       "finals": 0,
       "titles": 0
     },
     "promokod": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
       "kills": 5,
       "finals": 0,
@@ -4308,7 +4389,7 @@
       "kills": 6,
       "finals": 2,
       "titles": 0,
-      "votes": 1
+      "votes": 2
     },
     "captcha": {
       "fights": 6,
@@ -4431,6 +4512,10 @@
     },
     {
       "at": "2026-10-25T05:51:34.631541+00:00",
+      "n": 16
+    },
+    {
+      "at": "2026-10-25T15:51:34.671107+00:00",
       "n": 16
     }
   ],
@@ -4733,7 +4818,7 @@
       ],
       "titles": 2,
       "final_video": "h_tb-nBljOw",
-      "posted": false,
+      "posted": true,
       "pool": [
         "zoomer",
         "merkuriy",
@@ -4789,10 +4874,12 @@
   "season_themes": {
     "3": "pixel",
     "4": null,
-    "5": "casting"
+    "5": "casting",
+    "6": null
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
-    "zoomer": "h_tb-nBljOw"
+    "zoomer": "h_tb-nBljOw",
+    "timlid": "Al4M2Or6CD4"
   }
 }
