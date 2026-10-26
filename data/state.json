@@ -3045,12 +3045,12 @@
       },
       "kind": "final",
       "metrics": {
-        "views": 296,
-        "likes": 2,
+        "views": 965,
+        "likes": 5,
         "comments": 0,
-        "averageViewDuration": 23,
-        "averageViewPercentage": 45.27,
-        "subscribersGained": 0
+        "averageViewDuration": 22,
+        "averageViewPercentage": 45.06,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -3094,13 +3094,23 @@
           "averageViewDuration": 23,
           "averageViewPercentage": 45.27,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-26T05:51:31.425443+00:00",
+          "views": 965,
+          "likes": 5,
+          "comments": 0,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 45.06,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 4! Кто достоин короны? Сезон 5 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою."
       ],
       "votes_counted": true,
-      "reward": 0.3421
+      "reward": 0.3421,
+      "final": true
     },
     {
       "video_id": "5Djeyp3mghk",
@@ -3209,9 +3219,12 @@
         "участники"
       ],
       "metrics": {
-        "views": 927,
-        "likes": 2,
-        "comments": 2
+        "views": 729,
+        "likes": 1,
+        "comments": 1,
+        "averageViewDuration": 24,
+        "averageViewPercentage": 43.69,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -3243,6 +3256,15 @@
           "views": 927,
           "likes": 2,
           "comments": 2
+        },
+        {
+          "at": "2026-10-26T05:51:31.590308+00:00",
+          "views": 729,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 43.69,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -3350,9 +3372,12 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 582,
-        "likes": 3,
-        "comments": 1
+        "views": 437,
+        "likes": 2,
+        "comments": 0,
+        "averageViewDuration": 22,
+        "averageViewPercentage": 36.63,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -3378,6 +3403,15 @@
           "views": 582,
           "likes": 3,
           "comments": 1
+        },
+        {
+          "at": "2026-10-26T05:51:31.753614+00:00",
+          "views": 437,
+          "likes": 2,
+          "comments": 0,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 36.63,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -3484,9 +3518,9 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 755,
+        "views": 760,
         "likes": 4,
-        "comments": 2
+        "comments": 3
       },
       "snapshots": [
         {
@@ -3506,6 +3540,12 @@
           "views": 755,
           "likes": 4,
           "comments": 2
+        },
+        {
+          "at": "2026-10-26T05:51:31.816029+00:00",
+          "views": 760,
+          "likes": 4,
+          "comments": 3
         }
       ],
       "comments_sample": [
@@ -3614,8 +3654,8 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 176,
-        "likes": 4,
+        "views": 188,
+        "likes": 5,
         "comments": 1
       },
       "snapshots": [
@@ -3630,12 +3670,19 @@
           "views": 176,
           "likes": 4,
           "comments": 1
+        },
+        {
+          "at": "2026-10-26T05:51:31.890434+00:00",
+          "views": 188,
+          "likes": 5,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🎬 Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.1957
     },
     {
       "video_id": "h_tb-nBljOw",
@@ -3738,8 +3785,8 @@
       "theme": "casting",
       "kind": "final",
       "metrics": {
-        "views": 42,
-        "likes": 1,
+        "views": 54,
+        "likes": 2,
         "comments": 1
       },
       "snapshots": [
@@ -3747,6 +3794,12 @@
           "at": "2026-10-25T15:51:34.370414+00:00",
           "views": 42,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-26T05:51:31.955011+00:00",
+          "views": 54,
+          "likes": 2,
           "comments": 1
         }
       ],
@@ -3852,7 +3905,118 @@
         "итоги сезона 5",
         "анонс сезона 6",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 77,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-26T05:51:32.027938+00:00",
+          "views": 77,
+          "likes": 1,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🆕 Сезон 6 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "dcO8T_ccaAs",
+      "episode": "Сезон 6 · отбор #2",
+      "title": "Автоплатёж в короне против 11 голодных пауков. Выйдет из банки? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 0.85,
+        "bpm": 128,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "rich",
+        "outro_cta": "bet",
+        "sub_cta": "lid",
+        "title_style": "story"
+      },
+      "explored": true,
+      "result": {
+        "winner": "hype",
+        "runner_up": "numerolog",
+        "duration": 62.3,
+        "seed": 736761,
+        "drama": 7.99,
+        "champ_rank": 10,
+        "champ_kills": 3,
+        "growth": 1.77,
+        "kills": {
+          "deadline": 1,
+          "hype": 3,
+          "captcha": 1,
+          "hater": 1,
+          "bug": 1,
+          "numerolog": 3,
+          "jun": 1
+        },
+        "eliminated": [
+          "crush",
+          "autopay",
+          "dushnila",
+          "senior",
+          "captcha",
+          "hater",
+          "marketplace",
+          "deadline",
+          "bug",
+          "jun",
+          "numerolog"
+        ],
+        "spotlight": {
+          "id": "autopay",
+          "reason": "crown",
+          "sub": "чемпион прошлого сезона"
+        },
+        "finishers": [
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!"
+        ]
+      },
+      "published": "2026-10-26T06:04:27.745735+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s6e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "dcO8T_ccaAs",
+          "url": "https://youtube.com/shorts/dcO8T_ccaAs"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 6 · отбор #2 · локация: старый аквариум.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Душнила, Сеньор, Нумеролог, Капча, Хейтер, Маркетплейс, Краш, Джун, Хайп, Автоплатёж, Баг, Дедлайн.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\n👍 Лайк = подкормка: каждый лайк этого ролика даёт его победителю +0,5% к размеру в следующем бою (до +12%).\n🔔 Подпишись, чтобы не пропустить финал сезона: новые бои каждый день в 09:00 и 19:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984.\n\nСезон 6\nВ финале: Тимлид\nБольше всех съели: Тимлид (5), Спам (3), Бот (1)\nЛюбимцы зрителей: Лайк (2)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "Душнила",
+          "Сеньор",
+          "Нумеролог",
+          "Капча",
+          "Хейтер",
+          "Маркетплейс"
+        ],
+        "comment": "Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
+      },
+      "kind": "qualifier"
     }
   ],
   "bandit": {
@@ -3862,8 +4026,8 @@
         6.099800000000001
       ],
       "hungry": [
-        3.3834,
-        6.616599999999999
+        3.5791,
+        7.4209
       ],
       "bet": [
         3.3936,
@@ -3872,8 +4036,8 @@
     },
     "pace": {
       "0.85": [
-        3.107,
-        5.892999999999999
+        3.3027,
+        6.6972999999999985
       ],
       "1.0": [
         4.7771,
@@ -3890,8 +4054,8 @@
         7.983899999999999
       ],
       "140": [
-        3.9939999999999998,
-        6.005999999999999
+        4.1897,
+        6.8103
       ],
       "150": [
         2.6671,
@@ -3904,8 +4068,8 @@
         6.6419
       ],
       "e_phrygian": [
-        3.2589,
-        3.7411
+        3.4546,
+        4.5454
       ],
       "d_minor": [
         4.0602,
@@ -3918,8 +4082,8 @@
         6.093
       ],
       "brass": [
-        4.895200000000001,
-        8.1048
+        5.090900000000001,
+        8.909099999999999
       ],
       "marimba": [
         2.875,
@@ -3932,14 +4096,14 @@
         10.627099999999999
       ],
       "rich": [
-        3.3043,
-        6.6956999999999995
+        3.5,
+        7.5
       ]
     },
     "outro_cta": {
       "bet": [
-        5.1017,
-        7.8983
+        5.2974000000000006,
+        8.7026
       ],
       "vote": [
         3.1679,
@@ -3956,8 +4120,8 @@
         6.523899999999999
       ],
       "question": [
-        4.6292,
-        7.370799999999998
+        4.8249,
+        8.175099999999999
       ],
       "stakes": [
         2.5719,
@@ -3970,8 +4134,8 @@
         1.0
       ],
       "lid": [
-        1.0,
-        1.0
+        1.1957,
+        1.8043
       ],
       "serial": [
         1.0,
@@ -3982,7 +4146,7 @@
   "insights": [],
   "league": {
     "season": 6,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "itshnik",
       "promokod",
@@ -4034,7 +4198,8 @@
       "sigma"
     ],
     "qualified": [
-      "timlid"
+      "timlid",
+      "hype"
     ],
     "season_kills": {
       "bot": 1,
@@ -4048,7 +4213,19 @@
       "energetik": 0,
       "hr": 0,
       "itshnik": 0,
-      "cashback": 1
+      "cashback": 1,
+      "dushnila": 0,
+      "senior": 0,
+      "numerolog": 3,
+      "captcha": 1,
+      "hater": 1,
+      "marketplace": 0,
+      "crush": 0,
+      "jun": 1,
+      "hype": 3,
+      "autopay": 0,
+      "bug": 1,
+      "deadline": 1
     },
     "eliminated": [
       "itshnik",
@@ -4061,24 +4238,35 @@
       "cashback",
       "energetik",
       "bot",
-      "spam"
+      "spam",
+      "crush",
+      "autopay",
+      "dushnila",
+      "senior",
+      "captcha",
+      "hater",
+      "marketplace",
+      "deadline",
+      "bug",
+      "jun",
+      "numerolog"
     ],
     "champion": null,
     "theme": null,
     "announced": true
   },
   "fan_votes": {
-    "like": 1
+    "like": 2
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
-      "fights": 7,
-      "wins": 0,
-      "kills": 9,
-      "finals": 0,
+      "fights": 8,
+      "wins": 1,
+      "kills": 12,
+      "finals": 1,
       "titles": 0
     },
     "itshnik": {
@@ -4096,7 +4284,7 @@
       "titles": 0
     },
     "senior": {
-      "fights": 7,
+      "fights": 8,
       "wins": 1,
       "kills": 9,
       "finals": 1,
@@ -4159,23 +4347,23 @@
       "titles": 0
     },
     "deadline": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
-      "kills": 3,
+      "kills": 4,
       "finals": 0,
       "titles": 0
     },
     "jun": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
-      "kills": 9,
+      "kills": 10,
       "finals": 0,
       "titles": 0
     },
     "numerolog": {
-      "fights": 6,
+      "fights": 7,
       "wins": 1,
-      "kills": 3,
+      "kills": 6,
       "finals": 1,
       "titles": 0
     },
@@ -4201,9 +4389,9 @@
       "titles": 0
     },
     "hater": {
-      "fights": 7,
+      "fights": 8,
       "wins": 1,
-      "kills": 5,
+      "kills": 6,
       "finals": 1,
       "titles": 0
     },
@@ -4250,7 +4438,7 @@
       "titles": 0
     },
     "autopay": {
-      "fights": 7,
+      "fights": 8,
       "wins": 1,
       "kills": 5,
       "finals": 0,
@@ -4314,7 +4502,7 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 8,
+      "fights": 9,
       "wins": 1,
       "kills": 15,
       "finals": 1,
@@ -4342,14 +4530,14 @@
       "titles": 0
     },
     "bug": {
-      "fights": 6,
+      "fights": 7,
       "wins": 1,
-      "kills": 10,
+      "kills": 11,
       "finals": 1,
       "titles": 0
     },
     "crush": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -4389,12 +4577,12 @@
       "kills": 6,
       "finals": 2,
       "titles": 0,
-      "votes": 2
+      "votes": 3
     },
     "captcha": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
-      "kills": 5,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -4406,7 +4594,7 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 2,
       "finals": 0,
@@ -4516,6 +4704,10 @@
     },
     {
       "at": "2026-10-25T15:51:34.671107+00:00",
+      "n": 16
+    },
+    {
+      "at": "2026-10-26T05:51:32.237906+00:00",
       "n": 16
     }
   ],
@@ -4880,6 +5072,7 @@
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
     "zoomer": "h_tb-nBljOw",
-    "timlid": "Al4M2Or6CD4"
+    "timlid": "Al4M2Or6CD4",
+    "hype": "dcO8T_ccaAs"
   }
 }
