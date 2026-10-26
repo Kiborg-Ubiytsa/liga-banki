@@ -220,7 +220,7 @@ def place(D: dict, dur: float, bleep: bool = False, lo: float | None = None,
                 cost += w * (2.0 if (t - t0) / dur > 0.65 else 1.0)
         if vs_t is not None and t0 + dur > vs_t:
             cost += 1.5 + 0.3 * (t0 + dur - vs_t)
-        cost += 0.03 * (t0 - lo)
+        cost += 0.4 * (t0 - lo)                      # пауз в озвучке поменьше
         if best is None or cost < best:
             best, best_t = cost, float(t0)
     return best_t
