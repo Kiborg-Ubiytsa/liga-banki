@@ -231,7 +231,7 @@ GHOST_LEAD = 0.6
 
 
 def fx_witch(x):
-    return room(drive(flanger(x, 0.5, 4.0, 0.85), 1.8), 0.8, 0.2, 12)
+    return room(drive(flanger(x, 0.5, 3.0, 0.55), 1.5), 0.8, 0.15, 12)
 
 
 def fx_phone(x):
@@ -377,7 +377,7 @@ PRESETS = {
     "бабка": dict(voice="irina", speed=0.86, pitch=3, fx=lambda x, s: vib(tremolo(x, 7.5, 0.55), 6.5, 0.45)),
     "пьяный": dict(voice="denis", speed=0.8, pitch=-1, fx=lambda x, s: fx_drunk(x)),
     "призрак": dict(voice="ruslan", speed=0.9, pitch=-3, fx=lambda x, s: fx_ghost(x), lead=GHOST_LEAD),
-    "ведьма": dict(voice="irina", speed=1.0, pitch=5, fx=lambda x, s: fx_witch(x)),
+    "ведьма": dict(voice="irina", speed=0.96, pitch=4, fx=lambda x, s: fx_witch(x)),
     "телефон": dict(voice="dmitri", speed=1.1, pitch=0, fx=lambda x, s: fx_phone(x)),
     "мегафон": dict(voice="ruslan", speed=1.08, pitch=0, fx=lambda x, s: fx_megaphone(x)),
     "эхо": dict(voice="denis", speed=1.0, pitch=0, fx=lambda x, s: fx_stadium(x)),
