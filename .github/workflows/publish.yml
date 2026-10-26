@@ -63,7 +63,12 @@ jobs:
           cache: pip
 
       - name: Системные пакеты
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        timeout-minutes: 10
+        run: |
+          # ffmpeg обычно уже есть в образе раннера; apt у GitHub иногда зависает на полчаса
+          if command -v ffmpeg && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 \
+             && ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libopus; then exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - run: pip install -r requirements.txt
 
