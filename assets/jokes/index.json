@@ -1,4 +1,172 @@
 {
+ "ad_antineighbor": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.28,
+  "file": "ad_antineighbor.ogg",
+  "hash": "d04d8b728122",
+  "kind": "ad",
+  "text": "Реклама! Устал от соседей по банке? Новый спрей «Антисосед»! Брызни — и сосед исчезнет! Спрей не работает. Сосед исчезнет сам. Вместе с вами.",
+  "voices": [
+   "мегафон",
+   "найткор",
+   "телефон"
+  ]
+ },
+ "ad_fly_delivery": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.32,
+  "file": "ad_fly_delivery.ogg",
+  "hash": "4d80a3630a6e",
+  "kind": "ad",
+  "text": "Доставка мух за пятнадцать минут! Муха в пути. Муха в пути. Муха съедена курьером. Приносим извинения.",
+  "voices": [
+   "мегафон",
+   "телефон"
+  ]
+ },
+ "ad_free_slot": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.79,
+  "file": "ad_free_slot.ogg",
+  "hash": "921a2877f07f",
+  "kind": "ad",
+  "text": "Вы смотрите рекламу, которую никто не заказывал. Рекламное место свободно. Паук на связи. Восемь лап — восемь звонков одновременно.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "ad_jar_installments": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.29,
+  "file": "ad_jar_installments.ogg",
+  "hash": "2b825de8ce81",
+  "kind": "ad",
+  "text": "Только сегодня! Банка в рассрочку! Первый взнос — две лапы. Ежемесячный платёж — одна лапа. Переплата — вы.",
+  "voices": [
+   "мегафон",
+   "телефон"
+  ]
+ },
+ "ad_millionaire_course": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.01,
+  "file": "ad_millionaire_course.ogg",
+  "hash": "4562b912d742",
+  "kind": "ad",
+  "text": "Новинка! Курс «Как стать пауком-миллионером за три дня»! Отзывов нет. Всех выпускников съели на третий день. Зато курс окупился.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "ad_socks": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.16,
+  "file": "ad_socks.ogg",
+  "hash": "b0531a38caa6",
+  "kind": "ad",
+  "text": "Реклама от бабушки! Носки на восемь ног! Вязаные! Тёплые! Восьмой носок теряется в стирке. Как у всех.",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "ad_sticky_web": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 12.27,
+  "file": "ad_sticky_web.ogg",
+  "hash": "e8cfbca8709a",
+  "kind": "ad",
+  "text": "Паутина «Липучка Премиум». Держит всё: мух, комаров и ваши обещания начать с понедельника. Не является лекарством. Не является паутиной. Чем является — неизвестно.",
+  "voices": [
+   "ведущая",
+   "телефон"
+  ]
+ },
+ "aff_close_eyes": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.88,
+  "file": "aff_close_eyes.ogg",
+  "hash": "6660168c4bc7",
+  "kind": "affirmation",
+  "text": "Закрой глаза. Все восемь. Представь, что ты не в банке. Ты на свободе. Трава, ветер, мухи… А теперь открывай. Ты в банке.",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "aff_gratitude": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 12.36,
+  "file": "aff_gratitude.ogg",
+  "hash": "0535c46e4333",
+  "kind": "affirmation",
+  "text": "Практика благодарности. Скажи спасибо за то, что у тебя есть. Спасибо за ноги! Спасибо за банку! Спасибо, что меня ещё не съели! Пожалуйста. Пока.",
+  "voices": [
+   "белка",
+   "ведущая",
+   "диктор"
+  ]
+ },
+ "aff_monday": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.79,
+  "file": "aff_monday.ogg",
+  "hash": "0554089ef2bf",
+  "kind": "affirmation",
+  "text": "Аффирмация на понедельник. Повторяй. Я справлюсь. Я сильный. Я выпью кофе и съем соседа. Всё будет хорошо.",
+  "voices": [
+   "ведущая",
+   "пьяный"
+  ]
+ },
+ "aff_not_food": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.22,
+  "file": "aff_not_food.ogg",
+  "hash": "7b4c7513dabf",
+  "kind": "affirmation",
+  "text": "Аффирмации для пауков. Повторяй за мной. Я достоин сытости. Я не еда. Я не еда. Я, скорее всего, не еда. Ты еда.",
+  "voices": [
+   "ведущая",
+   "шёпот"
+  ]
+ },
+ "aff_om": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.96,
+  "file": "aff_om.ogg",
+  "hash": "e931d6403909",
+  "kind": "affirmation",
+  "text": "Ом. Ом. Ом. Ты не паук в банке. Ты банка с пауками внутри. Почувствуй их. Они тебя тоже чувствуют.",
+  "voices": [
+   "замедленный",
+   "хор"
+  ]
+ },
+ "aff_resource": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 12.45,
+  "file": "aff_resource.ogg",
+  "hash": "16eede5079a3",
+  "kind": "affirmation",
+  "text": "Утренние аффирмации… Я в ресурсе. Я в банке. Банка — тоже ресурс. Я выхожу из зоны комфорта. Зона комфорта закрыта крышкой.",
+  "voices": [
+   "ведущая",
+   "замедленный"
+  ]
+ },
  "anekdot_end": {
   "bleep": false,
   "dur": 6.01,
@@ -220,6 +388,750 @@
    "демон"
   ]
  },
+ "cta_com_brag": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.89,
+  "file": "cta_com_brag.ogg",
+  "hash": "5e5c606b07e5",
+  "kind": "cta_comment",
+  "text": "Угадал победителя? Хвастайся в комментах.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "cta_com_choir": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.14,
+  "file": "cta_com_choir.ogg",
+  "hash": "0eb0d75c1132",
+  "kind": "cta_comment",
+  "text": "Комментарий! Комментарий!",
+  "voices": [
+   "хор"
+  ]
+ },
+ "cta_com_drunk": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.86,
+  "file": "cta_com_drunk.ogg",
+  "hash": "59eed1b8ee4b",
+  "kind": "cta_comment",
+  "text": "Напиши, за кого ты… я тоже напишу…",
+  "voices": [
+   "пьяный"
+  ]
+ },
+ "cta_com_fans_feed": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.23,
+  "file": "cta_com_fans_feed.ogg",
+  "hash": "3df66ec4556c",
+  "kind": "cta_comment",
+  "text": "Пиши, за кого болеешь! Фанаты кормят!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "cta_com_fried": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.46,
+  "file": "cta_com_fried.ogg",
+  "hash": "131b96d137db",
+  "kind": "cta_comment",
+  "text": "КОММЕНТ! ИМЯ ПАУКА! БЫСТРО!",
+  "voices": [
+   "пережарка"
+  ]
+ },
+ "cta_com_grandma": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.92,
+  "file": "cta_com_grandma.ogg",
+  "hash": "2897956c8b5c",
+  "kind": "cta_comment",
+  "text": "Напиши имя паучка, я его подкормлю.",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "cta_com_not_me": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.39,
+  "file": "cta_com_not_me.ogg",
+  "hash": "505b6d5d9979",
+  "kind": "cta_comment",
+  "text": "Пиши, кто следующий! Только не я!",
+  "voices": [
+   "белка"
+  ]
+ },
+ "cta_com_remember": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.59,
+  "file": "cta_com_remember.ogg",
+  "hash": "846f51322118",
+  "kind": "cta_comment",
+  "text": "Напиши имя паука. Я запомню.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "cta_com_review": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.93,
+  "file": "cta_com_review.ogg",
+  "hash": "9de880ac0037",
+  "kind": "cta_comment",
+  "text": "Оставьте отзыв о пауке. Это важно.",
+  "voices": [
+   "телефон"
+  ]
+ },
+ "cta_com_robot": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.03,
+  "file": "cta_com_robot.ogg",
+  "hash": "1fc6d4bc6e79",
+  "kind": "cta_comment",
+  "text": "Введите имя паука. Нажмите отправить.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "cta_com_slowed": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.92,
+  "file": "cta_com_slowed.ogg",
+  "hash": "dc2c7e38e574",
+  "kind": "cta_comment",
+  "text": "напиши… кто тут… главный…",
+  "voices": [
+   "замедленный"
+  ]
+ },
+ "cta_com_vote_food": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.15,
+  "file": "cta_com_vote_food.ogg",
+  "hash": "bb4331676470",
+  "kind": "cta_comment",
+  "text": "Коммент — это голос! Голос — это еда!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "cta_com_whisper": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.08,
+  "file": "cta_com_whisper.ogg",
+  "hash": "a8592d0fb4f3",
+  "kind": "cta_comment",
+  "text": "Напиши, кого вернуть… я никому не скажу…",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "cta_com_witch": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.14,
+  "file": "cta_com_witch.ogg",
+  "hash": "18f4cfdc3ec9",
+  "kind": "cta_comment",
+  "text": "Назови паука — наколдую ему сытость!",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "cta_com_you_decide": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.04,
+  "file": "cta_com_you_decide.ogg",
+  "hash": "b71f25092650",
+  "kind": "cta_comment",
+  "text": "Кого вернуть в финал? Решаешь ты!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "cta_like_belly": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.56,
+  "file": "cta_like_belly.ogg",
+  "hash": "0b73ad4b1d26",
+  "kind": "cta_like",
+  "text": "Каждый лайк — плюс к пузу!",
+  "voices": [
+   "белка"
+  ]
+ },
+ "cta_like_bro": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.09,
+  "file": "cta_like_bro.ogg",
+  "hash": "fc3e8704f5d5",
+  "kind": "cta_like",
+  "text": "Братан… ну лайкни… ну чё ты…",
+  "voices": [
+   "пьяный"
+  ]
+ },
+ "cta_like_choir": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.9,
+  "file": "cta_like_choir.ogg",
+  "hash": "597d549087d7",
+  "kind": "cta_like",
+  "text": "Лайк! Лайк! Лайк!",
+  "voices": [
+   "хор"
+  ]
+ },
+ "cta_like_detected": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.57,
+  "file": "cta_like_detected.ogg",
+  "hash": "166b1b4be38e",
+  "kind": "cta_like",
+  "text": "Обнаружен человек без лайка.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "cta_like_echo": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.77,
+  "file": "cta_like_echo.ogg",
+  "hash": "b9897eeba313",
+  "kind": "cta_like",
+  "text": "Лайк!",
+  "voices": [
+   "эхо"
+  ]
+ },
+ "cta_like_fast": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.53,
+  "file": "cta_like_fast.ogg",
+  "hash": "c9df4c58b732",
+  "kind": "cta_like",
+  "text": "Лайк! Лайк! Лайк! Быстро лайк!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "cta_like_feed": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.55,
+  "file": "cta_like_feed.ogg",
+  "hash": "62692f4ae5bd",
+  "kind": "cta_like",
+  "text": "Лайк — это корм пауку!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "cta_like_fried": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.84,
+  "file": "cta_like_fried.ogg",
+  "hash": "cee5343926a5",
+  "kind": "cta_like",
+  "text": "ЛАЙК! ЛАЙК! ЛАЙК!",
+  "voices": [
+   "пережарка"
+  ]
+ },
+ "cta_like_ghost": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.68,
+  "file": "cta_like_ghost.ogg",
+  "hash": "fadee17a30e2",
+  "kind": "cta_like",
+  "text": "Лайк… или я останусь тут…",
+  "voices": [
+   "призрак"
+  ]
+ },
+ "cta_like_grandma": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.39,
+  "file": "cta_like_grandma.ogg",
+  "hash": "4e9a9f7d90a2",
+  "kind": "cta_like",
+  "text": "Лайкни, милок, паук голодный!",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "cta_like_grow": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.16,
+  "file": "cta_like_grow.ogg",
+  "hash": "889303f7408c",
+  "kind": "cta_like",
+  "text": "Лайкни, а то не вырастет!",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "cta_like_human": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.27,
+  "file": "cta_like_human.ogg",
+  "hash": "c88580b180d8",
+  "kind": "cta_like",
+  "text": "Лайкни ролик, человек.",
+  "voices": [
+   "вокодер"
+  ]
+ },
+ "cta_like_important": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.56,
+  "file": "cta_like_important.ogg",
+  "hash": "f2458428e8b4",
+  "kind": "cta_like",
+  "text": "Ваш лайк очень важен для нас.",
+  "voices": [
+   "телефон"
+  ]
+ },
+ "cta_like_jinx": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.51,
+  "file": "cta_like_jinx.ogg",
+  "hash": "5e238be69e1b",
+  "kind": "cta_like",
+  "text": "Не поставишь лайк — сглажу!",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "cta_like_know_where": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.95,
+  "file": "cta_like_know_where.ogg",
+  "hash": "5c41ba781a5b",
+  "kind": "cta_like",
+  "text": "Лайк. Я знаю, где твоя банка.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "cta_like_leather": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.25,
+  "file": "cta_like_leather.ogg",
+  "hash": "f2934e4ce784",
+  "kind": "cta_like",
+  "text": "ЖМИ ЛАЙК, КОЖАНЫЙ!",
+  "voices": [
+   "пережарка"
+  ]
+ },
+ "cta_like_mandatory": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.44,
+  "file": "cta_like_mandatory.ogg",
+  "hash": "e0c133a93503",
+  "kind": "cta_like",
+  "text": "Граждане! Лайк обязателен!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "cta_like_not_fly": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.06,
+  "file": "cta_like_not_fly.ogg",
+  "hash": "92680f9e33a3",
+  "kind": "cta_like",
+  "text": "Не будь мухой — жми лайк!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "cta_like_not_request": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.78,
+  "file": "cta_like_not_request.ogg",
+  "hash": "df492ce27c4e",
+  "kind": "cta_like",
+  "text": "Лайк. Сейчас. Это не просьба.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "cta_like_please": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.28,
+  "file": "cta_like_please.ogg",
+  "hash": "27dddbe993c0",
+  "kind": "cta_like",
+  "text": "Поставь лайк, пожалуйста.",
+  "voices": [
+   "заика"
+  ]
+ },
+ "cta_like_robot_food": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.23,
+  "file": "cta_like_robot_food.ogg",
+  "hash": "92681f850dab",
+  "kind": "cta_like",
+  "text": "Лайк — еда. Еда — жизнь.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "cta_like_secret": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.98,
+  "file": "cta_like_secret.ogg",
+  "hash": "46c39a002965",
+  "kind": "cta_like",
+  "text": "Поставь лайк… никто не узнает…",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "cta_like_slowed": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.6,
+  "file": "cta_like_slowed.ogg",
+  "hash": "59e69a8ec759",
+  "kind": "cta_like",
+  "text": "лайк… это… подкормка…",
+  "voices": [
+   "замедленный"
+  ]
+ },
+ "cta_like_thanks": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.98,
+  "file": "cta_like_thanks.ogg",
+  "hash": "5c6151688ab2",
+  "kind": "cta_like",
+  "text": "Лайк — и паук скажет спасибо.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "cta_like_thicker": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.72,
+  "file": "cta_like_thicker.ogg",
+  "hash": "ea2c96f50a6a",
+  "kind": "cta_like",
+  "text": "Лайкни — паук станет толще!",
+  "voices": [
+   "белка"
+  ]
+ },
+ "cta_sub_base": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.83,
+  "file": "cta_sub_base.ogg",
+  "hash": "a50db1fcb22c",
+  "kind": "cta_sub",
+  "text": "подпишись… это… база…",
+  "voices": [
+   "замедленный"
+  ]
+ },
+ "cta_sub_bell": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.26,
+  "file": "cta_sub_bell.ogg",
+  "hash": "e181685d922f",
+  "kind": "cta_sub",
+  "text": "Подписка! Колокольчик! Быстро!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "cta_sub_bell_demon": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.71,
+  "file": "cta_sub_bell_demon.ogg",
+  "hash": "550f8c96e5c5",
+  "kind": "cta_sub",
+  "text": "Колокольчик. Нажми. Колокольчик.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "cta_sub_choir": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.85,
+  "file": "cta_sub_choir.ogg",
+  "hash": "00d47d80f2de",
+  "kind": "cta_sub",
+  "text": "Подпишись! Подпишись!",
+  "voices": [
+   "хор"
+  ]
+ },
+ "cta_sub_dream": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.89,
+  "file": "cta_sub_dream.ogg",
+  "hash": "3d69a356a505",
+  "kind": "cta_sub",
+  "text": "Не подпишешься — приснится паук!",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "cta_sub_echo": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.97,
+  "file": "cta_sub_echo.ogg",
+  "hash": "47187cd809fa",
+  "kind": "cta_sub",
+  "text": "Подпишись!",
+  "voices": [
+   "эхо"
+  ]
+ },
+ "cta_sub_fried": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.61,
+  "file": "cta_sub_fried.ogg",
+  "hash": "2fc2efc5dc6d",
+  "kind": "cta_sub",
+  "text": "ПОДПИШИСЬ! ПОДПИШИСЬ!",
+  "voices": [
+   "пережарка"
+  ]
+ },
+ "cta_sub_friends": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.71,
+  "file": "cta_sub_friends.ogg",
+  "hash": "a1052bd73a9f",
+  "kind": "cta_sub",
+  "text": "Подпишись… мы же… друзья…",
+  "voices": [
+   "пьяный"
+  ]
+ },
+ "cta_sub_ghost": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.07,
+  "file": "cta_sub_ghost.ogg",
+  "hash": "f6e4afb23f04",
+  "kind": "cta_sub",
+  "text": "Подпишись… или буду являться…",
+  "voices": [
+   "призрак"
+  ]
+ },
+ "cta_sub_grandma": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.84,
+  "file": "cta_sub_grandma.ogg",
+  "hash": "c6b7154735a1",
+  "kind": "cta_sub",
+  "text": "Подпишись, внучек!",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "cta_sub_lid": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.74,
+  "file": "cta_sub_lid.ogg",
+  "hash": "8d728142f09b",
+  "kind": "cta_sub",
+  "text": "Подпишись, а то крышка слетит!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "cta_sub_new_mode": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.99,
+  "file": "cta_sub_new_mode.ogg",
+  "hash": "669b51bc9a71",
+  "kind": "cta_sub",
+  "text": "Тысяча подписок — новый режим!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "cta_sub_not_found": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.49,
+  "file": "cta_sub_not_found.ogg",
+  "hash": "31c2049e9563",
+  "kind": "cta_sub",
+  "text": "Ошибка: подписка не найдена.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "cta_sub_red_button": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.36,
+  "file": "cta_sub_red_button.ogg",
+  "hash": "de9fddd88dd7",
+  "kind": "cta_sub",
+  "text": "Нажмите красную кнопку.",
+  "voices": [
+   "телефон"
+  ]
+ },
+ "cta_sub_robot_joke": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.48,
+  "file": "cta_sub_robot_joke.ogg",
+  "hash": "a0a7a2820a70",
+  "kind": "cta_sub",
+  "text": "Подписка оформлена. Шутка.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "cta_sub_season": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.62,
+  "file": "cta_sub_season.ogg",
+  "hash": "ecfc264ef7b4",
+  "kind": "cta_sub",
+  "text": "Подпишись! Сезон ждёт!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "cta_sub_spider_first": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.98,
+  "file": "cta_sub_spider_first.ogg",
+  "hash": "1ba711ce22b6",
+  "kind": "cta_sub",
+  "text": "Паук уже подписался. А ты?",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "cta_sub_spiders_did": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.16,
+  "file": "cta_sub_spiders_did.ogg",
+  "hash": "175c643e22d2",
+  "kind": "cta_sub",
+  "text": "Подпишись. Пауки уже подписаны.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "cta_sub_stutter": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.61,
+  "file": "cta_sub_stutter.ogg",
+  "hash": "5b7a65e95bb3",
+  "kind": "cta_sub",
+  "text": "Подпишись, подпишись, подпишись.",
+  "voices": [
+   "заика"
+  ]
+ },
+ "cta_sub_thousand": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.93,
+  "file": "cta_sub_thousand.ogg",
+  "hash": "80fb4c3d9ccd",
+  "kind": "cta_sub",
+  "text": "До тысячи чуть-чуть! Жми!",
+  "voices": [
+   "белка"
+  ]
+ },
+ "cta_sub_vocoder": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.36,
+  "file": "cta_sub_vocoder.ogg",
+  "hash": "362f1267a73e",
+  "kind": "cta_sub",
+  "text": "Подпишись на Лигу Банки.",
+  "voices": [
+   "вокодер"
+  ]
+ },
+ "cta_sub_whisper": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.97,
+  "file": "cta_sub_whisper.ogg",
+  "hash": "5536e2ceebd4",
+  "kind": "cta_sub",
+  "text": "Подпишись… пауки любят тебя…",
+  "voices": [
+   "шёпот"
+  ]
+ },
  "date_nutritious": {
   "bleep": false,
   "dur": 11.26,
@@ -351,6 +1263,136 @@
    "шёпот"
   ]
  },
+ "fact_ancient_jar": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.11,
+  "file": "fact_ancient_jar.ogg",
+  "hash": "91b4df04694f",
+  "kind": "fact",
+  "text": "Исторический факт. Первую банку с пауками закрыли пять тысяч лет назад. Её до сих пор не открыли. Не трогайте её.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
+ "fact_cant_swim": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.21,
+  "file": "fact_cant_swim.ogg",
+  "hash": "6430a41e1c91",
+  "kind": "fact",
+  "text": "А вы знали? Пауки не умеют плавать. Поэтому в аквариуме они не плавают. Они там просто грустят и едят друг друга.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "fact_eight_eyes": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.83,
+  "file": "fact_eight_eyes.ogg",
+  "hash": "a2b6f4447918",
+  "kind": "fact",
+  "text": "А вы знали? Восемь глаз нужны пауку, чтобы видеть соседа сразу с восьми сторон. И всё равно не увернуться.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "fact_lift_weight": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.57,
+  "file": "fact_lift_weight.ogg",
+  "hash": "acad852e7150",
+  "kind": "fact",
+  "text": "Научный факт. Паук может поднять вес в десять раз больше собственного. Но зачем, если можно просто съесть.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
+ "fact_math": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.01,
+  "file": "fact_math.ogg",
+  "hash": "c6d64a5dcfc4",
+  "kind": "fact",
+  "text": "Математический факт. Двенадцать пауков минус одиннадцать пауков равно один сытый паук. Это и есть вся турнирная сетка.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
+ "fact_one_letter": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.46,
+  "file": "fact_one_letter.ogg",
+  "hash": "44616d7b7183",
+  "kind": "fact",
+  "text": "А вы знали? Слова «банка» и «банк» отличаются всего одной буквой. И тем, что из банки иногда выпускают.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "fact_pretended_lid": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.46,
+  "file": "fact_pretended_lid.ogg",
+  "hash": "34a21fd6a539",
+  "kind": "fact",
+  "text": "Факт дня. Паук-рекордсмен прожил в банке целый сезон. Говорят, он просто притворялся крышкой.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
+ "fact_scroll_back": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.22,
+  "file": "fact_scroll_back.ogg",
+  "hash": "312c9c8dd855",
+  "kind": "fact",
+  "text": "Факт, который вы не просили. Каждый раз, когда вы листаете шортсы, где-то в банке один паук листает вас.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
+ "fact_socks": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.85,
+  "file": "fact_socks.ogg",
+  "hash": "0c3472a21e29",
+  "kind": "fact",
+  "text": "Бесполезный факт дня. У паука восемь ног и ни одной пары носков. Поэтому пауки такие злые.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
+ "fact_sum_of_spiders": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.09,
+  "file": "fact_sum_of_spiders.ogg",
+  "hash": "a15802207b93",
+  "kind": "fact",
+  "text": "Факт дня. Если сложить всех пауков в банке, получится один паук. Побольше.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
  "final_announcer": {
   "bleep": false,
   "dur": 10.44,
@@ -472,6 +1514,84 @@
    "диктор"
   ]
  },
+ "hack_be_tasteless": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.03,
+  "file": "hack_be_tasteless.ogg",
+  "hash": "1580fd12bafe",
+  "kind": "lifehack",
+  "text": "Лайфхак! Чтобы вас не съели, будьте невкусным. Для этого перестаньте есть. Через неделю вас точно никто не съест. Вас просто не будет.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "hack_no_corners": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.86,
+  "file": "hack_no_corners.ogg",
+  "hash": "15658bb0a8b7",
+  "kind": "lifehack",
+  "text": "Лайфхак! Если вас загнали в угол, помните: у банки нет углов. Значит, вас не загнали. Вас просто догнали.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "hack_play_dead": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.88,
+  "file": "hack_play_dead.ogg",
+  "hash": "c88e13005038",
+  "kind": "lifehack",
+  "text": "Лайфхак: как выжить в банке! Притворитесь мёртвым. Если не сработало — значит, вы плохо притворялись.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "hack_save_food": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.64,
+  "file": "hack_save_food.ogg",
+  "hash": "8aac31fdf395",
+  "kind": "lifehack",
+  "text": "Лайфхак: как сэкономить на еде! Подружитесь с соседом. Дружите неделю. Потом не тратьтесь на еду. Сосед у вас уже есть.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "hack_watch_to_end": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.54,
+  "file": "hack_watch_to_end.ogg",
+  "hash": "549162e31243",
+  "kind": "lifehack",
+  "text": "Лайфхак для зрителей! Если досмотреть ролик до конца, он закончится. Проверено многократно. Попробуйте сами.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "hack_web_sign": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.06,
+  "file": "hack_web_sign.ogg",
+  "hash": "23e9f916cf35",
+  "kind": "lifehack",
+  "text": "Лайфхак для пауков! Сплетите паутину в форме надписи «Не ешь меня». Пауки не умеют читать. Но выглядеть будете стильно.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
  "hangover_brine": {
   "bleep": false,
   "dur": 7.88,
@@ -492,6 +1612,333 @@
   "voices": [
    "диктор",
    "пережарка"
+  ]
+ },
+ "hook_anekdot_mega": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.56,
+  "file": "hook_anekdot_mega.ogg",
+  "hash": "497ba002ee34",
+  "kind": "hook",
+  "text": "Анекдот!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "hook_category_b": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.34,
+  "file": "hook_category_b.ogg",
+  "hash": "6d4d4e96630d",
+  "kind": "hook",
+  "text": "Анекдот категории Б.",
+  "voices": [
+   "вокодер"
+  ]
+ },
+ "hook_choir": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.76,
+  "file": "hook_choir.ogg",
+  "hash": "d233d8770cd0",
+  "kind": "hook",
+  "text": "Анекдот! Анекдот!",
+  "voices": [
+   "хор"
+  ]
+ },
+ "hook_demon": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.49,
+  "file": "hook_demon.ogg",
+  "hash": "02ff4eadf938",
+  "kind": "hook",
+  "text": "Анекдот. Смешной. Наверное.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "hook_fried": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.73,
+  "file": "hook_fried.ogg",
+  "hash": "4ea32cf8bc2f",
+  "kind": "hook",
+  "text": "АНЕКДОТ!",
+  "voices": [
+   "пережарка"
+  ]
+ },
+ "hook_grandma": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.0,
+  "file": "hook_grandma.ogg",
+  "hash": "c7086c41d423",
+  "kind": "hook",
+  "text": "Анекдот, внучек!",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "hook_listen": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.0,
+  "file": "hook_listen.ogg",
+  "hash": "a273be181fd5",
+  "kind": "hook",
+  "text": "Слушай анекдот!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "hook_robot": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.9,
+  "file": "hook_robot.ogg",
+  "hash": "673f14e02840",
+  "kind": "hook",
+  "text": "Включаю анекдот.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "hook_whisper": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.75,
+  "file": "hook_whisper.ogg",
+  "hash": "23a3e6cb0f33",
+  "kind": "hook",
+  "text": "Анекдот…",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "hook_witch": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.76,
+  "file": "hook_witch.ogg",
+  "hash": "96698c540d1d",
+  "kind": "hook",
+  "text": "Анекдот на удачу!",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "horo_all_signs": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 14.2,
+  "file": "horo_all_signs.ogg",
+  "hash": "cd4d9230da79",
+  "kind": "horoscope",
+  "text": "Звёзды говорят! Всем знакам зодиака сегодня рекомендуется не быть пауком в банке. Если вы уже паук в банке — звёзды помочь не могут. Звёзды далеко. Крышка близко.",
+  "voices": [
+   "диктор",
+   "замедленный",
+   "хор"
+  ]
+ },
+ "horo_compatibility": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 23.31,
+  "file": "horo_compatibility.ogg",
+  "hash": "38f7c584b9d1",
+  "kind": "horoscope",
+  "text": "Гороскоп совместимости! Рак и Скорпион: идеальная пара. Один пятится, второй жалит. Банка в восторге. Лев и Дева: Лев ест Деву. Совместимость высокая. Для Льва. Водолей и Рыбы: оба мокрые, оба грустные, оба в банке. Это любовь.",
+  "voices": [
+   "ведущая",
+   "ведьма"
+  ]
+ },
+ "horo_evening": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 18.99,
+  "file": "horo_evening.ogg",
+  "hash": "3da3352abb16",
+  "kind": "horoscope",
+  "text": "Вечерний гороскоп… для тех, кто не спит… Раки, Скорпионы, Рыбы: водные знаки. Ночью вам приснится, что вы в аквариуме. Вы в аквариуме. Огненные знаки: ложитесь спать. Огонь в банке запрещён правилами.",
+  "voices": [
+   "ведущая",
+   "замедленный"
+  ]
+ },
+ "horo_friday": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 16.24,
+  "file": "horo_friday.ogg",
+  "hash": "f19e4a36cc95",
+  "kind": "horoscope",
+  "text": "Гороскоп на пятницу! Овны, Львы и Стрельцы: огненные знаки, сегодня вы жжёте. Буквально, в банке опять жарко. Остальные знаки: отдыхайте. Вас съедят в понедельник.",
+  "voices": [
+   "ведущая",
+   "ведьма"
+  ]
+ },
+ "horo_grandma": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 16.01,
+  "file": "horo_grandma.ogg",
+  "hash": "de1d6a7bb666",
+  "kind": "horoscope",
+  "text": "Гороскоп от бабушки-паучихи! Овны, надевайте шапку. Тельцы, кушайте суп. Близнецы, не деритесь, вас и так двое. Раки, пятиться некуда. Банка круглая, я проверяла.",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "horo_halloween_cauldron": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 17.08,
+  "file": "horo_halloween_cauldron.ogg",
+  "hash": "b3f1919f22c0",
+  "kind": "horoscope",
+  "text": "Гороскоп ведьмы на Хэллоуин! Львы: вас ждёт котёл. Девы: вас ждёт тот же котёл. Весы: подвиньтесь, в котле тесно. Остальным знакам повезло. Котёл маленький.",
+  "voices": [
+   "ведьма",
+   "диктор"
+  ]
+ },
+ "horo_halloween_pumpkins": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 20.2,
+  "file": "horo_halloween_pumpkins.ogg",
+  "hash": "f2d2bb60680e",
+  "kind": "horoscope",
+  "text": "Хэллоуинский гороскоп… Овны — тыквы. Тельцы — тоже тыквы. Близнецы — две тыквы. Раки — тыква, которая пятится. Остальные знаки сегодня — летучие мыши. Звёзды так решили. На Хэллоуин звёзды тоже наряжаются.",
+  "voices": [
+   "ведущая",
+   "призрак"
+  ]
+ },
+ "horo_kozerog_vodoley": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 22.41,
+  "file": "horo_kozerog_vodoley.ogg",
+  "hash": "4f859406ad19",
+  "kind": "horoscope",
+  "text": "Гороскоп на сегодня. Звёзды злые, извините. Козероги: карьерный рост. Вы вырастете в размере. Если кого-нибудь съедите. Водолеи: держитесь подальше от воды. И от аквариума. Особенно от аквариума. Рыбы: молчите весь день. Рыбам вообще не положено разговаривать.",
+  "voices": [
+   "ведущая",
+   "ведьма"
+  ]
+ },
+ "horo_monday": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 14.43,
+  "file": "horo_monday.ogg",
+  "hash": "7d70e9acd681",
+  "kind": "horoscope",
+  "text": "Гороскоп на понедельник! Всем знакам: неделя начинается. Ну, у кого-то начинается. У кого-то сразу заканчивается. Особенно у Тельцов. Тельцы, держитесь. Хотя бы лапами.",
+  "voices": [
+   "ведущая",
+   "ведьма"
+  ]
+ },
+ "horo_morning": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 20.91,
+  "file": "horo_morning.ogg",
+  "hash": "90b24c30e537",
+  "kind": "horoscope",
+  "text": "Утренний гороскоп. Пока вы спали, звёзды всё решили. Тельцы, Девы, Козероги: земные знаки, сегодня вы на дне банки. Морально и физически. Близнецы, Весы, Водолеи: воздушные знаки. В банке воздуха мало. Дышите через раз.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "horo_ovni_telcy": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 21.12,
+  "file": "horo_ovni_telcy.ogg",
+  "hash": "5558fcf4f6ab",
+  "kind": "horoscope",
+  "text": "Гороскоп для пауков на сегодня! Овны: день удачный для охоты. Особенно если охотятся не на вас. Тельцы: звёзды советуют больше есть. Желательно соседа. Близнецы: один из вас сегодня победит. Второй — нет. Звёзды не уточняют, кто.",
+  "voices": [
+   "ведущая",
+   "ведьма"
+  ]
+ },
+ "horo_rak_lev_deva": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 21.83,
+  "file": "horo_rak_lev_deva.ogg",
+  "hash": "8d3d072d4dc7",
+  "kind": "horoscope",
+  "text": "Гороскоп! Звёзды сошлись. Прямо над банкой. Раки: пятьтесь назад. Только не в угол — там уже кто-то сидит. Львы: вы царь банки. Короны пока нет. И ног, кажется, стало меньше. Девы: наведите порядок в паутине. Кто-то в ней уже висит.",
+  "voices": [
+   "ведущая",
+   "ведьма"
+  ]
+ },
+ "horo_retrograde": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 20.62,
+  "file": "horo_retrograde.ogg",
+  "hash": "7576f5dbd709",
+  "kind": "horoscope",
+  "text": "Гороскоп! Ретроградный Меркурий входит в банку! Весы: сегодня ваш вес изменится. Смотря кого вы съедите. Скорпионы: спрячьте жало. Тут все и так на нервах. Стрельцы: цель дня — выжить. Цель недели — тоже.",
+  "voices": [
+   "ведущая",
+   "ведьма"
+  ]
+ },
+ "horo_robot": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.17,
+  "file": "horo_robot.ogg",
+  "hash": "9492fc0d5013",
+  "kind": "horoscope",
+  "text": "Гороскоп. Версия для роботов. Овен: ошибка. Телец: ошибка. Близнецы: найдено два паука, оставлен один. Прогноз на завтра: такой же. Перезагрузка банки невозможна.",
+  "voices": [
+   "вокодер",
+   "робот"
+  ]
+ },
+ "horo_secret": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 21.6,
+  "file": "horo_secret.ogg",
+  "hash": "18b3b47312a0",
+  "kind": "horoscope",
+  "text": "Секретный гороскоп. Не показывай соседу. Козерогам сегодня повезёт в любви. Любовь, правда, будет плотоядная. Водолеев ждёт неожиданная встреча. Неожиданная для обоих. Особенно для того, кого съедят. Рыбам — денежная удача. Вы найдёте монетку. Её уронил кто-то, кого съели.",
+  "voices": [
+   "ведущая",
+   "шёпот"
+  ]
+ },
+ "horo_vesy_skorp": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 21.28,
+  "file": "horo_vesy_skorp.ogg",
+  "hash": "b83b6d211c46",
+  "kind": "horoscope",
+  "text": "Гороскоп… читай, только если ты паук… Весы: сегодня вы взвешиваете все за и против. Соседа уже взвесили. Он вкусный. Скорпионы: вы вообще не паук. Выйдите из банки, вас тут не должно быть. Стрельцы: не стреляйте паутиной в небо. Там крышка.",
+  "voices": [
+   "ведущая",
+   "шёпот"
   ]
  },
  "hotline_queue": {
@@ -540,9 +1987,11 @@
  },
  "hw_boo_faint": {
   "bleep": false,
-  "dur": 9.1,
+  "bleep_at": null,
+  "dur": 8.39,
   "file": "hw_boo_faint.ogg",
-  "hash": "11282f8f0b1c",
+  "hash": "1ebbdbc55f49",
+  "kind": "joke",
   "text": "Бу-у-у! Паук испугался и упал в обморок. Пока лежал — его съели. Хэллоуин — праздник короткий.",
   "voices": [
    "диктор",
@@ -562,9 +2011,11 @@
  },
  "hw_deadline_skeleton": {
   "bleep": false,
-  "dur": 9.75,
+  "bleep_at": null,
+  "dur": 8.92,
   "file": "hw_deadline_skeleton.ogg",
-  "hash": "c1afd78bfb60",
+  "hash": "82662d6eb7c5",
+  "kind": "joke",
   "text": "Дедлайн в этом сезоне — скелет. Очень честный костюм. Как и любой дедлайн, после меня остаются одни кости.",
   "voices": [
    "диктор",
@@ -573,9 +2024,11 @@
  },
  "hw_every_day": {
   "bleep": false,
-  "dur": 9.88,
+  "bleep_at": null,
+  "dur": 8.58,
   "file": "hw_every_day.ogg",
-  "hash": "d3d115238504",
+  "hash": "17fd33918544",
+  "kind": "joke",
   "text": "Хэллоуин в банке ничем не отличается от обычного дня… Просто съеденные теперь в костюмах.",
   "voices": [
    "диктор",
@@ -584,9 +2037,11 @@
  },
  "hw_ghost_like": {
   "bleep": false,
-  "dur": 12.5,
+  "bleep_at": null,
+  "dur": 10.48,
   "file": "hw_ghost_like.ogg",
-  "hash": "11a4ba9b0ef4",
+  "hash": "bafbca17e6b4",
+  "kind": "joke",
   "text": "Я призрак паука, которого съели в прошлом сезоне… Я вернулся, чтобы сказать тебе… …поставь лайк.",
   "voices": [
    "призрак"
@@ -594,9 +2049,11 @@
  },
  "hw_ghost_transparent": {
   "bleep": false,
-  "dur": 10.97,
+  "bleep_at": null,
+  "dur": 9.09,
   "file": "hw_ghost_transparent.ogg",
-  "hash": "c13a703e15fb",
+  "hash": "27139fb075a0",
+  "kind": "joke",
   "text": "Призрак паука решил отомстить своему обидчику. Не вышло. Его видно насквозь. Весь план было видно насквозь.",
   "voices": [
    "диктор",
@@ -605,9 +2062,11 @@
  },
  "hw_ipotechnik_mummy": {
   "bleep": false,
-  "dur": 10.15,
+  "bleep_at": null,
+  "dur": 8.91,
   "file": "hw_ipotechnik_mummy.ogg",
-  "hash": "605573fad1a6",
+  "hash": "44103e325204",
+  "kind": "joke",
   "text": "Ипотечник, тебе в костюме мумии не страшно? Страшно — это плавающая ставка.",
   "voices": [
    "ведущая",
@@ -649,9 +2108,11 @@
  },
  "hw_skeleton_guts": {
   "bleep": false,
-  "dur": 9.65,
+  "bleep_at": null,
+  "dur": 8.81,
   "file": "hw_skeleton_guts.ogg",
-  "hash": "9ebde4efd663",
+  "hash": "a10a1b728ccf",
+  "kind": "joke",
   "text": "Почему скелет не выходит на бои в банке? У меня не кишка тонка. У меня её просто нет.",
   "voices": [
    "ведущая",
@@ -660,9 +2121,11 @@
  },
  "hw_skeleton_soul": {
   "bleep": false,
-  "dur": 11.98,
+  "bleep_at": null,
+  "dur": 11.37,
   "file": "hw_skeleton_soul.ogg",
-  "hash": "c8a2a260930a",
+  "hash": "371eb811906a",
+  "kind": "joke",
   "text": "Скелет пришёл в банку на Хэллоуин и обиделся. Ни души… Он сам, кстати, тоже без души. Так что всё честно.",
   "voices": [
    "ведущая",
@@ -761,9 +2224,11 @@
  },
  "jun_tests": {
   "bleep": false,
-  "dur": 10.32,
+  "bleep_at": null,
+  "dur": 8.92,
   "file": "jun_tests.ogg",
-  "hash": "7fcf28e363e3",
+  "hash": "aea3315011d3",
+  "kind": "joke",
   "text": "Как победить в банке? Сначала напиши тесты. Джун написал тесты. Тесты съели Джуна.",
   "voices": [
    "белка",
@@ -784,9 +2249,11 @@
  },
  "kriptan_coin": {
   "bleep": false,
-  "dur": 10.35,
+  "bleep_at": null,
+  "dur": 8.93,
   "file": "kriptan_coin.ogg",
-  "hash": "9f62cdfc9b38",
+  "hash": "17a57a718b59",
+  "kind": "joke",
   "text": "Криптан вложил все лапы в монету ПаукКоин. Курс упал. Вместе с Криптаном. В соседний желудок.",
   "voices": [
    "замедленный",
@@ -817,9 +2284,11 @@
  },
  "like_or_retell": {
   "bleep": false,
-  "dur": 7.96,
+  "bleep_at": null,
+  "dur": 6.23,
   "file": "like_or_retell.ogg",
-  "hash": "2de2e8c406fb",
+  "hash": "8255000fddf1",
+  "kind": "joke",
   "text": "Поставь лайк… или я расскажу этот анекдот ещё раз… медленнее…",
   "voices": [
    "замедленный"
@@ -856,6 +2325,582 @@
   "voices": [
    "белка",
    "демон"
+  ]
+ },
+ "loop_choir_thanks.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.66,
+  "file": "loop_choir_thanks.payoff.ogg",
+  "hash": "db3d06e80366",
+  "kind": "payoff",
+  "text": "Спасибо! Спасибо! Спасибо!",
+  "voices": [
+   "хор"
+  ]
+ },
+ "loop_choir_thanks.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.15,
+  "file": "loop_choir_thanks.tease.ogg",
+  "hash": "e3b1c31a40aa",
+  "kind": "tease",
+  "text": "Досмотри до конца! Досмотри до конца!",
+  "voices": [
+   "хор"
+  ]
+ },
+ "loop_conscience.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 5.07,
+  "file": "loop_conscience.payoff.ogg",
+  "hash": "a4ac577c6310",
+  "kind": "payoff",
+  "text": "Я — твоя совесть. Ты не поставил лайк.",
+  "voices": [
+   "призрак"
+  ]
+ },
+ "loop_conscience.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.49,
+  "file": "loop_conscience.tease.ogg",
+  "hash": "2450007a951b",
+  "kind": "tease",
+  "text": "Досмотри до конца… я скажу, кто я…",
+  "voices": [
+   "призрак"
+  ]
+ },
+ "loop_countdown.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.91,
+  "file": "loop_countdown.payoff.ogg",
+  "hash": "671f676dee54",
+  "kind": "payoff",
+  "text": "Сюрприз: отсчёт был ненастоящий.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "loop_countdown.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.52,
+  "file": "loop_countdown.tease.ogg",
+  "hash": "77e09686d002",
+  "kind": "tease",
+  "text": "Запущен обратный отсчёт. Сюрприз — в конце ролика.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "loop_dinner.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.32,
+  "file": "loop_dinner.payoff.ogg",
+  "hash": "f0864cb6bfe3",
+  "kind": "payoff",
+  "text": "Что угодно, кроме пауков. Они заняты.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "loop_dinner.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.94,
+  "file": "loop_dinner.tease.ogg",
+  "hash": "c9178593c4f3",
+  "kind": "tease",
+  "text": "В конце скажу, что приготовить на ужин.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "loop_dont_turn.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.49,
+  "file": "loop_dont_turn.payoff.ogg",
+  "hash": "c29ace6a6229",
+  "kind": "payoff",
+  "text": "Можно. Там никого. Кроме паука на потолке.",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "loop_dont_turn.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.24,
+  "file": "loop_dont_turn.tease.ogg",
+  "hash": "e9ae0bf4ece6",
+  "kind": "tease",
+  "text": "Не оборачивайся до конца ролика…",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "loop_easter_egg.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 5.32,
+  "file": "loop_easter_egg.payoff.ogg",
+  "hash": "860a4572246d",
+  "kind": "payoff",
+  "text": "пасхалки не было… но ты молодец…",
+  "voices": [
+   "замедленный"
+  ]
+ },
+ "loop_easter_egg.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.91,
+  "file": "loop_easter_egg.tease.ogg",
+  "hash": "522fd473d869",
+  "kind": "tease",
+  "text": "в конце будет пасхалка… если ты внимательный…",
+  "voices": [
+   "замедленный"
+  ]
+ },
+ "loop_final_secret.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.38,
+  "file": "loop_final_secret.payoff.ogg",
+  "hash": "52112c1620db",
+  "kind": "payoff",
+  "text": "Тайна: он тоже будет в банке.",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "loop_final_secret.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.31,
+  "file": "loop_final_secret.tease.ogg",
+  "hash": "aa95b2ce9370",
+  "kind": "tease",
+  "text": "Финал! В конце — тайна следующего сезона!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "loop_funniest_joke.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.59,
+  "file": "loop_funniest_joke.payoff.ogg",
+  "hash": "edbb860c5d63",
+  "kind": "payoff",
+  "text": "Анекдот. Конец анекдота.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "loop_funniest_joke.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.45,
+  "file": "loop_funniest_joke.tease.ogg",
+  "hash": "aae3ed4126f5",
+  "kind": "tease",
+  "text": "Досмотри до конца — там самый смешной анекдот в мире!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "loop_grandma_says.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.55,
+  "file": "loop_grandma_says.payoff.ogg",
+  "hash": "95460a0d82e4",
+  "kind": "payoff",
+  "text": "Шапку надень. Всё. Иди.",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "loop_grandma_says.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 5.08,
+  "file": "loop_grandma_says.tease.ogg",
+  "hash": "09d9f9b6e6fe",
+  "kind": "tease",
+  "text": "Внучек, досмотри до конца, бабушка тебе кое-что скажет.",
+  "voices": [
+   "бабка"
+  ]
+ },
+ "loop_guess_winner.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.42,
+  "file": "loop_guess_winner.payoff.ogg",
+  "hash": "d471e594f4b8",
+  "kind": "payoff",
+  "text": "Угадал? Плюс сто к интуиции. Нет? Лайк!",
+  "voices": [
+   "диктор"
+  ]
+ },
+ "loop_guess_winner.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.86,
+  "file": "loop_guess_winner.tease.ogg",
+  "hash": "53c01ac4bcd3",
+  "kind": "tease",
+  "text": "Угадай победителя до конца — плюс сто к интуиции!",
+  "voices": [
+   "диктор"
+  ]
+ },
+ "loop_halloween_costume.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.48,
+  "file": "loop_halloween_costume.payoff.ogg",
+  "hash": "27e44b89b37b",
+  "kind": "payoff",
+  "text": "Нарядись пауком. Залезь в банку. Ты в тренде.",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "loop_halloween_costume.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.38,
+  "file": "loop_halloween_costume.tease.ogg",
+  "hash": "566d091d6ddb",
+  "kind": "tease",
+  "text": "В конце скажу, кем тебе нарядиться на Хэллоуин!",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "loop_how_i_got_here.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.4,
+  "file": "loop_how_i_got_here.payoff.ogg",
+  "hash": "097af5689842",
+  "kind": "payoff",
+  "text": "Короче… я не помню. Но было весело.",
+  "voices": [
+   "пьяный"
+  ]
+ },
+ "loop_how_i_got_here.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.18,
+  "file": "loop_how_i_got_here.tease.ogg",
+  "hash": "503aeb1ee351",
+  "kind": "tease",
+  "text": "Мужики… в конце расскажу, как я попал в банку…",
+  "voices": [
+   "пьяный"
+  ]
+ },
+ "loop_i_will_come.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 5.16,
+  "file": "loop_i_will_come.payoff.ogg",
+  "hash": "7ee792744e0f",
+  "kind": "payoff",
+  "text": "Ты досмотрел. Я всё равно приду. Но позже.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "loop_i_will_come.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.66,
+  "file": "loop_i_will_come.tease.ogg",
+  "hash": "3e1b919d2c72",
+  "kind": "tease",
+  "text": "Досмотри до конца. Или я приду.",
+  "voices": [
+   "демон"
+  ]
+ },
+ "loop_last_second.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.38,
+  "file": "loop_last_second.payoff.ogg",
+  "hash": "508936db209d",
+  "kind": "payoff",
+  "text": "Не изменила? Значит, это была предпоследняя.",
+  "voices": [
+   "диктор"
+  ]
+ },
+ "loop_last_second.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.06,
+  "file": "loop_last_second.tease.ogg",
+  "hash": "f7677028672f",
+  "kind": "tease",
+  "text": "Последняя секунда ролика изменит твою жизнь!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "loop_main_question.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.86,
+  "file": "loop_main_question.payoff.ogg",
+  "hash": "6182a092d926",
+  "kind": "payoff",
+  "text": "Ответ: банка. Вопрос был неважен.",
+  "voices": [
+   "вокодер"
+  ]
+ },
+ "loop_main_question.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.01,
+  "file": "loop_main_question.tease.ogg",
+  "hash": "6a5fcaf86c19",
+  "kind": "tease",
+  "text": "В конце — ответ на главный вопрос жизни!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "loop_past_life.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.0,
+  "file": "loop_past_life.payoff.ogg",
+  "hash": "3e5a35913505",
+  "kind": "payoff",
+  "text": "В прошлой жизни ты был мухой. Тебя съели.",
+  "voices": [
+   "диктор"
+  ]
+ },
+ "loop_past_life.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.78,
+  "file": "loop_past_life.tease.ogg",
+  "hash": "4f8c4ce487a1",
+  "kind": "tease",
+  "text": "Досмотри до конца — узнаешь, кем ты был в прошлой жизни!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "loop_personal_prediction.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.26,
+  "file": "loop_personal_prediction.payoff.ogg",
+  "hash": "c9558b280b38",
+  "kind": "payoff",
+  "text": "Ты досмотришь до конца. Сбылось.",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "loop_personal_prediction.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.19,
+  "file": "loop_personal_prediction.tease.ogg",
+  "hash": "03b4da67d8e4",
+  "kind": "tease",
+  "text": "В конце — предсказание лично для тебя!",
+  "voices": [
+   "мегафон"
+  ]
+ },
+ "loop_prize.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.32,
+  "file": "loop_prize.payoff.ogg",
+  "hash": "fea634cb0d5f",
+  "kind": "payoff",
+  "text": "Ваш приз — ещё один ролик. Он уже в ленте.",
+  "voices": [
+   "телефон"
+  ]
+ },
+ "loop_prize.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.49,
+  "file": "loop_prize.tease.ogg",
+  "hash": "f7e9d51b77ca",
+  "kind": "tease",
+  "text": "Внимание! В конце ролика вы выиграете приз!",
+  "voices": [
+   "телефон"
+  ]
+ },
+ "loop_scare_you.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 5.54,
+  "file": "loop_scare_you.payoff.ogg",
+  "hash": "89415d855d67",
+  "kind": "payoff",
+  "text": "Бу. Не страшно? Подпишись — это страшнее.",
+  "voices": [
+   "призрак"
+  ]
+ },
+ "loop_scare_you.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.27,
+  "file": "loop_scare_you.tease.ogg",
+  "hash": "4ae834e66dc9",
+  "kind": "tease",
+  "text": "В конце ролика я тебя напугаю…",
+  "voices": [
+   "призрак"
+  ]
+ },
+ "loop_secret_code.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.31,
+  "file": "loop_secret_code.payoff.ogg",
+  "hash": "539b3b3887b1",
+  "kind": "payoff",
+  "text": "Секретный код: подпишись. Других кодов нет.",
+  "voices": [
+   "робот"
+  ]
+ },
+ "loop_secret_code.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.29,
+  "file": "loop_secret_code.tease.ogg",
+  "hash": "50f96f87ef18",
+  "kind": "tease",
+  "text": "Не листай! В конце — секретный код!",
+  "voices": [
+   "найткор"
+  ]
+ },
+ "loop_soulmate.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 5.79,
+  "file": "loop_soulmate.payoff.ogg",
+  "hash": "2ba207bf3bee",
+  "kind": "payoff",
+  "text": "Её зовут Половинка. Вторую половинку съели.",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "loop_soulmate.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.85,
+  "file": "loop_soulmate.tease.ogg",
+  "hash": "bdccaf438c8f",
+  "kind": "tease",
+  "text": "В конце назову имя твоей второй половинки!",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "loop_which_spider_you.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.3,
+  "file": "loop_which_spider_you.payoff.ogg",
+  "hash": "c541d184f41e",
+  "kind": "payoff",
+  "text": "Это ты. Тот, кого съели первым.",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "loop_which_spider_you.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.99,
+  "file": "loop_which_spider_you.tease.ogg",
+  "hash": "d563dc600cb8",
+  "kind": "tease",
+  "text": "В конце скажу, какой из пауков — это ты…",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "loop_wifi.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.47,
+  "file": "loop_wifi.payoff.ogg",
+  "hash": "ffab828dfe5d",
+  "kind": "payoff",
+  "text": "Пароль: восемь лапок, все с маленькой буквы!",
+  "voices": [
+   "белка"
+  ]
+ },
+ "loop_wifi.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.01,
+  "file": "loop_wifi.tease.ogg",
+  "hash": "d9238f704797",
+  "kind": "tease",
+  "text": "Дослушай до конца — скажу пароль от вайфая банки!",
+  "voices": [
+   "белка"
+  ]
+ },
+ "loop_zodiac.payoff": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.44,
+  "file": "loop_zodiac.payoff.ogg",
+  "hash": "b977c9a423f3",
+  "kind": "payoff",
+  "text": "Твой знак — Банка. Редкий. Соболезнуем.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "loop_zodiac.tease": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.17,
+  "file": "loop_zodiac.tease.ogg",
+  "hash": "d828b54abf3c",
+  "kind": "tease",
+  "text": "В конце узнаешь свой знак зодиака по-паучьи!",
+  "voices": [
+   "ведущая"
   ]
  },
  "love_with_sauce": {
@@ -969,9 +3014,11 @@
  },
  "monday_jar": {
   "bleep": false,
-  "dur": 11.78,
+  "bleep_at": null,
+  "dur": 9.93,
   "file": "monday_jar.ogg",
-  "hash": "b6c67156baee",
+  "hash": "43a51bf03742",
+  "kind": "joke",
   "text": "Понедельник… даже в банке понедельник… Пауки не хотят драться. Пауки хотят обратно в субботу. Но кушать хочется сильнее.",
   "voices": [
    "диктор",
@@ -1013,13 +3060,197 @@
  },
  "new_life_monday": {
   "bleep": false,
-  "dur": 10.58,
+  "bleep_at": null,
+  "dur": 9.43,
   "file": "new_life_monday.ogg",
-  "hash": "f3e603a6a96f",
+  "hash": "6fadadddc20a",
+  "kind": "joke",
   "text": "Паук решил начать новую жизнь с понедельника. В понедельник его съели. Новая жизнь началась. Но у соседа.",
   "voices": [
    "диктор",
    "замедленный"
+  ]
+ },
+ "news_administration": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.95,
+  "file": "news_administration.ogg",
+  "hash": "64ef38234cbf",
+  "kind": "news",
+  "text": "Внимание! Сообщение от администрации банки! Уважаемые пауки. Плановое открытие крышки не планируется. Никогда. Спасибо за понимание.",
+  "voices": [
+   "мегафон",
+   "телефон"
+  ]
+ },
+ "news_art_show": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.24,
+  "file": "news_art_show.ogg",
+  "hash": "a461c77f25d6",
+  "kind": "news",
+  "text": "Новости культуры. В банке открылась выставка современного искусства «Паутина в углу». Ну… паутина. В углу. Я так тоже могу. Автора выставки съели посетители.",
+  "voices": [
+   "диктор",
+   "пьяный"
+  ]
+ },
+ "news_count_to_three": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.66,
+  "file": "news_count_to_three.ogg",
+  "hash": "840da0c222b4",
+  "kind": "news",
+  "text": "Новости науки. Учёные научили паука считать до трёх. Раз. Два… До трёх паук не досчитал. Сами понимаете почему.",
+  "voices": [
+   "диктор",
+   "робот"
+  ]
+ },
+ "news_economy_mode": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.98,
+  "file": "news_economy_mode.ogg",
+  "hash": "852cdcfea7a0",
+  "kind": "news",
+  "text": "Экстренный выпуск! В банке объявлен режим строгой экономии. Каждый паук может съесть не больше одного соседа в минуту. Нарушители будут съедены.",
+  "voices": [
+   "диктор",
+   "мегафон"
+  ]
+ },
+ "news_fly_rate": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.96,
+  "file": "news_fly_rate.ogg",
+  "hash": "b895b4e849e7",
+  "kind": "news",
+  "text": "Новости экономики. Курс паука к мухе вырос на три лапы. Аналитики советуют держать пауков. Желательно в банке. Желательно закрытой.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
+ "news_halloween_ghost": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.88,
+  "file": "news_halloween_ghost.ogg",
+  "hash": "3953840cd011",
+  "kind": "news",
+  "text": "Срочные хэллоуинские новости! В банке замечен призрак. Призрак уверяет, что он просто паук, которого плохо постирали. Я просто бледный…",
+  "voices": [
+   "диктор",
+   "мегафон",
+   "призрак"
+  ]
+ },
+ "news_hundred_percent": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 13.79,
+  "file": "news_hundred_percent.ogg",
+  "hash": "bfbc3803d51d",
+  "kind": "news",
+  "text": "Срочные новости банки! Учёные выяснили, что паук в банке на сто процентов состоит из паука. Остальные проценты съели. К другим новостям. Крышка по-прежнему закрыта. Следим за развитием событий.",
+  "voices": [
+   "диктор",
+   "мегафон"
+  ]
+ },
+ "news_hunger_strike": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.31,
+  "file": "news_hunger_strike.ogg",
+  "hash": "d15e69ba56b9",
+  "kind": "news",
+  "text": "Срочно! Паук в банке объявил голодовку! Голодовка продлилась четыре секунды. Сосед оказался слишком аппетитный.",
+  "voices": [
+   "диктор",
+   "мегафон"
+  ]
+ },
+ "news_interview": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.82,
+  "file": "news_interview.ogg",
+  "hash": "56cfb9b63e95",
+  "kind": "news",
+  "text": "Новости шоу-бизнеса. Самый популярный паук банки дал эксклюзивное интервью. Я просто был собой! И ел всех! Интервью прервалось по техническим причинам. Его съели.",
+  "voices": [
+   "диктор",
+   "найткор"
+  ]
+ },
+ "news_live_report": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 14.77,
+  "file": "news_live_report.ogg",
+  "hash": "d579bb9675ef",
+  "kind": "news",
+  "text": "Прямое включение. Наш корреспондент — внутри банки. Здесь тесно, все голодные, и кто-то смотрит на меня как на обед. Передаю обратно в студию… Связь с корреспондентом потеряна. Как и корреспондент.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
+ "news_missing_spider": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.7,
+  "file": "news_missing_spider.ogg",
+  "hash": "f7933f1d0a37",
+  "kind": "news",
+  "text": "Криминальная хроника. В банке пропал паук. Подозреваемых — одиннадцать. Улики — на лапах у всех. Следствие зашло в тупик. Тупик — это стенка банки.",
+  "voices": [
+   "демон",
+   "диктор"
+  ]
+ },
+ "news_new_jar": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.52,
+  "file": "news_new_jar.ogg",
+  "hash": "1029fbc10508",
+  "kind": "news",
+  "text": "Новости технологий! Вышла новая модель банки. Отличия от старой: никаких. Стоит в два раза дороже. Очередь уже стоит.",
+  "voices": [
+   "диктор",
+   "мегафон"
+  ]
+ },
+ "news_running": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.69,
+  "file": "news_running.ogg",
+  "hash": "41d0814fb92d",
+  "kind": "news",
+  "text": "Спортивные новости. Чемпионат банки по бегу по кругу отменён. Все участники прибежали в одно и то же место. В соседа.",
+  "voices": [
+   "диктор"
+  ]
+ },
+ "news_world_record": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.34,
+  "file": "news_world_record.ogg",
+  "hash": "ee163b838fb1",
+  "kind": "news",
+  "text": "Новости спорта! В банке установлен мировой рекорд! Паук продержался двенадцать секунд, ни с кем не встретившись взглядом. Потом встретился.",
+  "voices": [
+   "диктор",
+   "мегафон"
   ]
  },
  "no_like_sad": {
@@ -1089,9 +3320,11 @@
  },
  "philosopher_jar": {
   "bleep": false,
-  "dur": 11.24,
+  "bleep_at": null,
+  "dur": 9.36,
   "file": "philosopher_jar.ogg",
-  "hash": "f6a49866d7af",
+  "hash": "2aefa871fa41",
+  "kind": "joke",
   "text": "Жизнь как банка… сначала тесно… потом свободно… А потом тебя выкладывают в шортсы и ставят дизлайк.",
   "voices": [
    "диктор",
@@ -1109,11 +3342,226 @@
    "телефон"
   ]
  },
+ "pred_card_of_day": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 17.94,
+  "file": "pred_card_of_day.ogg",
+  "hash": "c925e04fd024",
+  "kind": "prediction",
+  "text": "Карта дня — Шут. Значит, ты смотришь шортсы про пауков в рабочее время. Карта дня — Башня. Значит, банку скоро уронят. Карта дня — Солнце. Значит, в банке опять перегрели батарею.",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "pred_coffee": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.97,
+  "file": "pred_coffee.ogg",
+  "hash": "8e8b8d6021d0",
+  "kind": "prediction",
+  "text": "Гадание на кофейной гуще. Вижу… вижу… кружку. Её давно не мыли. Это значит, что вы давно не мыли кружку. И не подписались на канал. Исправляйте.",
+  "voices": [
+   "ведущая"
+  ]
+ },
+ "pred_cookie": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 12.0,
+  "file": "pred_cookie.ogg",
+  "hash": "53120f74fca0",
+  "kind": "prediction",
+  "text": "Печенье с предсказанием. Открываем… Сегодня вас ждёт встреча со старым другом. Вы его съедите. Открываем второе. Предыдущее предсказание сбылось.",
+  "voices": [
+   "ведьма",
+   "робот"
+  ]
+ },
+ "pred_favorite_number": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 11.12,
+  "file": "pred_favorite_number.ogg",
+  "hash": "454ebdeb24ea",
+  "kind": "prediction",
+  "text": "Назови любимое число — скажу, сколько ног у тебя останется. Семь! Семь. Поздравляю, одну ты уже кому-то отдал.",
+  "voices": [
+   "белка",
+   "ведьма"
+  ]
+ },
+ "pred_final": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.04,
+  "file": "pred_final.ogg",
+  "hash": "7c6a5087b52b",
+  "kind": "prediction",
+  "text": "Предсказание на финал! Корону получит тот, кто выживет! Невероятная точность. Профессиональные гадалки плачут от зависти.",
+  "voices": [
+   "ведьма",
+   "диктор"
+  ]
+ },
+ "pred_halloween_pumpkin": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 12.53,
+  "file": "pred_halloween_pumpkin.ogg",
+  "hash": "5433c4419060",
+  "kind": "prediction",
+  "text": "Гадание на тыкве! Режем тыкву… смотрим внутрь… Внутри семечки. Это к тому, что внутри тыквы семечки. Магия не всегда сложная.",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "pred_i_see_future": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.9,
+  "file": "pred_i_see_future.ogg",
+  "hash": "3087c2a80a7e",
+  "kind": "prediction",
+  "text": "Я вижу твоё будущее… Ты досмотришь этот ролик… поставишь лайк… и пойдёшь есть… Не пауков. Надеюсь.",
+  "voices": [
+   "призрак"
+  ]
+ },
+ "pred_long_life": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.2,
+  "file": "pred_long_life.ogg",
+  "hash": "8d6145ba3689",
+  "kind": "prediction",
+  "text": "Предсказание на всю жизнь… Ты будешь жить долго. Если не попадёшь в банку. Ты уже смотришь на банку. Это первый шаг.",
+  "voices": [
+   "диктор",
+   "замедленный"
+  ]
+ },
+ "pred_magic_ball": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.39,
+  "file": "pred_magic_ball.ogg",
+  "hash": "bb296a09a202",
+  "kind": "prediction",
+  "text": "Магический шар, ответь: победит ли сегодня мой паук? Спроси позже. А сейчас? Сейчас поздно.",
+  "voices": [
+   "вокодер",
+   "демон"
+  ]
+ },
+ "pred_neural": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.16,
+  "file": "pred_neural.ogg",
+  "hash": "920d3079a549",
+  "kind": "prediction",
+  "text": "Нейросеть-предсказатель. Обработано двенадцать пауков. Победителем будет… …паук. Точность — сто процентов.",
+  "voices": [
+   "заика",
+   "робот"
+  ]
+ },
+ "pred_oracle": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.08,
+  "file": "pred_oracle.ogg",
+  "hash": "cd78845462fb",
+  "kind": "prediction",
+  "text": "Оракул! Оракул! Вопрос принят. Ответ: да. Вопрос был: съедят ли меня? Ответ всё ещё да.",
+  "voices": [
+   "демон",
+   "хор"
+  ]
+ },
+ "pred_phone_number": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.25,
+  "file": "pred_phone_number.ogg",
+  "hash": "58e64ae96e25",
+  "kind": "prediction",
+  "text": "Предсказание по номеру телефона. Последняя цифра чётная? Вас сегодня обманут. Нечётная? Вас уже обманули. Этот ролик никак не связан с вашим номером.",
+  "voices": [
+   "телефон"
+  ]
+ },
+ "pred_premiere": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.31,
+  "file": "pred_premiere.ogg",
+  "hash": "acef84ec224f",
+  "kind": "prediction",
+  "text": "Предсказание на новый сезон! Победит паук. Это точно. На девяносто девять процентов. Один процент — на крышку.",
+  "voices": [
+   "ведьма"
+  ]
+ },
+ "pred_scrolled": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.31,
+  "file": "pred_scrolled.ogg",
+  "hash": "e00c33699fac",
+  "kind": "prediction",
+  "text": "Если ты досмотрел до этого места — тебя ждёт удача. Если пролистнул — удача ждёт кого-то другого. Например, паука.",
+  "voices": [
+   "шёпот"
+  ]
+ },
+ "pred_tarolog_cards": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.88,
+  "file": "pred_tarolog_cards.ogg",
+  "hash": "1bf66f07407b",
+  "kind": "prediction",
+  "text": "Таролог, а что карты говорят о тебе самом? Карты молчат. Карты обиделись. Я их вчера съел.",
+  "voices": [
+   "ведьма",
+   "замедленный"
+  ]
+ },
+ "pred_tomorrow": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.3,
+  "file": "pred_tomorrow.ogg",
+  "hash": "301700cf03bf",
+  "kind": "prediction",
+  "text": "Предсказание на завтра! Завтра будет! Не для всех. Но в целом — будет.",
+  "voices": [
+   "диктор",
+   "мегафон"
+  ]
+ },
+ "pred_web_knots": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 10.84,
+  "file": "pred_web_knots.ogg",
+  "hash": "d3aff08047e0",
+  "kind": "prediction",
+  "text": "Гадаю на паутине, милок. Узелок налево — к деньгам. Узелок направо — к дороге. Узелок посерединке — это муха. Мухе не к добру.",
+  "voices": [
+   "бабка"
+  ]
+ },
  "premiere_new_season": {
   "bleep": false,
-  "dur": 8.73,
+  "bleep_at": null,
+  "dur": 8.03,
   "file": "premiere_new_season.ogg",
-  "hash": "88447aa6f715",
+  "hash": "facfe7fa55c8",
+  "kind": "joke",
   "text": "Новый сезон! Новая банка! Новая крышка! Старые проблемы.",
   "voices": [
    "замедленный",
@@ -1209,9 +3657,11 @@
  },
  "senior_twice": {
   "bleep": false,
-  "dur": 9.7,
+  "bleep_at": null,
+  "dur": 8.88,
   "file": "senior_twice.ogg",
-  "hash": "17d08578045a",
+  "hash": "8d0ec1fb6c82",
+  "kind": "joke",
   "text": "Сеньор видел всё. Дважды. Поэтому на третий раз он просто закрыл глаза и съел того, кто был ближе.",
   "voices": [
    "диктор",
@@ -1220,9 +3670,11 @@
  },
  "shlyopa_sits": {
   "bleep": false,
-  "dur": 9.08,
+  "bleep_at": null,
+  "dur": 8.67,
   "file": "shlyopa_sits.ogg",
-  "hash": "6410f4a4f755",
+  "hash": "cf1302cc16cd",
+  "kind": "joke",
   "text": "Шлёпа большой и мирный. Он никого не ест. Он просто садится. Результат тот же.",
   "voices": [
    "ведущая",
@@ -1231,9 +3683,11 @@
  },
  "sigma_alone": {
   "bleep": false,
-  "dur": 9.73,
+  "bleep_at": null,
+  "dur": 9.02,
   "file": "sigma_alone.ogg",
-  "hash": "5a91c8d3a813",
+  "hash": "c7ea36b2bd49",
+  "kind": "joke",
   "text": "Почему Сигма всегда обедает в одиночестве? Потому что остальные уже на обеде. В качестве обеда.",
   "voices": [
    "ведущая",
@@ -1242,9 +3696,11 @@
  },
  "sigma_skuf_pair": {
   "bleep": false,
-  "dur": 10.4,
+  "bleep_at": null,
+  "dur": 9.79,
   "file": "sigma_skuf_pair.ogg",
-  "hash": "7ac63b1b9925",
+  "hash": "20215696d017",
+  "kind": "joke",
   "text": "Сигма — одиночка по жизни. А Скуф — одиночка по дивану. В банке оба одиночки. Ненадолго.",
   "voices": [
    "диктор",
@@ -1265,9 +3721,11 @@
  },
  "slowed_lonely": {
   "bleep": false,
-  "dur": 8.74,
+  "bleep_at": null,
+  "dur": 6.96,
   "file": "slowed_lonely.ogg",
-  "hash": "40caa51a789b",
+  "hash": "611a8aff80d5",
+  "kind": "joke",
   "text": "когда ты последний паук в банке… и понимаешь… что ты не голоден… ты просто одинок…",
   "voices": [
    "замедленный"
@@ -1399,9 +3857,11 @@
  },
  "veteran_advice": {
   "bleep": false,
-  "dur": 11.27,
+  "bleep_at": null,
+  "dur": 9.63,
   "file": "veteran_advice.ogg",
-  "hash": "99c911bb4f30",
+  "hash": "cc9c0ff40c8e",
+  "kind": "joke",
   "text": "Дяденька, а как тут выжить? Главное — не задавать глупых вопросов. А почему? Ням.",
   "voices": [
    "белка",
@@ -1441,6 +3901,97 @@
    "робот"
   ]
  },
+ "weather_aquarium": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.87,
+  "file": "weather_aquarium.ogg",
+  "hash": "ecd8faeb6094",
+  "kind": "weather",
+  "text": "Прогноз погоды в аквариуме. Без осадков: воду слили ещё в прошлом году. Видимость отличная. Особенно для хищников.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
+ "weather_crowded": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.49,
+  "file": "weather_crowded.ogg",
+  "hash": "3700949289d9",
+  "kind": "weather",
+  "text": "Прогноз погоды в банке. Сегодня тесно, местами очень тесно. Ветер со стороны крышки. К вечеру ожидается осадок. Из пауков.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
+ "weather_gold_jar": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.54,
+  "file": "weather_gold_jar.ogg",
+  "hash": "580421d15bd8",
+  "kind": "weather",
+  "text": "Прогноз погоды в золотой банке. Солнечно, блестяще, пафосно. Ожидается выпадение короны. На одну голову. Остальным — облачно.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
+ "weather_halloween": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 9.71,
+  "file": "weather_halloween.ogg",
+  "hash": "badac53362a7",
+  "kind": "weather",
+  "text": "Прогноз погоды на Хэллоуин… Туман, луна, местами тыквы. Вероятность встретить призрака — сто процентов. Выжить — по ситуации.",
+  "voices": [
+   "диктор",
+   "призрак"
+  ]
+ },
+ "weather_jam": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.26,
+  "file": "weather_jam.ogg",
+  "hash": "7113fd7cf6f2",
+  "kind": "weather",
+  "text": "Прогноз погоды в банке варенья. Липко. Сладко. Пауки прилипают к полу, к стенкам и друг к другу. Последнее — ненадолго.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
+ "weather_pickles": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.18,
+  "file": "weather_pickles.ogg",
+  "hash": "befabc35d938",
+  "kind": "weather",
+  "text": "Прогноз погоды в банке из-под огурцов. Влажность сто процентов, запах — укроп. Пауки с утра солёные и злые.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
+ "weather_pot": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.5,
+  "file": "weather_pot.ogg",
+  "hash": "86b3fdd1fc05",
+  "kind": "weather",
+  "text": "Прогноз погоды в кастрюле. Тепло, плюс сорок. К вечеру бабушка обещает борщ. Пауков просят освободить кастрюлю до плюс ста.",
+  "voices": [
+   "диктор",
+   "телефон"
+  ]
+ },
  "weekend_pleasure": {
   "bleep": false,
   "dur": 8.33,
@@ -1465,9 +4016,11 @@
  },
  "zhdun_hour": {
   "bleep": false,
-  "dur": 9.6,
+  "bleep_at": null,
+  "dur": 8.38,
   "file": "zhdun_hour.ogg",
-  "hash": "7fe5de8b7d3b",
+  "hash": "a76754d9b312",
+  "kind": "joke",
   "text": "Ждун ждёт своего часа. Час пришёл, посмотрел на Ждуна… …и тоже решил подождать.",
   "voices": [
    "диктор",
