@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import argparse
 import multiprocessing as mp
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -47,7 +48,7 @@ from matplotlib.path import Path as MPath
 import matplotlib.patheffects as pe
 
 from . import spider_sim as sim
-from . import cta, lexicon, look, themes
+from . import cta, jokes, lexicon, look, themes
 from .audio import build_audio
 from .brand import BRAND, GOLD, RED, BLUE, ORANGE, CREAM
 
@@ -2551,6 +2552,15 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
     score, seed, S, kills, size0, D = direct(int(EP["seed"]), candidates, log)
     log(f"выбран сид {seed}: {D['total'] / FPS:.1f} с, финал на {D['final_t']:.1f} с")
     _G["S"], _G["D"], _G["cache"] = S, D, cache_dir
+    D["joke"] = None
+    if EP.get("jokes") is not None and not preview:      # анекдот поверх боя (src/jokes.py)
+        try:
+            J = EP["jokes"]
+            when = datetime.fromisoformat(J["when"]) if J.get("when") else None
+            D["joke"] = jokes.pick(D, EP, used=J.get("used", ()), seed=seed, when=when)
+            log(f"анекдот: {D['joke']['id']} с {D['joke']['t0']:.1f} с" if D["joke"] else "анекдот: нет подходящего")
+        except Exception as e:                        # без анекдота ролик всё равно выходит
+            log(f"анекдот: {e}")
 
     if preview:
         r = Renderer(S, D, cache_dir)
@@ -2605,10 +2615,11 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
         # паук из интро — известен до боя, поэтому годится для названия ролика
         "spotlight": {"id": slots[D["spot"]]["id"], "reason": D["spot_reason"], "sub": D["spot_sub"]},
         "finishers": [TH()["finishers"][f[1]][0] for f in D["fatal"]],
+        "joke": ({k: D["joke"][k] for k in ("id", "t0", "dur")} if D.get("joke") else None),
     }
 
 
-def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2) -> dict:
+def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2, joke=False) -> dict:
     from .brand import STAGE_LOCATIONS
     from . import roster as rosters
     roster = rosters.active()                     # состав лиги с учётом всех запланированных ротаций
@@ -2641,7 +2652,7 @@ def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2) -> dict:
             "params": {"hook": "one_left", "pace": 1.0, "bpm": 140, "scale": "a_minor",
                        "jingle_timbre": "pluck", "comic": "normal", "outro_cta": "vote",
                        "title_style": "story"},
-            "theme": theme}
+            "theme": theme, "jokes": {"used": []} if joke else None}
 
 
 if __name__ == "__main__":
@@ -2656,9 +2667,10 @@ if __name__ == "__main__":
     ap.add_argument("--kind", default=None, choices=["premiere", "qualifier", "final"],
                     help="вид выпуска (по умолчанию: этап 1 — премьера, 5 — финал)")
     ap.add_argument("--season", type=int, default=2, help="номер сезона на заставке и в подписях")
+    ap.add_argument("--joke", action="store_true", help="с анекдотом поверх боя (нужна озвучка в assets/jokes)")
     args = ap.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind, args.season), Path(args.out),
+    res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind, args.season, args.joke), Path(args.out),
                    Path("cache"),
                    candidates=args.candidates, preview=args.preview)
     print(res)

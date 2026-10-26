@@ -14,7 +14,7 @@ import datetime as dt
 import json
 import random
 
-from . import analyst, bandit, cta, metadata, publishers, season_posts, themes, tournament
+from . import analyst, bandit, cta, jokes, metadata, publishers, season_posts, themes, tournament
 from . import roster as rosters
 from .state import CACHE_DIR, OUT_DIR, load_state, load_yaml, save_state
 
@@ -180,10 +180,15 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     goal = cta.goal(last_subscribers(state), target)
     episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab,   # lab несёт тему
                "subs": goal["subs"], "subs_goal": target}
+    if (cfg.get("jokes") or {}).get("enabled", True):     # анекдот поверх боя, без повторов (src/jokes.py)
+        episode["jokes"] = {"used": list(state.get("jokes_used", []))}
     standings = tournament.standings_lines(state, names)   # до боя: иначе в «В финале» уже победитель
     OUT_DIR.mkdir(exist_ok=True)
     out = OUT_DIR / f"s{lg['season']}e{lg['episode']}.mp4"
     result = generate(episode, out, CACHE_DIR, candidates=candidates)
+    joke = result.get("joke")
+    if joke:
+        state.setdefault("jokes_used", []).append(joke["id"])
     fans = season_posts.top_fans(state) if final else None     # record_episode обнулит голоса сезона
     tournament.record_episode(state, slots, result)
     season_res = season_posts.save_results(state, lg, slots, result, fans) if final else None
@@ -237,6 +242,9 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     if lab.get("theme"):
         rec["theme"] = lab["theme"]
     rec["kind"] = lab["kind"]                      # premiere / qualifier / final — для разборов
+    if "jokes" in episode:
+        rec["joke"] = {"id": joke["id"] if joke else None,
+                       "stock": jokes.stock(state.get("jokes_used", []))}
     if tg_posts:
         rec["season_posts"] = tg_posts
     state["videos"].append(rec)
@@ -301,6 +309,13 @@ def run_summary(state: dict, rec: dict) -> str:
         lines.append("📣 Telegram: итоги сезона выйдут следующим выпуском, перед анонсом")
     r = rec["result"]
     lines.append(f"Победил {r['winner']}, слопал {r['champ_kills']}, {r['duration']:.0f} с")
+    if rec.get("joke"):
+        j, left = rec["joke"], rec["joke"]["stock"]
+        if j["id"] is None and left == 0:
+            lines.append("🎙 Анекдота нет: все прозвучали или ещё не озвучены (workflow jokes-voice)")
+        else:
+            lines.append(f"🎙 Анекдот: {j['id'] or 'не нашёлся подходящий'} · общих в запасе {left}"
+                         + (" — пора дописать config/jokes.yaml" if left < jokes.LOW_STOCK else ""))
     subs = state.get("subscribers", [])
     if subs:
         g = cta.goal(subs[-1]["n"])

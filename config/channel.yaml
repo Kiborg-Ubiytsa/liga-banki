@@ -25,6 +25,11 @@ youtube_url: ""
 # («НОВЫЙ РЕЖИМ — СКОРО»), админу один раз приходит уведомление. См. src/cta.py.
 subscriber_goal: 1000
 
+# Анекдот поверх боя в каждом ролике (config/jokes.yaml → озвучка assets/jokes, workflow jokes-voice).
+# Без повторов: звучавшие — в state.json (jokes_used). false — ролики без анекдотов.
+jokes:
+  enabled: true
+
 # Доля роликов со случайными параметрами (исследование), остальное выбирает бандит
 exploration_rate: 0.2
 

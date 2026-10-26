@@ -1,0 +1,99 @@
+name: jokes-voice
+
+# Озвучка анекдотов (config/jokes.yaml → assets/jokes/*.ogg + index.json): Piper (русские голоса) + эффекты
+# из scripts/voice_jokes.py. Сам запускается, когда в main меняются анекдоты или эффекты; озвучивает
+# только новые и изменённые. Вручную: Actions → jokes-voice → Run workflow
+# (check — распознать каждую реплику и записать разборчивость в assets/jokes/check.json).
+on:
+  push:
+    branches: [main]
+    paths:
+      - config/jokes.yaml
+      - scripts/voice_jokes.py
+      - src/jokes.py
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Проверить разборчивость (распознавание речи, +5–10 минут)"
+        type: boolean
+        default: true
+      force:
+        description: "Переозвучить всё"
+        type: boolean
+        default: false
+      only:
+        description: "Только эти id через запятую (пусто — все новые/изменённые)"
+        type: string
+        default: ""
+
+concurrency:
+  group: jokes-voice
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Системные пакеты
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Python-пакеты
+        run: |
+          pip install -r requirements.txt "piper-tts==1.3.0"
+          if [ "${{ inputs.check }}" = "true" ]; then pip install "faster-whisper>=1.0"; fi
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/piper-voices
+          key: piper-voices-ru-medium-v1
+
+      - name: Озвучка
+        env:
+          CHECK: ${{ inputs.check }}
+          FORCE: ${{ inputs.force }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=""
+          [ "$CHECK" = "true" ] && args="$args --check"
+          [ "$FORCE" = "true" ] && args="$args --force"
+          [ -n "$ONLY" ] && args="$args --only $ONLY"
+          set -o pipefail
+          python scripts/voice_jokes.py --voices ~/.cache/piper-voices $args | tee voice.log
+          {
+            echo '### Озвучка анекдотов'
+            echo '```'
+            tail -n 40 voice.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Сохранить озвучку в репозиторий
+        run: |
+          git config user.name "liga-banki-bot"
+          git config user.email "liga-banki-bot@users.noreply.github.com"
+          git add assets/jokes
+          git diff --cached --quiet && exit 0
+          git commit -m "Озвучка анекдотов: $(date -u +%F_%H%M)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jokes-${{ github.run_id }}
+          path: |
+            assets/jokes
+            voice.log
+          retention-days: 7
+          if-no-files-found: ignore
