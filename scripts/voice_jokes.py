@@ -219,15 +219,15 @@ def fx_ghost(x):
     """Призрак: ниже, глухо, «засасывание» перед словами (реверс реверберации) и длинный хвост."""
     y = bfilt(x, "lowpass", 6500)
     lead = int(GHOST_LEAD * SR)
-    rev = reverb(np.pad(y[::-1], (0, lead)), 1.2, 1.0, 7)[::-1]
-    wet = room(y, 2.2, 0.3, 8)
+    rev = reverb(np.pad(y[::-1], (0, lead)), 1.0, 1.0, 7)[::-1]
+    wet = room(tremolo(y, 5.0, 0.25), 1.6, 0.22, 8)
     out = np.zeros(lead + len(wet))
     out[lead:] += wet
-    out[:len(rev)] += 0.28 * rev * ((np.abs(y).max() or 1) / (np.abs(rev).max() or 1))
-    return flanger(out, 0.15, 1.5, 0.25)
+    out[:len(rev)] += 0.12 * rev * ((np.abs(y).max() or 1) / (np.abs(rev).max() or 1))
+    return out
 
 
-GHOST_LEAD = 0.6
+GHOST_LEAD = 0.35
 
 
 def fx_witch(x):
@@ -250,7 +250,7 @@ def fx_stadium(x):
 
 
 def fx_slowed(x):
-    return bfilt(room(x, 2.8, 0.3, 15), "lowpass", 7500)
+    return bfilt(room(x, 2.2, 0.22, 15), "lowpass", 8000)
 
 
 def fx_deepfry(x):
@@ -376,12 +376,12 @@ PRESETS = {
     "робот": dict(voice="dmitri", speed=1.0, pitch=-2, fx=lambda x, s: fx_robot(x)),
     "бабка": dict(voice="irina", speed=0.86, pitch=3, fx=lambda x, s: vib(tremolo(x, 7.5, 0.55), 6.5, 0.45)),
     "пьяный": dict(voice="denis", speed=0.8, pitch=-1, fx=lambda x, s: fx_drunk(x)),
-    "призрак": dict(voice="ruslan", speed=0.9, pitch=-3, fx=lambda x, s: fx_ghost(x), lead=GHOST_LEAD),
+    "призрак": dict(voice="dmitri", speed=0.92, pitch=-2, fx=lambda x, s: fx_ghost(x), lead=GHOST_LEAD),
     "ведьма": dict(voice="irina", speed=0.96, pitch=4, fx=lambda x, s: fx_witch(x)),
     "телефон": dict(voice="dmitri", speed=1.1, pitch=0, fx=lambda x, s: fx_phone(x)),
     "мегафон": dict(voice="ruslan", speed=1.08, pitch=0, fx=lambda x, s: fx_megaphone(x)),
     "эхо": dict(voice="denis", speed=1.0, pitch=0, fx=lambda x, s: fx_stadium(x)),
-    "замедленный": dict(voice="ruslan", speed=0.78, pitch=-2, fx=lambda x, s: fx_slowed(x)),
+    "замедленный": dict(voice="dmitri", speed=0.82, pitch=-2, fx=lambda x, s: fx_slowed(x)),
     # нарочно дискомфортные
     "пережарка": dict(voice="denis", speed=1.06, pitch=1, fx=lambda x, s: fx_deepfry(x)),
     "заика": dict(voice="dmitri", speed=1.0, pitch=0, fx=lambda x, s: fx_stutter(x, s)),
@@ -415,11 +415,11 @@ def st_rimshot():
 
 def st_crickets():
     """Сверчки в неловкой тишине."""
-    n = int(2.6 * SR)
+    n = int(2.0 * SR)
     out = np.zeros(n)
-    for f, off in ((4400, 0.25), (4900, 0.62)):
+    for f, off in ((4400, 0.2), (4900, 0.5)):
         t0 = off
-        while t0 < 2.4:
+        while t0 < 1.85:
             for k in range(3):
                 i = int((t0 + k * 0.045) * SR)
                 m = int(0.03 * SR)
@@ -431,7 +431,7 @@ def st_crickets():
 
 def st_trombone():
     """Грустный тромбон: ва-ва-ва-ваааа."""
-    notes = [(233.08, 0.38), (220.0, 0.38), (207.65, 0.38), (196.0, 1.25)]
+    notes = [(233.08, 0.3), (220.0, 0.3), (207.65, 0.3), (196.0, 1.0)]
     out = []
     for k, (f, d) in enumerate(notes):
         m = int(d * SR)
@@ -566,8 +566,9 @@ def tts_text(s: str) -> str:
     return s.lower()
 
 
-def render_line(tts: TTS, voice: str, text: str, seed: int) -> np.ndarray:
-    """Реплика: синтез (мат — «пипом»), эффект голоса, выравнивание громкости. Возвращает стерео."""
+def render_line(tts: TTS, voice: str, text: str, seed: int, bleeps: list | None = None) -> np.ndarray:
+    """Реплика: синтез (мат — «пипом»), эффект голоса, выравнивание громкости. Возвращает стерео;
+    в bleeps дописывает, с какого сэмпла реплики звучит каждый «пип»."""
     P = PRESETS[voice]
     parts, marks, pos = [], [], 0
     for m in jokes.CENSOR.finditer(text):
@@ -594,6 +595,8 @@ def render_line(tts: TTS, voice: str, text: str, seed: int) -> np.ndarray:
     lead = int(P.get("lead", 0.0) * SR)        # эффект, который добавляет звук перед словами
     for i, b in marks:                         # «пип» — чистый, поверх эффекта, громкость речи
         i += lead
+        if bleeps is not None:
+            bleeps.append(i)
         b = level(b, -21.0)
         if i < len(y):
             m = min(len(b), len(y) - i)
@@ -601,7 +604,7 @@ def render_line(tts: TTS, voice: str, text: str, seed: int) -> np.ndarray:
     return y
 
 
-def render_joke(tts: TTS, j: dict, seed: int, keep_lines: bool = False):
+def render_joke(tts: TTS, j: dict, seed: int, keep_lines: bool = False, bleeps: list | None = None):
     lines = j["lines"]
     spoken = [k for k, (v, _) in enumerate(lines) if v not in jokes.SPECIAL]
     last = spoken[-1] if spoken else -1
@@ -616,7 +619,11 @@ def render_joke(tts: TTS, j: dict, seed: int, keep_lines: bool = False):
         if v == "звук":
             out.append(stereo(level(STINGS[text](), -20.0)))
         else:
-            y = render_line(tts, v, text, seed * 10 + k)
+            here = []
+            y = render_line(tts, v, text, seed * 10 + k, here)
+            if bleeps is not None:
+                start = sum(len(c) for c in out)
+                bleeps += [(start + i) / SR for i in here]
             out.append(y)
             if keep_lines:
                 line_audio.append((v, text, y))
@@ -708,11 +715,13 @@ def main():
 
     for n, j in enumerate(todo, 1):
         seed = int(jokes.joke_hash(j)[:6], 16)
-        x, lines = render_joke(tts, j, seed, keep_lines=checker is not None)
+        bl = []
+        x, lines = render_joke(tts, j, seed, keep_lines=checker is not None, bleeps=bl)
         fn = f"{j['id']}.ogg"
         write_ogg(x, out / fn)
         idx[j["id"]] = {"file": fn, "hash": jokes.joke_hash(j), "dur": round(len(x) / SR, 2),
-                        "bleep": jokes.has_bleep(j), "voices": sorted({v for v, _ in j["lines"]
+                        "bleep": jokes.has_bleep(j), "bleep_at": round(min(bl), 2) if bl else None,
+                        "kind": j["kind"], "voices": sorted({v for v, _ in j["lines"]
                                                                        if v not in jokes.SPECIAL}),
                         "text": jokes.spoken_text(j)}
         msg = f"[{n}/{len(todo)}] {j['id']}: {len(x) / SR:.1f} с"

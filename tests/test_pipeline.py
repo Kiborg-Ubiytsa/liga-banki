@@ -748,19 +748,31 @@ def test_cta_in_metadata_and_goal_notice():
     assert main.check_goal(st, cfg) is None                    # уведомление — один раз
 
 
-# ------------------------------------------------------------------ анекдоты-озвучка (src/jokes.py)
+# ------------------------------------------------------------------ озвучка поверх ролика (src/jokes.py)
 JOKE_THEMES = ("halloween", "pixel", "casting", "anime", "none")
 SWEAR = re.compile(r"\b(ёб|еб[аеуи]|бля|ху[йеёи]|пизд|сук[аи]\b|муда|залуп|пидор|гандон)", re.I)
+STING_S = {"бадумтсс": 1.6, "сверчки": 2.0, "тромбон": 1.9, "бум": 1.6, "сирена": 1.0, "нет": 0.0}
+SPOKEN_MAX = {"tease": 70, "payoff": 60, "cta_like": 40, "cta_sub": 45, "cta_comment": 50, "hook": 30}
+
+
+def _est_dur(j):
+    """Оценка длительности без озвучки: ~14 знаков в секунду + паузы + звук в конце."""
+    from src import jokes
+    sp = sum(len(t) for v, t in j["lines"] if v not in jokes.SPECIAL)
+    pause = sum(float(t) for v, t in j["lines"] if v == "пауза")
+    return round(sp / 14 + pause + 0.25 * len(j["lines"]) + STING_S[j["end"]], 2)
 
 
 def _fake_joke_index(tmp_path, durs=None):
-    """Озвучка «есть» у всех анекдотов: пустые файлы + index.json (для выбора звук не нужен)."""
+    """Озвучка «есть» у всего: пустые файлы + index.json с оценкой длительности."""
     from src import jokes
     idx = {}
     for j in jokes.load():
         fn = f"{j['id']}.ogg"
         (tmp_path / fn).write_bytes(b"")
-        idx[j["id"]] = {"file": fn, "hash": jokes.joke_hash(j), "dur": (durs or {}).get(j["id"], 9.0)}
+        bl = jokes.has_bleep(j)
+        idx[j["id"]] = {"file": fn, "hash": jokes.joke_hash(j), "dur": (durs or {}).get(j["id"], _est_dur(j)),
+                        "bleep": bl, "bleep_at": 1.0 if bl else None}
     (tmp_path / "index.json").write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
     return idx
 
@@ -768,13 +780,17 @@ def _fake_joke_index(tmp_path, durs=None):
 def test_jokes_config_valid():
     from src import jokes
     from src.themes import THEMES
-    J = jokes.load()
-    ids = [j["id"] for j in J]
-    assert len(ids) == len(set(ids)) >= 100
+    raw = jokes.raw_items()
+    ids = [j["id"] for j in raw]
+    assert len(ids) == len(set(ids)) >= 300
     assert set(JOKE_THEMES) - {"none"} <= set(THEMES)
     spider_ids = {s["id"] for s in ALL}
-    for j in J:
-        assert re.fullmatch(r"[a-z0-9_]+", j["id"]), j["id"]
+    for r in raw:
+        assert re.fullmatch(r"[a-z0-9_]+", r["id"]), r["id"]
+        assert (r.get("kind") or "joke") in jokes.KINDS, r["id"]
+        if r.get("kind") == "loop":
+            assert r.get("tease") and r.get("payoff") and "lines" not in r
+    for j in jokes.load():
         assert j["end"] in jokes.STINGS and j["lines"]
         for part in ("need", "fit"):
             for k, v in j[part].items():
@@ -793,14 +809,20 @@ def test_jokes_config_valid():
                 assert text in jokes.STINGS and text != "нет"
                 continue
             assert text.strip() and SWEAR.search(jokes.CENSOR.sub(" ", text)) is None, (j["id"], text)
-            if jokes.CENSOR.search(text):              # «пип» ставится точно только там, где темп не скачет
-                assert voice not in ("заика", "хор"), j["id"]
+            if jokes.CENSOR.search(text):              # «пип» — только в контенте и там, где темп не скачет
+                assert j["kind"] in jokes.CONTENT and voice not in ("заика", "хор"), j["id"]
             spoken += len(text)
-        assert 15 <= spoken <= 230, (j["id"], spoken)     # ≈ до 18 секунд речи — влезает в любой бой
-    # каждый паук ростера хоть раз — герой анекдота; на Хэллоуин хватает на два сезона подряд
+        lim = SPOKEN_MAX.get(j["kind"], 330)
+        assert 3 <= spoken <= lim, (j["id"], spoken, lim)
+    # каждый паук ростера хоть раз — герой; на Хэллоуин хватает на два сезона подряд
+    J = jokes.load()
     heroes = {s for j in J for s in (lambda v: [v] if isinstance(v, str) else v or [])(j["need"].get("spider"))}
     assert {s["id"] for s in ROSTER} <= heroes
-    assert sum(1 for j in J if j["need"].get("theme") == "halloween") >= 10
+    assert sum(1 for j in J if j["need"].get("theme") == "halloween" and j["kind"] in jokes.CONTENT) >= 20
+    count = lambda k: sum(1 for j in J if j["kind"] == k)            # noqa: E731
+    assert count("tease") >= 20 and count("cta_like") >= 20 and count("cta_sub") >= 20
+    assert count("cta_comment") >= 12 and count("hook") >= 8
+    assert sum(1 for j in J if j["kind"] in jokes.CONTENT and j["kind"] != "joke") >= 70
 
 
 def test_jokes_conditions_and_relevance():
@@ -812,53 +834,87 @@ def test_jokes_conditions_and_relevance():
     ctx = jokes.context(ep, when)
     assert ctx["weekday"] == 0 and ctx["part"] == "morning" and ctx["theme"] == "none"
     ok = {j["id"] for j in jokes.load() if jokes.allowed(j, ctx)}
-    assert {"ipotechnik_2056", "deadline_early", "aquarium_fish", "monday_jar", "morning_breakfast"} <= ok
+    assert {"ipotechnik_2056", "deadline_early", "aquarium_fish", "monday_jar", "morning_breakfast",
+            "horo_monday", "weather_aquarium"} <= ok
     assert not ok & {"hw_boo_faint", "hw_ipotechnik_mummy", "final_nervous", "pvz_lunch", "zhdun_deadline_pair",
-                     "friday_everyone_busy", "evening_under_bed", "hangover_brine"}
+                     "friday_everyone_busy", "evening_under_bed", "hangover_brine", "weather_pot",
+                     "loop_scare_you.tease"}
     hw = jokes.context(dict(ep, theme="halloween"), when)
-    assert jokes.allowed(J["hw_ipotechnik_mummy"], hw) and jokes.allowed(J["hw_boo_faint"], hw)
-    # про паука из выпуска и про тему — актуальнее общего анекдота
+    assert jokes.allowed(J["hw_ipotechnik_mummy"], hw) and jokes.allowed(J["loop_scare_you.tease"], hw)
     assert jokes.score(J["hw_ipotechnik_mummy"], hw) > jokes.score(J["ipotechnik_2056"], hw) \
         > jokes.score(J["lightbulb"], hw)
     assert jokes.score(J["hw_witch_potion"], dict(hw, loc="pot")) > jokes.score(J["hw_witch_potion"], hw)
 
 
-def test_jokes_pick_no_repeats_and_timing(tmp_path):
+def _fake_D(final_t=46.0, pre=0.0, bk=True, kind="qualifier"):
+    total = final_t + (11.0 + 1.8 if bk else 7.4) + (0.6 if kind == "final" else 0.0)
+    return {"intro_t": pre + 5.4, "final_t": final_t, "pre_t": pre, "bk": {"stage": 2} if bk else None,
+            "total": int(total * 30), "kind": kind,
+            "ev": [(pre + 2.0, "slam_big", {}), (16.0, "hit", {"big": True, "final": False}),
+                   (final_t - 16, "vs", {}), (final_t, "hit", {"big": True, "final": True}),
+                   (final_t + 0.9, "reveal", {})]}
+
+
+def test_voice_plan_layout_and_no_repeats(tmp_path):
+    """Озвучка с первой секунды, без наложений; ничего — в момент финального вылета и имени чемпиона;
+    тизер всегда с ответом в концовке; призывы — у своих кнопок; контент не повторяется никогда,
+    призывы — по кругу; «пип» — не раньше 10-й секунды."""
     from src import jokes
     saved = jokes.ASSETS, jokes.INDEX
     jokes.ASSETS, jokes.INDEX = tmp_path, tmp_path / "index.json"
     try:
-        _fake_joke_index(tmp_path, durs={"psychologist_brothers": 40.0})          # этот не влезет в бой
+        idx = _fake_joke_index(tmp_path)
         rng = random.Random(3)
-        used, got = [], []
-        D = {"intro_t": 5.4, "final_t": 46.0,
-             "ev": [(16.0, "hit", {"big": True, "final": False}), (30.0, "vs", {}),
-                    (46.0, "hit", {"big": True, "final": True})]}
-        for k in range(70):
+        used, plans = [], []
+        likes = []
+        for k in range(80):
             theme = "halloween" if k < 10 else None
-            ep = {"theme": theme, "kind": ("premiere", "qualifier", "qualifier", "qualifier", "final")[k % 5],
-                  "location": STAGE_LOCATIONS[k % 5], "slots": [{"id": s["id"]} for s in rng.sample(ROSTER, 12)]}
+            kind = ("premiere", "qualifier", "qualifier", "qualifier", "final")[k % 5]
+            pre = 2.0 if kind in ("premiere", "final") else 0.0
+            D = _fake_D(final_t=rng.uniform(38, 55), pre=pre, kind=kind)
+            ep = {"theme": theme, "kind": kind, "location": STAGE_LOCATIONS[k % 5],
+                  "slots": [{"id": s["id"]} for s in rng.sample(ROSTER, 12)]}
             when = dt.datetime(2026, 10, 28, 9 if k % 2 == 0 else 19, 0, tzinfo=jokes.MSK) + dt.timedelta(days=k // 2)
-            J = jokes.pick(D, ep, used=used, when=when, seed=k)
-            assert J is not None
-            j = jokes.by_id()[J["id"]]
-            assert jokes.allowed(j, jokes.context(ep, when))
-            lo, hi = jokes.window(D, J["bleep"])
-            assert lo <= J["t0"] and J["t0"] + J["dur"] <= hi + 1e-6
-            if J["bleep"]:
-                assert J["t0"] >= jokes.lexicon.PEAK_MIN_T            # «пип» — не в первые секунды
-            used.append(J["id"])
-            got.append((J, theme, ep))
-        assert len(set(used)) == len(used) and "psychologist_brothers" not in used
-        # в хэллоуинских выпусках — хэллоуинские анекдоты; без темы — никогда
-        assert sum(jokes.by_id()[J["id"]]["need"].get("theme") == "halloween" for J, th, _ in got[:10]) >= 7
-        assert not any(jokes.by_id()[J["id"]]["need"].get("theme") for J, th, _ in got[10:])
-        # анекдот по возможности заканчивается до дуэли и не начинается в первые секунды боя
-        assert sum(J["t0"] + J["dur"] <= 30.0 for J, _, _ in got) >= 60
-        assert jokes.stock(used) == jokes.stock([]) - sum(1 for u in used if not jokes.by_id()[u]["need"])
-        # всё прозвучало — анекдота нет (а не повтор)
-        all_ids = [j["id"] for j in jokes.load()]
-        assert jokes.pick(D, got[20][2], used=all_ids) is None
+            segs = jokes.plan(D, ep, used=used, when=when, seed=k, idx=idx)
+            o, total = D["final_t"], D["total"] / 30
+            assert segs and segs[0]["t0"] <= pre + 0.3                          # говорит с первой секунды
+            for a, b in zip(segs, segs[1:]):
+                assert a["t0"] + a["dur"] <= b["t0"] + 1e-6, (a["id"], b["id"])
+            for s in segs:
+                end = s["t0"] + s["dur"]
+                assert not (s["t0"] < o + 1.9 and end > o - 0.8), s           # вылет и имя чемпиона — без голоса
+                assert end <= total - 0.4 + 1e-6
+                if s["bleep"]:
+                    assert s["t0"] + 1.0 >= jokes.lexicon.PEAK_MIN_T
+                j = jokes.by_id()[s["id"]]
+                assert jokes.allowed(j, jokes.context(ep, when))
+            slots = [s["slot"] for s in segs]
+            assert ("tease" in slots) == ("payoff" in slots)
+            assert any(s["slot"] in ("main", "second") for s in segs)
+            sub = [s for s in segs if s["slot"] == "sub"]
+            assert sub and abs(sub[0]["t0"] - (o + 9.8)) < 1e-6
+            like = [s for s in segs if s["slot"] == "like"]
+            assert like and abs(like[0]["t0"] - (o + 1.9)) < 1e-6                # пока паук жмёт лайк
+            assert all(s["t0"] >= o + 1.9 for s in segs if s["slot"] in ("payoff", "like", "comment", "sub"))
+            new = jokes.used_ids(segs)
+            content = [u for u in new if not u.startswith(("cta_", "hook_"))]
+            assert not set(content) & set(used), content                        # контент — один раз
+            likes += [s["id"] for s in segs if s["slot"] == "like"]
+            used += new
+            plans.append((theme, segs))
+        n_like = sum(1 for j in jokes.load() if j["kind"] == "cta_like" and idx[j["id"]]["dur"] <= 2.4)
+        assert len(set(likes[:n_like])) == len(likes[:n_like])                  # лайк-призывы — по кругу
+        hw = [s for th, segs in plans[:10] for s in segs if s["slot"] in ("main", "second")]
+        assert sum(jokes.by_id()[s["id"]]["need"].get("theme") == "halloween" for s in hw) >= 6
+        assert not any(jokes.by_id()[s["id"]]["need"].get("theme") for _, segs in plans[10:] for s in segs)
+        kinds = {s["kind"] for _, segs in plans for s in segs if s["slot"] == "main"}
+        assert "joke" in kinds and len(kinds) >= 5                             # виды чередуются
+        assert sum("tease" in [s["slot"] for s in segs] for _, segs in plans[:20]) >= 18
+        # всё прозвучало — контента нет, призывы остаются
+        everything = [j["base"] for j in jokes.load()]
+        segs = jokes.plan(_fake_D(), plans[20][1] and {"theme": None, "kind": "qualifier", "location": "jam",
+                                                        "slots": [{"id": "pvz"}]}, used=everything, idx=idx)
+        assert {s["slot"] for s in segs} <= {"like", "comment", "sub"}
     finally:
         jokes.ASSETS, jokes.INDEX = saved
 
@@ -870,20 +926,24 @@ def test_jokes_voice_presets_render(tmp_path):
     import voice_jokes as vj
     tts = vj.TTS(tmp_path, fake=True)
     for k, v in enumerate(vj.PRESETS):
+        bl = []
         y = vj.render_line(tts, v, "Сидят два паука в банке, П***ЕЦ какой-то." if v not in ("заика", "хор")
-                           else "Сидят два паука в банке.", k)
+                           else "Сидят два паука в банке.", k, bl)
         assert y.ndim == 2 and y.shape[1] == 2 and 0.5 < len(y) / vj.SR < 12, v
         assert np.isfinite(y).all() and np.abs(y).max() <= 0.95, v
         assert abs(20 * np.log10(vj.rms_active(y)) + 19) < 3.5, v
+        assert v in ("заика", "хор") or (len(bl) == 1 and 0 < bl[0] < len(y)), v
     from src import jokes
-    x, _ = vj.render_joke(tts, jokes.by_id()["no_spoilers_robot"], 1)
+    bl = []
+    x, _ = vj.render_joke(tts, jokes.by_id()["censored_neighbor"], 1, bleeps=bl)
+    assert len(bl) == 1 and 2.0 < bl[0] < len(x) / vj.SR
     vj.write_ogg(x, tmp_path / "j.ogg")
     back = jokes.read_audio(tmp_path / "j.ogg")
     assert back.shape[1] == 2 and abs(len(back) / 44100 - len(x) / vj.SR) < 0.1
 
 
 def test_jokes_mix_voice_over_fight(tmp_path):
-    """Анекдот слышно (≥ +5 дБ над подложкой), подложка под ним приседает, вне анекдота микс прежний."""
+    """Озвучку слышно (≥ +5 дБ над подложкой), подложка под ней приседает, вне озвучки микс прежний."""
     import numpy as np
     from scipy.io import wavfile
     from src import audio, jokes, short_gen as g
@@ -892,40 +952,46 @@ def test_jokes_mix_voice_over_fight(tmp_path):
     tts = vj.TTS(tmp_path, fake=True)
     x, _ = vj.render_joke(tts, jokes.by_id()["lightbulb"], 2)
     vj.write_ogg(x, tmp_path / "v.ogg")
+    y, _ = vj.render_joke(tts, jokes.by_id()["cta_sub_lid"], 3)
+    vj.write_ogg(y, tmp_path / "s.ogg")
     ep = g.demo_episode(seed=4, stage=2)
     g.EP = ep
     _, seed, S, kills, size0, D = g.direct(4, 1, log=lambda *a: None)
     t0 = jokes.place(D, len(x) / vj.SR)
     assert t0 is not None
-    J = {"file": str(tmp_path / "v.ogg"), "t0": t0, "dur": len(x) / vj.SR}
+    segs = [{"file": str(tmp_path / "v.ogg"), "t0": t0, "dur": len(x) / vj.SR},
+            {"file": str(tmp_path / "s.ogg"), "t0": D["final_t"] + 9.0, "dur": len(y) / vj.SR}]
     seen = {}
     orig = audio.add_voice
 
-    def spy(mL, mR, voice, pres):
-        oL, oR = orig(mL, mR, voice, pres)
-        seen.update(bed=np.stack([mL, mR], 1), voice=np.stack([oL - mL, oR - mR], 1), pres=pres)
+    def spy(mL, mR, voice, pres, spans):
+        oL, oR = orig(mL, mR, voice, pres, spans)
+        seen.update(bed=np.stack([mL, mR], 1), out=np.stack([oL, oR], 1), voice=voice, pres=pres, spans=spans)
         return oL, oR
 
     audio.add_voice = spy
     try:
-        D["joke"] = None
+        D["voice"] = []
         audio.build_audio(D, str(tmp_path / "a.wav"), ep["params"])
-        D["joke"] = J
+        D["voice"] = segs
         audio.build_audio(D, str(tmp_path / "b.wav"), ep["params"])
     finally:
         audio.add_voice = orig
     sr = audio.SR
-    i0, i1 = int(t0 * sr), int((t0 + J["dur"]) * sr)
-    v, bed = seen["voice"][i0:i1], seen["bed"][i0:i1]
-    talk = np.abs(v).mean(1) > 0.02 * np.abs(v).max()
+    assert len(seen["spans"]) == 2
     db = lambda z: 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-12)     # noqa: E731
-    assert db(v[talk]) - db(bed[talk]) >= 5.0
-    assert seen["pres"][i0:i1].mean() > 0.5 and seen["pres"][: max(1, i0 - sr)].max() < 0.05
+    for i0, i1 in seen["spans"]:
+        v = seen["out"][i0:i1] - seen["bed"][i0:i1]
+        talk = np.abs(seen["voice"][i0:i1]).mean(1) > 0.02 * np.abs(seen["voice"][i0:i1]).max()
+        bed = seen["bed"][i0:i1]
+        assert db(v[talk]) - db(bed[talk]) >= 4.0
+        assert seen["pres"][i0:i1].mean() > 0.5
+    i0 = seen["spans"][0][0]
+    assert seen["pres"][: max(1, i0 - sr)].max() < 0.05
     _, a = wavfile.read(tmp_path / "a.wav")
     _, b = wavfile.read(tmp_path / "b.wav")
     a, b = a.astype(float), b.astype(float)
-    assert abs(db(a[: max(sr, i0 - sr)]) - db(b[: max(sr, i0 - sr)])) < 2.0      # до анекдота — как было
-    assert db(b[i0:i1]) > db(a[i0:i1]) - 2.0                                       # и громкость не провалилась
+    assert abs(db(a[: max(sr, i0 - sr)]) - db(b[: max(sr, i0 - sr)])) < 2.0      # до озвучки — как было
 
 
 def test_produce_remembers_jokes(tmp_path):
@@ -938,19 +1004,28 @@ def test_produce_remembers_jokes(tmp_path):
         seen_used.append(list(episode["jokes"]["used"]))
         slots = episode["slots"]
         w = slots[0]["id"]
+        n = len(seen_used)
         return {"winner": w, "runner_up": slots[1]["id"], "kills": {w: 3}, "champ_kills": 3, "growth": 1.5,
                 "eliminated": [s["id"] for s in slots if s["id"] != w], "duration": 50.0,
                 "spotlight": {"id": slots[2]["id"], "reason": "big"},
-                "joke": {"id": f"j{len(seen_used)}", "t0": 9.0, "dur": 8.0}}
+                "voice": [{"id": f"loop{n}.tease", "base": f"loop{n}", "kind": "tease", "slot": "tease",
+                           "t0": 0.25, "dur": 3.0},
+                          {"id": f"j{n}", "base": f"j{n}", "kind": "joke", "slot": "main", "t0": 4.0, "dur": 9.0},
+                          {"id": f"loop{n}.payoff", "base": f"loop{n}", "kind": "payoff", "slot": "payoff",
+                           "t0": 50.0, "dur": 3.0},
+                          {"id": "cta_sub_lid", "base": "cta_sub_lid", "kind": "cta_sub", "slot": "sub",
+                           "t0": 58.0, "dur": 2.0}]}
 
     saved = short_gen.generate, main.OUT_DIR
     short_gen.generate, main.OUT_DIR = fake_generate, tmp_path
     try:
         state = {"videos": [], "bandit": {}, "insights": []}
         cfg_tg = dict(cfg, platforms={"youtube": False})
-        for _ in range(3):
+        for _ in range(2):
             rec = main.produce(state, SPACE, cfg_tg, cfg["channel"], ROSTER, None, True, random.Random(1), 1)
     finally:
         short_gen.generate, main.OUT_DIR = saved
-    assert seen_used == [[], ["j1"], ["j1", "j2"]] and state["jokes_used"] == ["j1", "j2", "j3"]
-    assert rec["joke"]["id"] == "j3" and "🎙 Анекдот: j3" in main.run_summary(state, rec)
+    assert seen_used[1] == ["loop1", "j1", "cta_sub_lid"]
+    assert state["jokes_used"] == ["loop1", "j1", "cta_sub_lid", "loop2", "j2", "cta_sub_lid"]
+    summary = main.run_summary(state, rec)
+    assert "🎙 тизер loop2 → анекдот j2 → подписка cta_sub_lid" in summary

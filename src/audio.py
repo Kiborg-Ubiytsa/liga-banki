@@ -624,7 +624,7 @@ def finisher_sfx(kind):
     return np.zeros(1)
 
 
-# ------------------------------------------------------------------ анекдот поверх боя (src/jokes.py)
+# ------------------------------------------------------------------ озвучка поверх ролика (src/jokes.py)
 JOKE_BED = 0.52      # насколько приседают музыка, бит и сердцебиение под речью (≈ −6.5 дБ)
 JOKE_SFX = 0.32      # удары и приёмы — меньше (≈ −3.4 дБ): бой должно быть слышно
 JOKE_OVER = 2.3      # речь громче приседающей подложки во столько раз по RMS (≈ +7 дБ)
@@ -638,61 +638,74 @@ def _smooth(x, sec):
     return signal.lfilter([1 - a], [1, -a], y[::-1])[::-1]       # без сдвига по времени
 
 
-def joke_track(J, n):
-    """Голос анекдота на полной длине ролика, огибающие приседания подложки (bed) и ударов (sfx)
-    и «присутствие» речи (0…1). Без анекдота — (None, 1, 1, None): микс ровно прежний."""
-    if not J:
-        return None, 1.0, 1.0, None
-    try:
-        from .jokes import read_audio
-        v = read_audio(J["file"], SR).astype(float)
-    except Exception as e:                       # нет файла / ffmpeg — ролик выходит без анекдота
-        print("анекдот:", e)
-        return None, 1.0, 1.0, None
-    i0 = int(J["t0"] * SR)
-    m = max(0, min(len(v), n - i0))
-    if m == 0:
-        return None, 1.0, 1.0, None
-    voice = np.zeros((n, 2))
-    voice[i0:i0 + m] = v[:m]
+def joke_track(segs, n):
+    """Озвучка (куски из jokes.plan) на полной длине ролика, огибающие приседания подложки (bed)
+    и ударов (sfx), «присутствие» речи (0…1) и границы кусков. Без озвучки микс ровно прежний."""
+    if isinstance(segs, dict):
+        segs = [segs]
+    voice, spans = np.zeros((n, 2)), []
+    from .jokes import read_audio
+    for J in segs or []:
+        try:
+            v = read_audio(J["file"], SR).astype(float)
+        except Exception as e:                   # нет файла / ffmpeg — этот кусок пропускаем
+            print("озвучка:", J.get("id"), e)
+            continue
+        i0 = int(J["t0"] * SR)
+        m = max(0, min(len(v), n - i0))
+        if m:
+            voice[i0:i0 + m] += v[:m]
+            spans.append((i0, i0 + m))
+    if not spans:
+        return None, 1.0, 1.0, None, []
     for c in range(2):                           # без гула: речь начинается от 90 Гц
         voice[:, c] = bfilt(voice[:, c], "highpass", 90)
     lvl = np.abs(voice).mean(1)
     from scipy.ndimage import maximum_filter1d
     env = _smooth(maximum_filter1d(_smooth(lvl, 0.01), int(0.28 * SR)), 0.06)
-    ref = np.percentile(env[i0:i0 + m], 90)
-    pres = np.clip(env / (0.3 * ref + 1e-9), 0, 1)              # 1 — идёт фраза, 0 — тишина
     span = np.zeros(n)
-    span[i0:i0 + m] = 1.0
+    pres = np.zeros(n)
+    for i0, i1 in spans:
+        ref = np.percentile(env[i0:i1], 90) + 1e-9
+        pres[i0:i1] = np.clip(env[i0:i1] / (0.3 * ref), 0, 1)   # 1 — идёт фраза, 0 — тишина
+        span[i0:i1] = 1.0
     pres = np.maximum(pres, 0.55 * _smooth(span, 0.2))          # между фразами подложка не выпрыгивает
     pres = np.clip(_smooth(pres, 0.04), 0, 1)
-    return voice, 1 - JOKE_BED * pres, 1 - JOKE_SFX * pres, pres
+    return voice, 1 - JOKE_BED * pres, 1 - JOKE_SFX * pres, pres, spans
 
 
-def add_voice(mixL, mixR, voice, pres):
-    """Речь на JOKE_OVER громче подложки в этом месте, но не громче самых громких моментов ролика
-    (иначе нормализация по пику сделала бы тише весь ролик). Если так не выходит — подложка
-    под речью приседает сильнее (до −5 дБ сверх обычного), а не речь тонет."""
-    talk = np.abs(voice).mean(1) > 0.02 * (np.abs(voice).max() or 1.0)
-    if not talk.any():
-        return mixL, mixR
-    vr = np.sqrt((voice[talk] ** 2).mean()) + 1e-9
-    voice = np.tanh(voice / (3.5 * vr)) * 3.5 * vr               # пики речи мягко прижаты (крест ≈ 11 дБ)
-    vr = np.sqrt((voice[talk] ** 2).mean()) + 1e-9
+def add_voice(mixL, mixR, voice, pres, spans=None):
+    """Каждый кусок речи на JOKE_OVER громче подложки в своём месте, но не громче самых громких
+    моментов ролика (иначе нормализация по пику сделала бы тише весь ролик). Если так не выходит —
+    подложка под этим куском приседает сильнее (до −5 дБ сверх обычного), а не речь тонет."""
+    if spans is None:
+        nz = np.flatnonzero(np.abs(voice).max(1) > 0)
+        spans = [(nz[0], nz[-1] + 1)] if len(nz) else []
+    mixL, mixR = mixL.copy(), mixR.copy()
     peak = max(np.abs(mixL).max(), np.abs(mixR).max(), 1e-9)
-    g_peak = 0.9 * peak / (np.abs(voice).max() + 1e-9)
+    for i0, i1 in spans:
+        v = voice[i0:i1]
+        talk = np.abs(v).mean(1) > 0.02 * (np.abs(v).max() or 1.0)
+        if not talk.any():
+            continue
+        vr = np.sqrt((v[talk] ** 2).mean()) + 1e-9
+        v = np.tanh(v / (3.5 * vr)) * 3.5 * vr                   # пики речи мягко прижаты (крест ≈ 11 дБ)
+        vr = np.sqrt((v[talk] ** 2).mean()) + 1e-9
+        g_peak = 0.9 * peak / (np.abs(v).max() + 1e-9)
+        L, R = mixL[i0:i1], mixR[i0:i1]
 
-    def bed_rms(L, R):
-        return np.sqrt(((L[talk] ** 2 + R[talk] ** 2) / 2).mean()) + 1e-9
+        def bed_rms(a, b):
+            return np.sqrt(((a[talk] ** 2 + b[talk] ** 2) / 2).mean()) + 1e-9
 
-    g = JOKE_OVER * bed_rms(mixL, mixR) / vr
-    if g > g_peak:
-        extra = max(g_peak / g, 0.56)
-        k = 1 - (1 - extra) * pres
-        mixL, mixR = mixL * k, mixR * k
-        g = min(JOKE_OVER * bed_rms(mixL, mixR) / vr, g_peak)
-    g = max(g, 1.6 * bed_rms(mixL, mixR) / vr)                   # и всё-таки разборчиво
-    return mixL + g * voice[:, 0], mixR + g * voice[:, 1]
+        g = JOKE_OVER * bed_rms(L, R) / vr
+        if g > g_peak:
+            k = 1 - (1 - max(g_peak / g, 0.56)) * pres[i0:i1]
+            L, R = L * k, R * k
+            g = min(JOKE_OVER * bed_rms(L, R) / vr, g_peak)
+        g = max(g, 1.6 * bed_rms(L, R) / vr)                     # и всё-таки разборчиво
+        mixL[i0:i1] = L + g * v[:, 0]
+        mixR[i0:i1] = R + g * v[:, 1]
+    return mixL, mixR
 
 
 # ------------------------------------------------------------------ сведение
@@ -957,14 +970,14 @@ def build_audio(D, path, params):
 
     sfx_wet = reverb(sfx, 1.6, 0.25, 1)
     beat = reverb(beat, 0.9, 0.12, 2)
-    voice, bed_g, sfx_g, pres = joke_track(D.get("joke"), n)
+    voice, bed_g, sfx_g, pres, spans = joke_track(D.get("voice") or D.get("joke"), n)
     bedL = (0.30 * drone + 0.55 * beat) * duck + 0.75 * hb + 0.10 * sk + 0.6 * reverb(music, 2.5, 0.35, 3)
     bedR = (0.30 * drone + 0.55 * beat) * duck + 0.75 * hb + 0.10 * np.roll(sk, 300) \
         + 0.6 * reverb(music, 2.5, 0.35, 5)
     mixL = bedL * bed_g + 0.9 * sfx_wet * sfx_g
     mixR = bedR * bed_g + 0.9 * reverb(sfx, 1.6, 0.25, 4) * sfx_g
     if voice is not None:
-        mixL, mixR = add_voice(mixL, mixR, voice, pres)
+        mixL, mixR = add_voice(mixL, mixR, voice, pres, spans)
     st = np.stack([mixL, mixR], 1)
     st = st[: int(total * SR)]
     fade = int(0.6 * SR)

@@ -1,20 +1,26 @@
-"""Анекдоты-озвучка поверх боя: один анекдот на ролик, к выпуску — самый подходящий, без повторов.
+"""Озвучка поверх ролика — «программа» на весь выпуск: тизер с первой секунды, длинный кусок
+(анекдот, гороскоп, предсказание, новости банки, факты, аффирмации, погода, реклама, лайфхак),
+второй кусок, если бой длинный, и упоротые призывы в концовке — синхронно с кнопками на экране.
 
 Тексты — config/jokes.yaml; озвученные файлы — assets/jokes/<id>.ogg и assets/jokes/index.json
 (их делает scripts/voice_jokes.py в workflow jokes-voice: Piper + эффекты; конвейер TTS не запускает).
 
-Как выбирается анекдот (pick):
-  * только неозвученные пропускаются, а уже звучавшие не повторяются никогда (state.jokes_used);
-  * need — жёсткие условия: паук в выпуске, тема сезона, вид выпуска, банка этапа, утро/вечер, день недели;
-  * чем больше условий совпало (need и мягкие fit), тем анекдот «актуальнее» — он и выигрывает;
-    анекдоты темы (Хэллоуин) звучат только в её сезоне, про паука — только когда он в банке;
-  * анекдот должен поместиться в бой: от сброса пауков до финального вылета.
+Раскладка выпуска (plan), t — секунды ролика, o — момент финального вылета:
+  t ≈ 0.25 (у премьеры и финала — сразу после заставки)
+      тизер-петля «досмотри до конца — узнаешь…» (loop.tease) — держит до концовки,
+      затем основной кусок 10–25 с (перед анекдотом — короткая заставка «Анекдот!»);
+  если до финального вылета осталось место — второй кусок другого вида (туда, где меньше ударов);
+  концовка, после имени чемпиона:
+      o+1.9  «лайк» — пока паук жмёт лайк;
+      o+4.5  ответ на тизер (loop.payoff) или «напиши в комментах» (плашка «кого вернуть / угадал?»);
+      o+9.8  «подпишись» — на турнирной сетке, к колокольчику подписки (кнопка нажимается на o+10.8).
+Не звучит: последние 0.8 с перед финальным вылетом и до o+1.9 (вылет, стоп-кадр, имя чемпиона).
 
-Куда ставится (place): в окно боя, туда, где меньше громких ударов и особенно — под панчлайн;
-по возможности до дуэли («VS»), где своё напряжение. Анекдот с «пипом» — не раньше 10-й секунды
-(lexicon.PEAK_MIN_T): начало ролика остаётся «чистым», как и титры.
-
-Микс — audio.build_audio: голос поверх, музыка и бит приседают, пока звучит речь, удары — чуть меньше.
+Повторы: контент и тизеры звучат один раз (state.jokes_used); призывы и заставки — по кругу,
+давно не звучавшие первыми. Контент подбирается к выпуску (need/fit: паук в банке, тема сезона,
+премьера/финал, банка этапа, утро/вечер, день недели) и чередует виды (гороскоп → анекдот → новости…).
+Мат — только «пипом» и не раньше 10-й секунды ролика (lexicon.PEAK_MIN_T), как и в титрах.
+Победителя озвучка не знает — спойлеров нет.
 """
 from __future__ import annotations
 
@@ -37,6 +43,7 @@ CONFIG = ROOT / "config" / "jokes.yaml"
 ASSETS = ROOT / "assets" / "jokes"
 INDEX = ASSETS / "index.json"
 MSK = dt.timezone(dt.timedelta(hours=3))
+FPS = 30
 
 # Голоса (подробно — scripts/voice_jokes.py) и звуки после панчлайна
 VOICES = ("диктор", "рассказчик", "ведущая", "белка", "найткор", "демон", "робот", "бабка", "пьяный",
@@ -46,27 +53,51 @@ SPECIAL = ("пауза", "звук")
 STINGS = ("бадумтсс", "сверчки", "тромбон", "бум", "сирена", "нет")
 NEED_KEYS = ("spider", "theme", "kind", "loc", "part", "weekday")
 WEIGHTS = {"spider": 3.0, "theme": 3.0, "kind": 2.5, "loc": 1.5, "part": 1.5, "weekday": 1.5}
+
+CONTENT = ("joke", "horoscope", "prediction", "news", "fact", "affirmation", "weather", "ad", "lifehack")
+RECYCLE = ("cta_like", "cta_comment", "cta_sub", "hook")         # звучат по кругу
+KINDS = CONTENT + RECYCLE + ("loop",)
+KIND_NAMES = {"joke": "анекдот", "horoscope": "гороскоп", "prediction": "предсказание", "news": "новости",
+              "fact": "факт", "affirmation": "аффирмации", "weather": "погода", "ad": "реклама",
+              "lifehack": "лайфхак", "tease": "тизер", "payoff": "ответ", "cta_like": "лайк",
+              "cta_comment": "коммент", "cta_sub": "подписка", "hook": "заставка"}
+
 FX_VERSION = 1                 # поменять — workflow jokes-voice переозвучит всё
-# Версии отдельных голосов: правка эффекта голоса → +1 здесь, переозвучатся только анекдоты с ним
-VOICE_REV = {"демон": 2, "призрак": 2, "замедленный": 2, "эхо": 2, "хор": 2, "заика": 2, "вокодер": 2,
+# Версии отдельных голосов: правка эффекта голоса → +1 здесь, переозвучатся только реплики с ним
+VOICE_REV = {"демон": 2, "призрак": 3, "замедленный": 3, "эхо": 2, "хор": 2, "заика": 2, "вокодер": 2,
              "пережарка": 2, "ведьма": 2}
 CENSOR = re.compile(r"[A-Za-zА-Яа-яЁё]*\*+[A-Za-zА-Яа-яЁё]*")
-LOW_STOCK = 10                 # меньше стольких «общих» анекдотов в запасе — предупредить админа
+LOW_STOCK = 20                 # меньше стольких единиц контента в запасе — напомнить админу
 
 # Громкие события боя: вес «перекрытия» голоса (под панчлайном — вдвое)
 LOUD = {"slam_big": 0.6, "drop": 0.8, "vs": 2.0, "reveal": 4.0, "fanfare": 2.5, "lid_pop": 1.0,
         "slowin": 0.25, "finisher": 0.4}
 
+TEASE_MAX = 4.8                # тизер в начале, с
+GAP = 0.3                      # пауза между кусками, с
+
 
 # ------------------------------------------------------------------ тексты и файлы
 @lru_cache(maxsize=1)
 def load() -> tuple:
-    raw = yaml.safe_load(CONFIG.read_text(encoding="utf-8")) or {}
+    """Все озвучиваемые единицы. Петля (loop) раскрывается в две: <id>.tease и <id>.payoff."""
     out = []
-    for j in raw.get("jokes") or []:
-        out.append({"id": str(j["id"]), "need": dict(j.get("need") or {}), "fit": dict(j.get("fit") or {}),
-                    "lines": [tuple(x) for x in j["lines"]], "end": j.get("end") or "нет"})
+    for j in raw_items():
+        base = {"need": dict(j.get("need") or {}), "fit": dict(j.get("fit") or {}), "base": str(j["id"])}
+        kind = j.get("kind") or "joke"
+        if kind == "loop":
+            out.append(dict(base, id=f"{j['id']}.tease", kind="tease",
+                            lines=[tuple(x) for x in j["tease"]], end="нет"))
+            out.append(dict(base, id=f"{j['id']}.payoff", kind="payoff",
+                            lines=[tuple(x) for x in j["payoff"]], end=j.get("end") or "нет"))
+        else:
+            out.append(dict(base, id=str(j["id"]), kind=kind,
+                            lines=[tuple(x) for x in j["lines"]], end=j.get("end") or "нет"))
     return tuple(out)
+
+
+def raw_items() -> list[dict]:
+    return (yaml.safe_load(CONFIG.read_text(encoding="utf-8")) or {}).get("jokes") or []
 
 
 def by_id() -> dict:
@@ -112,9 +143,9 @@ def read_audio(path, sr: int = 44100) -> np.ndarray:
     return np.frombuffer(out, np.float32).reshape(-1, 2).copy()
 
 
-# ------------------------------------------------------------------ выбор
+# ------------------------------------------------------------------ условия и актуальность
 def context(episode: dict, when: dt.datetime | None = None) -> dict:
-    """Что известно о выпуске до боя (победитель — нет: анекдоты не спойлерят)."""
+    """Что известно о выпуске до боя (победитель — нет: озвучка не спойлерит)."""
     when = (when or dt.datetime.now(MSK)).astimezone(MSK)
     return {"theme": episode.get("theme") or "none", "kind": episode.get("kind") or "qualifier",
             "loc": episode.get("location") or "pickles", "spiders": {s["id"] for s in episode["slots"]},
@@ -141,34 +172,15 @@ def score(j: dict, ctx: dict) -> float:
     return s
 
 
-def candidates(ctx: dict, used, idx: dict | None = None) -> list[tuple[float, dict, dict]]:
-    idx = read_index() if idx is None else idx
-    used = set(used or ())
-    out = []
-    for j in load():
-        if j["id"] in used or not allowed(j, ctx):
-            continue
-        e = voiced(j, idx)
-        if e:
-            out.append((score(j, ctx), j, e))
-    return out
-
-
 def stock(used, idx: dict | None = None) -> int:
-    """Сколько озвученных анекдотов без условий ещё не звучало (их хватает на любой выпуск)."""
+    """Сколько озвученного контента без условий ещё не звучало (хватит на любой выпуск)."""
     idx = read_index() if idx is None else idx
     used = set(used or ())
-    return sum(1 for j in load() if not j["need"] and j["id"] not in used and voiced(j, idx))
+    return sum(1 for j in load() if j["kind"] in CONTENT and not j["need"] and j["base"] not in used
+               and voiced(j, idx))
 
 
-def window(D: dict, bleep: bool = False) -> tuple[float, float]:
-    """Где может звучать анекдот: после сброса пауков и до финального вылета."""
-    lo = D["intro_t"] + 1.2
-    if bleep:
-        lo = max(lo, lexicon.PEAK_MIN_T)
-    return lo, D["final_t"] - 0.8
-
-
+# ------------------------------------------------------------------ место в бою
 def _loud_events(D: dict) -> list[tuple[float, float]]:
     out = []
     for t, kind, kw in D["ev"]:
@@ -181,10 +193,21 @@ def _loud_events(D: dict) -> list[tuple[float, float]]:
     return out
 
 
-def place(D: dict, dur: float, bleep: bool = False) -> float | None:
-    """Время начала анекдота: меньше всего громкого под голосом (особенно под панчлайном),
-    лучше закончить до дуэли, при прочих равных — пораньше в бою."""
-    lo, hi = window(D, bleep)
+def window(D: dict, bleep: bool = False) -> tuple[float, float]:
+    """Бой: после сброса пауков и до финального вылета (для одиночного куска)."""
+    lo = D["intro_t"] + 1.2
+    if bleep:
+        lo = max(lo, lexicon.PEAK_MIN_T)
+    return lo, D["final_t"] - 0.8
+
+
+def place(D: dict, dur: float, bleep: bool = False, lo: float | None = None,
+          hi: float | None = None) -> float | None:
+    """Начало куска в окне [lo, hi]: меньше громкого под голосом (особенно под панчлайном),
+    лучше закончить до дуэли, при прочих равных — пораньше."""
+    w_lo, w_hi = window(D, bleep)
+    lo = w_lo if lo is None else lo
+    hi = w_hi if hi is None else hi
     if hi - lo < dur:
         return None
     ev = _loud_events(D)
@@ -203,22 +226,182 @@ def place(D: dict, dur: float, bleep: bool = False) -> float | None:
     return best_t
 
 
-def pick(D: dict, episode: dict, used=(), when: dt.datetime | None = None, seed: int = 0,
-         idx: dict | None = None) -> dict | None:
-    """Анекдот для выпуска: самый актуальный из тех, что помещаются в бой. None — нечего ставить."""
-    ctx = context(episode, when)
-    cands = []
-    for sc, j, e in candidates(ctx, used, idx):
-        lo, hi = window(D, has_bleep(j))
-        if float(e["dur"]) <= hi - lo:
-            cands.append((sc, j, e))
-    if not cands:
-        return None
-    rng = random.Random(seed)
-    sc, j, e = max(cands, key=lambda c: (c[0] + rng.uniform(0, 0.9), c[1]["id"]))
-    bleep = has_bleep(j)
-    t0 = place(D, float(e["dur"]), bleep)
-    if t0 is None:
-        return None
-    return {"id": j["id"], "file": str(ASSETS / e["file"]), "t0": t0, "dur": float(e["dur"]), "bleep": bleep,
-            "score": round(sc, 2)}
+# ------------------------------------------------------------------ выбор
+class _Picker:
+    def __init__(self, ctx, used, idx, rng):
+        self.ctx, self.idx, self.rng = ctx, idx, rng
+        self.used = list(used or ())
+        self.used_set = set(self.used)
+        self.last = {u: k for k, u in enumerate(self.used)}       # когда звучало в последний раз
+        self.taken: set[str] = set()                               # уже в этом выпуске
+        B = by_id()
+        self.kind_last = {}
+        for k, u in enumerate(self.used):
+            j = B.get(u)
+            if j:
+                self.kind_last[j["kind"]] = k
+
+    def ok(self, j, max_dur, t0=None):
+        e = voiced(j, self.idx)
+        if not e or float(e["dur"]) > max_dur or j["id"] in self.taken or not allowed(j, self.ctx):
+            return None
+        if t0 is not None and has_bleep(j) and t0 + float(e.get("bleep_at") or 0.0) < lexicon.PEAK_MIN_T:
+            return None
+        return e
+
+    def content(self, max_dur, t0=None, kinds=CONTENT):
+        """Самый уместный непрозвучавший кусок; виды чередуются (давно не звучавший вид — с бонусом)."""
+        kinds = [k for k in CONTENT if k in kinds]
+        order = sorted(kinds, key=lambda k: self.kind_last.get(k, -1))
+        stale = {k: 2.0 * (1 - r / max(1, len(order) - 1)) for r, k in enumerate(order)}
+        best = None
+        for j in load():
+            if j["kind"] not in stale or j["base"] in self.used_set:
+                continue
+            e = self.ok(j, max_dur, t0)
+            if not e:
+                continue
+            sc = score(j, self.ctx) + stale[j["kind"]] + self.rng.uniform(0, 1.2)
+            if best is None or sc > best[0]:
+                best = (sc, j, e)
+        return best[1:] if best else None
+
+    def loop(self, max_tease, max_payoff):
+        B = by_id()
+        best = None
+        for j in load():
+            if j["kind"] != "tease" or j["base"] in self.used_set:
+                continue
+            e = self.ok(j, max_tease)
+            p = B[f"{j['base']}.payoff"]
+            ep = self.ok(p, max_payoff)
+            if not e or not ep:
+                continue
+            sc = score(j, self.ctx) + self.rng.uniform(0, 1.2)
+            if best is None or sc > best[0]:
+                best = (sc, (j, e), (p, ep))
+        return best[1:] if best else None
+
+    def recycled(self, kind, max_dur, t0=None):
+        """Призыв / заставка: давно не звучавшие первыми, среди равных — случайно."""
+        cands = []
+        for j in load():
+            if j["kind"] != kind:
+                continue
+            e = self.ok(j, max_dur, t0)
+            if e:
+                cands.append((self.last.get(j["id"], -1), self.rng.random(), j, e))
+        if not cands:
+            return None
+        cands.sort(key=lambda c: (c[0], c[1]))
+        return cands[0][2], cands[0][3]
+
+
+def _seg(j, e, t0, slot):
+    return {"id": j["id"], "base": j["base"], "kind": j["kind"], "slot": slot, "t0": float(t0),
+            "dur": float(e["dur"]), "file": str(ASSETS / e["file"]), "bleep": has_bleep(j)}
+
+
+def plan(D: dict, episode: dict, used=(), when: dt.datetime | None = None, seed: int = 0,
+         idx: dict | None = None) -> list[dict]:
+    """Озвучка выпуска: список кусков {id, base, kind, slot, t0, dur, file} без наложений."""
+    idx = read_index() if idx is None else idx
+    P = _Picker(context(episode, when), used, idx, random.Random(seed))
+    segs: list[dict] = []
+    final_t = D["final_t"]
+    total_t = D["total"] / FPS
+    pre = D.get("pre_t", 0.0) or 0.0
+    vs_t = next((t for t, k, _ in D["ev"] if k == "vs"), None)
+    hard_end = final_t - 0.8
+    t = pre + 0.15 if pre else 0.25
+
+    o = final_t                                   # концовка: лайк → ответ на тизер / коммент → подписка
+    has_bk = bool(D.get("bk"))
+    out_end = total_t - 0.4
+    like_end = o + 4.3
+    mid_start = o + 4.5
+    mid_end = min(o + (9.6 if has_bk else 7.0), out_end)
+    sub_start = o + 9.8
+
+    def take(j, e, t0, slot):
+        P.taken.add(j["id"])
+        segs.append(_seg(j, e, t0, slot))
+        return t0 + float(e["dur"])
+
+    # 1) тизер-петля с первой секунды
+    lp = P.loop(TEASE_MAX, mid_end - (like_end + 0.2))       # ответ влезет, даже если лайк длинный
+    payoff = None
+    if lp:
+        (tj, te), payoff = lp
+        t = take(tj, te, t, "tease") + GAP
+
+    # 2) основной кусок — сразу за тизером; лучше закончить до дуэли
+    soft_end = vs_t - 0.3 if vs_t is not None and vs_t - 0.3 - t >= 12 else hard_end
+    main = None
+    for end in dict.fromkeys((soft_end, hard_end)):
+        hook = P.recycled("hook", 2.6, t)
+        options = []
+        other = P.content(end - t, t0=t, kinds=[k for k in CONTENT if k != "joke"])
+        if other:
+            options.append(("other", other))
+        if hook:
+            h_end = t + float(hook[1]["dur"]) + 0.15
+            joke = P.content(end - h_end, t0=h_end, kinds=("joke",))
+            if joke:
+                options.append(("joke", joke))
+        if options:
+            what, (j, e) = options[0] if len(options) == 1 else \
+                (options[1] if P.rng.random() < 0.45 else options[0])
+            if what == "joke":
+                t = take(hook[0], hook[1], t, "hook") + 0.15
+            main = j
+            t = take(j, e, t, "main")
+            break
+
+    # 3) второй кусок — если до финального вылета ещё есть место
+    lo2 = t + 1.2
+    if hard_end - lo2 >= 6.0:
+        kinds = [k for k in CONTENT if not main or k != main["kind"]]
+        sec = P.content(hard_end - lo2, kinds=kinds)
+        if sec:
+            j, e = sec
+            t0 = place(D, float(e["dur"]), False, lo=lo2, hi=hard_end)
+            if t0 is not None and (not has_bleep(j)
+                                   or t0 + float(e.get("bleep_at") or 0.0) >= lexicon.PEAK_MIN_T):
+                take(j, e, t0, "second")
+
+    # 4) концовка: лайк (пока паук жмёт лайк) → ответ на тизер или «напиши в комментах» → подписка
+    cur = o + 1.9
+    like = P.recycled("cta_like", like_end - cur)
+    if like:
+        cur = take(like[0], like[1], cur, "like") + 0.2
+    st = max(cur, mid_start)
+    if payoff and float(payoff[1]["dur"]) <= mid_end - st:
+        take(payoff[0], payoff[1], st, "payoff")
+    else:
+        if payoff:                                               # ответ не влез — тизер тоже убираем
+            segs[:] = [x for x in segs if x["slot"] != "tease"]
+        com = P.recycled("cta_comment", mid_end - st)
+        if com:
+            take(com[0], com[1], st, "comment")
+    if has_bk:
+        sub = P.recycled("cta_sub", out_end - sub_start)
+        if sub:
+            take(sub[0], sub[1], sub_start, "sub")
+    segs.sort(key=lambda s: s["t0"])
+    return segs
+
+
+def used_ids(segs: list[dict]) -> list[str]:
+    """Что записать в state.jokes_used: у контента и петель — базовый id, у призывов — свой."""
+    out = []
+    for s in segs:
+        k = s["base"] if s["kind"] in CONTENT + ("tease", "payoff") else s["id"]
+        if k not in out:
+            out.append(k)
+    return out
+
+
+def describe(segs: list[dict]) -> str:
+    return " → ".join(f"{KIND_NAMES.get(s['kind'], s['kind'])} {s['base']}" for s in segs
+                      if s["kind"] != "payoff")

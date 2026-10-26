@@ -186,9 +186,9 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     OUT_DIR.mkdir(exist_ok=True)
     out = OUT_DIR / f"s{lg['season']}e{lg['episode']}.mp4"
     result = generate(episode, out, CACHE_DIR, candidates=candidates)
-    joke = result.get("joke")
-    if joke:
-        state.setdefault("jokes_used", []).append(joke["id"])
+    voice = result.get("voice") or []
+    if voice:
+        state.setdefault("jokes_used", []).extend(jokes.used_ids(voice))
     fans = season_posts.top_fans(state) if final else None     # record_episode обнулит голоса сезона
     tournament.record_episode(state, slots, result)
     season_res = season_posts.save_results(state, lg, slots, result, fans) if final else None
@@ -243,8 +243,8 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
         rec["theme"] = lab["theme"]
     rec["kind"] = lab["kind"]                      # premiere / qualifier / final — для разборов
     if "jokes" in episode:
-        rec["joke"] = {"id": joke["id"] if joke else None,
-                       "stock": jokes.stock(state.get("jokes_used", []))}
+        rec["voice"] = {"plan": jokes.describe(voice), "ids": jokes.used_ids(voice),
+                        "stock": jokes.stock(state.get("jokes_used", []))}
     if tg_posts:
         rec["season_posts"] = tg_posts
     state["videos"].append(rec)
@@ -309,12 +309,12 @@ def run_summary(state: dict, rec: dict) -> str:
         lines.append("📣 Telegram: итоги сезона выйдут следующим выпуском, перед анонсом")
     r = rec["result"]
     lines.append(f"Победил {r['winner']}, слопал {r['champ_kills']}, {r['duration']:.0f} с")
-    if rec.get("joke"):
-        j, left = rec["joke"], rec["joke"]["stock"]
-        if j["id"] is None and left == 0:
-            lines.append("🎙 Анекдота нет: все прозвучали или ещё не озвучены (workflow jokes-voice)")
+    if rec.get("voice"):
+        v, left = rec["voice"], rec["voice"]["stock"]
+        if not v["ids"]:
+            lines.append("🎙 Озвучки нет: всё прозвучало или ещё не озвучено (workflow jokes-voice)")
         else:
-            lines.append(f"🎙 Анекдот: {j['id'] or 'не нашёлся подходящий'} · общих в запасе {left}"
+            lines.append(f"🎙 {v['plan']} · контента в запасе {left}"
                          + (" — пора дописать config/jokes.yaml" if left < jokes.LOW_STOCK else ""))
     subs = state.get("subscribers", [])
     if subs:
