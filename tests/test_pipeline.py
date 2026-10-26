@@ -988,10 +988,31 @@ def test_jokes_mix_voice_over_fight(tmp_path):
         assert seen["pres"][i0:i1].mean() > 0.5
     i0 = seen["spans"][0][0]
     assert seen["pres"][: max(1, i0 - sr)].max() < 0.05
+    gap0, gap1 = seen["spans"][0][1], seen["spans"][1][0]                  # между кусками — обычный уровень
+    assert seen["pres"][gap0 + sr: gap1 - sr].max() < 0.02
     _, a = wavfile.read(tmp_path / "a.wav")
     _, b = wavfile.read(tmp_path / "b.wav")
     a, b = a.astype(float), b.astype(float)
     assert abs(db(a[: max(sr, i0 - sr)]) - db(b[: max(sr, i0 - sr)])) < 2.0      # до озвучки — как было
+
+
+def test_jokes_ducking_releases_in_pauses():
+    """Когда голос молчит (пауза в анекдоте, между кусками), подложка за ≈0.5 с возвращается к обычному
+    уровню; на коротких паузах между словами — не «качает»."""
+    import numpy as np
+    from src import audio
+    sr = audio.SR
+    n = 8 * sr
+    pres = np.zeros(n)
+    pres[sr: 2 * sr] = 1.0                       # фраза 1 с
+    pres[int(2.15 * sr): 3 * sr] = 1.0           # пауза между словами 0.15 с
+    pres[int(4.5 * sr): 5 * sr] = 1.0            # пауза 1.5 с, потом ещё фраза
+    bed, sfx, p = audio.duck_envelope(pres)
+    assert p[int(1.5 * sr)] > 0.98 and bed[int(1.5 * sr)] < 0.5                 # под речью — присела
+    assert p[int(2.07 * sr)] > 0.9                                             # 0.15 с между словами — держится
+    assert p[int(3.7 * sr)] < 0.05 and bed[int(3.7 * sr)] > 0.97               # пауза — снова обычный уровень
+    assert p[int(4.45 * sr)] > 0.5                                             # и приседает чуть заранее
+    assert p[int(6.0 * sr):].max() < 0.01 and np.allclose(sfx[-sr:], 1.0, atol=0.01)
 
 
 def test_produce_remembers_jokes(tmp_path):

@@ -8,11 +8,11 @@
     python scripts/voice_jokes.py --only id1,id2     # только эти
     python scripts/voice_jokes.py --check            # + распознать каждую реплику (faster-whisper)
                                                      #   и записать разборчивость в assets/jokes/check.json
-    python scripts/voice_jokes.py --fake-tts --out /tmp/x   # без Piper: «речь» из синтетики, проверка эффектов
+    python scripts/voice_jokes.py --fake-tts --out /tmp/x   # без Piper: «речь» из синтетики, проверка сборки
 
-Голоса — русские модели Piper (denis, dmitri, ruslan, irina) + эффекты ниже. Часть эффектов нарочно
-неприятная (пережарка, заика, хор, шёпот, вокодер, сирена) — постирония; громкость у всех реплик
-выровнена по RMS, пики ограничены: кринжово, но не больно.
+Голоса — русские модели Piper (denis, dmitri, ruslan, irina) без эффектов: роль из jokes.yaml выбирает
+диктора и темп. Мат — «пипом». Громкость всех реплик выровнена по RMS, пики ограничены.
+После панчлайна — звук (ба-дум-тсс, сверчки, тромбон, бум, сирена).
 """
 from __future__ import annotations
 
@@ -364,30 +364,34 @@ def fx_vocoder(x):
     return out + 0.3 * x                           # чуть живого голоса — чтобы слова угадывались
 
 
+def clean(x, s):
+    return x
+
+
+# Голоса без эффектов: только диктор Piper и темп — речь должна быть разборчивой (26.10.2026).
+# Имена голосов в config/jokes.yaml остались как «роли»: они выбирают диктора и темп.
+# Функции fx_* выше не используются; вернуть эффект одному голосу — указать его в fx.
 PRESETS = {
-    # почти чистые — завязка
-    "диктор": dict(voice="dmitri", speed=1.06, pitch=0, fx=lambda x, s: room(jar(x, 0.22), 0.5, 0.12, 1)),
-    "рассказчик": dict(voice="denis", speed=1.05, pitch=0, fx=lambda x, s: drive(bandpass(x, 90, 8000), 1.4)),
-    "ведущая": dict(voice="irina", speed=1.05, pitch=0, fx=lambda x, s: room(x, 0.6, 0.12, 2)),
-    # упоротые
-    "белка": dict(voice="denis", speed=1.15, pitch=7, fx=lambda x, s: highshelf(x, 3000, 1.3)),
-    "найткор": dict(voice="irina", speed=1.32, pitch=5, fx=lambda x, s: drive(highshelf(x, 2500, 1.6), 2.0)),
-    "демон": dict(voice="ruslan", speed=0.9, pitch=-5, fx=lambda x, s: fx_demon(x)),
-    "робот": dict(voice="dmitri", speed=1.0, pitch=-2, fx=lambda x, s: fx_robot(x)),
-    "бабка": dict(voice="irina", speed=0.86, pitch=3, fx=lambda x, s: vib(tremolo(x, 7.5, 0.55), 6.5, 0.45)),
-    "пьяный": dict(voice="denis", speed=0.8, pitch=-1, fx=lambda x, s: fx_drunk(x)),
-    "призрак": dict(voice="dmitri", speed=0.92, pitch=-2, fx=lambda x, s: fx_ghost(x), lead=GHOST_LEAD),
-    "ведьма": dict(voice="irina", speed=0.96, pitch=4, fx=lambda x, s: fx_witch(x)),
-    "телефон": dict(voice="dmitri", speed=1.1, pitch=0, fx=lambda x, s: fx_phone(x)),
-    "мегафон": dict(voice="ruslan", speed=1.08, pitch=0, fx=lambda x, s: fx_megaphone(x)),
-    "эхо": dict(voice="denis", speed=1.0, pitch=0, fx=lambda x, s: fx_stadium(x)),
-    "замедленный": dict(voice="dmitri", speed=0.82, pitch=-2, fx=lambda x, s: fx_slowed(x)),
-    # нарочно дискомфортные
-    "пережарка": dict(voice="denis", speed=1.06, pitch=1, fx=lambda x, s: fx_deepfry(x)),
-    "заика": dict(voice="dmitri", speed=1.0, pitch=0, fx=lambda x, s: fx_stutter(x, s)),
-    "хор": dict(voice="denis", speed=0.95, pitch=0, fx=lambda x, s: fx_choir(x, s)),
-    "шёпот": dict(voice="irina", speed=0.92, pitch=0, fx=lambda x, s: fx_asmr(x, s)),
-    "вокодер": dict(voice="dmitri", speed=0.95, pitch=0, fx=lambda x, s: fx_vocoder(x)),
+    "диктор": dict(voice="dmitri", speed=1.05, pitch=0, fx=clean),
+    "рассказчик": dict(voice="denis", speed=1.05, pitch=0, fx=clean),
+    "ведущая": dict(voice="irina", speed=1.05, pitch=0, fx=clean),
+    "белка": dict(voice="denis", speed=1.12, pitch=0, fx=clean),
+    "найткор": dict(voice="irina", speed=1.15, pitch=0, fx=clean),
+    "демон": dict(voice="ruslan", speed=0.98, pitch=0, fx=clean),
+    "робот": dict(voice="dmitri", speed=1.0, pitch=0, fx=clean),
+    "бабка": dict(voice="irina", speed=0.95, pitch=0, fx=clean),
+    "пьяный": dict(voice="denis", speed=0.95, pitch=0, fx=clean),
+    "призрак": dict(voice="ruslan", speed=0.95, pitch=0, fx=clean),
+    "ведьма": dict(voice="irina", speed=1.0, pitch=0, fx=clean),
+    "телефон": dict(voice="dmitri", speed=1.08, pitch=0, fx=clean),
+    "мегафон": dict(voice="ruslan", speed=1.05, pitch=0, fx=clean),
+    "эхо": dict(voice="denis", speed=1.0, pitch=0, fx=clean),
+    "замедленный": dict(voice="ruslan", speed=0.92, pitch=0, fx=clean),
+    "пережарка": dict(voice="denis", speed=1.08, pitch=0, fx=clean),
+    "заика": dict(voice="dmitri", speed=1.0, pitch=0, fx=clean),
+    "хор": dict(voice="denis", speed=1.0, pitch=0, fx=clean),
+    "шёпот": dict(voice="irina", speed=1.0, pitch=0, fx=clean),
+    "вокодер": dict(voice="dmitri", speed=1.0, pitch=0, fx=clean),
 }
 assert set(PRESETS) == set(jokes.VOICES)
 

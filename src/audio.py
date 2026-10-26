@@ -660,18 +660,28 @@ def joke_track(segs, n):
         return None, 1.0, 1.0, None, []
     for c in range(2):                           # без гула: речь начинается от 90 Гц
         voice[:, c] = bfilt(voice[:, c], "highpass", 90)
-    lvl = np.abs(voice).mean(1)
-    from scipy.ndimage import maximum_filter1d
-    env = _smooth(maximum_filter1d(_smooth(lvl, 0.01), int(0.28 * SR)), 0.06)
-    span = np.zeros(n)
+    lvl = _smooth(np.abs(voice).mean(1), 0.008)
     pres = np.zeros(n)
     for i0, i1 in spans:
-        ref = np.percentile(env[i0:i1], 90) + 1e-9
-        pres[i0:i1] = np.clip(env[i0:i1] / (0.3 * ref), 0, 1)   # 1 — идёт фраза, 0 — тишина
-        span[i0:i1] = 1.0
-    pres = np.maximum(pres, 0.55 * _smooth(span, 0.2))          # между фразами подложка не выпрыгивает
-    pres = np.clip(_smooth(pres, 0.04), 0, 1)
-    return voice, 1 - JOKE_BED * pres, 1 - JOKE_SFX * pres, pres, spans
+        ref = np.percentile(lvl[i0:i1], 95) + 1e-9
+        pres[i0:i1] = np.clip(lvl[i0:i1] / (0.12 * ref), 0, 1)  # 1 — звучит голос, 0 — тишина
+    return voice, *duck_envelope(pres), spans
+
+
+JOKE_HOLD = 0.12     # с: подложка приседает чуть заранее и держится столько после звука (паузы между словами)
+JOKE_RELEASE = 0.18  # с: постоянная возврата — после реплики музыка и удары за ≈0.5 с снова на обычном уровне
+
+
+def duck_envelope(pres):
+    """Огибающая приседания по «присутствию» голоса: атака с упреждением (≈0.1 с до слова), удержание
+    на короткие паузы между словами, возврат ≈0.5 с. В паузах длиннее ≈0.4 с, между кусками озвучки
+    и под тишиной всё остальное звучит на обычном уровне."""
+    from scipy.ndimage import maximum_filter1d
+    held = maximum_filter1d(pres, int(2 * JOKE_HOLD * SR))     # окно по центру: ±JOKE_HOLD
+    a = np.exp(-1.0 / (JOKE_RELEASE * SR))
+    rel = signal.lfilter([1 - a], [1, -a], held)               # плавный возврат после звука
+    p = np.clip(np.maximum(_smooth(held, 0.015), rel), 0, 1)
+    return 1 - JOKE_BED * p, 1 - JOKE_SFX * p, p
 
 
 def add_voice(mixL, mixR, voice, pres, spans=None):
