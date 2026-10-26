@@ -199,8 +199,11 @@ def trim_tail(x, thr_db=-55):
 
 # ------------------------------------------------------------------ «упоротые» эффекты
 def fx_demon(x):
-    low = pitch(x, -5)                             # x уже −7 → октава ниже
-    return room(drive(x + 0.75 * low, 2.6), 1.4, 0.3, 11)
+    """Бас из ада: голос ниже на 5 полутонов + тихая октава вниз; разборчивость держит «присутствие»."""
+    low = pitch(x, -7)                             # x уже −5 → ещё на квинту ниже
+    y = drive(x + 0.4 * low, 1.6)
+    y = highshelf(y, 2500, 1.8)
+    return room(y, 1.1, 0.18, 11)
 
 
 def fx_robot(x):
@@ -214,14 +217,14 @@ def fx_drunk(x):
 
 def fx_ghost(x):
     """Призрак: ниже, глухо, «засасывание» перед словами (реверс реверберации) и длинный хвост."""
-    y = bfilt(x, "lowpass", 3800)
+    y = bfilt(x, "lowpass", 6500)
     lead = int(GHOST_LEAD * SR)
     rev = reverb(np.pad(y[::-1], (0, lead)), 1.2, 1.0, 7)[::-1]
-    wet = room(y, 3.2, 0.55, 8)
+    wet = room(y, 2.2, 0.3, 8)
     out = np.zeros(lead + len(wet))
     out[lead:] += wet
-    out[:len(rev)] += 0.45 * rev * ((np.abs(y).max() or 1) / (np.abs(rev).max() or 1))
-    return flanger(out, 0.15, 2.0, 0.35)
+    out[:len(rev)] += 0.28 * rev * ((np.abs(y).max() or 1) / (np.abs(rev).max() or 1))
+    return flanger(out, 0.15, 1.5, 0.25)
 
 
 GHOST_LEAD = 0.6
@@ -243,18 +246,18 @@ def fx_megaphone(x):
 
 
 def fx_stadium(x):
-    return room(echo(x, [(0.34, 0.55), (0.68, 0.32), (1.02, 0.18)]), 2.6, 0.35, 14)
+    return room(echo(x, [(0.38, 0.38), (0.76, 0.2), (1.14, 0.1)]), 2.2, 0.22, 14)
 
 
 def fx_slowed(x):
-    return bfilt(room(x, 3.8, 0.5, 15), "lowpass", 6000)
+    return bfilt(room(x, 2.8, 0.3, 15), "lowpass", 7500)
 
 
 def fx_deepfry(x):
     """Пережарка: бас ×5, перегруз, 5 бит — физически неприятно, громкость при этом обычная."""
-    y = lowshelf(x, 180, 5.0)
-    y = drive(y, 14)
-    y = crush(y, 5, 3)
+    y = lowshelf(x, 180, 4.0)
+    y = drive(y, 9)
+    y = crush(y, 6, 3)
     y = highshelf(y, 3500, 2.0)
     return drive(y, 3)
 
@@ -268,14 +271,14 @@ def fx_stutter(x, seed=0):
     while i < len(x):
         c = x[i:i + chunk]
         u = r.random()
-        if u < 0.26 and len(c) > int(0.09 * SR):
+        if u < 0.16 and len(c) > int(0.09 * SR):
             g = c[: int(r.uniform(0.06, 0.11) * SR)]
             fade = np.minimum(1, np.minimum(np.arange(len(g)), np.arange(len(g))[::-1]) / 80)
             out += [g * fade] * int(r.integers(2, 5))
             out.append(c)
-        elif u < 0.33:
+        elif u < 0.2:
             out.append(c[::-1])
-        elif u < 0.38:
+        elif u < 0.25:
             out.append(np.zeros(int(0.05 * SR)))
             out.append(c)
         else:
@@ -295,13 +298,13 @@ def fx_stutter(x, seed=0):
 def fx_choir(x, seed=0):
     """Нестройный хор: пять копий одного голоса на разных высотах, вразнобой и по разным ушам."""
     r = np.random.default_rng(seed)
-    parts = [(-12, -0.8), (-5.15, 0.6), (0.0, 0.0), (3.9, -0.5), (7.2, 0.9)]
+    parts = [(0.0, 0.0), (-12, -0.8), (-5.15, 0.6), (3.9, -0.5), (7.2, 0.9)]
     n = len(x) + int(0.1 * SR)
     out = np.zeros((n, 2))
     for k, (st, pan) in enumerate(parts):
         y = pitch(x, st)
-        off = int(r.uniform(0, 0.07) * SR)
-        out[off:off + len(y)] += stereo(y * (0.8 if st else 1.0), pan)
+        off = 0 if st == 0 else int(r.uniform(0.01, 0.045) * SR)
+        out[off:off + len(y)] += stereo(y * (0.45 if st else 1.0), pan)
     return np.stack([room(out[:, 0], 1.5, 0.3, 16), room(out[:, 1], 1.5, 0.3, 17)], 1)
 
 
@@ -357,7 +360,8 @@ def fx_vocoder(x):
         env = bfilt(np.abs(band), "lowpass", 35)
         car = bandpass(noise if lo > 3500 else saw, lo, hi, 2)
         out += np.clip(env, 0, None) * car
-    return out
+    out *= (np.abs(x).max() or 1) / (np.abs(out).max() or 1)
+    return out + 0.3 * x                           # чуть живого голоса — чтобы слова угадывались
 
 
 PRESETS = {
@@ -368,16 +372,16 @@ PRESETS = {
     # упоротые
     "белка": dict(voice="denis", speed=1.15, pitch=7, fx=lambda x, s: highshelf(x, 3000, 1.3)),
     "найткор": dict(voice="irina", speed=1.32, pitch=5, fx=lambda x, s: drive(highshelf(x, 2500, 1.6), 2.0)),
-    "демон": dict(voice="ruslan", speed=0.9, pitch=-7, fx=lambda x, s: fx_demon(x)),
+    "демон": dict(voice="ruslan", speed=0.9, pitch=-5, fx=lambda x, s: fx_demon(x)),
     "робот": dict(voice="dmitri", speed=1.0, pitch=-2, fx=lambda x, s: fx_robot(x)),
     "бабка": dict(voice="irina", speed=0.86, pitch=3, fx=lambda x, s: vib(tremolo(x, 7.5, 0.55), 6.5, 0.45)),
     "пьяный": dict(voice="denis", speed=0.8, pitch=-1, fx=lambda x, s: fx_drunk(x)),
-    "призрак": dict(voice="ruslan", speed=0.88, pitch=-4, fx=lambda x, s: fx_ghost(x), lead=GHOST_LEAD),
+    "призрак": dict(voice="ruslan", speed=0.9, pitch=-3, fx=lambda x, s: fx_ghost(x), lead=GHOST_LEAD),
     "ведьма": dict(voice="irina", speed=1.0, pitch=5, fx=lambda x, s: fx_witch(x)),
     "телефон": dict(voice="dmitri", speed=1.1, pitch=0, fx=lambda x, s: fx_phone(x)),
     "мегафон": dict(voice="ruslan", speed=1.08, pitch=0, fx=lambda x, s: fx_megaphone(x)),
     "эхо": dict(voice="denis", speed=1.0, pitch=0, fx=lambda x, s: fx_stadium(x)),
-    "замедленный": dict(voice="ruslan", speed=0.72, pitch=-3, fx=lambda x, s: fx_slowed(x)),
+    "замедленный": dict(voice="ruslan", speed=0.78, pitch=-2, fx=lambda x, s: fx_slowed(x)),
     # нарочно дискомфортные
     "пережарка": dict(voice="denis", speed=1.06, pitch=1, fx=lambda x, s: fx_deepfry(x)),
     "заика": dict(voice="dmitri", speed=1.0, pitch=0, fx=lambda x, s: fx_stutter(x, s)),

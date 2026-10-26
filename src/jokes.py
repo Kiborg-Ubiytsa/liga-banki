@@ -47,6 +47,9 @@ STINGS = ("бадумтсс", "сверчки", "тромбон", "бум", "с�
 NEED_KEYS = ("spider", "theme", "kind", "loc", "part", "weekday")
 WEIGHTS = {"spider": 3.0, "theme": 3.0, "kind": 2.5, "loc": 1.5, "part": 1.5, "weekday": 1.5}
 FX_VERSION = 1                 # поменять — workflow jokes-voice переозвучит всё
+# Версии отдельных голосов: правка эффекта голоса → +1 здесь, переозвучатся только анекдоты с ним
+VOICE_REV = {"демон": 2, "призрак": 2, "замедленный": 2, "эхо": 2, "хор": 2, "заика": 2, "вокодер": 2,
+             "пережарка": 2}
 CENSOR = re.compile(r"[A-Za-zА-Яа-яЁё]*\*+[A-Za-zА-Яа-яЁё]*")
 LOW_STOCK = 10                 # меньше стольких «общих» анекдотов в запасе — предупредить админа
 
@@ -71,8 +74,11 @@ def by_id() -> dict:
 
 
 def joke_hash(j: dict) -> str:
-    payload = json.dumps({"lines": [list(x) for x in j["lines"]], "end": j["end"], "fx": FX_VERSION},
-                         ensure_ascii=False, sort_keys=True)
+    data = {"lines": [list(x) for x in j["lines"]], "end": j["end"], "fx": FX_VERSION}
+    rev = {v: VOICE_REV[v] for v, _ in j["lines"] if VOICE_REV.get(v, 1) > 1}
+    if rev:
+        data["rev"] = rev
+    payload = json.dumps(data, ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(payload.encode("utf-8")).hexdigest()[:12]
 
 
