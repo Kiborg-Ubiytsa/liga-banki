@@ -3382,12 +3382,12 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 437,
-        "likes": 2,
+        "views": 554,
+        "likes": 3,
         "comments": 0,
-        "averageViewDuration": 22,
-        "averageViewPercentage": 36.63,
-        "subscribersGained": 0
+        "averageViewDuration": 24,
+        "averageViewPercentage": 39.4,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -3431,13 +3431,23 @@
           "averageViewDuration": 22,
           "averageViewPercentage": 36.63,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-27T05:51:33.825821+00:00",
+          "views": 554,
+          "likes": 3,
+          "comments": 0,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 39.4,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "🎬 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       ],
       "votes_counted": true,
-      "reward": 0.2857
+      "reward": 0.2857,
+      "final": true
     },
     {
       "video_id": "2jOhFHbHSjg",
@@ -3537,9 +3547,12 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 770,
+        "views": 733,
         "likes": 4,
-        "comments": 3
+        "comments": 1,
+        "averageViewDuration": 25,
+        "averageViewPercentage": 42.79,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -3571,6 +3584,15 @@
           "views": 770,
           "likes": 4,
           "comments": 3
+        },
+        {
+          "at": "2026-10-27T05:51:33.968492+00:00",
+          "views": 733,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 42.79,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -3679,9 +3701,12 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 233,
-        "likes": 7,
-        "comments": 1
+        "views": 151,
+        "likes": 3,
+        "comments": 0,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 28.970000000000002,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -3707,6 +3732,15 @@
           "views": 233,
           "likes": 7,
           "comments": 1
+        },
+        {
+          "at": "2026-10-27T05:51:34.117236+00:00",
+          "views": 151,
+          "likes": 3,
+          "comments": 0,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 28.970000000000002,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -3816,8 +3850,8 @@
       "theme": "casting",
       "kind": "final",
       "metrics": {
-        "views": 80,
-        "likes": 3,
+        "views": 103,
+        "likes": 4,
         "comments": 1
       },
       "snapshots": [
@@ -3837,6 +3871,12 @@
           "at": "2026-10-26T15:51:27.286005+00:00",
           "views": 80,
           "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-27T05:51:34.166098+00:00",
+          "views": 103,
+          "likes": 4,
           "comments": 1
         }
       ],
@@ -3945,7 +3985,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 111,
+        "views": 131,
         "likes": 1,
         "comments": 1
       },
@@ -3961,12 +4001,19 @@
           "views": 111,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-10-27T05:51:34.234023+00:00",
+          "views": 131,
+          "likes": 1,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🆕 Сезон 6 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.16
     },
     {
       "video_id": "dcO8T_ccaAs",
@@ -4062,7 +4109,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 876,
+        "views": 908,
         "likes": 16,
         "comments": 5
       },
@@ -4070,6 +4117,12 @@
         {
           "at": "2026-10-26T15:51:27.430928+00:00",
           "views": 876,
+          "likes": 16,
+          "comments": 5
+        },
+        {
+          "at": "2026-10-27T05:51:34.293869+00:00",
+          "views": 908,
           "likes": 16,
           "comments": 5
         }
@@ -4233,14 +4286,186 @@
           "cta_sub_dream"
         ],
         "stock": 116
+      },
+      "metrics": {
+        "views": 192,
+        "likes": 5,
+        "comments": 2
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-27T05:51:34.341053+00:00",
+          "views": 192,
+          "likes": 5,
+          "comments": 2
+        }
+      ],
+      "comments_sample": [
+        "Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 981.",
+        "Я УГАДАЛ УРАААААААААААААААА"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "v8YItg5E9Ww",
+      "episode": "Сезон 6 · отбор #4",
+      "title": "12 пауков, банка варенья. Кто останется? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 1.0,
+        "bpm": 150,
+        "scale": "d_minor",
+        "jingle_timbre": "marimba",
+        "comic": "rich",
+        "outro_cta": "bet",
+        "sub_cta": "spider",
+        "title_style": "question"
+      },
+      "explored": false,
+      "result": {
+        "winner": "podpiska",
+        "runner_up": "kriptan",
+        "duration": 61.53333333333333,
+        "seed": 233441,
+        "drama": 6.76,
+        "champ_rank": 5,
+        "champ_kills": 3,
+        "growth": 2.01,
+        "kills": {
+          "ficha": 1,
+          "kriptan": 3,
+          "courier": 1,
+          "sigma": 1,
+          "vibecoder": 1,
+          "cringe": 1,
+          "podpiska": 3
+        },
+        "eliminated": [
+          "zhdun",
+          "ipotechnik",
+          "neuronka",
+          "courier",
+          "ficha",
+          "sigma",
+          "vibecoder",
+          "pvz",
+          "skuf",
+          "cringe",
+          "kriptan"
+        ],
+        "spotlight": {
+          "id": "neuronka",
+          "reason": "any",
+          "sub": "сгенерирует победу"
+        },
+        "finishers": [
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "СМУЗИ!",
+          "ШАУРМА!",
+          "СМУЗИ!",
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "loop_secret_code.tease",
+            "base": "loop_secret_code",
+            "kind": "tease",
+            "slot": "tease",
+            "t0": 0.25,
+            "dur": 2.54
+          },
+          {
+            "id": "horo_morning",
+            "base": "horo_morning",
+            "kind": "horoscope",
+            "slot": "main",
+            "t0": 3.09,
+            "dur": 20.35
+          },
+          {
+            "id": "pvz_lunch",
+            "base": "pvz_lunch",
+            "kind": "joke",
+            "slot": "second",
+            "t0": 25.540000000000013,
+            "dur": 5.97
+          },
+          {
+            "id": "cta_like_belly",
+            "base": "cta_like_belly",
+            "kind": "cta_like",
+            "slot": "like",
+            "t0": 50.63333333333333,
+            "dur": 1.58
+          },
+          {
+            "id": "loop_secret_code.payoff",
+            "base": "loop_secret_code",
+            "kind": "payoff",
+            "slot": "payoff",
+            "t0": 53.233333333333334,
+            "dur": 3.42
+          },
+          {
+            "id": "cta_sub_red_button",
+            "base": "cta_sub_red_button",
+            "kind": "cta_sub",
+            "slot": "sub",
+            "t0": 58.53333333333333,
+            "dur": 1.31
+          }
+        ]
+      },
+      "published": "2026-10-27T06:01:56.806218+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s6e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "v8YItg5E9Ww",
+          "url": "https://youtube.com/shorts/v8YItg5E9Ww"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 6 · отбор #4 · локация: банка варенья.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Вайбкодер, Пункт Выдачи, Подписка, Нейронка, Курьер, Ипотечник, Ждун, Криптан, Сигма, Фича, Кринж, Скуф.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\n👍 Лайк = подкормка: каждый лайк этого ролика даёт его победителю +0,5% к размеру в следующем бою (до +12%).\n🔔 Подпишись, чтобы не пропустить финал сезона: новые бои каждый день в 09:00 и 19:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 980.\n\nСезон 6\nВ финале: Тимлид, Хайп, Таролог\nБольше всех съели: Тимлид (5), Деплой (4), Спам (3)\nЛюбимцы зрителей: Лайк (4), Хайп (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "Вайбкодер",
+          "Пункт Выдачи",
+          "Подписка",
+          "Нейронка",
+          "Курьер",
+          "Ипотечник"
+        ],
+        "comment": "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 980."
+      },
+      "kind": "qualifier",
+      "voice": {
+        "plan": "тизер loop_secret_code → гороскоп horo_morning → анекдот pvz_lunch → лайк cta_like_belly → подписка cta_sub_red_button",
+        "ids": [
+          "loop_secret_code",
+          "horo_morning",
+          "pvz_lunch",
+          "cta_like_belly",
+          "cta_sub_red_button"
+        ],
+        "stock": 116
       }
     }
   ],
   "bandit": {
     "hook": {
       "one_left": [
-        3.9002,
-        6.099800000000001
+        4.0602,
+        6.939800000000001
       ],
       "hungry": [
         3.5791,
@@ -4257,8 +4482,8 @@
         6.6972999999999985
       ],
       "1.0": [
-        4.7771,
-        6.222899999999999
+        4.9371,
+        7.062899999999999
       ],
       "1.15": [
         2.9805999999999995,
@@ -4267,8 +4492,8 @@
     },
     "bpm": {
       "128": [
-        4.016100000000001,
-        7.983899999999999
+        4.176100000000001,
+        8.8239
       ],
       "140": [
         4.1897,
@@ -4285,8 +4510,8 @@
         6.6419
       ],
       "e_phrygian": [
-        3.4546,
-        4.5454
+        3.6146000000000003,
+        5.3854
       ],
       "d_minor": [
         4.2477,
@@ -4299,8 +4524,8 @@
         6.093
       ],
       "brass": [
-        5.278400000000001,
-        9.721599999999999
+        5.4384000000000015,
+        10.561599999999999
       ],
       "marimba": [
         2.875,
@@ -4309,8 +4534,8 @@
     },
     "comic": {
       "normal": [
-        6.372900000000001,
-        10.627099999999999
+        6.5329000000000015,
+        11.467099999999999
       ],
       "rich": [
         3.6875,
@@ -4319,8 +4544,8 @@
     },
     "outro_cta": {
       "bet": [
-        5.2974000000000006,
-        8.7026
+        5.457400000000001,
+        9.5426
       ],
       "vote": [
         3.3554,
@@ -4337,8 +4562,8 @@
         6.523899999999999
       ],
       "question": [
-        4.8249,
-        8.175099999999999
+        4.9849000000000006,
+        9.015099999999999
       ],
       "stakes": [
         2.7594,
@@ -4347,8 +4572,8 @@
     },
     "sub_cta": {
       "spider": [
-        1.0,
-        1.0
+        1.16,
+        1.8399999999999999
       ],
       "lid": [
         1.1957,
@@ -4363,7 +4588,7 @@
   "insights": [],
   "league": {
     "season": 6,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "itshnik",
       "promokod",
@@ -4417,7 +4642,8 @@
     "qualified": [
       "timlid",
       "hype",
-      "tarolog"
+      "tarolog",
+      "podpiska"
     ],
     "season_kills": {
       "bot": 1,
@@ -4455,7 +4681,19 @@
       "like": 1,
       "sozvon": 0,
       "coach": 1,
-      "zoomer": 0
+      "zoomer": 0,
+      "vibecoder": 1,
+      "pvz": 0,
+      "podpiska": 3,
+      "neuronka": 0,
+      "courier": 1,
+      "ipotechnik": 0,
+      "zhdun": 0,
+      "kriptan": 3,
+      "sigma": 1,
+      "ficha": 1,
+      "cringe": 1,
+      "skuf": 0
     },
     "eliminated": [
       "itshnik",
@@ -4490,17 +4728,29 @@
       "merkuriy",
       "shlyopa",
       "coach",
-      "deploy"
+      "deploy",
+      "zhdun",
+      "ipotechnik",
+      "neuronka",
+      "courier",
+      "ficha",
+      "sigma",
+      "vibecoder",
+      "pvz",
+      "skuf",
+      "cringe",
+      "kriptan"
     ],
     "champion": null,
     "theme": null,
     "announced": true
   },
   "fan_votes": {
-    "hype": 1
+    "hype": 1,
+    "like": 1
   },
   "season_votes": {
-    "like": 3,
+    "like": 4,
     "hype": 1
   },
   "career": {
@@ -4555,23 +4805,23 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 7,
+      "fights": 8,
       "wins": 1,
-      "kills": 7,
+      "kills": 8,
       "finals": 1,
       "titles": 0
     },
     "kriptan": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
-      "kills": 6,
+      "kills": 9,
       "finals": 0,
       "titles": 0
     },
     "vibecoder": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
-      "kills": 2,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -4625,9 +4875,9 @@
       "titles": 0
     },
     "ficha": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
-      "kills": 3,
+      "kills": 4,
       "finals": 0,
       "titles": 0
     },
@@ -4639,7 +4889,7 @@
       "titles": 0
     },
     "ipotechnik": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 1,
       "finals": 0,
@@ -4653,7 +4903,7 @@
       "titles": 0
     },
     "zhdun": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -4674,7 +4924,7 @@
       "titles": 0
     },
     "pvz": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
       "kills": 9,
       "finals": 0,
@@ -4689,7 +4939,7 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 7,
+      "fights": 8,
       "wins": 2,
       "kills": 12,
       "finals": 1,
@@ -4724,10 +4974,10 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 7,
-      "wins": 1,
-      "kills": 7,
-      "finals": 1,
+      "fights": 8,
+      "wins": 2,
+      "kills": 10,
+      "finals": 2,
       "titles": 0
     },
     "energetik": {
@@ -4738,9 +4988,9 @@
       "titles": 0
     },
     "courier": {
-      "fights": 5,
+      "fights": 6,
       "wins": 0,
-      "kills": 2,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -4794,9 +5044,9 @@
       "titles": 0
     },
     "cringe": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
-      "kills": 5,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -4820,7 +5070,7 @@
       "kills": 7,
       "finals": 2,
       "titles": 0,
-      "votes": 4
+      "votes": 5
     },
     "captcha": {
       "fights": 7,
@@ -4830,7 +5080,7 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 8,
+      "fights": 9,
       "wins": 2,
       "kills": 13,
       "finals": 2,
@@ -4956,6 +5206,10 @@
     {
       "at": "2026-10-26T15:51:27.656623+00:00",
       "n": 19
+    },
+    {
+      "at": "2026-10-27T05:51:34.540446+00:00",
+      "n": 20
     }
   ],
   "champions": [
@@ -5320,13 +5574,19 @@
   "like_feed": {
     "timlid": "Al4M2Or6CD4",
     "hype": "dcO8T_ccaAs",
-    "tarolog": "tL-bm_8ZpRA"
+    "tarolog": "tL-bm_8ZpRA",
+    "podpiska": "v8YItg5E9Ww"
   },
   "jokes_used": [
     "loop_guess_winner",
     "pred_tarolog_cards",
     "merkuriy_not_me",
     "cta_like_know_where",
-    "cta_sub_dream"
+    "cta_sub_dream",
+    "loop_secret_code",
+    "horo_morning",
+    "pvz_lunch",
+    "cta_like_belly",
+    "cta_sub_red_button"
   ]
 }
