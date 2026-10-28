@@ -3711,11 +3711,11 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 151,
-        "likes": 3,
+        "views": 198,
+        "likes": 5,
         "comments": 0,
-        "averageViewDuration": 17,
-        "averageViewPercentage": 28.970000000000002,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 30.680000000000003,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -3760,13 +3760,23 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 28.970000000000002,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-28T05:51:31.533955+00:00",
+          "views": 198,
+          "likes": 5,
+          "comments": 0,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 30.680000000000003,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🎬 Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
       ],
       "votes_counted": true,
-      "reward": 0.1957
+      "reward": 0.1957,
+      "final": true
     },
     {
       "video_id": "h_tb-nBljOw",
@@ -3869,9 +3879,12 @@
       "theme": "casting",
       "kind": "final",
       "metrics": {
-        "views": 105,
-        "likes": 4,
-        "comments": 1
+        "views": 56,
+        "likes": 2,
+        "comments": 0,
+        "averageViewDuration": 25,
+        "averageViewPercentage": 39.05,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -3903,6 +3916,15 @@
           "views": 105,
           "likes": 4,
           "comments": 1
+        },
+        {
+          "at": "2026-10-28T05:51:31.716847+00:00",
+          "views": 56,
+          "likes": 2,
+          "comments": 0,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 39.05,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -4010,9 +4032,12 @@
         "участники"
       ],
       "metrics": {
-        "views": 168,
+        "views": 90,
         "likes": 1,
-        "comments": 1
+        "comments": 0,
+        "averageViewDuration": 28,
+        "averageViewPercentage": 42.31,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -4038,6 +4063,15 @@
           "views": 168,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-10-28T05:51:31.907522+00:00",
+          "views": 90,
+          "likes": 1,
+          "comments": 0,
+          "averageViewDuration": 28,
+          "averageViewPercentage": 42.31,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -4140,7 +4174,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 1009,
+        "views": 1048,
         "likes": 17,
         "comments": 6
       },
@@ -4160,6 +4194,12 @@
         {
           "at": "2026-10-27T15:59:23.514196+00:00",
           "views": 1009,
+          "likes": 17,
+          "comments": 6
+        },
+        {
+          "at": "2026-10-28T05:51:31.960472+00:00",
+          "views": 1048,
           "likes": 17,
           "comments": 6
         }
@@ -4326,7 +4366,7 @@
         "stock": 116
       },
       "metrics": {
-        "views": 263,
+        "views": 301,
         "likes": 4,
         "comments": 2
       },
@@ -4342,13 +4382,20 @@
           "views": 263,
           "likes": 4,
           "comments": 2
+        },
+        {
+          "at": "2026-10-28T05:51:32.153489+00:00",
+          "views": 301,
+          "likes": 4,
+          "comments": 2
         }
       ],
       "comments_sample": [
         "Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 981.",
         "Я УГАДАЛ УРАААААААААААААААА"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2222
     },
     {
       "video_id": "v8YItg5E9Ww",
@@ -4504,8 +4551,8 @@
         "stock": 116
       },
       "metrics": {
-        "views": 956,
-        "likes": 5,
+        "views": 961,
+        "likes": 6,
         "comments": 1
       },
       "snapshots": [
@@ -4513,6 +4560,12 @@
           "at": "2026-10-27T15:59:23.757656+00:00",
           "views": 956,
           "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-28T05:51:32.216148+00:00",
+          "views": 961,
+          "likes": 6,
           "comments": 1
         }
       ],
@@ -4686,14 +4739,197 @@
           "cta_sub_not_found"
         ],
         "stock": 115
-      }
+      },
+      "metrics": {
+        "views": 133,
+        "likes": 3,
+        "comments": 2
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-28T05:51:32.401606+00:00",
+          "views": 133,
+          "likes": 3,
+          "comments": 2
+        }
+      ],
+      "comments_sample": [
+        "🏆 Финал сезона 6! Кто достоин короны? Сезон 7 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 979.",
+        "Вау очень классно почему тут не одного комментария и всего 2 лайка ?!"
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "hpMJ_mJydeA",
+      "episode": "Сезон 7 · отбор #1",
+      "title": "🎃 ХЭЛЛОУИНСКИЙ СЕЗОН 7 СТАРТУЕТ: Самый мелкий паук — Деплой. Есть шанс? #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 1.0,
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "marimba",
+        "comic": "rich",
+        "outro_cta": "vote",
+        "sub_cta": "spider",
+        "title_style": "story"
+      },
+      "explored": false,
+      "result": {
+        "winner": "jun",
+        "runner_up": "komissiya",
+        "duration": 57.0,
+        "seed": 447167,
+        "drama": 8.5,
+        "champ_rank": 4,
+        "champ_kills": 5,
+        "growth": 2.2,
+        "kills": {
+          "jun": 5,
+          "dushnila": 1,
+          "hater": 2,
+          "shlyopa": 1,
+          "komissiya": 1,
+          "numerolog": 1
+        },
+        "eliminated": [
+          "hr",
+          "cashback",
+          "coach",
+          "deploy",
+          "sigma",
+          "zhdun",
+          "shlyopa",
+          "numerolog",
+          "dushnila",
+          "hater",
+          "komissiya"
+        ],
+        "spotlight": {
+          "id": "deploy",
+          "reason": "small",
+          "sub": "самый мелкий. шансов — ноль?"
+        },
+        "finishers": [
+          "ТЫКВА!",
+          "ТЫКВА!",
+          "ТЫКВА!",
+          "ТЫКВА!",
+          "ЗЕЛЬЕ!",
+          "ТЫКВА!",
+          "ТЫКВА!"
+        ],
+        "voice": [
+          {
+            "id": "loop_scare_you.tease",
+            "base": "loop_scare_you",
+            "kind": "tease",
+            "slot": "tease",
+            "t0": 2.15,
+            "dur": 1.72
+          },
+          {
+            "id": "pred_halloween_pumpkin",
+            "base": "pred_halloween_pumpkin",
+            "kind": "prediction",
+            "slot": "main",
+            "t0": 4.17,
+            "dur": 11.62
+          },
+          {
+            "id": "hw_shlyopa_cat",
+            "base": "hw_shlyopa_cat",
+            "kind": "joke",
+            "slot": "second",
+            "t0": 17.19,
+            "dur": 9.31
+          },
+          {
+            "id": "cta_like_slowed",
+            "base": "cta_like_slowed",
+            "kind": "cta_like",
+            "slot": "like",
+            "t0": 46.1,
+            "dur": 1.17
+          },
+          {
+            "id": "loop_scare_you.payoff",
+            "base": "loop_scare_you",
+            "kind": "payoff",
+            "slot": "payoff",
+            "t0": 48.7,
+            "dur": 4.62
+          },
+          {
+            "id": "cta_sub_echo",
+            "base": "cta_sub_echo",
+            "kind": "cta_sub",
+            "slot": "sub",
+            "t0": 54.0,
+            "dur": 0.82
+          }
+        ]
+      },
+      "published": "2026-10-28T06:07:01.807825+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s7e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "hpMJ_mJydeA",
+          "url": "https://youtube.com/shorts/hpMJ_mJydeA"
+        }
+      },
+      "upload": {
+        "description": "🆕 Сезон 7 стартует! Отбор #1 из 4 — тыквенная банка.\n👑 Действующий чемпион — Подписка.\nЛИГА БАНКИ · Сезон 7 · отбор #1 · локация: тыквенная банка.\n🎃 Хэллоуинский сезон: пауки в костюмах, банки в паутине, музыка — для храбрых.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Нумеролог, Джун, Деплой, Сигма, Комиссия, Хейтер, Кэшбэк, Шлёпа, Ждун, Коуч, Эйчар, Душнила.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\n👍 Лайк = подкормка: каждый лайк этого ролика даёт его победителю +0,5% к размеру в следующем бою (до +12%).\n🔔 Подпишись, чтобы не пропустить финал сезона: новые бои каждый день в 09:00 и 19:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 978.\n\nСезон 7\nЛюбимцы зрителей: Лайк (1)\n\nДальше — отбор #2\n\n#shorts #лигабанки #пауки #spiders #симуляция #хэллоуин #halloween",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "новый сезон",
+          "старт сезона",
+          "хэллоуин",
+          "halloween",
+          "пауки в костюмах",
+          "Нумеролог",
+          "Джун",
+          "Деплой",
+          "Сигма",
+          "Комиссия",
+          "Хейтер"
+        ],
+        "comment": "🎃 🆕 Сезон 7 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 978."
+      },
+      "theme": "halloween",
+      "kind": "premiere",
+      "voice": {
+        "plan": "тизер loop_scare_you → предсказание pred_halloween_pumpkin → анекдот hw_shlyopa_cat → лайк cta_like_slowed → подписка cta_sub_echo",
+        "ids": [
+          "loop_scare_you",
+          "pred_halloween_pumpkin",
+          "hw_shlyopa_cat",
+          "cta_like_slowed",
+          "cta_sub_echo"
+        ],
+        "stock": 115
+      },
+      "season_posts": [
+        "итоги сезона 6",
+        "анонс сезона 7",
+        "участники"
+      ]
     }
   ],
   "bandit": {
     "hook": {
       "one_left": [
-        4.0602,
-        6.939800000000001
+        4.2824,
+        7.717600000000001
       ],
       "hungry": [
         3.9829,
@@ -4710,8 +4946,8 @@
         7.293499999999998
       ],
       "1.0": [
-        4.9371,
-        7.062899999999999
+        5.1593,
+        7.840699999999999
       ],
       "1.15": [
         2.9805999999999995,
@@ -4720,8 +4956,8 @@
     },
     "bpm": {
       "128": [
-        4.579900000000001,
-        9.4201
+        4.802100000000001,
+        10.1979
       ],
       "140": [
         4.1897,
@@ -4734,8 +4970,8 @@
     },
     "scale": {
       "a_minor": [
-        3.3581000000000003,
-        6.6419
+        3.5803000000000003,
+        7.4197
       ],
       "e_phrygian": [
         4.018400000000001,
@@ -4756,8 +4992,8 @@
         11.157799999999998
       ],
       "marimba": [
-        2.875,
-        4.125
+        3.0972,
+        4.9028
       ]
     },
     "comic": {
@@ -4766,14 +5002,14 @@
         11.467099999999999
       ],
       "rich": [
-        4.0913,
-        8.9087
+        4.3135,
+        9.686499999999999
       ]
     },
     "outro_cta": {
       "bet": [
-        5.861200000000001,
-        10.1388
+        6.083400000000001,
+        10.916599999999999
       ],
       "vote": [
         3.3554,
@@ -4786,8 +5022,8 @@
     },
     "title_style": {
       "story": [
-        3.8799,
-        7.120099999999999
+        4.1021,
+        7.897899999999999
       ],
       "question": [
         4.9849000000000006,
@@ -4800,8 +5036,8 @@
     },
     "sub_cta": {
       "spider": [
-        1.16,
-        1.8399999999999999
+        1.3821999999999999,
+        2.6178
       ],
       "lid": [
         1.5995,
@@ -4815,177 +5051,98 @@
   },
   "insights": [],
   "league": {
-    "season": 6,
-    "episode": 6,
+    "season": 7,
+    "episode": 2,
     "pool": [
-      "itshnik",
-      "promokod",
+      "shlyopa",
+      "sigma",
+      "jun",
       "cashback",
+      "coach",
+      "dushnila",
       "hr",
+      "deploy",
+      "numerolog",
+      "hater",
+      "zhdun",
       "komissiya",
+      "autopay",
+      "boomer",
+      "neuronka",
+      "itshnik",
+      "energetik",
+      "cringe",
+      "miner",
+      "skuf",
+      "pvz",
+      "selfemp",
+      "podpiska",
+      "crush",
+      "streamer",
+      "toxic",
+      "vibecoder",
+      "captcha",
+      "hype",
+      "promokod",
+      "merkuriy",
+      "kriptan",
+      "bug",
+      "ficha",
+      "zoomer",
+      "freelancer",
+      "ipotechnik",
+      "timlid",
+      "deadline",
+      "courier",
+      "senior",
+      "like",
+      "sozvon",
+      "deepfake",
+      "marketplace",
       "spam",
       "bot",
-      "boomer",
-      "freelancer",
-      "miner",
-      "energetik",
-      "timlid",
-      "captcha",
-      "hater",
-      "dushnila",
-      "marketplace",
-      "hype",
-      "autopay",
-      "jun",
-      "crush",
-      "deadline",
-      "senior",
-      "bug",
-      "numerolog",
-      "deepfake",
-      "deploy",
-      "shlyopa",
-      "coach",
-      "like",
-      "toxic",
-      "zoomer",
-      "selfemp",
-      "merkuriy",
-      "streamer",
-      "tarolog",
-      "sozvon",
-      "zhdun",
-      "ipotechnik",
-      "courier",
-      "pvz",
-      "cringe",
-      "kriptan",
-      "ficha",
-      "neuronka",
-      "podpiska",
-      "skuf",
-      "vibecoder",
-      "sigma"
+      "tarolog"
     ],
     "qualified": [
-      "timlid",
-      "hype",
-      "tarolog",
-      "podpiska"
+      "jun"
     ],
     "season_kills": {
-      "bot": 1,
-      "freelancer": 0,
+      "numerolog": 1,
+      "jun": 5,
+      "deploy": 0,
+      "sigma": 0,
       "komissiya": 1,
-      "spam": 3,
-      "boomer": 0,
-      "promokod": 0,
-      "miner": 0,
-      "timlid": 7,
-      "energetik": 0,
-      "hr": 0,
-      "itshnik": 0,
-      "cashback": 2,
-      "dushnila": 0,
-      "senior": 0,
-      "numerolog": 4,
-      "captcha": 1,
-      "hater": 1,
-      "marketplace": 0,
-      "crush": 0,
-      "jun": 1,
-      "hype": 6,
-      "autopay": 0,
-      "bug": 1,
-      "deadline": 1,
-      "toxic": 0,
-      "selfemp": 0,
-      "tarolog": 3,
-      "merkuriy": 0,
-      "streamer": 0,
-      "deepfake": 0,
-      "deploy": 4,
-      "shlyopa": 2,
-      "like": 2,
-      "sozvon": 0,
-      "coach": 1,
-      "zoomer": 0,
-      "vibecoder": 1,
-      "pvz": 0,
-      "podpiska": 5,
-      "neuronka": 0,
-      "courier": 1,
-      "ipotechnik": 0,
+      "hater": 2,
+      "cashback": 0,
+      "shlyopa": 1,
       "zhdun": 0,
-      "kriptan": 4,
-      "sigma": 1,
-      "ficha": 1,
-      "cringe": 1,
-      "skuf": 0
+      "coach": 0,
+      "hr": 0,
+      "dushnila": 1
     },
     "eliminated": [
-      "itshnik",
-      "freelancer",
-      "miner",
-      "promokod",
-      "boomer",
-      "komissiya",
       "hr",
       "cashback",
-      "energetik",
-      "bot",
-      "spam",
-      "crush",
-      "autopay",
-      "dushnila",
-      "senior",
-      "captcha",
-      "hater",
-      "marketplace",
-      "deadline",
-      "bug",
-      "jun",
-      "numerolog",
-      "selfemp",
-      "toxic",
-      "streamer",
-      "deepfake",
-      "sozvon",
-      "zoomer",
-      "like",
-      "merkuriy",
-      "shlyopa",
       "coach",
       "deploy",
-      "zhdun",
-      "ipotechnik",
-      "neuronka",
-      "courier",
-      "ficha",
       "sigma",
-      "vibecoder",
-      "pvz",
-      "skuf",
-      "cringe",
-      "kriptan",
-      "tarolog",
+      "zhdun",
       "shlyopa",
-      "komissiya",
-      "deploy",
-      "like",
-      "spam",
-      "kriptan",
       "numerolog",
-      "cashback",
-      "timlid",
-      "hype"
+      "dushnila",
+      "hater",
+      "komissiya"
     ],
-    "champion": "podpiska",
-    "theme": null,
+    "champion": null,
+    "theme": "halloween",
     "announced": true
   },
-  "fan_votes": {},
-  "season_votes": {},
+  "fan_votes": {
+    "like": 1
+  },
+  "season_votes": {
+    "like": 1
+  },
   "career": {
     "hype": {
       "fights": 9,
@@ -5038,7 +5195,7 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 8,
+      "fights": 9,
       "wins": 1,
       "kills": 8,
       "finals": 1,
@@ -5059,14 +5216,14 @@
       "titles": 0
     },
     "hr": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
       "kills": 0,
       "finals": 0,
       "titles": 0
     },
     "deploy": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 8,
       "finals": 0,
@@ -5080,16 +5237,16 @@
       "titles": 0
     },
     "jun": {
-      "fights": 8,
-      "wins": 0,
-      "kills": 10,
-      "finals": 0,
+      "fights": 9,
+      "wins": 1,
+      "kills": 15,
+      "finals": 1,
       "titles": 0
     },
     "numerolog": {
-      "fights": 8,
+      "fights": 9,
       "wins": 1,
-      "kills": 7,
+      "kills": 8,
       "finals": 1,
       "titles": 0
     },
@@ -5115,9 +5272,9 @@
       "titles": 0
     },
     "hater": {
-      "fights": 8,
+      "fights": 9,
       "wins": 1,
-      "kills": 6,
+      "kills": 8,
       "finals": 1,
       "titles": 0
     },
@@ -5129,14 +5286,14 @@
       "titles": 0
     },
     "cashback": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 8,
       "finals": 0,
       "titles": 0
     },
     "zhdun": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -5150,9 +5307,9 @@
       "titles": 2
     },
     "shlyopa": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
-      "kills": 4,
+      "kills": 5,
       "finals": 0,
       "titles": 0
     },
@@ -5228,9 +5385,9 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 9,
+      "fights": 10,
       "wins": 1,
-      "kills": 15,
+      "kills": 16,
       "finals": 1,
       "titles": 0
     },
@@ -5242,9 +5399,9 @@
       "titles": 0
     },
     "komissiya": {
-      "fights": 9,
+      "fights": 10,
       "wins": 1,
-      "kills": 11,
+      "kills": 12,
       "finals": 1,
       "titles": 0
     },
@@ -5270,7 +5427,7 @@
       "titles": 0
     },
     "coach": {
-      "fights": 8,
+      "fights": 9,
       "wins": 2,
       "kills": 7,
       "finals": 2,
@@ -5303,7 +5460,7 @@
       "kills": 8,
       "finals": 2,
       "titles": 0,
-      "votes": 6
+      "votes": 7
     },
     "captcha": {
       "fights": 7,
@@ -5447,6 +5604,10 @@
     {
       "at": "2026-10-27T15:59:23.991696+00:00",
       "n": 21
+    },
+    {
+      "at": "2026-10-28T05:51:32.642850+00:00",
+      "n": 22
     }
   ],
   "champions": [
@@ -5853,7 +6014,7 @@
       ],
       "titles": 1,
       "final_video": "dAAXGVMs1AE",
-      "posted": false,
+      "posted": true,
       "pool": [
         "itshnik",
         "promokod",
@@ -5910,11 +6071,13 @@
     "3": "pixel",
     "4": null,
     "5": "casting",
-    "6": null
+    "6": null,
+    "7": "halloween"
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
-    "podpiska": "dAAXGVMs1AE"
+    "podpiska": "dAAXGVMs1AE",
+    "jun": "hpMJ_mJydeA"
   },
   "jokes_used": [
     "loop_guess_winner",
@@ -5932,6 +6095,11 @@
     "cashback_returns",
     "news_interview",
     "cta_like_robot_food",
-    "cta_sub_not_found"
+    "cta_sub_not_found",
+    "loop_scare_you",
+    "pred_halloween_pumpkin",
+    "hw_shlyopa_cat",
+    "cta_like_slowed",
+    "cta_sub_echo"
   ]
 }
