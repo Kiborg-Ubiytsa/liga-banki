@@ -3925,13 +3925,23 @@
           "averageViewDuration": 25,
           "averageViewPercentage": 39.05,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-28T15:51:38.951931+00:00",
+          "views": 56,
+          "likes": 2,
+          "comments": 0,
+          "averageViewDuration": 25,
+          "averageViewPercentage": 39.05,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🎬 🏆 Финал сезона 5! Кто достоин короны? Сезон 6 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 984."
       ],
       "votes_counted": true,
-      "reward": 0.1875
+      "reward": 0.1875,
+      "final": true
     },
     {
       "video_id": "Al4M2Or6CD4",
@@ -4072,6 +4082,15 @@
           "averageViewDuration": 28,
           "averageViewPercentage": 42.31,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-28T15:51:39.172117+00:00",
+          "views": 90,
+          "likes": 1,
+          "comments": 0,
+          "averageViewDuration": 28,
+          "averageViewPercentage": 42.31,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -4174,8 +4193,8 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 1048,
-        "likes": 17,
+        "views": 1051,
+        "likes": 18,
         "comments": 6
       },
       "snapshots": [
@@ -4201,6 +4220,12 @@
           "at": "2026-10-28T05:51:31.960472+00:00",
           "views": 1048,
           "likes": 17,
+          "comments": 6
+        },
+        {
+          "at": "2026-10-28T15:51:39.301317+00:00",
+          "views": 1051,
+          "likes": 18,
           "comments": 6
         }
       ],
@@ -4366,7 +4391,7 @@
         "stock": 116
       },
       "metrics": {
-        "views": 301,
+        "views": 346,
         "likes": 4,
         "comments": 2
       },
@@ -4386,6 +4411,12 @@
         {
           "at": "2026-10-28T05:51:32.153489+00:00",
           "views": 301,
+          "likes": 4,
+          "comments": 2
+        },
+        {
+          "at": "2026-10-28T15:51:39.472200+00:00",
+          "views": 346,
           "likes": 4,
           "comments": 2
         }
@@ -4551,7 +4582,7 @@
         "stock": 116
       },
       "metrics": {
-        "views": 961,
+        "views": 962,
         "likes": 6,
         "comments": 1
       },
@@ -4567,12 +4598,19 @@
           "views": 961,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2026-10-28T15:51:39.546158+00:00",
+          "views": 962,
+          "likes": 6,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 980."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.3571
     },
     {
       "video_id": "dAAXGVMs1AE",
@@ -4741,8 +4779,8 @@
         "stock": 115
       },
       "metrics": {
-        "views": 133,
-        "likes": 3,
+        "views": 167,
+        "likes": 4,
         "comments": 2
       },
       "snapshots": [
@@ -4750,6 +4788,12 @@
           "at": "2026-10-28T05:51:32.401606+00:00",
           "views": 133,
           "likes": 3,
+          "comments": 2
+        },
+        {
+          "at": "2026-10-28T15:51:39.793012+00:00",
+          "views": 167,
+          "likes": 4,
           "comments": 2
         }
       ],
@@ -4922,7 +4966,191 @@
         "итоги сезона 6",
         "анонс сезона 7",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 254,
+        "likes": 3,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-28T15:51:39.859897+00:00",
+          "views": 254,
+          "likes": 3,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🎃 🆕 Сезон 7 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 978."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "JxEN1JtZumk",
+      "episode": "Сезон 7 · отбор #2",
+      "title": "🎃 Самый мелкий паук — Автоплатёж. Есть шанс? #shorts",
+      "params": {
+        "hook": "bet",
+        "pace": 1.0,
+        "bpm": 140,
+        "scale": "d_minor",
+        "jingle_timbre": "marimba",
+        "comic": "normal",
+        "outro_cta": "vote",
+        "sub_cta": "spider",
+        "title_style": "story"
+      },
+      "explored": false,
+      "result": {
+        "winner": "energetik",
+        "runner_up": "boomer",
+        "duration": 58.96666666666667,
+        "seed": 180339,
+        "drama": 8.1,
+        "champ_rank": 7,
+        "champ_kills": 3,
+        "growth": 1.8,
+        "kills": {
+          "energetik": 3,
+          "podpiska": 2,
+          "skuf": 1,
+          "cringe": 1,
+          "crush": 1,
+          "boomer": 3
+        },
+        "eliminated": [
+          "itshnik",
+          "selfemp",
+          "neuronka",
+          "autopay",
+          "pvz",
+          "skuf",
+          "cringe",
+          "podpiska",
+          "crush",
+          "miner",
+          "boomer"
+        ],
+        "spotlight": {
+          "id": "autopay",
+          "reason": "small",
+          "sub": "самый мелкий. шансов — ноль?"
+        },
+        "finishers": [
+          "ЗЕЛЬЕ!",
+          "ЗЕЛЬЕ!",
+          "ТЫКВА!",
+          "МУМИЯ!",
+          "ТЫКВА!",
+          "ТЫКВА!",
+          "ЗЕЛЬЕ!"
+        ],
+        "voice": [
+          {
+            "id": "loop_halloween_costume.tease",
+            "base": "loop_halloween_costume",
+            "kind": "tease",
+            "slot": "tease",
+            "t0": 0.25,
+            "dur": 3.01
+          },
+          {
+            "id": "hook_whisper",
+            "base": "hook_whisper",
+            "kind": "hook",
+            "slot": "hook",
+            "t0": 3.5599999999999996,
+            "dur": 0.74
+          },
+          {
+            "id": "hw_autopay_vampire",
+            "base": "hw_autopay_vampire",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 4.45,
+            "dur": 7.92
+          },
+          {
+            "id": "weather_halloween",
+            "base": "weather_halloween",
+            "kind": "weather",
+            "slot": "second",
+            "t0": 14.969999999999995,
+            "dur": 8.31
+          },
+          {
+            "id": "cta_like_not_fly",
+            "base": "cta_like_not_fly",
+            "kind": "cta_like",
+            "slot": "like",
+            "t0": 48.06666666666666,
+            "dur": 2.39
+          },
+          {
+            "id": "loop_halloween_costume.payoff",
+            "base": "loop_halloween_costume",
+            "kind": "payoff",
+            "slot": "payoff",
+            "t0": 50.666666666666664,
+            "dur": 3.9
+          },
+          {
+            "id": "cta_sub_spiders_did",
+            "base": "cta_sub_spiders_did",
+            "kind": "cta_sub",
+            "slot": "sub",
+            "t0": 55.96666666666667,
+            "dur": 2.18
+          }
+        ]
+      },
+      "published": "2026-10-28T16:00:14.296601+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s7e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "JxEN1JtZumk",
+          "url": "https://youtube.com/shorts/JxEN1JtZumk"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 7 · отбор #2 · локация: аквариум с призраками.\n🎃 Хэллоуинский сезон: пауки в костюмах, банки в паутине, музыка — для храбрых.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Скуф, Автоплатёж, Бумер, Кринж, Майнер, Краш, Пункт Выдачи, Самозанятый, Нейронка, Подписка, Айтишник, Энергетик.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\n👍 Лайк = подкормка: каждый лайк этого ролика даёт его победителю +0,5% к размеру в следующем бою (до +12%).\n🔔 Подпишись, чтобы не пропустить финал сезона: новые бои каждый день в 09:00 и 19:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 978.\n\nСезон 7\nВ финале: Джун\nБольше всех съели: Джун (5), Хейтер (2), Нумеролог (1)\nЛюбимцы зрителей: Лайк (2)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция #хэллоуин #halloween",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "хэллоуин",
+          "halloween",
+          "пауки в костюмах",
+          "Скуф",
+          "Автоплатёж",
+          "Бумер",
+          "Кринж",
+          "Майнер",
+          "Краш"
+        ],
+        "comment": "🎃 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 978."
+      },
+      "theme": "halloween",
+      "kind": "qualifier",
+      "voice": {
+        "plan": "тизер loop_halloween_costume → заставка hook_whisper → анекдот hw_autopay_vampire → погода weather_halloween → лайк cta_like_not_fly → подписка cta_sub_spiders_did",
+        "ids": [
+          "loop_halloween_costume",
+          "hook_whisper",
+          "hw_autopay_vampire",
+          "weather_halloween",
+          "cta_like_not_fly",
+          "cta_sub_spiders_did"
+        ],
+        "stock": 115
+      }
     }
   ],
   "bandit": {
@@ -4932,8 +5160,8 @@
         7.717600000000001
       ],
       "hungry": [
-        3.9829,
-        8.0171
+        4.34,
+        8.66
       ],
       "bet": [
         3.5811,
@@ -4946,8 +5174,8 @@
         7.293499999999998
       ],
       "1.0": [
-        5.1593,
-        7.840699999999999
+        5.5164,
+        8.4836
       ],
       "1.15": [
         2.9805999999999995,
@@ -4964,8 +5192,8 @@
         6.8103
       ],
       "150": [
-        2.8546,
-        5.1453999999999995
+        3.2117,
+        5.7883
       ]
     },
     "scale": {
@@ -4978,8 +5206,8 @@
         5.9816
       ],
       "d_minor": [
-        4.2477,
-        8.7523
+        4.6048,
+        9.395199999999999
       ]
     },
     "jingle_timbre": {
@@ -4992,8 +5220,8 @@
         11.157799999999998
       ],
       "marimba": [
-        3.0972,
-        4.9028
+        3.4543,
+        5.5457
       ]
     },
     "comic": {
@@ -5002,14 +5230,14 @@
         11.467099999999999
       ],
       "rich": [
-        4.3135,
-        9.686499999999999
+        4.6706,
+        10.3294
       ]
     },
     "outro_cta": {
       "bet": [
-        6.083400000000001,
-        10.916599999999999
+        6.440500000000001,
+        11.5595
       ],
       "vote": [
         3.3554,
@@ -5026,8 +5254,8 @@
         7.897899999999999
       ],
       "question": [
-        4.9849000000000006,
-        9.015099999999999
+        5.3420000000000005,
+        9.657999999999998
       ],
       "stakes": [
         2.7594,
@@ -5036,8 +5264,8 @@
     },
     "sub_cta": {
       "spider": [
-        1.3821999999999999,
-        2.6178
+        1.7392999999999998,
+        3.2607
       ],
       "lid": [
         1.5995,
@@ -5052,7 +5280,7 @@
   "insights": [],
   "league": {
     "season": 7,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "shlyopa",
       "sigma",
@@ -5104,7 +5332,8 @@
       "tarolog"
     ],
     "qualified": [
-      "jun"
+      "jun",
+      "energetik"
     ],
     "season_kills": {
       "numerolog": 1,
@@ -5118,7 +5347,19 @@
       "zhdun": 0,
       "coach": 0,
       "hr": 0,
-      "dushnila": 1
+      "dushnila": 1,
+      "skuf": 1,
+      "autopay": 0,
+      "boomer": 3,
+      "cringe": 1,
+      "miner": 0,
+      "crush": 1,
+      "pvz": 0,
+      "selfemp": 0,
+      "neuronka": 0,
+      "podpiska": 2,
+      "itshnik": 0,
+      "energetik": 3
     },
     "eliminated": [
       "hr",
@@ -5131,17 +5372,28 @@
       "numerolog",
       "dushnila",
       "hater",
-      "komissiya"
+      "komissiya",
+      "itshnik",
+      "selfemp",
+      "neuronka",
+      "autopay",
+      "pvz",
+      "skuf",
+      "cringe",
+      "podpiska",
+      "crush",
+      "miner",
+      "boomer"
     ],
     "champion": null,
     "theme": "halloween",
     "announced": true
   },
   "fan_votes": {
-    "like": 1
+    "like": 2
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
@@ -5153,7 +5405,7 @@
       "votes": 1
     },
     "itshnik": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
       "kills": 5,
       "finals": 0,
@@ -5314,14 +5566,14 @@
       "titles": 0
     },
     "pvz": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 9,
       "finals": 0,
       "titles": 0
     },
     "autopay": {
-      "fights": 8,
+      "fights": 9,
       "wins": 1,
       "kills": 5,
       "finals": 0,
@@ -5329,28 +5581,28 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 8,
+      "fights": 9,
       "wins": 2,
       "kills": 12,
       "finals": 1,
       "titles": 1
     },
     "boomer": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
-      "kills": 3,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
     "miner": {
-      "fights": 6,
+      "fights": 7,
       "wins": 0,
       "kills": 0,
       "finals": 0,
       "titles": 0
     },
     "selfemp": {
-      "fights": 8,
+      "fights": 9,
       "wins": 2,
       "kills": 13,
       "finals": 1,
@@ -5364,17 +5616,17 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 9,
+      "fights": 10,
       "wins": 3,
-      "kills": 12,
+      "kills": 14,
       "finals": 2,
       "titles": 1
     },
     "energetik": {
-      "fights": 6,
-      "wins": 0,
-      "kills": 1,
-      "finals": 0,
+      "fights": 7,
+      "wins": 1,
+      "kills": 4,
+      "finals": 1,
       "titles": 0
     },
     "courier": {
@@ -5420,9 +5672,9 @@
       "titles": 0
     },
     "crush": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
-      "kills": 6,
+      "kills": 7,
       "finals": 0,
       "titles": 0
     },
@@ -5434,9 +5686,9 @@
       "titles": 0
     },
     "cringe": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
-      "kills": 6,
+      "kills": 7,
       "finals": 0,
       "titles": 0
     },
@@ -5460,7 +5712,7 @@
       "kills": 8,
       "finals": 2,
       "titles": 0,
-      "votes": 7
+      "votes": 8
     },
     "captcha": {
       "fights": 7,
@@ -5470,9 +5722,9 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 9,
+      "fights": 10,
       "wins": 2,
-      "kills": 13,
+      "kills": 14,
       "finals": 2,
       "titles": 0
     },
@@ -5607,6 +5859,10 @@
     },
     {
       "at": "2026-10-28T05:51:32.642850+00:00",
+      "n": 22
+    },
+    {
+      "at": "2026-10-28T15:51:40.179514+00:00",
       "n": 22
     }
   ],
@@ -6076,8 +6332,8 @@
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
-    "podpiska": "dAAXGVMs1AE",
-    "jun": "hpMJ_mJydeA"
+    "jun": "hpMJ_mJydeA",
+    "energetik": "JxEN1JtZumk"
   },
   "jokes_used": [
     "loop_guess_winner",
@@ -6100,6 +6356,12 @@
     "pred_halloween_pumpkin",
     "hw_shlyopa_cat",
     "cta_like_slowed",
-    "cta_sub_echo"
+    "cta_sub_echo",
+    "loop_halloween_costume",
+    "hook_whisper",
+    "hw_autopay_vampire",
+    "weather_halloween",
+    "cta_like_not_fly",
+    "cta_sub_spiders_did"
   ]
 }
