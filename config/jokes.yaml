@@ -1897,6 +1897,12 @@ jokes:
 - {id: c_multi_4, kind: comm, event: multi, named: true, lines: [[комментатор, "Добавку берёт! Шведский стол, а не банка!"]]}
 - {id: c_multi_5, kind: comm, event: multi, named: true, lines: [[комментатор, "в ударе! Я бы такому денег не занимал!"]]}
 
+# ---------- буст на поле
+- {id: c_boost_1, kind: comm, event: boost, lines: [[комментатор, "Бесплатная жрачка! Хватай, пока горячая!"]]}
+- {id: c_boost_2, kind: comm, event: boost, lines: [[комментатор, "Буст на поле! Кто первый встал — того и тапки!"]]}
+- {id: c_boost_3, kind: comm, event: boost, lines: [[комментатор, "Подкрепился! Теперь держитесь, пацаны!"]]}
+- {id: c_boost_4, kind: comm, event: boost, lines: [[комментатор, "Доставка прямо в банку! Чаевые не забудь!"]]}
+
 # ---------- добивание
 - {id: c_fin_1, kind: comm, event: finisher, lines: [[комментатор, "Вот это приложил! Аж пиво пролил!"]]}
 - {id: c_fin_2, kind: comm, event: finisher, lines: [[комментатор, "Добивание! Мама, забери меня отсюда!"]]}

@@ -964,6 +964,12 @@ def build_audio(D, path, params):
                 place(sfx, t + 0.05, shutter_burst(int(t)), 0.45)
         elif kind == "tick":
             place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
+        elif kind == "boost":                                 # схватил буст
+            place(sfx, t, coin(), 0.5)
+            place(music, t + 0.05, ding(1567.98, 0.4), 0.2)
+        elif kind == "leg_pop":                               # добивание: лапа отлетает
+            place(sfx, t, crunch(), 0.55)
+            place(sfx, t, comic_whap(False), 0.25)
         elif kind == "meme" and kw.get("sound") in MEMES:     # свои мем-звуки (см. MEMES)
             fn, g = MEMES[kw["sound"]]
             place(sfx, t, fn(), g)

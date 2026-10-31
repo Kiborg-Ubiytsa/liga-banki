@@ -159,6 +159,10 @@ class PhysJar(sim.Jar):
         self.team = np.array(team if team is not None else [-1] * n, dtype=int)
         self.teamed = bool((self.team >= 0).any())
         self.hp_max = np.ones(n)                 # у босса запас здоровья больше (make_jar)
+        self.boosts = []                         # бусты на поле: {pos, kind, born, taken, by}
+        self.boost_events = []                   # (шаг, кто, вид, позиция)
+        self.steps = 0
+        self.boost_rng = np.random.default_rng(int(seed) + 991)
         self.dmg = 1.0                           # множитель урона: в дуэли меньше — бой дольше, больше обменов
         t = self.team
         self.enemy = (t[:, None] < 0) | (t[None, :] < 0) | (t[:, None] != t[None, :])
@@ -215,6 +219,21 @@ class PhysJar(sim.Jar):
                 elif rng.random() < 0.3:
                     speed[i] = 0.2 * sim.V_WANDER
 
+        live = [b for b in self.boosts if b["taken"] is None]
+        if live:                                   # голодный бежит к бусту, если он ближе врага
+            for i in alive_idx:
+                if self.state[i] == sim.FIGHT:
+                    continue
+                bd = [float(np.hypot(*(b["pos"] - self.pos[i]))) for b in live]
+                k = int(np.argmin(bd))
+                de = float(dist_e[i].min()) if np.isfinite(dist_e[i]).any() else 9.0
+                if bd[k] < 0.55 and bd[k] < 0.8 * de and self.hunger[i] > 0.15:
+                    d_ = live[k]["pos"] - self.pos[i]
+                    ang = np.arctan2(d_[1], d_[0])
+                    self.head[i] += np.clip(sim.wrap(ang - self.head[i]), -sim.TURN_RATE * sim.DT, sim.TURN_RATE * sim.DT)
+                    speed[i] = max(speed[i], sim.V_HUNT * 0.9)
+                    self.state[i] = sim.HUNT
+
         r = np.linalg.norm(self.pos, axis=1)
         phi = np.arctan2(self.pos[:, 1], self.pos[:, 0])
         near_w = self.alive & (r > sim.R_JAR - 3 * self.size)
@@ -249,6 +268,46 @@ class PhysJar(sim.Jar):
         self.pos[out] *= (lim[out] / r[out])[:, None]
         self.phase += speed * sim.DT * 120
         self.t += sim.DT
+        self._boosts()
+
+    def _boosts(self):
+        """Бусты: появляются на поле по расписанию, кто первым коснулся — тот и съел."""
+        self.steps += 1
+        br = self.boost_rng
+        alive_n = int(self.alive.sum())
+        live = [b for b in self.boosts if b["taken"] is None]
+        every = BOOST_EVERY.get(fmt(), 130)
+        if (self.steps >= BOOST_FIRST and alive_n >= 2 and not live and len(self.boosts) < BOOST_MAX
+                and (self.steps - BOOST_FIRST) % every == 0):
+            for _ in range(30):
+                r = 0.55 * np.sqrt(br.random())
+                a = 2 * np.pi * br.random()
+                p = np.array([r * np.cos(a), r * np.sin(a)])
+                A = np.flatnonzero(self.alive)
+                if len(A) == 0 or np.linalg.norm(self.pos[A] - p, axis=1).min() > 0.2:
+                    break
+            kind = BOOST_KINDS[int(br.integers(0, len(BOOST_KINDS)))]
+            self.boosts.append({"pos": p, "kind": kind, "born": self.steps, "taken": None, "by": None})
+        for b in self.boosts:
+            if b["taken"] is not None:
+                continue
+            A = np.flatnonzero(self.alive)
+            if not len(A):
+                break
+            d = np.linalg.norm(self.pos[A] - b["pos"], axis=1)
+            k = int(np.argmin(d))
+            i = int(A[k])
+            if d[k] < self.size[i] * 1.6 + 0.02:
+                b["taken"], b["by"] = self.steps, i
+                if b["kind"] == "shawarma":            # лечит
+                    self.hp[i] = min(self.hp_max[i], self.hp[i] + 0.6)
+                    self.hunger[i] = 0.0
+                elif b["kind"] == "protein":           # подрастает
+                    self.size[i] *= 1.12
+                else:                                  # энергетик: голодный и злой
+                    self.hunger[i] = 1.0
+                    self.hp[i] = min(self.hp_max[i], self.hp[i] + 0.25)
+                self.boost_events.append((self.steps, i, b["kind"], b["pos"].copy()))
 
     def step(self):
         alive0 = self.alive.copy()
@@ -313,6 +372,15 @@ class PhysJar(sim.Jar):
     def teams_alive(self) -> set:
         return {int(t) for t in self.team[self.alive]}
 
+
+# ------------------------------------------------------------------ бусты на поле
+BOOST_KINDS = ("shawarma", "energy", "protein")
+BOOST_NAMES = {"shawarma": ("ШАУРМА", "+здоровье"), "energy": ("ЭНЕРГЕТИК", "злость на максимум"),
+               "protein": ("ПРОТЕИН", "+размер")}
+BOOST_COL = {"shawarma": "#e8b25a", "energy": "#39c6ff", "protein": "#ff5ad1"}
+BOOST_FIRST = 70                                   # первый буст — через ≈2,8 с симуляции
+BOOST_EVERY = {"duel": 90, "boss": 120, "team": 110, "royale": 140}
+BOOST_MAX = 4
 
 # ------------------------------------------------------------------ симуляция
 BOSS_K = 2.15          # во сколько раз босс крупнее мелких
@@ -412,6 +480,7 @@ def simulate(seed, max_steps=6000):
             snaps[k].append(np.array(getattr(j, k), copy=True))
 
     snap()
+    boosts_t = [[]]
     kills, strikes, step, final = [], [], 0, None
     tail = 120 if fmt() != "royale" else 300
     while step < max_steps:
@@ -419,6 +488,7 @@ def simulate(seed, max_steps=6000):
         j.step()
         step += 1
         snap()
+        boosts_t.append([(b["pos"], b["kind"], b["born"]) for b in j.boosts if b["taken"] is None])
         for (w, l, p) in j.strikes:
             strikes.append(dict(step=step, w=w, l=l, pos=np.array(p)))
         died = np.flatnonzero(a0 & ~j.alive)
@@ -440,6 +510,8 @@ def simulate(seed, max_steps=6000):
     if not j.teamed and j.alive.sum() != 1:
         return None
     S = {k: np.array(v) for k, v in snaps.items()}
+    S["boosts"] = boosts_t
+    S["boost_events"] = [e for e in j.boost_events if final is None or e[0] <= final]
     return S, kills, size0, strikes
 
 
@@ -459,6 +531,7 @@ def interp(S, s):
     }
     for k in ("alive", "state", "hp", "hunger", "speed"):
         out[k] = S[k][i]
+    out["boosts"] = S["boosts"][i] if "boosts" in S else []
     return out
 
 
@@ -508,15 +581,17 @@ def spotlight_index(slots: list[dict], size0, reason: str, seed: int) -> int:
     return int(rng.integers(0, len(slots)))
 
 
+FATAL_F = 46            # сцена добивания на финальном вылете (≈1,5 с): наклон камеры, лапы отлетают
+FATAL_LEG0, FATAL_LEG_DT = 8, 3
 OPEN_T = 2.2            # ставка поверх банки, с
 RULES_T = (2.3, 2.6)    # подсказка «правила банки»: начало, длительность
 FREEZE_F = 14           # стоп-кадр на финальном вылете, кадров
-REVEAL_O = 0.45         # имя победителя — через столько секунд после вылета
-LIKE_O = (1.0, 1.7)     # плашка «лайк, если угадал»: появилась / паук нажал (с после вылета)
-END_O = 2.2             # карточка «угадавшие + следующий бой + подписка»
+REVEAL_O = 1.6          # имя победителя — после сцены добивания
+LIKE_O = (2.1, 2.8)     # плашка «лайк, если угадал»: появилась / паук нажал (с после вылета)
+END_O = 3.3             # карточка «угадавшие + следующий бой + подписка»
 END_PRESS = 1.15        # паук жмёт «подписаться» через столько секунд после карточки
 LOOP_F = 12             # кадров перетекания в первый кадр
-OUTRO_LEN = 5.3         # длина концовки после вылета, с (без перетекания)
+OUTRO_LEN = 6.4         # длина концовки после вылета, с (без перетекания; 1,5 с из них — добивание)
 SPEED = {"tight": 1.25, "normal": 1.0, "loose": 0.8}
 
 
@@ -605,7 +680,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
              vs_pair=vs_pair, duel_sizes=duel_sizes, theme=EP.get("theme"),
              crown_drop=None, confetti=[], fireworks=[], like_cta=None, sub_cta=None, cta_t=0.0,
              goal=cta.goal(EP.get("subs"), EP.get("subs_goal") or cta.SUBS_GOAL),
-             fmt=f, team=team, team_names=tnames, boss_i=boss_i, win=W, calls=[], end=None,
+             fmt=f, team=team, team_names=tnames, boss_i=boss_i, win=W, calls=[], end=None, pickups=[],
+             fatality=None,
              opening=None, loop=LOOP_F, target_len=EP.get("target_len"))
     D.update(kind=kind, pre_t=0.0, opener=None)
     fi = 0
@@ -758,6 +834,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
     in_window_prev = False
     T = len(S["pos"])
     sp_i = 0
+    boost_ev = list(S.get("boost_events") or [])
+    bi = 0
 
     def pair_dist(i_step):
         A = np.flatnonzero(S["alive"][i_step])
@@ -823,6 +901,14 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
             if visible:
                 comic(pick(rc, th["hit_words"]), sk_["pos"])
 
+        while bi < len(boost_ev) and boost_ev[bi][0] <= s_new and outro_start is None:
+            b_step, b_who, b_kind, b_pos = boost_ev[bi]
+            bi += 1
+            nm_, sub_ = BOOST_NAMES[b_kind]
+            D["feed"].append((fi, f"{names[b_who]} {gx(b_who, 'схватил', 'схватила')} {nm_.lower()}!", False, -1))
+            D["pickups"].append(dict(f=fi, who=b_who, kind=b_kind, pos=np.array(b_pos)))
+            ev("boost")
+            call("boost", who=b_who, kind=b_kind)
         if f == "duel" and not contact_said and outro_start is None and (S["state"][i] == sim.FIGHT).any():
             contact_said = True
             cap(pick(rc, ["СХЛЕСТНУЛИСЬ!", "ПОНЕСЛАСЬ!", "ЛОБ В ЛОБ!", "ЗАРУБА!"]), color=RED, dur=1.0)
@@ -881,11 +967,20 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
                 boss_kills += 1
             alive_now = np.flatnonzero(S["alive"][k["step"]])
             if last:
-                freeze = FREEZE_F
+                freeze = FATAL_F
                 outro_start = fi
-                D["freeze"] = (fi / FPS, (fi + freeze) / FPS)
+                D["freeze"] = (fi / FPS, (fi + 6) / FPS)
                 call("final_kill", at=fi)
                 ev("meme", sound="scratch")                  # стоп-кадр под скретч пластинки
+                fin_lab = th["finishers"][slots[kl]["finisher"]][0] if kl >= 0 else ""
+                D["fatality"] = dict(f0=fi, f1=fi + FATAL_F, victim=vc, killer=kl, pos=vpos.copy(),
+                                     head=float(S["head"][k["step"]][vc]), size=float(S["size"][k["step"]][vc]),
+                                     phase=float(S["phase"][k["step"]][vc]), label=fin_lab,
+                                     color=slots[vc].get("color", "#8b5a2b"),
+                                     fluid=th["finishers"][slots[kl]["finisher"]][2] if kl >= 0 else None)
+                ev("meme", at=fi + 5, sound="boom")
+                for leg in range(8):
+                    ev("leg_pop", at=fi + FATAL_LEG0 + FATAL_LEG_DT * leg)
                 continue
             if idx == 0:
                 cap(pick(rc, TX["first_kill"]),
@@ -961,6 +1056,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
         end_on = outro_start is not None and fi - outro_start >= int(END_O * FPS)
         if end_on:                                         # к перетеканию в первый кадр — общий план
             move_cam(HOME, 1.0, 0.1, 0.1)
+        elif outro_start is not None and fi - outro_start < FATAL_F:      # добивание: крупно на жертву
+            move_cam(D["fatality"]["pos"] + np.array([0, 0.02]), 3.4, 0.22, 0.16)
         elif outro_start is not None:
             move_cam(I["pos"][champ] + np.array([0, 0.04]), 2.7, 0.08, 0.06)
         elif win is not None:
@@ -1667,6 +1764,7 @@ class Renderer:
         im = ax.imshow(floor, extent=(-1, 1, -1, 1), origin="lower", zorder=1,
                        interpolation=interp_)
         im.set_clip_path(Circle((0, 0), 1.0, transform=ax.transData))
+        ax.set_aspect("auto")          # imshow ставит «equal»; наклон камеры в добивании сжимает пол, а не кадр
         rim = L["rim"]
         self.rim_shadow = Circle((0, 0), 0.975, fc="none", ec=(0, 0, 0, 0.28), zorder=2)
         self.rim = Circle((0, 0), 1.0, fc="none", ec=(*rim, 0.6), zorder=20)
@@ -1764,7 +1862,15 @@ class Renderer:
                                      for o in (-0.55, 0, 0.55)],
                                     colors=[(1, 1, 1, 0.35 * al)], linewidths=max(0.6, 0.004 * lwz),
                                     capstyle="round", zorder=6.5))
-        abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, alive)
+        F_ = D.get("fatality")
+        fat_v = F_ is not None and i == F_["victim"] and fi >= F_["f0"]
+        if fat_v:                                   # добивание: лапы целые и отлетают по одной
+            pos, head, size, phase = F_["pos"], F_["head"], F_["size"], F_["phase"]
+            abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, True)
+            gone = {L for L in range(8) if fi - F_["f0"] >= FATAL_LEG0 + FATAL_LEG_DT * L}
+            s16 = [sg for k_, sg in enumerate(s16) if k_ // 2 not in gone]
+        else:
+            abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, alive)
         if alive:
             base = np.array(matplotlib.colors.to_rgb(sl.get("color", "#8b5a2b")))
             dim = 0.55 + 0.45 * max(I["hp"][i], 0)
@@ -1813,6 +1919,8 @@ class Renderer:
             elif sl.get("crowned"):
                 for a_ in look.crown(ceph - d * rc * 0.1, rc * 0.8, d, nrm, al, lwz):
                     self.add(a_)
+            if R["mode"] == "sim" and R.get("outro", -1) < 0 and D.get("fmt", "royale") != "duel":
+                self.hp_bar(i, I, pos, size, al, z)
             fs = float(np.clip(13 * z ** 0.75, 12, 30))
             won = R.get("outro", -1) >= 0 and i == D["champ"]       # золото — только после финального вылета
             label = ("БОСС " + sl["name"]) if sl.get("boss") and D.get("fmt") == "boss" else sl["name"]
@@ -2296,6 +2404,96 @@ class Renderer:
         self.text(0.5, 0.86, f"{live[0]} : {live[1]}", 60 * pop, "white", alpha=a)
         return True
 
+    def hp_bar(self, i, I, pos, size, al, z):
+        """Полоска здоровья над пауком: зелёная → жёлтая → красная."""
+        hmax = BOSS_HP if (self.D.get("fmt") == "boss" and i == self.D.get("boss_i")) else 1.0
+        frac = float(np.clip(I["hp"][i] / hmax, 0, 1))
+        w = max(size * 3.4, 0.055 / z ** 0.3)
+        h = w * 0.16
+        x0, y0 = pos[0] - w / 2, pos[1] + size * 2.4 + 0.012 / z ** 0.3
+        col = (0.25, 0.9, 0.35) if frac > 0.6 else (1.0, 0.8, 0.15) if frac > 0.3 else (1.0, 0.22, 0.18)
+        self.add(Rectangle((x0, y0), w, h, fc=(0, 0, 0, 0.6 * al), ec=(1, 1, 1, 0.55 * al),
+                           lw=max(0.6, 0.003 * self.lwz_), zorder=29))
+        self.add(Rectangle((x0, y0), w * frac, h, fc=(*col, 0.95 * al), ec="none", zorder=29.5))
+
+    def boosts_fx(self, fi, I, lwz):
+        """Бусты на поле и вспышка, когда паук их схватил."""
+        for (p, kind, born) in I.get("boosts") or []:
+            age = max(0.0, (self.D["frames"][fi]["s"] - born))
+            pop = ease(min(1.0, age / 6))
+            col = matplotlib.colors.to_rgb(BOOST_COL[kind])
+            r = 0.032 * (1 + 0.08 * np.sin(fi * 0.35)) * pop
+            self.add(Circle(p, r * 2.2, fc=(*col, 0.18), ec="none", zorder=6))
+            self.add(Circle(p, r, fc=(*col, 0.95), ec="white", lw=max(1.0, 0.004 * lwz), zorder=6.5))
+            self.text(p[0], p[1], {"shawarma": "Ш", "energy": "Э", "protein": "П"}[kind],
+                      float(np.clip(0.03 * lwz, 9, 26)) * pop, "white", axes=self.ax, zorder=6.6,
+                      stroke=float(np.clip(0.006 * lwz, 1.5, 4)))
+            nm = BOOST_NAMES[kind][0]
+            self.text(p[0], p[1] - r * 2.0, nm, float(np.clip(0.022 * lwz, 8, 18)) * pop, col, axes=self.ax,
+                      zorder=6.6, bold=True, stroke=float(np.clip(0.005 * lwz, 1.5, 3.5)))
+        for pk in self.D.get("pickups", []):
+            age = fi - pk["f"]
+            if not 0 <= age < 26:
+                continue
+            q = age / 26
+            col = BOOST_COL[pk["kind"]]
+            self.add(Circle(pk["pos"], 0.03 + 0.15 * ease(q), fc="none", ec=col, alpha=0.8 * (1 - q),
+                            lw=max(1.0, 0.01 * lwz * (1 - q)), zorder=14))
+            nm, sub = BOOST_NAMES[pk["kind"]]
+            self.text(pk["pos"][0], pk["pos"][1] + 0.06 + 0.08 * q, sub.upper(), float(np.clip(0.03 * lwz, 10, 24)),
+                      col, alpha=1 - q, axes=self.ax, zorder=31)
+
+    def fatality_fx(self, fi, lwz):
+        """Сцена добивания: темнеет, камера наклонена, лапы отлетают по одной (мультяшно, без крови)."""
+        F_ = self.D.get("fatality")
+        if not F_ or not F_["f0"] <= fi < F_["f1"] + 30:
+            return 0.0
+        age = fi - F_["f0"]
+        span = F_["f1"] - F_["f0"]
+        e = ease(min(1.0, age / 7)) * ease(min(1.0, max(0.0, span - age) / 8)) if age < span else 0.0
+        _, _, s16 = sim.spider_geometry(F_["pos"], F_["head"], F_["size"], F_["phase"], True)
+        col = np.clip(np.array(matplotlib.colors.to_rgb(F_["color"])) * 0.35, 0, 1)
+        fluid = F_["fluid"] or [matplotlib.colors.to_rgb(GOLD)] * 3
+        rng = np.random.default_rng(F_["victim"] * 7 + 3)
+        for L in range(8):
+            t0 = FATAL_LEG0 + FATAL_LEG_DT * L
+            t = (age - t0) / FPS
+            if t < 0 or t > 1.6:
+                continue
+            a, b = np.array(s16[2 * L]), np.array(s16[2 * L + 1])
+            mid = a.mean(axis=0)
+            out = mid - F_["pos"]
+            out = out / (np.linalg.norm(out) + 1e-9)
+            v = out * (0.5 + 0.3 * rng.random()) + np.array([0, 0.35])
+            off = v * t + np.array([0, -1.4]) * t * t / 2
+            ang = (6 + 4 * rng.random()) * t * (1 if L % 2 else -1)
+            c, sn = np.cos(ang), np.sin(ang)
+            Rm = np.array([[c, -sn], [sn, c]])
+            segs = [[(Rm @ (q - mid)) + mid + off for q in seg] for seg in (a, b)]
+            fade = min(1.0, (1.6 - t) / 0.4)
+            lw_ = max(2.0, 0.012 * lwz * F_["size"] / 0.045)
+            self.add(LineCollection(segs, colors=[(0, 0, 0, 0.8 * fade)], linewidths=lw_ * 1.7, capstyle="round",
+                                    zorder=35.9))
+            self.add(LineCollection(segs, colors=[(*np.clip(col * 2.2, 0, 1), fade)], linewidths=lw_,
+                                    capstyle="round", zorder=36))
+            if t < 0.35:                                 # «соус» фирменного приёма и искры в месте отрыва
+                k = 10
+                ang2 = rng.uniform(0, 2 * np.pi, k)
+                rr = (0.02 + 0.12 * t) * rng.uniform(0.4, 1.0, k)
+                pts = a[0] + np.c_[np.cos(ang2), np.sin(ang2)] * rr[:, None]
+                cols = [fluid[j % len(fluid)] for j in range(k)]
+                self.dyn.append(self.ax.scatter(pts[:, 0], pts[:, 1], s=(0.006 * lwz) ** 2 * 4, c=cols,
+                                                alpha=1 - t / 0.35, linewidths=0, zorder=36.5))
+        if e > 0.01:
+            self.add(Rectangle((0, 0), 1, 1, fc=(0.02, 0.0, 0.02), ec="none", alpha=0.42 * e, zorder=35), self.ov)
+            pop = 1 + 0.5 * np.exp(-max(0, age - 4) / 3)
+            if age >= 4:
+                self.text(0.5, 0.74, "ПАУКОЛИТИ!", 78 * pop, RED, alpha=e, zorder=60, rot=-4)
+                killer = self.D["names"].get(F_["killer"], "")
+                line = f"{killer.upper()} · {F_['label']}" if F_["label"] else killer.upper()
+                self.text(0.5, 0.675, line, 26 * min(1.0, 26 / max(len(line), 1)), "white", alpha=e, zorder=60)
+        return e
+
     def team_ring(self, i, pos, size, al):
         T = self.D.get("team")
         if T is None or T[i] < 0 or self.D.get("fmt") == "duel":
@@ -2382,8 +2580,13 @@ class Renderer:
         ax, ov = self.ax, self.ov
         z = R["z"]
         cx, cy = R["cam"]
+        sq = 1.0
+        F_ = D.get("fatality")
+        if F_ and F_["f0"] <= fi < F_["f1"]:          # добивание: камера наклонена — пол «ложится», как в 3D
+            age = fi - F_["f0"]
+            sq = 1 - 0.36 * ease(min(1.0, age / 7)) * ease(min(1.0, (F_["f1"] - fi) / 8))
         ax.set_xlim(cx - VIEW_W / z, cx + VIEW_W / z)
-        ax.set_ylim(cy - VIEW_H / z, cy + VIEW_H / z)
+        ax.set_ylim(cy - VIEW_H / z / sq, cy + VIEW_H / z / sq)
         ppw = W_PX / (2 * VIEW_W / z)
         lwz = ppw * 72 / DPI
         self.lwz_ = lwz
@@ -2428,6 +2631,8 @@ class Renderer:
             self.dyn.append(ax.scatter(R["pp"][:, 0], R["pp"][:, 1], s=(2 * R["pr"] * lwz) ** 2,
                                        c=rgba, linewidths=0, zorder=13))
 
+        self.boosts_fx(fi, I, lwz)
+        self.fatality_fx(fi, lwz)
         self.lid(fi, z, lwz)
         self.finishers(fi, I, lwz, z)
         self.comics(fi)

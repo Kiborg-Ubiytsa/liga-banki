@@ -419,7 +419,7 @@ def describe(segs: list[dict]) -> str:
 # Важные события — первыми; в самую большую паузу боя встаёт короткий анекдот или другой кусок контента;
 # остальные реплики — в оставшиеся места. Наложений нет; на финальном вылете и стоп-кадре — тишина.
 COMM_PRI = {"start": 9, "winner": 9, "next": 7, "first_kill": 6, "two_left": 6, "last_one": 6,
-            "boss_low": 5, "close": 5, "contact": 4, "three_left": 4, "multi": 3, "finisher": 2}
+            "boss_low": 5, "close": 5, "contact": 4, "three_left": 4, "multi": 3, "boost": 3, "finisher": 2}
 JOKE_AFTER_PRI = 5            # анекдот ставится после реплик с таким приоритетом и выше
 NAME_GAP = 0.05
 MARGIN = 0.15

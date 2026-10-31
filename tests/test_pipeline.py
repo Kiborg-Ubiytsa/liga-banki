@@ -183,7 +183,7 @@ def test_timeline_has_no_spoilers():
         assert all(f[0] >= end for f in D["fireworks"])
         assert D["like_cta"]["f0"] > end and D["end"]["f0"] > end
         assert D["opening"]["f0"] == 0 and D["frames"][0]["mode"] == "sim" and D["frames"][8]["s"] > 0
-        assert D["final_t"] < D["total"] / g.FPS <= D["final_t"] + 7.0     # концовка короткая
+        assert D["final_t"] < D["total"] / g.FPS <= D["final_t"] + 8.0     # концовка короткая (с добиванием)
         early = [c for c in D["caps"] if c["f"] < end and champ in c["text"]]
         TX = g.TH()["text"]                     # имя победителя — только в общих подписях «в ударе» (2 вылета)
         rule = {v.format(N=champ) for key in ("hot_title", "hot2_title") for pair in TX[key] for v in pair}
