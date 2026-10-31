@@ -5155,13 +5155,23 @@
           "averageViewDuration": 22,
           "averageViewPercentage": 39.35,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-31T15:51:39.064512+00:00",
+          "views": 273,
+          "likes": 4,
+          "comments": 0,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 39.35,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🎃 🆕 Сезон 7 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 978."
       ],
       "votes_counted": true,
-      "reward": 0.25
+      "reward": 0.25,
+      "final": true
     },
     {
       "video_id": "JxEN1JtZumk",
@@ -5370,6 +5380,15 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 31.8,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-10-31T15:51:39.307047+00:00",
+          "views": 703,
+          "likes": 8,
+          "comments": 0,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 31.8,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -5535,7 +5554,7 @@
         "stock": 115
       },
       "metrics": {
-        "views": 1112,
+        "views": 1117,
         "likes": 13,
         "comments": 1
       },
@@ -5561,6 +5580,12 @@
         {
           "at": "2026-10-31T05:51:31.224860+00:00",
           "views": 1112,
+          "likes": 13,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-31T15:51:39.381336+00:00",
+          "views": 1117,
           "likes": 13,
           "comments": 1
         }
@@ -5729,8 +5754,8 @@
         "stock": 115
       },
       "metrics": {
-        "views": 801,
-        "likes": 5,
+        "views": 814,
+        "likes": 6,
         "comments": 1
       },
       "snapshots": [
@@ -5750,6 +5775,12 @@
           "at": "2026-10-31T05:51:31.336967+00:00",
           "views": 801,
           "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-31T15:51:39.541269+00:00",
+          "views": 814,
+          "likes": 6,
           "comments": 1
         }
       ],
@@ -5921,7 +5952,7 @@
         "stock": 115
       },
       "metrics": {
-        "views": 217,
+        "views": 274,
         "likes": 3,
         "comments": 1
       },
@@ -5937,12 +5968,19 @@
           "views": 217,
           "likes": 3,
           "comments": 1
+        },
+        {
+          "at": "2026-10-31T15:51:39.613795+00:00",
+          "views": 274,
+          "likes": 3,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🎃 🏆 Финал сезона 7! Кто достоин короны? Сезон 8 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 977."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2206
     },
     {
       "video_id": "RL-D_EKo654",
@@ -6118,7 +6156,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 159,
+        "views": 244,
         "likes": 0,
         "comments": 1
       },
@@ -6126,6 +6164,12 @@
         {
           "at": "2026-10-31T05:51:31.535639+00:00",
           "views": 159,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-10-31T15:51:39.764218+00:00",
+          "views": 244,
           "likes": 0,
           "comments": 1
         }
@@ -6290,6 +6334,180 @@
           "cta_sub_choir"
         ],
         "stock": 114
+      },
+      "metrics": {
+        "views": 1032,
+        "likes": 14,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-10-31T15:51:39.873950+00:00",
+          "views": 1032,
+          "likes": 14,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🎃 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 974."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "OBIklfk1AB8",
+      "episode": "Сезон 8 · отбор #3",
+      "title": "🎃 Сезон 8 · отбор #3: из банки выйдет один #shorts",
+      "params": {
+        "hook": "hungry",
+        "pace": 1.15,
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "pluck",
+        "comic": "normal",
+        "outro_cta": "bet",
+        "sub_cta": "spider",
+        "title_style": "stakes"
+      },
+      "explored": true,
+      "result": {
+        "winner": "selfemp",
+        "runner_up": "miner",
+        "duration": 60.8,
+        "seed": 108435,
+        "drama": 7.38,
+        "champ_rank": 8,
+        "champ_kills": 4,
+        "growth": 1.9,
+        "kills": {
+          "autopay": 3,
+          "boomer": 2,
+          "freelancer": 1,
+          "selfemp": 4,
+          "miner": 1
+        },
+        "eliminated": [
+          "zhdun",
+          "skuf",
+          "jun",
+          "podpiska",
+          "spam",
+          "bug",
+          "freelancer",
+          "autopay",
+          "boomer",
+          "sozvon",
+          "miner"
+        ],
+        "spotlight": {
+          "id": "zhdun",
+          "reason": "any",
+          "sub": "ждёт своего часа"
+        },
+        "finishers": [
+          "КОТЁЛ!",
+          "КОТЁЛ!",
+          "ТЫКВА!",
+          "КОТЁЛ!",
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!"
+        ],
+        "voice": [
+          {
+            "id": "loop_dinner.tease",
+            "base": "loop_dinner",
+            "kind": "tease",
+            "slot": "tease",
+            "t0": 0.25,
+            "dur": 2.45
+          },
+          {
+            "id": "aff_not_food",
+            "base": "aff_not_food",
+            "kind": "affirmation",
+            "slot": "main",
+            "t0": 3.0,
+            "dur": 11.05
+          },
+          {
+            "id": "hw_witch_potion",
+            "base": "hw_witch_potion",
+            "kind": "joke",
+            "slot": "second",
+            "t0": 15.25,
+            "dur": 11.83
+          },
+          {
+            "id": "cta_like_human",
+            "base": "cta_like_human",
+            "kind": "cta_like",
+            "slot": "like",
+            "t0": 49.9,
+            "dur": 1.21
+          },
+          {
+            "id": "loop_dinner.payoff",
+            "base": "loop_dinner",
+            "kind": "payoff",
+            "slot": "payoff",
+            "t0": 52.5,
+            "dur": 3.94
+          },
+          {
+            "id": "cta_sub_robot_joke",
+            "base": "cta_sub_robot_joke",
+            "kind": "cta_sub",
+            "slot": "sub",
+            "t0": 57.8,
+            "dur": 1.49
+          }
+        ]
+      },
+      "published": "2026-10-31T16:08:02.363986+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s8e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "OBIklfk1AB8",
+          "url": "https://youtube.com/shorts/OBIklfk1AB8"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 8 · отбор #3 · локация: ведьмин котёл.\n🎃 Хэллоуинский сезон: пауки в костюмах, банки в паутине, музыка — для храбрых.\n12 голодных пауков в одной банке — останется только один.\nУчастники: Спам, Майнер, Самозанятый, Созвон, Бумер, Ждун, Джун, Подписка, Автоплатёж, Баг, Скуф, Фрилансер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\nБолей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку (до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard в финал сезона.\n\n👍 Лайк = подкормка: каждый лайк этого ролика даёт его победителю +0,5% к размеру в следующем бою (до +12%).\n🔔 Подпишись, чтобы не пропустить финал сезона: новые бои каждый день в 09:00 и 19:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 971.\n\nСезон 8\nВ финале: Тимлид, Деплой\nБольше всех съели: Тимлид (5), Айтишник (5), Деплой (4)\nЛюбимцы зрителей: Лайк (3)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция #хэллоуин #halloween",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "хэллоуин",
+          "halloween",
+          "пауки в костюмах",
+          "Спам",
+          "Майнер",
+          "Самозанятый",
+          "Созвон",
+          "Бумер",
+          "Ждун"
+        ],
+        "comment": "🎃 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 971."
+      },
+      "theme": "halloween",
+      "kind": "qualifier",
+      "voice": {
+        "plan": "тизер loop_dinner → аффирмации aff_not_food → анекдот hw_witch_potion → лайк cta_like_human → подписка cta_sub_robot_joke",
+        "ids": [
+          "loop_dinner",
+          "aff_not_food",
+          "hw_witch_potion",
+          "cta_like_human",
+          "cta_sub_robot_joke"
+        ],
+        "stock": 113
       }
     }
   ],
@@ -6304,8 +6522,8 @@
         10.2203
       ],
       "bet": [
-        3.9682000000000004,
-        7.0318000000000005
+        4.1888000000000005,
+        7.8112
       ]
     },
     "pace": {
@@ -6318,8 +6536,8 @@
         11.219299999999999
       ],
       "1.15": [
-        3.3138999999999994,
-        7.6861
+        3.5344999999999995,
+        8.4655
       ]
     },
     "bpm": {
@@ -6328,8 +6546,8 @@
         10.1979
       ],
       "140": [
-        5.016500000000001,
-        8.9835
+        5.237100000000001,
+        9.7629
       ],
       "150": [
         3.9825,
@@ -6346,14 +6564,14 @@
         7.960800000000001
       ],
       "d_minor": [
-        4.9919,
-        10.008099999999999
+        5.2125,
+        10.7875
       ]
     },
     "jingle_timbre": {
       "pluck": [
-        2.907,
-        6.093
+        3.1276,
+        6.8724
       ],
       "brass": [
         5.842200000000002,
@@ -6366,8 +6584,8 @@
     },
     "comic": {
       "normal": [
-        7.357500000000002,
-        12.642499999999998
+        7.578100000000002,
+        13.421899999999999
       ],
       "rich": [
         5.443600000000001,
@@ -6380,8 +6598,8 @@
         11.5595
       ],
       "vote": [
-        4.6197,
-        9.380299999999998
+        4.8403,
+        10.159699999999999
       ],
       "next": [
         2.7409000000000003,
@@ -6394,8 +6612,8 @@
         9.8233
       ],
       "question": [
-        5.531700000000001,
-        10.468299999999997
+        5.752300000000001,
+        11.247699999999998
       ],
       "stakes": [
         3.0927,
@@ -6412,15 +6630,15 @@
         3.2108
       ],
       "serial": [
-        1.5208,
-        2.4792
+        1.7413999999999998,
+        3.2586
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 8,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "crush",
       "coach",
@@ -6473,7 +6691,8 @@
     ],
     "qualified": [
       "timlid",
-      "deploy"
+      "deploy",
+      "selfemp"
     ],
     "season_kills": {
       "coach": 1,
@@ -6499,7 +6718,19 @@
       "deadline": 0,
       "itshnik": 5,
       "ficha": 0,
-      "neuronka": 1
+      "neuronka": 1,
+      "spam": 0,
+      "miner": 1,
+      "selfemp": 4,
+      "sozvon": 0,
+      "boomer": 2,
+      "zhdun": 0,
+      "jun": 0,
+      "podpiska": 0,
+      "autopay": 3,
+      "bug": 0,
+      "skuf": 0,
+      "freelancer": 1
     },
     "eliminated": [
       "promokod",
@@ -6523,15 +6754,28 @@
       "ficha",
       "neuronka",
       "deadline",
-      "itshnik"
+      "itshnik",
+      "zhdun",
+      "skuf",
+      "jun",
+      "podpiska",
+      "spam",
+      "bug",
+      "freelancer",
+      "autopay",
+      "boomer",
+      "sozvon",
+      "miner"
     ],
     "champion": null,
     "theme": "halloween",
     "announced": true
   },
-  "fan_votes": {},
+  "fan_votes": {
+    "like": 1
+  },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
@@ -6550,9 +6794,9 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
-      "kills": 1,
+      "kills": 2,
       "finals": 0,
       "titles": 0
     },
@@ -6564,7 +6808,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 11,
+      "fights": 12,
       "wins": 2,
       "kills": 14,
       "finals": 2,
@@ -6627,7 +6871,7 @@
       "titles": 0
     },
     "jun": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
       "kills": 16,
       "finals": 1,
@@ -6683,7 +6927,7 @@
       "titles": 0
     },
     "zhdun": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
       "kills": 0,
       "finals": 0,
@@ -6711,9 +6955,9 @@
       "titles": 0
     },
     "autopay": {
-      "fights": 9,
+      "fights": 10,
       "wins": 1,
-      "kills": 5,
+      "kills": 8,
       "finals": 0,
       "titles": 1,
       "votes": 1
@@ -6726,24 +6970,24 @@
       "titles": 1
     },
     "boomer": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
-      "kills": 6,
+      "kills": 8,
       "finals": 0,
       "titles": 0
     },
     "miner": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
-      "kills": 0,
+      "kills": 1,
       "finals": 0,
       "titles": 0
     },
     "selfemp": {
-      "fights": 9,
-      "wins": 2,
-      "kills": 13,
-      "finals": 1,
+      "fights": 10,
+      "wins": 3,
+      "kills": 17,
+      "finals": 2,
       "titles": 1
     },
     "timlid": {
@@ -6754,7 +6998,7 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 11,
+      "fights": 12,
       "wins": 3,
       "kills": 16,
       "finals": 2,
@@ -6803,7 +7047,7 @@
       "titles": 0
     },
     "bug": {
-      "fights": 8,
+      "fights": 9,
       "wins": 1,
       "kills": 11,
       "finals": 1,
@@ -6831,7 +7075,7 @@
       "titles": 0
     },
     "spam": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 7,
       "finals": 0,
@@ -6850,7 +7094,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 13
+      "votes": 14
     },
     "captcha": {
       "fights": 9,
@@ -6860,7 +7104,7 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 10,
+      "fights": 11,
       "wins": 2,
       "kills": 14,
       "finals": 2,
@@ -7022,6 +7266,10 @@
     {
       "at": "2026-10-31T05:51:31.728524+00:00",
       "n": 26
+    },
+    {
+      "at": "2026-10-31T15:51:40.329418+00:00",
+      "n": 29
     }
   ],
   "champions": [
@@ -7593,7 +7841,8 @@
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
     "timlid": "RL-D_EKo654",
-    "deploy": "jalEctb3s6Y"
+    "deploy": "jalEctb3s6Y",
+    "selfemp": "OBIklfk1AB8"
   },
   "jokes_used": [
     "loop_guess_winner",
@@ -7648,6 +7897,11 @@
     "fact_cant_swim",
     "hw_ghost_transparent",
     "cta_like_bro",
-    "cta_sub_choir"
+    "cta_sub_choir",
+    "loop_dinner",
+    "aff_not_food",
+    "hw_witch_potion",
+    "cta_like_human",
+    "cta_sub_robot_joke"
   ]
 }
