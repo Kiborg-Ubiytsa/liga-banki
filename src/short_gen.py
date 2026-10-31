@@ -681,7 +681,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
              crown_drop=None, confetti=[], fireworks=[], like_cta=None, sub_cta=None, cta_t=0.0,
              goal=cta.goal(EP.get("subs"), EP.get("subs_goal") or cta.SUBS_GOAL),
              fmt=f, team=team, team_names=tnames, boss_i=boss_i, win=W, calls=[], end=None, pickups=[],
-             fatality=None,
+             fatality=None, manga=None, invert=[],
              opening=None, loop=LOOP_F, target_len=EP.get("target_len"))
     D.update(kind=kind, pre_t=0.0, opener=None)
     fi = 0
@@ -900,6 +900,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
             visible = spd <= 1.3 or rc.random() < (0.5 if rich else 0.3)
             if visible:
                 comic(pick(rc, th["hit_words"]), sk_["pos"])
+                if D.get("manga") and D["manga"][1] is None and fi - (D["invert"][-1] if D["invert"] else -99) > 12:
+                    D["invert"].append(fi)                  # манга: удар — вспышка негативом
 
         while bi < len(boost_ev) and boost_ev[bi][0] <= s_new and outro_start is None:
             b_step, b_who, b_kind, b_pos = boost_ev[bi]
@@ -973,6 +975,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
                 call("final_kill", at=fi)
                 ev("meme", sound="scratch")                  # стоп-кадр под скретч пластинки
                 fin_lab = th["finishers"][slots[kl]["finisher"]][0] if kl >= 0 else ""
+                if D.get("manga") and D["manga"][1] is None:
+                    D["manga"][1] = fi + FATAL_F
                 D["fatality"] = dict(f0=fi, f1=fi + FATAL_F, victim=vc, killer=kl, pos=vpos.copy(),
                                      head=float(S["head"][k["step"]][vc]), size=float(S["size"][k["step"]][vc]),
                                      phase=float(S["phase"][k["step"]][vc]), label=fin_lab,
@@ -1015,6 +1019,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
             elif f == "royale" and k["alive_after"] == 2:
                 if final_ep:
                     cap(TX["crown_fight"], color=RED, dur=1.2, big=True)
+                    D["manga"] = [fi, None]                 # финал сезона: двое — манга-режим до добивания
+                    ev("meme", sound="boom")
                 else:
                     cap(peaky("two_left", lexicon.PEAK_P["two_left"]), color=RED, dur=1.0, big=True)
                 vs_wait_step = k["step"] + 8
@@ -2494,6 +2500,43 @@ class Renderer:
                 self.text(0.5, 0.675, line, 26 * min(1.0, 26 / max(len(line), 1)), "white", alpha=e, zorder=60)
         return e
 
+    def manga_overlay(self, fi):
+        """Финал сезона, двое в банке: скринтон, линии скорости, угрожающие «ГОГОГО» — манга-режим."""
+        M = self.D.get("manga")
+        if not M or M[1] is None or not M[0] <= fi < M[1]:
+            return
+        age, left = fi - M[0], M[1] - fi
+        a = min(1.0, age / 8) * min(1.0, left / 8)
+        if getattr(self, "_tone", None) is None:            # скринтон: точки, гуще к краям
+            h, w = 240, 135
+            yy, xx = np.mgrid[0:h, 0:w]
+            r = np.hypot((xx - w / 2) / (w / 2), (yy - h / 2) / (h / 2))
+            cell = 6
+            cy_, cx_ = (yy % cell) - cell / 2, (xx % cell) - cell / 2
+            rad = np.clip(r - 0.35, 0, 1) * cell * 0.55
+            dots = (np.hypot(cx_, cy_) < rad).astype(float)
+            tone = np.zeros((h, w, 4))
+            tone[..., 0], tone[..., 1], tone[..., 2] = 0.12, 0.0, 0.18
+            tone[..., 3] = dots * 0.55
+            self._tone = tone
+        self.dyn.append(self.ov.imshow(self._tone, extent=(0, 1, 0, 1), origin="lower", zorder=34,
+                                       alpha=a, interpolation="nearest", aspect="auto"))
+        self.add(Rectangle((0, 0), 1, 1, fc=(0.55, 0.1, 0.65), ec="none", alpha=0.10 * a, zorder=34.2), self.ov)
+        rng = np.random.default_rng(fi // 2)                 # линии скорости дрожат через кадр
+        n = 46
+        ang = np.linspace(0, 2 * np.pi, n, endpoint=False) + rng.uniform(-0.05, 0.05, n)
+        r0 = rng.uniform(0.42, 0.55, n)
+        segs = [[(0.5 + r0[k] * np.cos(t) * H_PX / W_PX * 0.6, 0.5 + r0[k] * np.sin(t)),
+                 (0.5 + 1.2 * np.cos(t), 0.5 + 1.2 * np.sin(t))] for k, t in enumerate(ang)]
+        self.add(LineCollection(segs, colors=[(0, 0, 0, 0.55 * a)], linewidths=rng.uniform(1.5, 5.0, n),
+                                zorder=34.4), self.ov)
+        for k, (x, y, rot, sz) in enumerate(((0.1, 0.62, 12, 64), (0.88, 0.55, -10, 58), (0.12, 0.35, 8, 52),
+                                             (0.9, 0.3, -14, 60))):
+            wob = 0.008 * np.sin(fi * 0.3 + k)
+            flick = 0.75 + 0.25 * np.sin(fi * 0.9 + 2 * k)
+            self.text(x + wob, y + 0.01 * np.sin(fi * 0.17 + k), "ГО\nГО\nГО" if k % 2 == 0 else "ДО\nДО\nДО",
+                      sz, (0.62, 0.25, 0.95), alpha=a * flick, rot=rot, zorder=58, stroke=sz * 0.22)
+
     def team_ring(self, i, pos, size, al):
         T = self.D.get("team")
         if T is None or T[i] < 0 or self.D.get("fmt") == "duel":
@@ -2725,6 +2768,7 @@ class Renderer:
         if fl > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc=flc, ec="none", alpha=min(fl, 0.9), zorder=70), ov)
 
+        self.manga_overlay(fi)
         self.opening_overlay(fi)
         self.opener_final(fi)
         self.opener_premiere(fi)
@@ -3137,6 +3181,9 @@ class Renderer:
         self.draw(fi)
         self.fig.canvas.draw()
         buf = np.asarray(self.fig.canvas.buffer_rgba())
+        if any(0 <= fi - f0 < 2 for f0 in self.D.get("invert") or []):      # манга: удар — негатив на 2 кадра
+            buf = buf.copy()
+            buf[..., :3] = 255 - buf[..., :3]
         L = self.D.get("loop") or 0
         tail = self.D["total"] - fi
         if L and tail <= L:                         # последние кадры перетекают в первый: ролик закольцован
