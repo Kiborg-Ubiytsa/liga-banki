@@ -218,6 +218,235 @@
    "телефон"
   ]
  },
+ "beer_boomer": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.51,
+  "file": "beer_boomer.ogg",
+  "hash": "87906388ff3a",
+  "kind": "joke",
+  "text": "Вот раньше банки были трёхлитровые! А сейчас — тьфу! Сказал Бумер и съел зумера.",
+  "voices": [
+   "пьяный",
+   "рассказчик"
+  ]
+ },
+ "beer_car": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.83,
+  "file": "beer_car.ogg",
+  "hash": "6b8f49857217",
+  "kind": "joke",
+  "text": "Купил тачку. Восемь колёс, как у меня ног. Это фура, дурень!",
+  "voices": [
+   "бабка",
+   "пьяный"
+  ]
+ },
+ "beer_dacha": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.76,
+  "file": "beer_dacha.ogg",
+  "hash": "3bbc84a7fef0",
+  "kind": "joke",
+  "text": "Тёща позвала на дачу. Я сказал, что у меня турнир. Так паук впервые добровольно залез в банку.",
+  "voices": [
+   "пьяный",
+   "рассказчик"
+  ]
+ },
+ "beer_diet": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.57,
+  "file": "beer_diet.ogg",
+  "hash": "48c1d1143928",
+  "kind": "joke",
+  "text": "Я на диете. Ем только тех, кто меньше меня. Сказал паук и поправился на двух соседей.",
+  "voices": [
+   "пьяный",
+   "рассказчик"
+  ]
+ },
+ "beer_doctor": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.08,
+  "file": "beer_doctor.ogg",
+  "hash": "620d7be5d256",
+  "kind": "joke",
+  "text": "Доктор, у меня восемь ног и все левые. Пить меньше надо, батенька.",
+  "voices": [
+   "демон",
+   "рассказчик"
+  ]
+ },
+ "beer_fishing": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.29,
+  "file": "beer_fishing.ogg",
+  "hash": "2855bfc0522b",
+  "kind": "joke",
+  "text": "Мужики, я вчера паутиной такую муху поймал! Во! Опять врёт. Мух в банке нет.",
+  "voices": [
+   "бабка",
+   "пьяный"
+  ]
+ },
+ "beer_football": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.32,
+  "file": "beer_football.ogg",
+  "hash": "3e9741b136a0",
+  "kind": "joke",
+  "text": "Наши опять проиграли. Какие наши? Мы пауки. Мы в банке. Вот поэтому и проиграли.",
+  "voices": [
+   "демон",
+   "пьяный"
+  ]
+ },
+ "beer_fridge": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.35,
+  "file": "beer_fridge.ogg",
+  "hash": "fe0e0e9a6583",
+  "kind": "joke",
+  "text": "Паук открыл холодильник. Там паук. Закрыл холодильник. Теперь там два паука.",
+  "voices": [
+   "рассказчик"
+  ]
+ },
+ "beer_garage": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.89,
+  "file": "beer_garage.ogg",
+  "hash": "be1768018056",
+  "kind": "joke",
+  "text": "Паук сказал жене, что идёт в гараж. Жена нашла его через три дня в банке с пивом. Это не банка. Это гараж с крышкой!",
+  "voices": [
+   "пьяный",
+   "рассказчик"
+  ]
+ },
+ "beer_gym": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.45,
+  "file": "beer_gym.ogg",
+  "hash": "89c558f5f3e9",
+  "kind": "joke",
+  "text": "Качаю ноги. Все восемь. Уже третий год. А пресс? Пресс — это пиво.",
+  "voices": [
+   "демон",
+   "пьяный"
+  ]
+ },
+ "beer_kvas": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.09,
+  "file": "beer_kvas.ogg",
+  "hash": "093d29726759",
+  "kind": "joke",
+  "text": "Паук попросил в баре безалкогольное. Бармен заплакал и выключил музыку.",
+  "voices": [
+   "рассказчик"
+  ]
+ },
+ "beer_morning": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.83,
+  "file": "beer_morning.ogg",
+  "hash": "f2a22c9cb789",
+  "kind": "joke",
+  "text": "Утро паука: восемь ног, и все болят.",
+  "voices": [
+   "рассказчик"
+  ]
+ },
+ "beer_salary": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.46,
+  "file": "beer_salary.ogg",
+  "hash": "ecda959d8d68",
+  "kind": "joke",
+  "text": "Паук получил зарплату. Пересчитал. Восемь ног — а пальцев не хватило загнуть.",
+  "voices": [
+   "рассказчик"
+  ]
+ },
+ "beer_shashlyk": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.06,
+  "file": "beer_shashlyk.ogg",
+  "hash": "b1f7e479863d",
+  "kind": "joke",
+  "text": "Мужики, на шашлыки в субботу? Ты в банке. Ты и есть шашлык.",
+  "voices": [
+   "демон",
+   "пьяный"
+  ]
+ },
+ "beer_sofa": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 6.31,
+  "file": "beer_sofa.ogg",
+  "hash": "50a425153c0a",
+  "kind": "joke",
+  "text": "Скуф выиграл бой, не вставая с дивана. Просто остальные к нему сами приползли.",
+  "voices": [
+   "рассказчик"
+  ]
+ },
+ "beer_tinder": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.29,
+  "file": "beer_tinder.ogg",
+  "hash": "a11eb8545a27",
+  "kind": "joke",
+  "text": "Познакомилась с пауком. Говорит, у него своя банка. Ипотечная, небось!",
+  "voices": [
+   "бабка",
+   "найткор"
+  ]
+ },
+ "beer_two_spiders": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 8.38,
+  "file": "beer_two_spiders.ogg",
+  "hash": "5b7857a5a138",
+  "kind": "joke",
+  "text": "Сидят два паука в банке, пьют пиво. Один говорит: слышь, а нас вообще выпустят? Выпустят. В шортсы.",
+  "voices": [
+   "демон",
+   "пьяный"
+  ]
+ },
+ "beer_wife_call": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 7.36,
+  "file": "beer_wife_call.ogg",
+  "hash": "4a63931f1b51",
+  "kind": "joke",
+  "text": "Ты где? В банке, дорогая. На совещании. Тут двенадцать участников, выйдет один.",
+  "voices": [
+   "пьяный",
+   "телефон"
+  ]
+ },
  "beyond_the_lid": {
   "bleep": false,
   "bleep_at": null,
@@ -281,6 +510,762 @@
   "voices": [
    "диктор",
    "рассказчик"
+  ]
+ },
+ "c_bosslow_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.51,
+  "file": "c_bosslow_1.ogg",
+  "hash": "feabc50b3651",
+  "kind": "comm",
+  "text": "Босс поплыл! Как я после третьей кружки!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_bosslow_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.11,
+  "file": "c_bosslow_2.ogg",
+  "hash": "6e07888ec802",
+  "kind": "comm",
+  "text": "Босс шатается! Мелкие, дожимай!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_bosslow_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.9,
+  "file": "c_bosslow_3.ogg",
+  "hash": "87dce9caabed",
+  "kind": "comm",
+  "text": "Большой шкаф громко падает! Давай, толпа!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_close_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.63,
+  "file": "c_close_1.ogg",
+  "hash": "a9c20f1a9799",
+  "kind": "comm",
+  "text": "На волоске! Я щас поседею!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_close_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.82,
+  "file": "c_close_2.ogg",
+  "hash": "4c4b24e80512",
+  "kind": "comm",
+  "text": "Держись, братан! Я на тебя пятихатку поставил!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_close_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.67,
+  "file": "c_close_3.ogg",
+  "hash": "48cd48aa7fa3",
+  "kind": "comm",
+  "text": "Ой-ой-ой, кто-то сейчас ляжет! Тише в баре!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_close_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.69,
+  "file": "c_close_4.ogg",
+  "hash": "3a06ef7ce8f2",
+  "kind": "comm",
+  "text": "Это не бой, это сериал! Не переключай!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_contact_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.29,
+  "file": "c_contact_1.ogg",
+  "hash": "bff1b1ca0ba4",
+  "kind": "comm",
+  "text": "Схлестнулись! Ну давай, давай, родной!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_contact_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.64,
+  "file": "c_contact_2.ogg",
+  "hash": "ff46027e7251",
+  "kind": "comm",
+  "text": "Пошла рубка! Как в бане за последний веник!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_contact_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.96,
+  "file": "c_contact_3.ogg",
+  "hash": "6cbc62280fb2",
+  "kind": "comm",
+  "text": "Лоб в лоб! Я аж пиво поставил!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_contact_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.59,
+  "file": "c_contact_4.ogg",
+  "hash": "b3731165d91b",
+  "kind": "comm",
+  "text": "Вот это зарубон! Соседи, не стучите!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_fin_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.03,
+  "file": "c_fin_1.ogg",
+  "hash": "30402ca7d015",
+  "kind": "comm",
+  "text": "Вот это приложил! Аж пиво пролил!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_fin_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.29,
+  "file": "c_fin_2.ogg",
+  "hash": "0773cd5e07f5",
+  "kind": "comm",
+  "text": "Добивание! Мама, забери меня отсюда!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_fin_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.1,
+  "file": "c_fin_3.ogg",
+  "hash": "fa0c3ed4716b",
+  "kind": "comm",
+  "text": "Фирменный приём! Повар бы заплакал!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_fin_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.54,
+  "file": "c_fin_4.ogg",
+  "hash": "98b756b54d53",
+  "kind": "comm",
+  "text": "Это было больно даже мне!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_first_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.59,
+  "file": "c_first_1.ogg",
+  "hash": "757588388102",
+  "kind": "comm",
+  "text": "открывает счёт! Наливай!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_first_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.71,
+  "file": "c_first_2.ogg",
+  "hash": "0a1d0f0b72fe",
+  "kind": "comm",
+  "text": "Минус один! Пиво не допили, а уже минус один!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_first_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.29,
+  "file": "c_first_3.ogg",
+  "hash": "dbb3ddb9297b",
+  "kind": "comm",
+  "text": "первым пошёл! Как батя к холодильнику!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_first_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.46,
+  "file": "c_first_4.ogg",
+  "hash": "2c8a2e5826fe",
+  "kind": "comm",
+  "text": "ужинает! Приятного, чё!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_first_5": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.86,
+  "file": "c_first_5.ogg",
+  "hash": "a3b40c0af537",
+  "kind": "comm",
+  "text": "Хрум! Первый пошёл! Это база!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_last_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.62,
+  "file": "c_last_1.ogg",
+  "hash": "08c5b2a9652d",
+  "kind": "comm",
+  "text": "Остался один! Как я в пятницу в баре!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_last_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.86,
+  "file": "c_last_2.ogg",
+  "hash": "3e3c7b032308",
+  "kind": "comm",
+  "text": "Последний герой! Держись, братан!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_last_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.02,
+  "file": "c_last_3.ogg",
+  "hash": "8b03b1d749bc",
+  "kind": "comm",
+  "text": "Один за всю команду! Где остальные, на перекуре?",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_multi_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.99,
+  "file": "c_multi_1.ogg",
+  "hash": "7c0fb0df115b",
+  "kind": "comm",
+  "text": "Уже второй! Это машина, мужики!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_multi_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.82,
+  "file": "c_multi_2.ogg",
+  "hash": "a43ee83242bd",
+  "kind": "comm",
+  "text": "Его не остановить! Как дядю Колю на шашлыках!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_multi_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.15,
+  "file": "c_multi_3.ogg",
+  "hash": "68e610d55a3b",
+  "kind": "comm",
+  "text": "Жрёт как не в себя! Кто его кормил?!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_multi_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.96,
+  "file": "c_multi_4.ogg",
+  "hash": "25ffa03d091e",
+  "kind": "comm",
+  "text": "Добавку берёт! Шведский стол, а не банка!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_multi_5": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.28,
+  "file": "c_multi_5.ogg",
+  "hash": "8f61793981d9",
+  "kind": "comm",
+  "text": "в ударе! Я бы такому денег не занимал!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_next_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.63,
+  "file": "c_next_1.ogg",
+  "hash": "5de290b4fae7",
+  "kind": "comm",
+  "text": "Кто победит в следующем бою? Пиши в комменты — покажем твой ник!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_next_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.19,
+  "file": "c_next_2.ogg",
+  "hash": "efac0d90c9a8",
+  "kind": "comm",
+  "text": "Ставки на следующий бой! Угадаешь — твой ник в ролике!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_next_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.61,
+  "file": "c_next_3.ogg",
+  "hash": "72936a7b5bab",
+  "kind": "comm",
+  "text": "Пиши, кто следующий победит. Угадавших покажем, мамой клянусь!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_next_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.91,
+  "file": "c_next_4.ogg",
+  "hash": "b8010c18322e",
+  "kind": "comm",
+  "text": "Следующий бой скоро. Пиши прогноз, эксперт с дивана!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_b1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.19,
+  "file": "c_start_b1.ogg",
+  "hash": "cba2d02275af",
+  "kind": "comm",
+  "text": "Здоровенный босс против мелкоты. Мелкие, вы куда полезли-то?",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_b2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.34,
+  "file": "c_start_b2.ogg",
+  "hash": "4b02e1fa1459",
+  "kind": "comm",
+  "text": "Это как батя против всего двора! Ставлю пиво на батю!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_b3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.18,
+  "file": "c_start_b3.ogg",
+  "hash": "4938cec8286a",
+  "kind": "comm",
+  "text": "Один шкаф против десяти табуреток. Кто кого, мужики?",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_d1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.06,
+  "file": "c_start_d1.ogg",
+  "hash": "ce5feea67eb2",
+  "kind": "comm",
+  "text": "Один на один, как у ларька в пятницу! Кто ляжет — тот проставляется!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_d2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.19,
+  "file": "c_start_d2.ogg",
+  "hash": "f9935637365a",
+  "kind": "comm",
+  "text": "Дуэль, мужики! Двое в банке, а пиво только у меня!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_d3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.76,
+  "file": "c_start_d3.ogg",
+  "hash": "65fff2027e4c",
+  "kind": "comm",
+  "text": "Раз на раз! Без судей, без правил, без пенсии!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_d4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.44,
+  "file": "c_start_d4.ogg",
+  "hash": "b3df464d6c53",
+  "kind": "comm",
+  "text": "Сейчас выясним, кто тут батя. Один на один!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_r1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.16,
+  "file": "c_start_r1.ogg",
+  "hash": "c86d3ccc4cdd",
+  "kind": "comm",
+  "text": "Так, мужики, пиво открыли? Двенадцать пауков, одна банка. Поехали!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_r2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.36,
+  "file": "c_start_r2.ogg",
+  "hash": "5b239b653965",
+  "kind": "comm",
+  "text": "Чипсы на столе, ставки сделаны. Двенадцать голодных — понеслась!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_r3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.45,
+  "file": "c_start_r3.ogg",
+  "hash": "44276ad409a8",
+  "kind": "comm",
+  "text": "Ну всё, банку закрыли. Выйдет один. Остальные — на закусь!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_r4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 4.01,
+  "file": "c_start_r4.ogg",
+  "hash": "3caab292d4d3",
+  "kind": "comm",
+  "text": "Дюжина пауков, ноль правил. Как у нас во дворе в девяносто восьмом!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_t1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.96,
+  "file": "c_start_t1.ogg",
+  "hash": "ac72c1a29de8",
+  "kind": "comm",
+  "text": "Стенка на стенку, как на районе! Своих не бьём, чужих — едим!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_t2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.98,
+  "file": "c_start_t2.ogg",
+  "hash": "86c67f9ac672",
+  "kind": "comm",
+  "text": "Команда на команду! Как корпоратив, только честнее!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_start_t3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.29,
+  "file": "c_start_t3.ogg",
+  "hash": "47c0e118efdb",
+  "kind": "comm",
+  "text": "Четыре на четыре! Кто за кого, мужики? Пиши в комменты!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_three_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.19,
+  "file": "c_three_1.ogg",
+  "hash": "11c8475488ef",
+  "kind": "comm",
+  "text": "Трое осталось! Ща начнётся самое интересное!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_three_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.72,
+  "file": "c_three_2.ogg",
+  "hash": "26ce6d920dd0",
+  "kind": "comm",
+  "text": "Трое в банке, не считая пива!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_three_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.89,
+  "file": "c_three_3.ogg",
+  "hash": "ad895d5033b2",
+  "kind": "comm",
+  "text": "Тройка финалистов! Кто-то сейчас пойдёт за хлебом и не вернётся!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_two_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.21,
+  "file": "c_two_1.ogg",
+  "hash": "86f46559d608",
+  "kind": "comm",
+  "text": "Двое! Не моргай, мужик, не моргай!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_two_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.87,
+  "file": "c_two_2.ogg",
+  "hash": "8d81183d0452",
+  "kind": "comm",
+  "text": "Осталось двое. Тишина в баре!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_two_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.52,
+  "file": "c_two_3.ogg",
+  "hash": "6355ff8ba699",
+  "kind": "comm",
+  "text": "Финальная схватка! Я щас кружку раздавлю!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_win_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.47,
+  "file": "c_win_1.ogg",
+  "hash": "2bb7cb118445",
+  "kind": "comm",
+  "text": "Чемпион банки! Пиво за счёт заведения!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_win_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.89,
+  "file": "c_win_2.ogg",
+  "hash": "7b8137c23f9a",
+  "kind": "comm",
+  "text": "Вот это зверюга! Я же говорил! Ну, почти говорил!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_win_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.95,
+  "file": "c_win_3.ogg",
+  "hash": "9646dce6c5cc",
+  "kind": "comm",
+  "text": "Красавчик! Респект и уважуха!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_win_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.55,
+  "file": "c_win_4.ogg",
+  "hash": "6787d382099d",
+  "kind": "comm",
+  "text": "Выходит из банки! Сытый и довольный, как я после шавухи!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_win_5": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.79,
+  "file": "c_win_5.ogg",
+  "hash": "e088a83cef61",
+  "kind": "comm",
+  "text": "Это база! Это фундамент!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_winb_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 1.76,
+  "file": "c_winb_1.ogg",
+  "hash": "9ecefa938ad0",
+  "kind": "comm",
+  "text": "Босс выстоял! Батя в здании!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_winb_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.04,
+  "file": "c_winb_2.ogg",
+  "hash": "65572c2729af",
+  "kind": "comm",
+  "text": "Один против десятерых — и даже не вспотел! Уважаю!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_winc_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.22,
+  "file": "c_winc_1.ogg",
+  "hash": "51e1427b4fd6",
+  "kind": "comm",
+  "text": "Толпа задавила! Против лома нет приёма, если толпа с ломом!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_winc_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.82,
+  "file": "c_winc_2.ogg",
+  "hash": "cb08a73b9be7",
+  "kind": "comm",
+  "text": "Мелкие завалили шкаф! Вот это командная работа!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_wint_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 3.17,
+  "file": "c_wint_1.ogg",
+  "hash": "aa08780d53fa",
+  "kind": "comm",
+  "text": "Команда побеждает! Всем пива, кроме проигравших!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_wint_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.21,
+  "file": "c_wint_2.ogg",
+  "hash": "0e3a4e42ec81",
+  "kind": "comm",
+  "text": "Вот это стенка! Район гордится!",
+  "voices": [
+   "комментатор"
   ]
  },
  "captcha_prove": {
@@ -361,6 +1346,582 @@
   "voices": [
    "диктор",
    "хор"
+  ]
+ },
+ "cn_autopay": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.78,
+  "file": "cn_autopay.ogg",
+  "hash": "d19f7bb4b029",
+  "kind": "comm_name",
+  "text": "Автоплатёж!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_boomer": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.29,
+  "file": "cn_boomer.ogg",
+  "hash": "a615fcae29fa",
+  "kind": "comm_name",
+  "text": "Бумер!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_bot": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.22,
+  "file": "cn_bot.ogg",
+  "hash": "e683b94eee1f",
+  "kind": "comm_name",
+  "text": "Бот!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_bug": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.29,
+  "file": "cn_bug.ogg",
+  "hash": "88054defaa08",
+  "kind": "comm_name",
+  "text": "Баг!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_captcha": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.43,
+  "file": "cn_captcha.ogg",
+  "hash": "bde836dad8b7",
+  "kind": "comm_name",
+  "text": "Капча!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_cashback": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.52,
+  "file": "cn_cashback.ogg",
+  "hash": "40a980d51eb9",
+  "kind": "comm_name",
+  "text": "Кэшбэк!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_coach": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.37,
+  "file": "cn_coach.ogg",
+  "hash": "ac5e0d28e12c",
+  "kind": "comm_name",
+  "text": "Коуч!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_courier": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.39,
+  "file": "cn_courier.ogg",
+  "hash": "046811f63dcd",
+  "kind": "comm_name",
+  "text": "Курьер!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_cringe": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.37,
+  "file": "cn_cringe.ogg",
+  "hash": "4363ed249e9b",
+  "kind": "comm_name",
+  "text": "Кринж!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_crush": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.33,
+  "file": "cn_crush.ogg",
+  "hash": "739abe1cf3ad",
+  "kind": "comm_name",
+  "text": "Краш!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_deadline": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.41,
+  "file": "cn_deadline.ogg",
+  "hash": "ca8337be5ee0",
+  "kind": "comm_name",
+  "text": "Дедлайн!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_deepfake": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.6,
+  "file": "cn_deepfake.ogg",
+  "hash": "dc0d85eb3733",
+  "kind": "comm_name",
+  "text": "Дипфейк!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_deploy": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.43,
+  "file": "cn_deploy.ogg",
+  "hash": "b942466ad776",
+  "kind": "comm_name",
+  "text": "Деплой!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_dushnila": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.56,
+  "file": "cn_dushnila.ogg",
+  "hash": "77bbaf3ad5be",
+  "kind": "comm_name",
+  "text": "Душнила!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_energetik": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.65,
+  "file": "cn_energetik.ogg",
+  "hash": "feb04a63bf2e",
+  "kind": "comm_name",
+  "text": "Энергетик!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_ficha": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.39,
+  "file": "cn_ficha.ogg",
+  "hash": "55fa681d5fd6",
+  "kind": "comm_name",
+  "text": "Фича!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_freelancer": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.58,
+  "file": "cn_freelancer.ogg",
+  "hash": "9ae72a20d0af",
+  "kind": "comm_name",
+  "text": "Фрилансер!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_hater": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.42,
+  "file": "cn_hater.ogg",
+  "hash": "99364d2d094a",
+  "kind": "comm_name",
+  "text": "Хейтер!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_hr": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.3,
+  "file": "cn_hr.ogg",
+  "hash": "15269828b957",
+  "kind": "comm_name",
+  "text": "Эйчар!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_hype": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.3,
+  "file": "cn_hype.ogg",
+  "hash": "7ee41f4c072e",
+  "kind": "comm_name",
+  "text": "Хайп!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_ipotechnik": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.68,
+  "file": "cn_ipotechnik.ogg",
+  "hash": "d56f8da529a1",
+  "kind": "comm_name",
+  "text": "Ипотечник!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_itshnik": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.62,
+  "file": "cn_itshnik.ogg",
+  "hash": "a2ddb0bdd6f9",
+  "kind": "comm_name",
+  "text": "Айтишник!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_jun": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.35,
+  "file": "cn_jun.ogg",
+  "hash": "db792751c6e2",
+  "kind": "comm_name",
+  "text": "Джун!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_komissiya": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.63,
+  "file": "cn_komissiya.ogg",
+  "hash": "5bd4f2fc5531",
+  "kind": "comm_name",
+  "text": "Комиссия!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_kriptan": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.44,
+  "file": "cn_kriptan.ogg",
+  "hash": "0cd21f444367",
+  "kind": "comm_name",
+  "text": "Криптан!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_like": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.34,
+  "file": "cn_like.ogg",
+  "hash": "bc5ef108ca7c",
+  "kind": "comm_name",
+  "text": "Лайк!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_marketplace": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.85,
+  "file": "cn_marketplace.ogg",
+  "hash": "c0dafd1305e6",
+  "kind": "comm_name",
+  "text": "Маркетплейс!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_merkuriy": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.51,
+  "file": "cn_merkuriy.ogg",
+  "hash": "e6e653cca325",
+  "kind": "comm_name",
+  "text": "Меркурий!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_miner": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.43,
+  "file": "cn_miner.ogg",
+  "hash": "e454643c4f7e",
+  "kind": "comm_name",
+  "text": "Майнер!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_neuronka": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.58,
+  "file": "cn_neuronka.ogg",
+  "hash": "da35a218d0c2",
+  "kind": "comm_name",
+  "text": "Нейронка!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_numerolog": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.62,
+  "file": "cn_numerolog.ogg",
+  "hash": "34c1f72b0cd0",
+  "kind": "comm_name",
+  "text": "Нумеролог!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_podpiska": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.59,
+  "file": "cn_podpiska.ogg",
+  "hash": "a36a7aa34eca",
+  "kind": "comm_name",
+  "text": "Подписка!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_promokod": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.57,
+  "file": "cn_promokod.ogg",
+  "hash": "28f4cb02d353",
+  "kind": "comm_name",
+  "text": "Промокод!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_pvz": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.94,
+  "file": "cn_pvz.ogg",
+  "hash": "aafdbac8628f",
+  "kind": "comm_name",
+  "text": "Пункт выдачи!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_selfemp": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.75,
+  "file": "cn_selfemp.ogg",
+  "hash": "90c64861b93d",
+  "kind": "comm_name",
+  "text": "Самозанятый!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_senior": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.49,
+  "file": "cn_senior.ogg",
+  "hash": "181273382039",
+  "kind": "comm_name",
+  "text": "Сеньор!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_shlyopa": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.52,
+  "file": "cn_shlyopa.ogg",
+  "hash": "c5e17a83544e",
+  "kind": "comm_name",
+  "text": "Шлёпа!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_sigma": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.52,
+  "file": "cn_sigma.ogg",
+  "hash": "c06103f2a373",
+  "kind": "comm_name",
+  "text": "Сигма!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_skuf": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.37,
+  "file": "cn_skuf.ogg",
+  "hash": "05a91a8e3966",
+  "kind": "comm_name",
+  "text": "Скуф!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_sozvon": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.55,
+  "file": "cn_sozvon.ogg",
+  "hash": "18e4f19afb52",
+  "kind": "comm_name",
+  "text": "Созвон!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_spam": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.41,
+  "file": "cn_spam.ogg",
+  "hash": "3e2ec7fae2c5",
+  "kind": "comm_name",
+  "text": "Спам!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_streamer": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.46,
+  "file": "cn_streamer.ogg",
+  "hash": "ec05d2d800f3",
+  "kind": "comm_name",
+  "text": "Стример!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_tarolog": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.49,
+  "file": "cn_tarolog.ogg",
+  "hash": "a2c777fdfd4c",
+  "kind": "comm_name",
+  "text": "Таролог!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_timlid": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.44,
+  "file": "cn_timlid.ogg",
+  "hash": "2b591743fb07",
+  "kind": "comm_name",
+  "text": "Тимлид!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_toxic": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.46,
+  "file": "cn_toxic.ogg",
+  "hash": "0878138721e7",
+  "kind": "comm_name",
+  "text": "Токсик!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_vibecoder": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.63,
+  "file": "cn_vibecoder.ogg",
+  "hash": "cb9ba07d961f",
+  "kind": "comm_name",
+  "text": "Вайбкодер!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_zhdun": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.49,
+  "file": "cn_zhdun.ogg",
+  "hash": "d688df9fdd6b",
+  "kind": "comm_name",
+  "text": "Ждун!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "cn_zoomer": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 0.46,
+  "file": "cn_zoomer.ogg",
+  "hash": "94b54c6e5998",
+  "kind": "comm_name",
+  "text": "Зумер!",
+  "voices": [
+   "комментатор"
   ]
  },
  "coach_comfort": {
