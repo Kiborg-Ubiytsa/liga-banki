@@ -44,9 +44,9 @@ SPORTS = {
                     gloves=True, stripe="a"),
         accent="#e8333a",
         poses=dict(
-            ready=dict(torso=80, head=-5, sf=-55, ef=95, sb=-75, eb=115, hf=-65, kf=-100, hb=-120, kb=-95),
-            wind=dict(torso=66, head=-6, sf=-105, ef=-20, sb=-72, eb=112, hf=-38, kf=-108, hb=-136, kb=-80),
-            strike=dict(torso=100, head=16, sf=62, ef=72, sb=-80, eb=118, hf=-78, kf=-88, hb=-120,
+            ready=dict(torso=80, head=-5, sf=-55, ef=95, sb=-60, eb=92, hf=-65, kf=-100, hb=-120, kb=-95),
+            wind=dict(torso=66, head=-6, sf=-105, ef=-20, sb=-58, eb=90, hf=-38, kf=-108, hb=-136, kb=-80),
+            strike=dict(torso=100, head=16, sf=62, ef=72, sb=-64, eb=88, hf=-78, kf=-88, hb=-120,
                         kb=-112, pb=0.7, dy=0.03),
             win=dict(torso=92, head=12, sf=80, ef=96, sb=-128, eb=-24, hf=-80, kf=-95, hb=-100, kb=-90,
                      spread=1),
@@ -280,8 +280,32 @@ def pose_at(sport, age):
     return out
 
 
+def _wrap(x):
+    x = (x + 180.0) % 360.0 - 180.0
+    return 180.0 if x == -180.0 else x
+
+
+def natural(P):
+    """Колени и локти гнутся только в свою сторону: если сустав вывернут, берём второе решение той же
+    двухзвенной цепочки (ступня или кисть остаются на месте, колено уходит вперёд, локоть — куда надо)."""
+    P = dict(P)
+    for s in "fb":
+        for a, b, lo, hi, L1, L2, sign in (("h" + s, "k" + s, 0.0, 150.0, L_THIGH, L_SHIN, 1),
+                                           ("s" + s, "e" + s, 0.0, 155.0, L_UARM, L_FARM, -1)):
+            flex = sign * _wrap(P[a] - P[b])          # колено: бедро − голень; локоть: предплечье − плечо
+            if flex < lo:
+                end = _u(P[a]) * L1 + _u(P[b]) * L2
+                th = np.degrees(np.arctan2(end[1], end[0]))
+                P[a], P[b] = 2 * th - P[a], 2 * th - P[b]
+                flex = -flex
+            if flex > hi:                             # пересогнут — разгибаем, не трогая плечо/бедро
+                P[b] = P[a] - sign * hi
+    return P
+
+
 def solve(P):
     """Суставы позы в своих единицах; ступни на земле (y = 0), если не прыжок."""
+    P = natural(P)
     T = P["torso"]
     hip = np.zeros(2)
     J = dict(T=T, hip=hip)
@@ -303,6 +327,7 @@ def solve(P):
             J[k] = v + lift
     J["prop"] = P.get("prop", 0.0)
     J["spread"] = P.get("spread", 0.0)
+    J["ang"] = {k: P[k] for k in ("hf", "kf", "hb", "kb", "sf", "ef", "sb", "eb")}
     return J
 
 
@@ -709,7 +734,7 @@ def emit(Ly, tr, ppu, add, z0):
         z += 0.002
 
 
-def draw(ov, add, text, lk, age, target_xy, x0=0.27, y0=0.085, H=0.28, fig_h_pt=1152.0):
+def draw(ov, add, lk, age, target_xy, x0=0.27, y0=0.085, H=0.28, fig_h_pt=1152.0):
     """Вся вырезка в кадре age: плашка, паучиха, снаряд, вспышка. target_xy — жертва в оверлее."""
     if not 0 <= age < SPAN:
         return
@@ -742,8 +767,6 @@ def draw(ov, add, text, lk, age, target_xy, x0=0.27, y0=0.085, H=0.28, fig_h_pt=
             add(LineCollection([[(xs[0], f(xs[0] - sx) + s * off), (xs[1], f(xs[1] - sx) + s * off)]],
                                colors=[(*np.clip(col, 0, 1), 0.95)], linewidths=lw, transform=ov.transData,
                                zorder=36.03))
-    name = SPORTS[lk["sport"]]["name"]
-    text(0.66 + sx - 0.004 * age, 0.2, name, 64 * min(1.0, 11 / len(name)), (1, 1, 1, 0.13), 36.04, 7)
     # паучиха, снаряд, вспышка — в своих единицах
     tr = Affine2D().scale(H * ASP, H).translate(x0 + sx, y0) + ov.transData     # своя единица = рост
     ppu = H * fig_h_pt

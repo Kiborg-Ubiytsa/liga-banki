@@ -1160,3 +1160,40 @@ def test_produce_remembers_jokes(tmp_path):
     assert state["jokes_used"] == ["loop1", "j1", "cta_sub_lid", "loop2", "j2", "cta_sub_lid"]
     summary = main.run_summary(state, rec)
     assert "🎙 тизер loop2 → анекдот j2 → подписка cta_sub_lid" in summary
+
+
+def test_fatal_girl_joints_bend_naturally():
+    """Паучихи-спортсменки: колени и локти гнутся только в свою сторону во всех кадрах сцены."""
+    import numpy as np
+    from src import fatal_girl as fg
+    for sp in fg.SPORTS:
+        for age in np.arange(0, fg.SPAN, 0.5):
+            A = fg.solve(fg.pose_at(sp, age))["ang"]
+            for s in "fb":
+                knee = fg._wrap(A["h" + s] - A["k" + s])
+                elbow = fg._wrap(A["e" + s] - A["s" + s])
+                assert 0 <= knee <= 150.01, (sp, age, s, knee)
+                assert 0 <= elbow <= 155.01, (sp, age, s, elbow)
+
+
+def test_fatal_girl_draws_every_sport():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from src import fatal_girl as fg
+    fig = plt.figure(figsize=(9, 16), dpi=20)
+    ov = fig.add_axes([0, 0, 1, 1])
+    ov.set_xlim(0, 1)
+    ov.set_ylim(0, 1)
+    for k, r in enumerate(ROSTER[:len(fg.SPORTS)]):
+        lk = fg.look_for(r["id"], r["color"], sport=fg.SPORT_IDS[k])
+        again = fg.look_for(r["id"], r["color"], sport=fg.SPORT_IDS[k])          # облик постоянный
+        assert all(str(lk[key]) == str(again[key]) for key in lk)
+        arts = []
+        for age in (0, 8, fg.LAUNCH + 2, fg.HIT + 1, fg.SPAN - 2):
+            fg.draw(ov, lambda a: (ov.add_artist(a), arts.append(a)), lk, age, (0.5, 0.53))
+        assert arts
+        fig.canvas.draw()
+        for a in arts:
+            a.remove()
+    plt.close(fig)

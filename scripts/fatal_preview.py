@@ -73,8 +73,7 @@ class Frame:
                 self.add(plt.Line2D([vx, vx + 0.08 * np.cos(a)], [vy, vy + 0.045 * np.sin(a) * 1.0],
                                     color="#3b2a20", lw=5, zorder=34))
             self.add(Circle(victim, 0.03, transform=self.ov.transData, fc="#6b5a46", ec="k", zorder=34.5))
-        fg.draw(self.ov, self.add, lambda x, y, s, size, c, z, rot: self.text(x, y, s, size, c, z, rot),
-                lk, age, victim)
+        fg.draw(self.ov, self.add, lk, age, victim)
         if age >= fg.HIT:
             pop = 1 + 0.5 * np.exp(-max(0, age - fg.HIT) / 3)
             fp = FP.copy()

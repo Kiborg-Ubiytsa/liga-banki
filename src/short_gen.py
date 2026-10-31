@@ -2504,12 +2504,7 @@ class Renderer:
         if e > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc=(0.02, 0.0, 0.02), ec="none", alpha=0.42 * e, zorder=35), self.ov)
         if F_.get("girl") is not None and age < span:     # победитель — паучиха-спортсменка (src/fatal_girl.py)
-            def band_text(x, y, s, size, color, z, rot):
-                fp = self.fp_black.copy()
-                fp.set_size(size)
-                self.dyn.append(self.ov.text(x, y, s, fontproperties=fp, color=color, ha="center", va="center",
-                                             zorder=z, rotation=rot, clip_on=False))
-            fatal_girl.draw(self.ov, lambda a_: self.add(a_, self.ov), band_text, F_["girl"], age,
+            fatal_girl.draw(self.ov, lambda a_: self.add(a_, self.ov), F_["girl"], age,
                             self.to_screen(F_["pos"]), fig_h_pt=H_PX / DPI * 72)
         if e > 0.01:
             t_hit = FATAL_LEG0 if F_.get("girl") is not None else 4
