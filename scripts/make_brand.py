@@ -227,7 +227,7 @@ def pill(ax, cx, cy, s, px, fill=RED, tcol="white", z=40):
 
 
 TAGLINE = "12 ПАУКОВ · 1 БАНКА · ОСТАНЕТСЯ ОДИН"
-SCHEDULE = "НОВЫЙ БОЙ КАЖДЫЙ ДЕНЬ · 09:00 и 19:00 МСК"
+SCHEDULE = "НОВЫЙ БОЙ КАЖДЫЙ ДЕНЬ · 09:00 и 13:00 МСК"
 CAST = ["coach", "neuronka", "dushnila", "kriptan", "itshnik", "deploy", "cashback", "tarolog", "hype", "pvz"]
 
 
@@ -328,7 +328,7 @@ def vertical_cover(name="vk_live_cover_1080x1920.png"):
     jar(ax, cx, 900, 620, "neuronka")
     text(ax, cx, 470, "12 ПАУКОВ · 1 БАНКА", 54, CREAM, stroke=0.18, shadow=False, font=FONT_B)
     text(ax, cx, 395, "ОСТАНЕТСЯ ОДИН", 70, RED, stroke=0.16, shadow=False)
-    pill(ax, cx, 300, "09:00 и 19:00 МСК", 34)
+    pill(ax, cx, 300, "09:00 и 13:00 МСК", 34)
     scatter_spiders(ax, [(150, 1180, -40, 1.0), (930, 640, 140, 1.0), (170, 620, 60, 0.8),
                          (900, 1200, 220, 0.85)], 36)
     burst(ax, 860, 1240 + 120, 85, "ЧАВК!", rot=12)
@@ -472,7 +472,7 @@ def no_spoilers_card(ids, stage_label, name="no_spoilers_1080.png"):
     save(fig, name)
 
 
-def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", theme=None):
+def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", theme=None, labels=None, footer=None):
     """Постер «Участники сезона N»: 4 банки по 12 пауков (1080×1350). pools — списки id по отборам.
     В тематическом сезоне — цвета темы и пауки в костюмах (подпись костюма под именем)."""
     W, H = 1080, 1350
@@ -496,7 +496,8 @@ def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", th
         y1 = top - k * bh
         ax.add_patch(FancyBboxPatch((22, y1 - bh + 8), W - 44, bh - 14, boxstyle="round,pad=0,rounding_size=20",
                                     fc=(0.08, 0.06, 0.06, 0.82), ec=(1, 1, 1, 0.22), lw=2, zorder=4))
-        pill(ax, W / 2, y1 - 6, f"ОТБОР #{k + 1} · {loc_names[k].upper()}", 18, fill=P["pill"] if P else RED, z=40)
+        lab = labels[k] if labels else f"ОТБОР #{k + 1} · {loc_names[k].upper()}"
+        pill(ax, W / 2, y1 - 6, lab, 18, fill=P["pill"] if P else RED, z=40)
         for j, sid in enumerate(ids[:12]):
             col, row = j % 6, j // 6
             x = 20 + cw * (col + 0.5)
@@ -509,7 +510,8 @@ def season_cast(season, pools, loc_names, champ=None, name="season_cast.png", th
             if P and cost.get(sid):
                 text(ax, x, y - 52, themes.costume_name(cost[sid], ROSTER[sid]["g"] == "f"), 12, P["sub_color"],
                      stroke=0.12, shadow=False, font=FONT_B, z=30)
-    text(ax, W / 2, 50, "за кого болеешь? пиши имя в комментах", 30, RED, stroke=0.16, shadow=False)
+    foot = footer or "за кого болеешь? пиши имя в комментах"
+    text(ax, W / 2, 50, foot, 30 * min(1.0, 40 / max(len(foot), 1)), RED, stroke=0.16, shadow=False)
     save(fig, name)
     pixelate(name, (P or {}).get("pixelate"))
 

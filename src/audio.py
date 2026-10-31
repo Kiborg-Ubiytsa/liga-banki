@@ -107,6 +107,60 @@ def impact(big=False):
     return x
 
 
+# ------------------------------------------------------------------ мем-звуки (свои, синтезированные)
+# Узнаваемые по жанру, но собранные с нуля: чужие мем-клипы (нарезки из фильмов и песен) ловят Content ID.
+def airhorn(blasts=3):
+    """Эйрхорн «как на турнирах»: три гудка пилой с лёгкой расстройкой, последний длиннее."""
+    out = []
+    for k in range(blasts):
+        dur = 0.16 if k < blasts - 1 else 0.6
+        m = int(dur * SR)
+        t = _t(m)
+        f = 466.0 * (1 + 0.012 * np.sin(2 * np.pi * 6 * t))
+        x = sum(((2 * ((ff * t) % 1) - 1) for ff in (f, f * 1.006, f * 0.994, f * 2.0)))
+        x = bfilt(x, "bandpass", [300, 4200]) * np.minimum(1, t / 0.01) * np.minimum(1, (dur - t) / 0.04)
+        out.append(np.tanh(1.6 * x / (np.abs(x).max() or 1)))
+        out.append(np.zeros(int(0.05 * SR)))
+    return np.concatenate(out) * 0.8
+
+
+def vine_boom():
+    """Глухой «бум» с хвостом — для «вот это поворот»."""
+    n = int(1.4 * SR)
+    t = _t(n)
+    f = 55 + 70 * np.exp(-t / 0.05)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.55)
+    x += 0.5 * np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * np.exp(-t / 0.25)
+    x += bfilt(noise(n), "lowpass", 900) * np.exp(-t / 0.04) * 0.6
+    return reverb(np.tanh(1.8 * x), decay=1.2, mix=0.35)
+
+
+def record_scratch():
+    """Скретч пластинки — «стоп-кадр, да, это я»."""
+    n = int(0.42 * SR)
+    t = _t(n)
+    rate = np.interp(t, [0, 0.12, 0.2, 0.32, 0.42], [1.0, 2.6, -1.8, 2.2, 0.2])
+    ph = np.cumsum(rate) / SR
+    x = bfilt(noise(n), "bandpass", [600, 5000]) * (0.5 + 0.5 * np.sin(2 * np.pi * 40 * ph))
+    x += 0.6 * np.sin(2 * np.pi * 300 * np.cumsum(np.abs(rate)) / SR)
+    return x * np.minimum(1, t / 0.01) * np.minimum(1, (0.42 - t) / 0.03) * 0.7
+
+
+def error_buzz():
+    """«Ошибка!» — два низких гудка."""
+    out = []
+    for f in (180.0, 140.0):
+        m = int(0.22 * SR)
+        t = _t(m)
+        x = np.sign(np.sin(2 * np.pi * f * t)) * 0.5 + np.sin(2 * np.pi * f * 2 * t) * 0.3
+        out += [bfilt(x, "lowpass", 2400) * np.minimum(1, (0.22 - t) / 0.02), np.zeros(int(0.04 * SR))]
+    return np.concatenate(out) * 0.7
+
+
+MEMES = {"airhorn": (airhorn, 0.42), "boom": (vine_boom, 0.7), "scratch": (record_scratch, 0.55),
+         "error": (error_buzz, 0.4)}
+
+
 def crunch():
     n = int(0.16 * SR)
     x = np.zeros(n)
@@ -910,6 +964,9 @@ def build_audio(D, path, params):
                 place(sfx, t + 0.05, shutter_burst(int(t)), 0.45)
         elif kind == "tick":
             place(sfx, t, _note(jroot * 4, 0.12, "marimba"), 0.35)
+        elif kind == "meme" and kw.get("sound") in MEMES:     # свои мем-звуки (см. MEMES)
+            fn, g = MEMES[kw["sound"]]
+            place(sfx, t, fn(), g)
         # --- призыв (src/cta.py): паук жмёт лайк и подписку ---
         elif kind == "cta_like":
             m = int(0.06 * SR)

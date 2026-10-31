@@ -1846,3 +1846,236 @@ jokes:
 - {id: hook_whisper, kind: hook, lines: [[шёпот, "Анекдот…"]]}
 - {id: hook_category_b, kind: hook, lines: [[вокодер, "Анекдот категории Б."]]}
 - {id: hook_witch, kind: hook, lines: [[ведьма, "Анекдот на удачу!"]]}
+
+# ================================================================== КОММЕНТАТОР (с 2026-11-01)
+# Подпивасный комментатор: мужик с пивом у телика на боях без правил. Трэш на грани, но без мата,
+# крови и реальных людей. Реплики привязаны к событиям боя (event) и звучат по кругу, давно не звучавшие
+# первыми (src/jokes.py: plan_v2). Перед репликой с паузой «{кто}!» звучит имя паука (kind: comm_name).
+#   event: start | contact | first_kill | multi | finisher | close | boss_low | last_one | three_left
+#          | two_left | winner | win_boss | win_crowd | win_team | next
+#   need.format: duel | boss | team | royale — реплика только для этого формата
+#   need.g: m | f — род паука, о котором реплика (после имени)
+#   named: true — перед репликой звучит имя паука из события
+
+# ---------- старт: первые секунды
+- {id: c_start_r1, kind: comm, event: start, need: {format: royale}, lines: [[комментатор, "Так, мужики, пиво открыли? Двенадцать пауков, одна банка. Поехали!"]]}
+- {id: c_start_r2, kind: comm, event: start, need: {format: royale}, lines: [[комментатор, "Чипсы на столе, ставки сделаны. Двенадцать голодных — понеслась!"]]}
+- {id: c_start_r3, kind: comm, event: start, need: {format: royale}, lines: [[комментатор, "Ну всё, банку закрыли. Выйдет один. Остальные — на закусь!"]]}
+- {id: c_start_r4, kind: comm, event: start, need: {format: royale}, lines: [[комментатор, "Дюжина пауков, ноль правил. Как у нас во дворе в девяносто восьмом!"]]}
+- {id: c_start_d1, kind: comm, event: start, need: {format: duel}, lines: [[комментатор, "Один на один, как у ларька в пятницу! Кто ляжет — тот проставляется!"]]}
+- {id: c_start_d2, kind: comm, event: start, need: {format: duel}, lines: [[комментатор, "Дуэль, мужики! Двое в банке, а пиво только у меня!"]]}
+- {id: c_start_d3, kind: comm, event: start, need: {format: duel}, lines: [[комментатор, "Раз на раз! Без судей, без правил, без пенсии!"]]}
+- {id: c_start_d4, kind: comm, event: start, need: {format: duel}, lines: [[комментатор, "Сейчас выясним, кто тут батя. Один на один!"]]}
+- {id: c_start_b1, kind: comm, event: start, need: {format: boss}, lines: [[комментатор, "Здоровенный босс против мелкоты. Мелкие, вы куда полезли-то?"]]}
+- {id: c_start_b2, kind: comm, event: start, need: {format: boss}, lines: [[комментатор, "Это как батя против всего двора! Ставлю пиво на батю!"]]}
+- {id: c_start_b3, kind: comm, event: start, need: {format: boss}, lines: [[комментатор, "Один шкаф против десяти табуреток. Кто кого, мужики?"]]}
+- {id: c_start_t1, kind: comm, event: start, need: {format: team}, lines: [[комментатор, "Стенка на стенку, как на районе! Своих не бьём, чужих — едим!"]]}
+- {id: c_start_t2, kind: comm, event: start, need: {format: team}, lines: [[комментатор, "Команда на команду! Как корпоратив, только честнее!"]]}
+- {id: c_start_t3, kind: comm, event: start, need: {format: team}, lines: [[комментатор, "Четыре на четыре! Кто за кого, мужики? Пиши в комменты!"]]}
+
+# ---------- дуэль: схлестнулись, на волоске
+- {id: c_contact_1, kind: comm, event: contact, lines: [[комментатор, "Схлестнулись! Ну давай, давай, родной!"]]}
+- {id: c_contact_2, kind: comm, event: contact, lines: [[комментатор, "Пошла рубка! Как в бане за последний веник!"]]}
+- {id: c_contact_3, kind: comm, event: contact, lines: [[комментатор, "Лоб в лоб! Я аж пиво поставил!"]]}
+- {id: c_contact_4, kind: comm, event: contact, lines: [[комментатор, "Вот это зарубон! Соседи, не стучите!"]]}
+- {id: c_close_1, kind: comm, event: close, lines: [[комментатор, "На волоске! Я щас поседею!"]]}
+- {id: c_close_2, kind: comm, event: close, lines: [[комментатор, "Держись, братан! Я на тебя пятихатку поставил!"]]}
+- {id: c_close_3, kind: comm, event: close, lines: [[комментатор, "Ой-ой-ой, кто-то сейчас ляжет! Тише в баре!"]]}
+- {id: c_close_4, kind: comm, event: close, lines: [[комментатор, "Это не бой, это сериал! Не переключай!"]]}
+
+# ---------- первый вылет (после имени)
+- {id: c_first_1, kind: comm, event: first_kill, named: true, lines: [[комментатор, "открывает счёт! Наливай!"]]}
+- {id: c_first_2, kind: comm, event: first_kill, named: true, lines: [[комментатор, "Минус один! Пиво не допили, а уже минус один!"]]}
+- {id: c_first_3, kind: comm, event: first_kill, named: true, lines: [[комментатор, "первым пошёл! Как батя к холодильнику!"]]}
+- {id: c_first_4, kind: comm, event: first_kill, named: true, lines: [[комментатор, "ужинает! Приятного, чё!"]]}
+- {id: c_first_5, kind: comm, event: first_kill, named: true, lines: [[комментатор, "Хрум! Первый пошёл! Это база!"]]}
+
+# ---------- серия (после имени)
+- {id: c_multi_1, kind: comm, event: multi, named: true, lines: [[комментатор, "Уже второй! Это машина, мужики!"]]}
+- {id: c_multi_2, kind: comm, event: multi, named: true, lines: [[комментатор, "Его не остановить! Как дядю Колю на шашлыках!"]]}
+- {id: c_multi_3, kind: comm, event: multi, named: true, lines: [[комментатор, "Жрёт как не в себя! Кто его кормил?!"]]}
+- {id: c_multi_4, kind: comm, event: multi, named: true, lines: [[комментатор, "Добавку берёт! Шведский стол, а не банка!"]]}
+- {id: c_multi_5, kind: comm, event: multi, named: true, lines: [[комментатор, "в ударе! Я бы такому денег не занимал!"]]}
+
+# ---------- добивание
+- {id: c_fin_1, kind: comm, event: finisher, lines: [[комментатор, "Вот это приложил! Аж пиво пролил!"]]}
+- {id: c_fin_2, kind: comm, event: finisher, lines: [[комментатор, "Добивание! Мама, забери меня отсюда!"]]}
+- {id: c_fin_3, kind: comm, event: finisher, lines: [[комментатор, "Фирменный приём! Повар бы заплакал!"]]}
+- {id: c_fin_4, kind: comm, event: finisher, lines: [[комментатор, "Это было больно даже мне!"]]}
+
+# ---------- босс шатается, последний в команде
+- {id: c_bosslow_1, kind: comm, event: boss_low, lines: [[комментатор, "Босс поплыл! Как я после третьей кружки!"]]}
+- {id: c_bosslow_2, kind: comm, event: boss_low, lines: [[комментатор, "Босс шатается! Мелкие, дожимай!"]]}
+- {id: c_bosslow_3, kind: comm, event: boss_low, lines: [[комментатор, "Большой шкаф громко падает! Давай, толпа!"]]}
+- {id: c_last_1, kind: comm, event: last_one, named: true, lines: [[комментатор, "Остался один! Как я в пятницу в баре!"]]}
+- {id: c_last_2, kind: comm, event: last_one, named: true, lines: [[комментатор, "Последний герой! Держись, братан!"]]}
+- {id: c_last_3, kind: comm, event: last_one, named: true, lines: [[комментатор, "Один за всю команду! Где остальные, на перекуре?"]]}
+
+# ---------- трое, двое
+- {id: c_three_1, kind: comm, event: three_left, lines: [[комментатор, "Трое осталось! Ща начнётся самое интересное!"]]}
+- {id: c_three_2, kind: comm, event: three_left, lines: [[комментатор, "Трое в банке, не считая пива!"]]}
+- {id: c_three_3, kind: comm, event: three_left, lines: [[комментатор, "Тройка финалистов! Кто-то сейчас пойдёт за хлебом и не вернётся!"]]}
+- {id: c_two_1, kind: comm, event: two_left, lines: [[комментатор, "Двое! Не моргай, мужик, не моргай!"]]}
+- {id: c_two_2, kind: comm, event: two_left, lines: [[комментатор, "Осталось двое. Тишина в баре!"]]}
+- {id: c_two_3, kind: comm, event: two_left, lines: [[комментатор, "Финальная схватка! Я щас кружку раздавлю!"]]}
+
+# ---------- победа (после имени)
+- {id: c_win_1, kind: comm, event: winner, named: true, lines: [[комментатор, "Чемпион банки! Пиво за счёт заведения!"]]}
+- {id: c_win_2, kind: comm, event: winner, named: true, lines: [[комментатор, "Вот это зверюга! Я же говорил! Ну, почти говорил!"]]}
+- {id: c_win_3, kind: comm, event: winner, named: true, lines: [[комментатор, "Красавчик! Респект и уважуха!"]]}
+- {id: c_win_4, kind: comm, event: winner, named: true, lines: [[комментатор, "Выходит из банки! Сытый и довольный, как я после шавухи!"]]}
+- {id: c_win_5, kind: comm, event: winner, named: true, lines: [[комментатор, "Это база! Это фундамент!"]]}
+- {id: c_winb_1, kind: comm, event: win_boss, lines: [[комментатор, "Босс выстоял! Батя в здании!"]]}
+- {id: c_winb_2, kind: comm, event: win_boss, lines: [[комментатор, "Один против десятерых — и даже не вспотел! Уважаю!"]]}
+- {id: c_winc_1, kind: comm, event: win_crowd, lines: [[комментатор, "Толпа задавила! Против лома нет приёма, если толпа с ломом!"]]}
+- {id: c_winc_2, kind: comm, event: win_crowd, lines: [[комментатор, "Мелкие завалили шкаф! Вот это командная работа!"]]}
+- {id: c_wint_1, kind: comm, event: win_team, lines: [[комментатор, "Команда побеждает! Всем пива, кроме проигравших!"]]}
+- {id: c_wint_2, kind: comm, event: win_team, lines: [[комментатор, "Вот это стенка! Район гордится!"]]}
+
+# ---------- карточка следующего боя
+- {id: c_next_1, kind: comm, event: next, lines: [[комментатор, "Кто победит в следующем бою? Пиши в комменты — покажем твой ник!"]]}
+- {id: c_next_2, kind: comm, event: next, lines: [[комментатор, "Ставки на следующий бой! Угадаешь — твой ник в ролике!"]]}
+- {id: c_next_3, kind: comm, event: next, lines: [[комментатор, "Пиши, кто следующий победит. Угадавших покажем, мамой клянусь!"]]}
+- {id: c_next_4, kind: comm, event: next, lines: [[комментатор, "Следующий бой скоро. Пиши прогноз, эксперт с дивана!"]]}
+
+# ---------- имена (перед репликой)
+- {id: cn_deadline, kind: comm_name, spider: deadline, lines: [[комментатор, "Дедлайн!"]]}
+- {id: cn_cashback, kind: comm_name, spider: cashback, lines: [[комментатор, "Кэшбэк!"]]}
+- {id: cn_promokod, kind: comm_name, spider: promokod, lines: [[комментатор, "Промокод!"]]}
+- {id: cn_autopay, kind: comm_name, spider: autopay, lines: [[комментатор, "Автоплатёж!"]]}
+- {id: cn_courier, kind: comm_name, spider: courier, lines: [[комментатор, "Курьер!"]]}
+- {id: cn_selfemp, kind: comm_name, spider: selfemp, lines: [[комментатор, "Самозанятый!"]]}
+- {id: cn_neuronka, kind: comm_name, spider: neuronka, lines: [[комментатор, "Нейронка!"]]}
+- {id: cn_deepfake, kind: comm_name, spider: deepfake, lines: [[комментатор, "Дипфейк!"]]}
+- {id: cn_vibecoder, kind: comm_name, spider: vibecoder, lines: [[комментатор, "Вайбкодер!"]]}
+- {id: cn_streamer, kind: comm_name, spider: streamer, lines: [[комментатор, "Стример!"]]}
+- {id: cn_zoomer, kind: comm_name, spider: zoomer, lines: [[комментатор, "Зумер!"]]}
+- {id: cn_boomer, kind: comm_name, spider: boomer, lines: [[комментатор, "Бумер!"]]}
+- {id: cn_skuf, kind: comm_name, spider: skuf, lines: [[комментатор, "Скуф!"]]}
+- {id: cn_sigma, kind: comm_name, spider: sigma, lines: [[комментатор, "Сигма!"]]}
+- {id: cn_dushnila, kind: comm_name, spider: dushnila, lines: [[комментатор, "Душнила!"]]}
+- {id: cn_toxic, kind: comm_name, spider: toxic, lines: [[комментатор, "Токсик!"]]}
+- {id: cn_crush, kind: comm_name, spider: crush, lines: [[комментатор, "Краш!"]]}
+- {id: cn_cringe, kind: comm_name, spider: cringe, lines: [[комментатор, "Кринж!"]]}
+- {id: cn_hype, kind: comm_name, spider: hype, lines: [[комментатор, "Хайп!"]]}
+- {id: cn_kriptan, kind: comm_name, spider: kriptan, lines: [[комментатор, "Криптан!"]]}
+- {id: cn_miner, kind: comm_name, spider: miner, lines: [[комментатор, "Майнер!"]]}
+- {id: cn_coach, kind: comm_name, spider: coach, lines: [[комментатор, "Коуч!"]]}
+- {id: cn_tarolog, kind: comm_name, spider: tarolog, lines: [[комментатор, "Таролог!"]]}
+- {id: cn_numerolog, kind: comm_name, spider: numerolog, lines: [[комментатор, "Нумеролог!"]]}
+- {id: cn_ipotechnik, kind: comm_name, spider: ipotechnik, lines: [[комментатор, "Ипотечник!"]]}
+- {id: cn_freelancer, kind: comm_name, spider: freelancer, lines: [[комментатор, "Фрилансер!"]]}
+- {id: cn_itshnik, kind: comm_name, spider: itshnik, lines: [[комментатор, "Айтишник!"]]}
+- {id: cn_sozvon, kind: comm_name, spider: sozvon, lines: [[комментатор, "Созвон!"]]}
+- {id: cn_captcha, kind: comm_name, spider: captcha, lines: [[комментатор, "Капча!"]]}
+- {id: cn_podpiska, kind: comm_name, spider: podpiska, lines: [[комментатор, "Подписка!"]]}
+- {id: cn_komissiya, kind: comm_name, spider: komissiya, lines: [[комментатор, "Комиссия!"]]}
+- {id: cn_shlyopa, kind: comm_name, spider: shlyopa, lines: [[комментатор, "Шлёпа!"]]}
+- {id: cn_zhdun, kind: comm_name, spider: zhdun, lines: [[комментатор, "Ждун!"]]}
+- {id: cn_like, kind: comm_name, spider: like, lines: [[комментатор, "Лайк!"]]}
+- {id: cn_hater, kind: comm_name, spider: hater, lines: [[комментатор, "Хейтер!"]]}
+- {id: cn_spam, kind: comm_name, spider: spam, lines: [[комментатор, "Спам!"]]}
+- {id: cn_bot, kind: comm_name, spider: bot, lines: [[комментатор, "Бот!"]]}
+- {id: cn_bug, kind: comm_name, spider: bug, lines: [[комментатор, "Баг!"]]}
+- {id: cn_ficha, kind: comm_name, spider: ficha, lines: [[комментатор, "Фича!"]]}
+- {id: cn_jun, kind: comm_name, spider: jun, lines: [[комментатор, "Джун!"]]}
+- {id: cn_senior, kind: comm_name, spider: senior, lines: [[комментатор, "Сеньор!"]]}
+- {id: cn_timlid, kind: comm_name, spider: timlid, lines: [[комментатор, "Тимлид!"]]}
+- {id: cn_hr, kind: comm_name, spider: hr, lines: [[комментатор, "Эйчар!"]]}
+- {id: cn_deploy, kind: comm_name, spider: deploy, lines: [[комментатор, "Деплой!"]]}
+- {id: cn_merkuriy, kind: comm_name, spider: merkuriy, lines: [[комментатор, "Меркурий!"]]}
+- {id: cn_energetik, kind: comm_name, spider: energetik, lines: [[комментатор, "Энергетик!"]]}
+- {id: cn_marketplace, kind: comm_name, spider: marketplace, lines: [[комментатор, "Маркетплейс!"]]}
+- {id: cn_pvz, kind: comm_name, spider: pvz, lines: [[комментатор, "Пункт выдачи!"]]}
+
+# ================================================================== КОРОТКИЕ ПОДПИВАСНЫЕ (с 2026-11-01)
+# Короткие (5–7 с) — влезают в паузы короткого ролика между репликами комментатора.
+- id: beer_two_spiders
+  lines:
+    - [пьяный, "Сидят два паука в банке, пьют пиво. Один говорит: слышь, а нас вообще выпустят?"]
+    - [демон, "Выпустят. В шортсы."]
+  end: бадумтсс
+- id: beer_wife_call
+  lines:
+    - [телефон, "Ты где?"]
+    - [пьяный, "В банке, дорогая. На совещании. Тут двенадцать участников, выйдет один."]
+  end: тромбон
+- id: beer_fridge
+  lines:
+    - [рассказчик, "Паук открыл холодильник. Там паук. Закрыл холодильник. Теперь там два паука."]
+  end: сверчки
+- id: beer_diet
+  lines:
+    - [пьяный, "Я на диете. Ем только тех, кто меньше меня."]
+    - [рассказчик, "Сказал паук и поправился на двух соседей."]
+  end: бадумтсс
+- id: beer_fishing
+  lines:
+    - [пьяный, "Мужики, я вчера паутиной такую муху поймал! Во!"]
+    - [бабка, "Опять врёт. Мух в банке нет."]
+  end: тромбон
+- id: beer_garage
+  lines:
+    - [рассказчик, "Паук сказал жене, что идёт в гараж. Жена нашла его через три дня в банке с пивом."]
+    - [пьяный, "Это не банка. Это гараж с крышкой!"]
+  end: бум
+- id: beer_football
+  lines:
+    - [пьяный, "Наши опять проиграли."]
+    - [демон, "Какие наши? Мы пауки. Мы в банке."]
+    - [пьяный, "Вот поэтому и проиграли."]
+  end: бадумтсс
+- id: beer_morning
+  lines:
+    - [рассказчик, "Утро паука: восемь ног, и все болят."]
+  end: сверчки
+- id: beer_shashlyk
+  lines:
+    - [пьяный, "Мужики, на шашлыки в субботу?"]
+    - [демон, "Ты в банке. Ты и есть шашлык."]
+  end: бум
+- id: beer_salary
+  lines:
+    - [рассказчик, "Паук получил зарплату. Пересчитал. Восемь ног — а пальцев не хватило загнуть."]
+  end: тромбон
+- id: beer_doctor
+  lines:
+    - [рассказчик, "Доктор, у меня восемь ног и все левые."]
+    - [демон, "Пить меньше надо, батенька."]
+  end: бадумтсс
+- id: beer_tinder
+  lines:
+    - [найткор, "Познакомилась с пауком. Говорит, у него своя банка."]
+    - [бабка, "Ипотечная, небось!"]
+  end: тромбон
+- id: beer_dacha
+  lines:
+    - [пьяный, "Тёща позвала на дачу. Я сказал, что у меня турнир."]
+    - [рассказчик, "Так паук впервые добровольно залез в банку."]
+  end: бадумтсс
+- id: beer_gym
+  lines:
+    - [пьяный, "Качаю ноги. Все восемь. Уже третий год."]
+    - [демон, "А пресс?"]
+    - [пьяный, "Пресс — это пиво."]
+  end: бум
+- id: beer_kvas
+  lines:
+    - [рассказчик, "Паук попросил в баре безалкогольное. Бармен заплакал и выключил музыку."]
+  end: сверчки
+- id: beer_car
+  lines:
+    - [пьяный, "Купил тачку. Восемь колёс, как у меня ног."]
+    - [бабка, "Это фура, дурень!"]
+  end: тромбон
+- id: beer_sofa
+  lines:
+    - [рассказчик, "Скуф выиграл бой, не вставая с дивана. Просто остальные к нему сами приползли."]
+  end: бадумтсс
+  need: {spider: skuf}
+- id: beer_boomer
+  lines:
+    - [пьяный, "Вот раньше банки были трёхлитровые! А сейчас — тьфу!"]
+    - [рассказчик, "Сказал Бумер и съел зумера."]
+  end: бум
+  need: {spider: boomer}

@@ -113,6 +113,37 @@ class YouTube:
                 break
         return out[:limit]
 
+    def comments_full(self, video_id: str, limit: int = 300) -> list[dict]:
+        """Комментарии с авторами — для «угадавших» в следующем ролике. Комментарии самого канала
+        (закреплённый призыв) отброшены. {"author": "@ник", "text": "...", "at": "..."}"""
+        own = self.channel_id()
+        out, token = [], None
+        while len(out) < limit:
+            try:
+                r = self.yt.commentThreads().list(part="snippet", videoId=video_id, maxResults=100,
+                                                  pageToken=token, textFormat="plainText",
+                                                  order="time").execute()
+            except HttpError as e:
+                if e.resp.status in (403, 404):      # комментарии отключены / ролик недоступен
+                    return out
+                raise
+            for it in r.get("items", []):
+                sn = it["snippet"]["topLevelComment"]["snippet"]
+                if (sn.get("authorChannelId") or {}).get("value") == own:
+                    continue
+                out.append({"author": sn.get("authorDisplayName") or "", "text": sn.get("textDisplay") or "",
+                            "at": sn.get("publishedAt") or ""})
+            token = r.get("nextPageToken")
+            if not token:
+                break
+        return out[:limit]
+
+    def channel_id(self) -> str:
+        if not getattr(self, "_channel_id", None):
+            r = self.yt.channels().list(part="id", mine=True).execute()
+            self._channel_id = r["items"][0]["id"]
+        return self._channel_id
+
     def stats(self, video_ids: list[str]) -> dict[str, dict]:
         """Быстрые счётчики Data API (доступны сразу после публикации)."""
         res = {}

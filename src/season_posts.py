@@ -19,7 +19,7 @@ import importlib.util
 from pathlib import Path
 
 from . import roster as rosters
-from . import cta, themes
+from . import cta, formats, themes
 from .brand import STAGE_LOCATIONS
 from .state import load_yaml
 from .tournament import QUALIFIERS, SLOTS
@@ -76,18 +76,23 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
         head += ["🆕 Новички лиги: " + ", ".join(f"{s['name']} («{s['tag']}»)" for s in joined) + ".",
                  "👋 Покинули лигу: " + ", ".join(s["name"] for s in left) + ".", ""]
     flavor = post["announce_flavor"] + [""] if post["announce_flavor"] else []
+    first_fight = ""
+    spec1 = (lg.get("plan") or {}).get("1")
+    if spec1 and spec1.get("ids"):
+        first_fight = formats.matchup(spec1, names, {s["id"]: s for s in (roster or rosters.everyone())})
     body = [
-        "48 пауков. 12 в каждой банке. Из банки выходит только один.",
+        "Каждый бой — свой формат, суть видно с первой секунды:",
+        "— дуэль: двое в банке, выйдет один;",
+        "— босс: один огромный против десяти мелких;",
+        "— стенка на стенку: команда на команду, 4 на 4;",
+        f"— финал — {loc[4]}: битва двенадцати за корону.",
         "",
-        "Как это работает:",
-        "— голодный паук злее, слабый удирает, кто слопал — тот вырос;",
-        f"— 4 отбора в разных банках: {loc[0]}, {loc[1]}, {loc[2]}, {loc[3]};",
-        f"— финал — {loc[4]}: 4 победителя отборов + 8 любимцев зрителей.",
-        "",
-        post["announce_call"],
+        *([f"🥊 Первый бой: {first_fight}. Кто победит?", ""] if first_fight else []),
+        "В конце каждого ролика — следующий бой. Пиши в комментариях, кто победит, — "
+        "ники угадавших покажем прямо в ролике 🎯",
         "",
         *youtube_lines(links),
-        "Новые бои — каждый день в 09:00 и 19:00 по Москве. За кого болеешь? 👇",
+        "Новые бои — каждый день в 09:00 и 13:00 по Москве. 👇",
     ]
     subs = state.get("subscribers") or []
     teaser = ["", cta.goal_text(cta.goal(subs[-1]["n"] if subs else None))]   # «1000 подписчиков → новый режим»
@@ -104,13 +109,14 @@ def texts(lg: dict, state: dict, names: dict[str, str], roster: list[dict] | Non
         costumes = themes.costume_map(theme, [by[i] for i in lg["pool"] if i in by])   # как в роликах сезона
         fem = {s["id"]: s.get("g") == "f" for s in roster}
     lines = [post["cast_head"].format(n=n), ""]
-    for k, ids in enumerate(pools(lg)):
-        who = ", ".join(("👑 " if sid == champ else "") + ("🆕 " if sid in new_ids else "") + names.get(sid, sid)
-                        + (f" ({themes.costume_name(costumes[sid], fem.get(sid, False))})" if sid in costumes else "")
-                        for sid in ids)
-        lines += [f"Отбор #{k + 1} · {loc[k]}:", who, ""]
-    lines += ["Финал — 4 победителя + 8 wildcard по голосам зрителей.",
-              "Пиши имя своего паука в комментариях на YouTube 👇",
+    who = ", ".join(("👑 " if sid == champ else "") + ("🆕 " if sid in new_ids else "") + names.get(sid, sid)
+                    + (f" ({themes.costume_name(costumes[sid], fem.get(sid, False))})" if sid in costumes else "")
+                    for sid in lg["pool"])
+    lines += [who, ""]
+    if first_fight:
+        lines += [f"🥊 Первый бой: {first_fight}.", ""]
+    lines += ["Финал — 4 победителя отборов + 8 лучших по съеденному за сезон.",
+              "Пиши в комментариях на YouTube, кто победит в следующем бою 👇",
               *youtube_lines(links)]
     second = "\n".join(lines)
     return first[:CAPTION_MAX], second
@@ -126,7 +132,10 @@ def render(lg: dict, state: dict, out_dir: Path) -> tuple[Path, Path]:
     theme = lg.get("theme")
     locs = themes.get(theme)["locations"]
     mb.announce(n, champ, str(a), theme=theme, ids=lg.get("pool"))
-    mb.season_cast(n, pools(lg), [locs[l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]], champ, str(c), theme=theme)
+    k = len(lg["pool"])
+    labels = [f"СОСТАВ ЛИГИ · {i * 12 + 1}–{min(k, (i + 1) * 12)}" for i in range(QUALIFIERS)]
+    mb.season_cast(n, pools(lg), [locs[l]["name"] for l in STAGE_LOCATIONS[:QUALIFIERS]], champ, str(c), theme=theme,
+                   labels=labels, footer="кто победит в первом бою? пиши в комментах")
     return a, c
 
 

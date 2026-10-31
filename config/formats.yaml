@@ -1,0 +1,60 @@
+# Форматы боёв «Лиги Банки» (src/formats.py). Каждый ролик понятен без турнира: суть читается за секунду.
+#
+#   duel   — дуэль архетипов: два паука («Бумер против Зумера»); проходит победитель
+#   boss   — босс: один огромный против десяти мелких; проходит босс или тот, кто его добил
+#   team   — стенка на стенку: четыре на четыре («Айтишники против Офиса»); проходит лучший в победившей команде
+#   royale — битва двенадцати: финал сезона (4 победителя отборов + 8 лучших по съеденному за сезон)
+#
+# Сезон — по-прежнему 5 выпусков: 4 отбора (формат каждого выбирает бандит, подряд одинаковых не бывает)
+# и финал. Следующий бой известен заранее — его анонсируют в конце ролика, а угадавших показывают в нём.
+
+# Пары для дуэлей: давние «соперники» по смыслу. Пара не повторяется, пока не пройдут все остальные.
+rivals:
+  - [boomer, zoomer]
+  - [jun, senior]
+  - [bug, ficha]
+  - [like, hater]
+  - [deadline, freelancer]
+  - [sozvon, itshnik]
+  - [kriptan, ipotechnik]
+  - [tarolog, dushnila]
+  - [coach, skuf]
+  - [hr, jun]
+  - [courier, pvz]
+  - [captcha, bot]
+  - [deepfake, neuronka]
+  - [vibecoder, senior]
+  - [streamer, hater]
+  - [crush, cringe]
+  - [sigma, skuf]
+  - [energetik, zhdun]
+  - [spam, podpiska]
+  - [autopay, komissiya]
+  - [cashback, promokod]
+  - [miner, kriptan]
+  - [hype, cringe]
+  - [toxic, dushnila]
+  - [deploy, bug]
+  - [merkuriy, numerolog]
+  - [selfemp, freelancer]
+  - [shlyopa, skuf]
+  - [boomer, skuf]
+  - [timlid, deadline]
+  - [marketplace, pvz]
+  - [neuronka, vibecoder]
+  - [zoomer, sigma]
+  - [coach, energetik]
+
+# Команды для «стенки на стенку». Паука без команды (новичок после ротации) зовут в «Сборную».
+teams:
+  it:       {nom: Айтишники, gen: Айтишников, ids: [itshnik, jun, senior, timlid, deploy, bug, ficha, vibecoder]}
+  office:   {nom: Офис,      gen: Офиса,      ids: [sozvon, deadline, hr, coach, dushnila, ipotechnik, energetik, selfemp]}
+  money:    {nom: Финансы,   gen: Финансов,   ids: [cashback, promokod, autopay, komissiya, podpiska, kriptan, miner]}
+  social:   {nom: Соцсети,   gen: Соцсетей,   ids: [streamer, hype, crush, cringe, toxic, hater, like, spam]}
+  delivery: {nom: Доставка,  gen: Доставки,   ids: [courier, marketplace, pvz, freelancer, zhdun]}
+  mystic:   {nom: Мистика,   gen: Мистики,    ids: [tarolog, numerolog, merkuriy, deepfake, neuronka, captcha, bot]}
+  memes:    {nom: Мемы,      gen: Мемов,      ids: [skuf, sigma, shlyopa, boomer, zoomer]}
+
+# Родительный падеж там, где правило «винительный = родительный» не работает
+gen:
+  pvz: Пункта Выдачи

@@ -392,6 +392,7 @@ PRESETS = {
     "хор": dict(voice="denis", speed=1.0, pitch=0, fx=clean),
     "шёпот": dict(voice="irina", speed=1.0, pitch=0, fx=clean),
     "вокодер": dict(voice="dmitri", speed=1.0, pitch=0, fx=clean),
+    "комментатор": dict(voice="ruslan", speed=1.12, pitch=0, fx=clean),   # подпивасный комментатор боёв
 }
 assert set(PRESETS) == set(jokes.VOICES)
 

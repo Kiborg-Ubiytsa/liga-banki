@@ -48,19 +48,22 @@ FPS = 30
 # Роли голосов (диктор и темп — scripts/voice_jokes.py, без эффектов) и звуки после панчлайна
 VOICES = ("диктор", "рассказчик", "ведущая", "белка", "найткор", "демон", "робот", "бабка", "пьяный",
           "призрак", "ведьма", "телефон", "мегафон", "эхо", "замедленный",
-          "пережарка", "заика", "хор", "шёпот", "вокодер")
+          "пережарка", "заика", "хор", "шёпот", "вокодер", "комментатор")
 SPECIAL = ("пауза", "звук")
 STINGS = ("бадумтсс", "сверчки", "тромбон", "бум", "сирена", "нет")
-NEED_KEYS = ("spider", "theme", "kind", "loc", "part", "weekday")
-WEIGHTS = {"spider": 3.0, "theme": 3.0, "kind": 2.5, "loc": 1.5, "part": 1.5, "weekday": 1.5}
+NEED_KEYS = ("spider", "theme", "kind", "loc", "part", "weekday", "format", "g")
+WEIGHTS = {"spider": 3.0, "theme": 3.0, "kind": 2.5, "loc": 1.5, "part": 1.5, "weekday": 1.5, "format": 3.0,
+           "g": 0.0}
 
 CONTENT = ("joke", "horoscope", "prediction", "news", "fact", "affirmation", "weather", "ad", "lifehack")
 RECYCLE = ("cta_like", "cta_comment", "cta_sub", "hook")         # звучат по кругу
-KINDS = CONTENT + RECYCLE + ("loop",)
+COMM = ("comm", "comm_name")                                    # комментатор: реплики и имена
+KINDS = CONTENT + RECYCLE + COMM + ("loop",)
 KIND_NAMES = {"joke": "анекдот", "horoscope": "гороскоп", "prediction": "предсказание", "news": "новости",
               "fact": "факт", "affirmation": "аффирмации", "weather": "погода", "ad": "реклама",
               "lifehack": "лайфхак", "tease": "тизер", "payoff": "ответ", "cta_like": "лайк",
-              "cta_comment": "коммент", "cta_sub": "подписка", "hook": "заставка"}
+              "cta_comment": "коммент", "cta_sub": "подписка", "hook": "заставка", "comm": "комментатор",
+              "comm_name": "имя"}
 
 FX_VERSION = 2                 # поменять — workflow jokes-voice переозвучит всё (2 — голоса без эффектов)
 # Версии отдельных голосов: правка голоса → +1 здесь, переозвучатся только реплики с ним
@@ -82,7 +85,8 @@ def load() -> tuple:
     """Все озвучиваемые единицы. Петля (loop) раскрывается в две: <id>.tease и <id>.payoff."""
     out = []
     for j in raw_items():
-        base = {"need": dict(j.get("need") or {}), "fit": dict(j.get("fit") or {}), "base": str(j["id"])}
+        base = {"need": dict(j.get("need") or {}), "fit": dict(j.get("fit") or {}), "base": str(j["id"]),
+                "event": j.get("event"), "named": bool(j.get("named")), "spider": j.get("spider")}
         kind = j.get("kind") or "joke"
         if kind == "loop":
             out.append(dict(base, id=f"{j['id']}.tease", kind="tease",
@@ -148,7 +152,8 @@ def context(episode: dict, when: dt.datetime | None = None) -> dict:
     when = (when or dt.datetime.now(MSK)).astimezone(MSK)
     return {"theme": episode.get("theme") or "none", "kind": episode.get("kind") or "qualifier",
             "loc": episode.get("location") or "pickles", "spiders": {s["id"] for s in episode["slots"]},
-            "weekday": when.weekday(), "part": "morning" if when.hour < 14 else "evening"}
+            "weekday": when.weekday(), "part": "morning" if when.hour < 12 else "evening",
+            "format": episode.get("format") or "royale", "g": None}
 
 
 def _as_list(v):
@@ -158,6 +163,8 @@ def _as_list(v):
 def _match(key: str, want, ctx: dict) -> bool:
     if key == "spider":
         return all(s in ctx["spiders"] for s in _as_list(want))
+    if key == "g" and ctx.get("g") is None:               # род важен только в реплике про конкретного паука
+        return True
     return ctx.get(key) in _as_list(want)
 
 
@@ -404,3 +411,139 @@ def used_ids(segs: list[dict]) -> list[str]:
 def describe(segs: list[dict]) -> str:
     return " → ".join(f"{KIND_NAMES.get(s['kind'], s['kind'])} {s['base']}" for s in segs
                       if s["kind"] != "payoff")
+
+
+# ------------------------------------------------------------------ короткий формат: комментатор (2026-11-01)
+# Подпивасный комментатор говорит по событиям боя (D["calls"] из short_gen: старт, первый вылет, серия,
+# «двое осталось», победа, следующий бой…). Перед репликой «named» звучит имя паука (comm_name).
+# Важные события — первыми; в самую большую паузу боя встаёт короткий анекдот или другой кусок контента;
+# остальные реплики — в оставшиеся места. Наложений нет; на финальном вылете и стоп-кадре — тишина.
+COMM_PRI = {"start": 9, "winner": 9, "next": 7, "first_kill": 6, "two_left": 6, "last_one": 6,
+            "boss_low": 5, "close": 5, "contact": 4, "three_left": 4, "multi": 3, "finisher": 2}
+JOKE_AFTER_PRI = 5            # анекдот ставится после реплик с таким приоритетом и выше
+NAME_GAP = 0.05
+MARGIN = 0.15
+
+
+def _comm_pick(P: _Picker, event: str, max_dur: float, g: str | None = None):
+    ctx = dict(P.ctx, g=g)
+    cands = []
+    for j in load():
+        if j["kind"] != "comm" or j.get("event") != event or j["id"] in P.taken or not allowed(j, ctx):
+            continue
+        e = voiced(j, P.idx)
+        if not e or float(e["dur"]) > max_dur:
+            continue
+        cands.append((P.last.get(j["id"], -1), P.rng.random(), j, e))
+    if not cands:
+        return None
+    cands.sort(key=lambda c: (c[0], c[1]))
+    return cands[0][2], cands[0][3]
+
+
+def _name_clip(P: _Picker, sid: str):
+    for j in load():
+        if j["kind"] == "comm_name" and j.get("spider") == sid:
+            e = voiced(j, P.idx)
+            return (j, e) if e else None
+    return None
+
+
+def _resolve_event(ev: str, kw: dict, fmt: str) -> tuple[str, bool]:
+    """Реплика победы зависит от формата: босс выстоял / толпа задавила / команда."""
+    if ev == "winner":
+        if fmt == "boss":
+            return ("win_boss" if kw.get("team") == 0 else "win_crowd"), False
+        if fmt == "team":
+            return "win_team", False
+        return "winner", True
+    return ev, ev in ("first_kill", "multi", "last_one")
+
+
+def plan_v2(D: dict, episode: dict, used=(), when: dt.datetime | None = None, seed: int = 0,
+            idx: dict | None = None) -> list[dict]:
+    idx = read_index() if idx is None else idx
+    ctx = context(episode, when)
+    P = _Picker(ctx, used, idx, random.Random(seed))
+    segs: list[dict] = []
+    slots = episode["slots"]
+    fmt = episode.get("format") or "royale"
+    final_t = D["final_t"]
+    total_t = D["total"] / FPS
+    quiet = (final_t - 0.6, final_t + 0.4)          # вылет и стоп-кадр — без голоса
+    end_lim = total_t - 0.25
+
+    def window(t0: float, winner: bool = False) -> float:
+        """Сколько секунд свободно с t0 (до следующего куска, тишины на вылете или конца ролика)."""
+        lim = end_lim
+        if not winner and t0 < quiet[1]:
+            lim = min(lim, quiet[0])
+        for sg in segs:
+            if sg["t0"] >= t0 - 1e-6:
+                lim = min(lim, sg["t0"] - MARGIN)
+            elif sg["t0"] + sg["dur"] + MARGIN > t0:
+                return 0.0
+        return lim - t0
+
+    def shift(t0: float) -> float:
+        """Если момент занят — сдвинуть сразу за занятый кусок (не дальше 0.8 с)."""
+        for sg in segs:
+            if sg["t0"] - MARGIN < t0 < sg["t0"] + sg["dur"] + MARGIN:
+                t1 = sg["t0"] + sg["dur"] + MARGIN
+                return t1 if t1 - t0 <= 0.8 else -1.0
+        return t0
+
+    def take(j, e, t0, slot):
+        P.taken.add(j["id"])
+        segs.append(_seg(j, e, t0, slot))
+        segs.sort(key=lambda x: x["t0"])
+
+    def place_comm(t, ev, kw) -> None:
+        ev2, named = _resolve_event(ev, kw, fmt)
+        who = kw.get("who")
+        sid = slots[who]["id"] if isinstance(who, int) and 0 <= who < len(slots) else None
+        g = slots[who].get("g", "m") if sid else None
+        t0 = shift(t + 0.1)
+        if t0 < 0:
+            return
+        win = window(t0, winner=ev == "winner")
+        name = _name_clip(P, sid) if named and sid else None
+        n_dur = float(name[1]["dur"]) + NAME_GAP if name else 0.0
+        ph = _comm_pick(P, ev2, win - n_dur, g)
+        if not ph and name:                       # имя с репликой не влезло — реплика без имени, если есть такая
+            return
+        if not ph:
+            return
+        if name:
+            take(name[0], name[1], t0, "name")
+            t0 += n_dur
+        take(ph[0], ph[1], t0, "comm")
+
+    calls = [(t, ev, kw) for t, ev, kw in D.get("calls", []) if ev in COMM_PRI]
+    calls.sort(key=lambda c: (-COMM_PRI[c[1]], c[0]))
+    for t, ev, kw in calls:
+        if COMM_PRI[ev] >= JOKE_AFTER_PRI:
+            place_comm(t, ev, kw)
+
+    # анекдот (или другой короткий кусок) — в самую большую паузу боя
+    lo, hi = 2.0, quiet[0]
+    edges = [lo] + [x for sg in segs for x in (sg["t0"] - MARGIN, sg["t0"] + sg["dur"] + MARGIN)
+                    if lo < x < hi] + [hi]
+    gaps = []
+    for sg_t0 in [lo] + [sg["t0"] + sg["dur"] + MARGIN for sg in segs]:
+        if not lo <= sg_t0 < hi:
+            continue
+        w = window(sg_t0)
+        if w > 0:
+            gaps.append((w, sg_t0))
+    del edges
+    if gaps:
+        w, g0 = max(gaps)
+        pick_ = P.content(w - 0.1, t0=g0 + 0.1, kinds=("joke",)) or P.content(w - 0.1, t0=g0 + 0.1)
+        if pick_:
+            take(pick_[0], pick_[1], g0 + 0.1, "main")
+
+    for t, ev, kw in calls:
+        if COMM_PRI[ev] < JOKE_AFTER_PRI:
+            place_comm(t, ev, kw)
+    return segs

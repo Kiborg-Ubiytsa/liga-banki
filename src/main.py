@@ -14,7 +14,7 @@ import datetime as dt
 import json
 import random
 
-from . import analyst, bandit, cta, jokes, metadata, publishers, season_posts, themes, tournament
+from . import analyst, bandit, cta, formats, jokes, metadata, publishers, season_posts, themes, tournament
 from . import roster as rosters
 from .state import CACHE_DIR, OUT_DIR, load_state, load_yaml, save_state
 
@@ -113,7 +113,10 @@ def collect(state: dict, yt, dry: bool, rng: random.Random, roster: list[dict]) 
         else:
             m.update(quick.get(v["video_id"], {}))
             try:
-                m.update(yt.analytics(v["video_id"], v["published"]))
+                # Просмотры, лайки и комменты — только из счётчика: Analytics отстаёт на 1–2 суток
+                # и раньше затирал свежие числа старыми (у отбора 4·2 было 103 → записалось 5).
+                m.update({k: x for k, x in yt.analytics(v["video_id"], v["published"]).items()
+                          if k not in COUNTER_FIELDS})
             except Exception as e:                 # Analytics иногда отстаёт — не валим запуск
                 print("analytics:", e)
         v["metrics"] = m
@@ -126,16 +129,41 @@ def collect(state: dict, yt, dry: bool, rng: random.Random, roster: list[dict]) 
             v["comments_sample"] = comments[:50]
             new_comments += comments
             v["votes_counted"] = True
-        if age_h(v) >= 72:
+        if age_h(v) >= FINAL_H:
             v["final"] = True
     return new_comments
 
 
+COUNTER_FIELDS = ("views", "likes", "comments")
+FINAL_H = 96             # досмотр из Analytics приходит через 57–72 ч — снимаем метрики до 4 суток
+REWARD_FALLBACK_H = 120  # если досмотр так и не пришёл — награда по просмотрам и вовлечённости
+
+
+def reward_ready(v: dict) -> bool:
+    """Награда — по окончательным метрикам: досмотр есть и ролик снят последний раз (или ждать уже нечего)."""
+    m = v.get("metrics") or {}
+    if not m or v.get("reward") is not None:
+        return False
+    if m.get("averageViewPercentage") is not None and (v.get("final") or age_h(v) >= 72):
+        return True
+    return age_h(v) >= REWARD_FALLBACK_H
+
+
 # ---------- 2. обучение ----------
+def repair_views(state: dict) -> None:
+    """Старые записи, где Analytics затёр просмотры отстающим числом: берём максимум по снимкам."""
+    for v in state["videos"]:
+        m = v.get("metrics") or {}
+        best = max((s.get("views") or 0 for s in v.get("snapshots") or []), default=0)
+        if m and best > (m.get("views") or 0):
+            m["views"] = best
+
+
 def learn(state: dict, space: dict, cfg: dict, roster: list[dict], new_comments: list[str]) -> None:
+    repair_views(state)
     done = [v for v in state["videos"] if v.get("reward") is not None]
     for v in state["videos"]:
-        if v.get("reward") is None and age_h(v) >= 24 and v.get("metrics"):
+        if reward_ready(v):
             v["reward"] = round(bandit.reward(v, done), 4)
             bandit.update(state["bandit"], space, v["params"], v["reward"])
             done.append(v)
@@ -146,7 +174,7 @@ def learn(state: dict, space: dict, cfg: dict, roster: list[dict], new_comments:
     last = state["insights"][-1]["at"] if state["insights"] else None
     if last is None or (now() - dt.datetime.fromisoformat(last)).total_seconds() > 20 * 3600:
         comments = [c for v in state["videos"][-6:] for c in v.get("comments_sample", [])]
-        res = analyst.analyze(state["videos"], bandit.summary(state["bandit"]), comments, space,
+        res = analyst.analyze(state["videos"], bandit.summary(state["bandit"], space), comments, space,
                               cfg["claude_model"])
         if res:
             bandit.apply_bias(state["bandit"], space, res.get("param_bias"))
@@ -160,6 +188,30 @@ def last_subscribers(state: dict) -> int | None:
     return subs[-1]["n"] if subs else None
 
 
+def slot_name(t: dt.datetime | None = None) -> str:
+    """Слот выхода для бандита (наблюдаемая ось): утро 09:00 или день 13:00 по Москве."""
+    t = (t or now()).astimezone(dt.timezone(dt.timedelta(hours=3)))
+    return "morning" if t.hour < 12 or (t.hour == 12 and t.minute < 40) else "midday"
+
+
+def read_guesses(spec: dict, by_id: dict, yt, dry: bool, rng: random.Random) -> dict[str, list[str]]:
+    """Ответы зрителей под роликом, где этот бой анонсировали: {исход: [ники]}."""
+    vid = spec.get("announced")
+    if not vid:
+        return {}
+    try:
+        if dry:
+            opts = formats.options(spec, by_id)
+            comments = [{"author": f"@зритель{k}", "text": f"за {rng.choice(opts)['label']}", "at": f"{k:03d}"}
+                        for k in range(rng.randint(0, 6))] if opts else []
+        else:
+            comments = yt.comments_full(vid)
+        return formats.match_guesses(spec, comments, by_id)
+    except Exception as e:                           # без угадавших ролик всё равно выходит
+        print("угадавшие:", e)
+        return {}
+
+
 def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict], yt, dry: bool,
             rng: random.Random, candidates: int) -> dict:
     """roster — все персонажи (и ушедшие: их имена нужны в итогах). Состав сезона — league.pool.
@@ -169,18 +221,30 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
     lg = tournament.ensure_league(state, roster, rng, themes.schedule(),
                                   roster_for=lambda n: rosters.active(n, state))   # ротация — на старте сезона
     by_id = {s["id"]: s for s in roster}
-    season_roster = [by_id[sid] for sid in lg["pool"] if sid in by_id]
     announce = season_posts.needed(lg)                 # первый отбор нового сезона
     final = tournament.is_final(lg)
     prev = season_posts.previous_champion(state, lg["season"]) if lg["episode"] == 1 else None
-    lab = tournament.labels(lg, names, prev_champ=names.get(prev) if prev else None)
-    slots = tournament.episode_slots(lg, state, season_roster, rng)
+
+    def pick_format(prev_fmt):
+        return bandit.choose_format(state["bandit"], space, cfg["exploration_rate"], rng, exclude=prev_fmt)
+
+    spec = tournament.current_spec(state, rng, pick_format)          # бой этого выпуска (анонсирован заранее)
+    nxt = tournament.plan_next(state, rng, pick_format)              # следующий — для анонса в концовке
+    lab = tournament.labels(lg, names, prev_champ=names.get(prev) if prev else None, spec=spec,
+                            next_spec=nxt, by_id=by_id)
+    slots = tournament.episode_slots(lg, state, roster, rng, spec)
     params, explored = bandit.choose(state["bandit"], space, cfg["exploration_rate"], rng)
+    params["format"] = spec["format"]
+    params["slot"] = slot_name()
+    guesses = read_guesses(spec, by_id, yt, dry, rng)
     target = int(cfg.get("subscriber_goal") or cta.SUBS_GOAL)
     goal = cta.goal(last_subscribers(state), target)
     episode = {"seed": rng.randrange(10 ** 6), "slots": slots, "params": params, **lab,   # lab несёт тему
-               "subs": goal["subs"], "subs_goal": target}
-    if (cfg.get("jokes") or {}).get("enabled", True):     # анекдот поверх боя, без повторов (src/jokes.py)
+               "subs": goal["subs"], "subs_goal": target, "format": spec["format"],
+               "team_names": spec.get("team_names"), "sides": formats.sides(spec, names),
+               "stakes": (lab["stakes"], lab["intro_sub"]), "guesses": guesses,
+               "target_len": formats.target_len(spec["format"], params.get("length"))}
+    if (cfg.get("jokes") or {}).get("enabled", True):     # комментатор и анекдот в паузах (src/jokes.py)
         episode["jokes"] = {"used": list(state.get("jokes_used", []))}
     standings = tournament.standings_lines(state, names)   # до боя: иначе в «В финале» уже победитель
     OUT_DIR.mkdir(exist_ok=True)
@@ -191,9 +255,10 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
         state.setdefault("jokes_used", []).extend(jokes.used_ids(voice))
     fans = season_posts.top_fans(state) if final else None     # record_episode обнулит голоса сезона
     tournament.record_episode(state, slots, result)
+    tournament.finish_planning(state, rng)                     # финал получает состав
     season_res = season_posts.save_results(state, lg, slots, result, fans) if final else None
     # название и описание — только из того, что известно до боя
-    title = metadata.title(params["title_style"], lab, result.get("spotlight"), by_id, final)
+    title = metadata.title(params.get("title_style", "format"), lab, None, by_id, final)
     desc = metadata.description(lab, slots, standings, chan["hashtags"], goal)
     platforms = cfg.get("platforms", {})
     pub: dict[str, dict] = {}
@@ -206,7 +271,7 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
             print(f"{name}: ОШИБКА {e}")
 
     vid = None
-    upload = {"description": desc, "tags": metadata.tags(slots, lab.get("theme"), lab.get("kind")),
+    upload = {"description": desc, "tags": metadata.tags(slots, lab.get("theme"), lab.get("kind"), lab.get("format")),
               "comment": metadata.first_comment(lab, final, goal)}
     if dry:
         vid = f"dry-s{lg['season']}e{lg['episode'] - 1}"
@@ -228,7 +293,9 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
         if platforms.get("vk"):
             attempt("vk", lambda: publishers.publish_vk(out, title.replace(" #shorts", ""), desc))
     yt_url = pub.get("youtube", {}).get("url") if pub.get("youtube", {}).get("ok") else None
-    tournament.feed_likes(state, result["winner"], vid)      # лайки ролика — подкормка его победителю
+    nplan = state["league"]["plan"].get(str(state["league"]["episode"]))
+    if nplan is not None and vid and not state["league"].get("champion"):
+        nplan["announced"] = vid                  # под этим роликом ждём ответы «кто победит в следующем»
     if season_res is not None and yt_url:
         season_res["final_video"] = vid
     tg_posts = []
@@ -238,7 +305,8 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
         tg_posts += announce_season(state, lg, names, platforms, dry, links)
     rec = {"video_id": vid, "episode": lab["title_label"], "title": title, "params": params,
            "explored": explored, "result": result, "published": now().isoformat(), "file": str(out),
-           "platforms": pub, "upload": upload}
+           "platforms": pub, "upload": upload, "v2": True, "format": spec["format"],
+           "matchup": lab.get("matchup"), "guesses": {k: len(v) for k, v in guesses.items()}}
     if lab.get("theme"):
         rec["theme"] = lab["theme"]
     rec["kind"] = lab["kind"]                      # premiere / qualifier / final — для разборов
@@ -308,7 +376,8 @@ def run_summary(state: dict, rec: dict) -> str:
     elif rec.get("kind") == "final":
         lines.append("📣 Telegram: итоги сезона выйдут следующим выпуском, перед анонсом")
     r = rec["result"]
-    lines.append(f"Победил {r['winner']}, слопал {r['champ_kills']}, {r['duration']:.0f} с")
+    lines.append(f"{rec.get('matchup') or r.get('format', '')}: проходит {r['winner']}, слопал {r['champ_kills']}, "
+                 f"{r['duration']:.0f} с" + (f", угадали {len(r['guessed'])}" if r.get("guessed") else ""))
     if rec.get("voice"):
         v, left = rec["voice"], rec["voice"]["stock"]
         if not v["ids"]:
@@ -446,7 +515,8 @@ def cmd_report() -> None:
         print("\nКарьеры:")
         for sid, c in top:
             print(f"  {names[sid]}: титулов {c['titles']}, побед {c['wins']}, слопал {c['kills']}, боёв {c['fights']}")
-    print("\nОценки параметров:", json.dumps(bandit.summary(state["bandit"]), ensure_ascii=False, indent=1))
+    print("\nОценки параметров:", json.dumps(bandit.summary(state["bandit"], load_yaml("param_space.yaml")),
+                                           ensure_ascii=False, indent=1))
     if state["insights"]:
         print("\nПоследний разбор Claude:", json.dumps(state["insights"][-1], ensure_ascii=False, indent=1))
     if state.get("subscribers"):

@@ -58,11 +58,27 @@ def _story(spot: dict | None, by_id: dict[str, dict], final: bool) -> str:
     return t or f"{name} против 11 голодных пауков. {tail}"
 
 
+FORMAT_TITLES = {
+    "duel": ["{m}: кто кого?", "{m}. Выйдет только один", "{m} — на кого ставишь?"],
+    "boss": ["{m}: выстоит?", "Босс или толпа? {m}", "{m}. На кого ставишь?"],
+    "team": ["{m}: стенка на стенку", "{m}. Чья команда выживет?", "Стенка на стенку: {m}"],
+    "royale": ["12 пауков, одна корона. Кто заберёт?", "Битва двенадцати: кто заберёт корону?"],
+}
+
+
 def title(style: str, lab: dict, spot: dict | None, by_id: dict[str, dict], final: bool) -> str:
-    loc = _loc(lab)
+    """Название по сути боя: «Бумер против Зумера: кто кого?» (форматы — src/formats.py).
+    Для старых записей без формата — прежние варианты."""
     k = kind(lab, final)
     final = k == "final"
     prefix = title_prefix(lab, final)
+    fmt = lab.get("format")
+    if fmt in FORMAT_TITLES and (lab.get("matchup") or fmt == "royale"):
+        opts = FORMAT_TITLES[fmt]
+        i = sum(map(ord, lab.get("matchup", "") + str(lab.get("season", "")))) % len(opts)
+        t = opts[i].format(m=lab.get("matchup", ""))
+        return (prefix + _fit(t, 91 - len(prefix)) + " #shorts")[:100]
+    loc = _loc(lab)
     if style == "story":
         t = _story(spot, by_id, final)
     elif style == "question":
@@ -86,42 +102,67 @@ def _fit(t: str, limit: int) -> str:
     return cut + "…"
 
 
+FORMAT_LINES = {
+    "duel": "Дуэль: два паука, одна банка — выйдет только один.",
+    "boss": "Босс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?",
+    "team": "Стенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.",
+    "royale": "Битва двенадцати: все против всех, останется только один.",
+}
+
+
+def _cast(lab: dict, slots: list[dict]) -> list[str]:
+    fmt = lab.get("format")
+    if fmt == "team":
+        tn = lab.get("team_names") or [{"nom": "Красные"}, {"nom": "Синие"}]
+        out = []
+        for t in (0, 1):
+            who = [s["name"] for s in slots if s.get("team") == t]
+            out.append(f"{tn[t]['nom']}: {', '.join(who)}.")
+        return out
+    if fmt == "boss":
+        b = next((s["name"] for s in slots if s.get("boss")), "?")
+        return [f"Босс: {b}. Толпа: {', '.join(s['name'] for s in slots if not s.get('boss'))}."]
+    if fmt == "duel":
+        return [f"В банке: {slots[0]['name']} ({slots[0].get('tag', '')}) и {slots[1]['name']} "
+                f"({slots[1].get('tag', '')})."]
+    return [f"Участники: {', '.join(s['name'] for s in slots)}."]
+
+
 def description(lab: dict, slots: list[dict], standings: list[str], hashtags: list[str],
                 goal: dict | None = None) -> str:
     """standings — положение в сезоне ДО этого боя: после боя в нём уже стоял бы победитель.
-    goal — cta.goal(...): лайк = подкормка, подписка и «1000 подписчиков → новый режим»."""
+    goal — cta.goal(...): подписка и «1000 подписчиков → новый режим»."""
     loc = _loc(lab)
     post = themes.get(lab.get("theme"))["post"]
     k, n = kind(lab), season_no(lab)
+    fmt = lab.get("format") or "royale"
     if k == "final":
-        qual = [s["name"] for s in slots if not s.get("wildcard")]
-        wild = [s["name"] for s in slots if s.get("wildcard")]
-        event = [f"🏆 ФИНАЛ СЕЗОНА {n} — {loc}. Победители отборов и любимцы зрителей в одной банке, "
-                 "корона — одна."]
-        cast = [f"Победители отборов: {', '.join(qual)}.", *([f"По голосам зрителей: {', '.join(wild)}."]
-                                                              if wild else [])]
+        event = [f"🏆 ФИНАЛ СЕЗОНА {n} — {loc}. Победители отборов и лучшие по съеденному за сезон "
+                 "в одной банке, корона — одна."]
+    elif k == "premiere":
+        event = [f"🆕 Сезон {n} стартует!"]
+        if lab.get("prev_champ"):
+            event.append(f"👑 Действующий чемпион — {lab['prev_champ']}.")
     else:
         event = []
-        if k == "premiere":
-            event = [f"🆕 Сезон {n} стартует! Отбор #1 из 4 — {loc}."]
-            if lab.get("prev_champ"):
-                event.append(f"👑 Действующий чемпион — {lab['prev_champ']}.")
-        cast = [f"Участники: {', '.join(s['name'] for s in slots)}."]
+    card = lab.get("next_card") or {}
+    nxt = []
+    if card.get("guess") and card.get("line") and k != "final":
+        nxt = [f"⏭ {card.get('head', 'Следующий бой').capitalize()}: {card['line'].replace(' VS ', ' vs ')}. "
+               "Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯"]
     parts = [
         *event,
-        f"{BRAND} · {lab['title_label']} · локация: {loc}.",
+        f"{BRAND} · {lab['title_label']} · {lab.get('matchup') or ''} · локация: {loc}.".replace(" ·  ·", " ·"),
         *([post["desc"]] if post["desc"] else []),
-        "12 голодных пауков в одной банке — останется только один.",
-        *cast,
+        FORMAT_LINES.get(fmt, FORMAT_LINES["royale"]),
+        *_cast(lab, slots),
         "",
-        "Правила банки: голодный — злее, слабый удирает, слопал — вырос, последний — чемпион. "
+        "Правила банки: голодный — злее, слабый удирает, слопал — вырос. "
         "Это компьютерная симуляция (агентная модель), живые животные не участвуют. "
         "Все персонажи вымышлены, совпадения случайны.",
         "",
-        "Болей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку "
-        "(до +15% к размеру) в его следующем бою, а любимцы зрителей среди выбывших получают wildcard "
-        "в финал сезона.",
-        "",
+        *nxt,
+        *([""] if nxt else []),
         *cta.description_lines(goal or cta.goal(None)),
         "",
         *standings,
@@ -143,35 +184,37 @@ def fallback_description(episode_label: str, hashtags: list[str]) -> str:
         "Это компьютерная симуляция (агентная модель), живые животные не участвуют. "
         "Все персонажи вымышлены, совпадения случайны.",
         "",
-        "Болей за паука в комментариях — напиши его имя. Голоса превращаются в подкормку в его следующем бою.",
+        "Кто победит? Пиши в комментариях — ники угадавших показываем в роликах.",
         "",
         " ".join(hashtags),
     ])[:4900]
 
 
 EVENT_TAGS = {"premiere": ["новый сезон", "старт сезона"], "final": ["финал", "финал сезона", "чемпион"]}
+FORMAT_TAGS = {"duel": ["дуэль", "один на один"], "boss": ["босс", "босс против толпы"],
+               "team": ["стенка на стенку", "команда на команду"], "royale": ["королевская битва"]}
 
 
-def tags(slots: list[dict], theme: str | None = None, kind: str | None = None) -> list[str]:
+def tags(slots: list[dict], theme: str | None = None, kind: str | None = None, fmt: str | None = None) -> list[str]:
     base = ["лига банки", "пауки", "пауки в банке", "битва пауков", "симуляция", "spiders",
             "spider battle", "турнир", "анимация"]
-    return base + EVENT_TAGS.get(kind, []) + themes.get(theme)["post"]["tags"] + [s["name"] for s in slots[:6]]
+    return (base + EVENT_TAGS.get(kind, []) + FORMAT_TAGS.get(fmt, []) + themes.get(theme)["post"]["tags"]
+            + [s["name"] for s in slots[:6]])
 
 
 def first_comment(lab: dict, final: bool, goal: dict | None = None) -> str:
-    """Первый комментарий: голосование + лайк = подкормка и «1000 подписчиков → новый режим»."""
+    """Первый комментарий: «кто победит в следующем бою?» (ники угадавших — в ролике) и «1000 подписчиков»."""
     return _comment(lab, final) + "\n\n" + cta.comment_line(goal or cta.goal(None))
 
 
 def _comment(lab: dict, final: bool) -> str:
     pre = themes.get(lab.get("theme"))["post"]["comment_prefix"]
     k, n = kind(lab, final), season_no(lab)
+    card = lab.get("next_card") or {}
     if k == "final":
         nxt = f"Сезон {n + 1}" if isinstance(n, int) else "Новый сезон"
-        return pre + (f"🏆 Финал сезона{' ' + str(n) if n else ''}! Кто достоин короны? {nxt} — уже в следующем "
-                      "выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою.")
-    if k == "premiere":
-        return pre + (f"🆕 Сезон {n} стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — "
-                      "голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.")
-    return pre + (f"{lab['next_label']}. Кого из выбывших вернуть в финал сезона? "
-                  "Пиши имя паука — голоса решают 8 wildcard-мест!")
+        return pre + f"🏆 Финал сезона{' ' + str(n) if n else ''}! Угадал чемпиона? {nxt} — уже в следующем выпуске."
+    if card.get("guess") and card.get("line"):
+        return pre + (f"⏭ {card.get('head', 'Следующий бой').capitalize()}: {card['line'].replace(' VS ', ' vs ')}. "
+                      "Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯")
+    return pre + f"{lab['next_label']}. Кто победит? Пиши в комментах — угадавших покажем в ролике 🎯"

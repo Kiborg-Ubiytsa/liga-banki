@@ -34,28 +34,42 @@ def test_roster_valid():
 
 
 def run_league(episodes, seed=1):
+    from src import formats
     rng = random.Random(seed)
     state = {}
     seen = []
     for _ in range(episodes):
         lg = tournament.ensure_league(state, ROSTER, rng)
         tournament.add_votes(state, {rng.choice(ROSTER)["id"]: rng.randint(1, 5)})
-        lab = tournament.labels(lg, NAMES)
-        slots = tournament.episode_slots(lg, state, ROSTER, rng)
+        spec = tournament.current_spec(state, rng)
+        nxt = tournament.plan_next(state, rng)
+        lab = tournament.labels(lg, NAMES, spec=spec, next_spec=nxt, by_id=BY_ID)
+        slots = tournament.episode_slots(lg, state, ROSTER, rng, spec)
         ids = [s["id"] for s in slots]
-        assert len(ids) == 12 and len(set(ids)) == 12
-        assert lab["location"] in LOCATIONS
+        assert len(ids) == formats.n_slots(spec["format"]) and len(set(ids)) == len(ids)
+        assert lab["location"] in LOCATIONS and lab["matchup"]
+        if tournament.is_final(lg):
+            assert set(lg["qualified"]) <= set(ids) and len(lg["qualified"]) == 4
         w = rng.choice(ids)
-        res = {"winner": w, "kills": {w: 3}, "eliminated": [i for i in ids if i != w]}
-        seen.append((lab["title_label"], tournament.is_final(lg), sum(s["wildcard"] for s in slots)))
+        res = {"winner": w, "qualifier": w, "kills": {w: 3}, "eliminated": [i for i in ids if i != w],
+               "survivors": [w]}
+        seen.append((lab["title_label"], tournament.is_final(lg), spec["format"], sum(s["wildcard"] for s in slots),
+                     lab["next_card"], lg["season"]))
         tournament.record_episode(state, slots, res)
+        tournament.finish_planning(state, rng)
     return state, seen
 
 
 def test_season_structure():
     state, seen = run_league(11)
     finals = [s for s in seen if s[1]]
-    assert len(finals) == 2 and all(f[2] == 8 for f in finals)       # 8 wildcard в каждом финале
+    assert len(finals) == 2 and all(f[2] == "royale" and f[3] == 0 for f in finals)   # финал — битва 12, без wildcard
+    quals = [s for s in seen if not s[1]]
+    assert all(q[2] in ("duel", "boss", "team") for q in quals)
+    for a, b in zip(seen, seen[1:]):                    # подряд одинаковых форматов в отборах нет
+        if not a[1] and not b[1] and a[5] == b[5]:
+            assert a[2] != b[2]
+    assert all(s[4]["guess"] for s in quals) and all(not s[4]["guess"] for s in finals)
     assert len(state["champions"]) == 2
     assert state["league"]["season"] == 3
 
@@ -64,12 +78,11 @@ def test_champion_gets_crown():
     state, _ = run_league(6)
     champ = state["champions"][0]["champion"]
     lg = state["league"]
-    rng = random.Random(0)
-    rest = [s for s in lg["pool"] if s != champ]
-    k = (lg["episode"] - 1) * 12                      # ставим чемпиона в текущий отбор
-    lg["pool"] = rest[:k] + [champ] + rest[k:]
-    slots = tournament.episode_slots(lg, state, ROSTER, rng)
-    assert any(s["crowned"] for s in slots if s["id"] == champ)
+    other = next(s for s in lg["pool"] if s != champ)
+    spec = {"format": "duel", "ids": [champ, other], "teams": None, "team_names": None, "boss": None}
+    slots = tournament.episode_slots(lg, state, ROSTER, random.Random(0), spec)
+    assert next(s for s in slots if s["id"] == champ)["crowned"]
+    assert all(s["fan_bonus"] == 0 and s["like_bonus"] == 0 and not s["wildcard"] for s in slots)
 
 
 def test_stage_locations():
@@ -81,9 +94,37 @@ def test_bandit_learns():
     b = {}
     for _ in range(300):
         p, _ = bandit.choose(b, SPACE, 0.2, rng)
-        bandit.update(b, SPACE, p, 0.9 if p["hook"] == "hungry" else 0.2)
-    s = bandit.summary(b)["hook"]
-    assert s["hungry"] == max(s.values())
+        p["slot"] = rng.choice(["morning", "midday"])
+        bandit.update(b, SPACE, p, 0.9 if p["opening"] == "versus" else 0.2)
+    s = bandit.summary(b, SPACE)
+    assert s["opening"]["versus"] == max(s["opening"].values())
+    assert "hook" not in s and "slot" in s and set(s) == {"format", "length", "opening", "slot"}
+    assert {"bpm", "scale", "jingle_timbre", "sub_cta"} <= set(p)              # зафиксированное тоже в параметрах
+    for _ in range(50):
+        assert bandit.choose_format(b, SPACE, 0.3, rng, exclude="duel") in ("boss", "team")
+
+
+def test_reward_counts_retention_and_waits_for_it():
+    """Награда — в основном досмотр и только по окончательным метрикам; просмотры не затираются Analytics."""
+    from src import main
+    hist = [{"metrics": {"views": v, "averageViewPercentage": r, "likes": 5, "comments": 0}}
+            for v, r in ((200, 40), (1000, 45), (300, 50), (800, 35))]
+    hi = bandit.reward({"metrics": {"views": 250, "averageViewPercentage": 70, "likes": 3}}, hist)
+    lo = bandit.reward({"metrics": {"views": 1000, "averageViewPercentage": 30, "likes": 3}}, hist)
+    assert hi > lo
+    now = main.now()
+    v = {"published": (now - dt.timedelta(hours=30)).isoformat(), "metrics": {"views": 500}}
+    assert not main.reward_ready(v)                       # досмотра ещё нет
+    v["metrics"]["averageViewPercentage"] = 50.0
+    assert not main.reward_ready(v)                       # пришёл, но рано
+    v["published"] = (now - dt.timedelta(hours=80)).isoformat()
+    assert main.reward_ready(v)
+    w = {"published": (now - dt.timedelta(hours=130)).isoformat(), "metrics": {"views": 5}}
+    assert main.reward_ready(w)                           # так и не пришёл — по просмотрам и вовлечённости
+    st = {"videos": [{"metrics": {"views": 5}, "snapshots": [{"views": 103}, {"views": 5}]}]}
+    main.repair_views(st)
+    assert st["videos"][0]["metrics"]["views"] == 103
+    assert set(main.COUNTER_FIELDS) == {"views", "likes", "comments"}
 
 
 def test_votes_ignore_common_words():
@@ -124,42 +165,53 @@ def test_standings_for_description_are_pre_fight():
 
 
 def test_timeline_has_no_spoilers():
-    """До финального вылета ролик не выделяет победителя ничем: интро, подписи, лента, VS."""
+    """До финального вылета ролик не выделяет победителя ничем; бой — с первого кадра; угадавшие — после."""
     from src import short_gen as g
-    for k, stage in enumerate((1, 2, 3, 5)):              # премьера, отборы, финал сезона
-        ep = g.demo_episode(seed=10 + k, stage=stage, theme="halloween" if k == 1 else None)
+    for k, (stage, fmt) in enumerate(((1, "duel"), (2, "boss"), (3, "team"), (5, "royale"))):
+        ep = g.demo_episode(seed=10 + k, stage=stage, theme="halloween" if k == 1 else None, fmt_=fmt)
         g.EP = ep
-        res = None
-        for d in range(12):
-            res = g.simulate(ep["seed"] * 31 + d)
-            if res:
-                break
+        res = next(r for r in (g.simulate(ep["seed"] * 31 + d) for d in range(40)) if r)
         S, kills, size0, strikes = res
         D = g.build_timeline(S, kills, size0, strikes, cap_seed=k)
-        # паук из интро выбирается до боя — по правилу, которое не знает победителя
-        reason = g.spotlight_reason(ep["slots"], ep["seed"])
-        assert D["spot"] == g.spotlight_index(ep["slots"], size0, reason, ep["seed"])
         end = D["final_t"] * g.FPS
         champ = D["names"][D["champ"]].upper()
         for c in D["caps"]:
             if c["f"] < end:
                 assert c["color"] != g.GOLD
         assert all(not f[2] for f in D["feed"])                 # лента без подсветки
-        assert D["crown_drop"] is None or D["crown_drop"] >= end   # корона чемпиону — только после вылета
-        assert all(f[0] >= end for f in D["fireworks"])          # салют — только на церемонии
-        assert set(D["vs_pair"]) == {D["champ"], D["boss"]}
+        assert D["crown_drop"] is None or D["crown_drop"] >= end
+        assert all(f[0] >= end for f in D["fireworks"])
+        assert D["like_cta"]["f0"] > end and D["end"]["f0"] > end
+        assert D["opening"]["f0"] == 0 and D["frames"][0]["mode"] == "sim" and D["frames"][8]["s"] > 0
+        assert D["final_t"] < D["total"] / g.FPS <= D["final_t"] + 7.0     # концовка короткая
         early = [c for c in D["caps"] if c["f"] < end and champ in c["text"]]
-        if D["spot"] != D["champ"]:                              # имя победителя — только по общим правилам
-            assert all(("В УДАРЕ" in c["text"] or "НЕ ОТСТАЁТ" in c["text"]) for c in early)
+        TX = g.TH()["text"]                     # имя победителя — только в общих подписях «в ударе» (2 вылета)
+        rule = {v.format(N=champ) for key in ("hot_title", "hot2_title") for pair in TX[key] for v in pair}
+        assert all(c["text"] in rule for c in early), [c["text"] for c in early]
+        assert all(t <= D["final_t"] + 0.01 for t, e, _ in D["calls"] if e != "winner" and e != "next")
+
+
+def test_formats_fit_target_length():
+    """Каждый формат укладывается в короткий ролик, режиссёр подгоняет длину."""
+    from src import formats, short_gen as g
+    for fmt in ("duel", "boss", "team", "royale"):
+        ep = g.demo_episode(seed=3, stage=5 if fmt == "royale" else 2, fmt_=fmt)
+        ep["target_len"] = formats.target_len(fmt, "normal")
+        g.EP = ep
+        sc, seed, S, kills, size0, D = g.direct(ep["seed"], 2, log=lambda *a: None)
+        assert abs(D["total"] / g.FPS - ep["target_len"]) < 9, (fmt, D["total"] / g.FPS)
+        assert D["total"] / g.FPS < 42
 
 
 def test_target_rank_uniform():
     """Размер победителя на старте не должен подсказывать исход: цель режиссёра равновероятна."""
     from src import short_gen as g
-    counts = [0] * g.N
+    counts = [0] * 12
     for s in range(2400):
-        counts[g.target_rank(s)] += 1
+        counts[g.target_rank(s, 12)] += 1
     assert min(counts) > 140 and max(counts) < 260
+    sides = [g.target_side(s) for s in range(2000)]
+    assert 900 < sum(sides) < 1100
 
 
 def test_generator_preview(tmp_path):
@@ -182,22 +234,21 @@ def test_slot_guard():
     utc = dt.timezone.utc
     t = lambda h, m: dt.datetime(2026, 10, 14, h, m, tzinfo=utc)       # UTC; МСК = +3
     empty = {"videos": []}
-    assert g.decide(empty, t(5, 50), "schedule")[0]                      # 08:50 МСК — выпуск
-    assert g.decide(empty, t(10, 38), "schedule")[0]                     # 13:38 МСК — опоздавший cron, ещё утро
-    assert not g.decide(empty, t(12, 58), "schedule")[0]                 # 15:58 МСК — вне окна
-    assert not g.decide(empty, t(5, 30), "schedule")[0]                  # 08:30 МСК — рано
-    assert g.decide(empty, t(20, 50), "schedule")[0]                     # 23:50 МСК — опоздавший вечерний
-    assert g.decide(empty, t(21, 50), "schedule")[0]                     # 00:50 МСК — вечернее окно со вчера
-    assert not g.decide(empty, t(22, 10), "schedule")[0]                 # 01:10 МСК — вне окна
+    assert g.decide(empty, t(5, 50), "schedule")[0]                      # 08:50 МСК — утренний
+    assert g.decide(empty, t(8, 38), "schedule")[0]                      # 11:38 — опоздавший утренний
+    assert g.decide(empty, t(9, 50), "schedule")[0]                      # 12:50 — дневной
+    assert g.decide(empty, t(15, 50), "schedule")[0]                     # 18:50 — старый будильник, дневное окно
+    assert not g.decide(empty, t(18, 40), "schedule")[0]                 # 21:40 — вне окна
+    assert not g.decide(empty, t(5, 30), "schedule")[0]                  # 08:30 — рано
     assert g.decide(empty, t(22, 10), "workflow_dispatch")[0]            # ручной — всегда
-    done = {"videos": [{"published": t(5, 55).isoformat(), "video_id": "x"}]}
-    assert not g.decide(done, t(6, 20), "schedule")[0]                   # окно уже закрыто роликом
-    assert g.decide(done, t(15, 50), "schedule")[0]                      # вечер — новый ролик
-    late = {"videos": [{"published": t(12, 0).isoformat(), "video_id": "x"}]}
-    assert not g.decide(late, t(15, 50), "schedule")[0]                  # меньше 4 ч после прошлого
-    assert g.decide(late, t(16, 5), "schedule")[0]                       # а через 4 ч — можно
-    night = {"videos": [{"published": t(21, 30).isoformat(), "video_id": "x"}]}
-    assert not g.decide(night, t(21, 50), "schedule")[0]                 # после полуночи окно уже закрыто
+    done = {"videos": [{"published": t(6, 0).isoformat(), "video_id": "x"}]}       # вышел в 09:00
+    assert not g.decide(done, t(6, 20), "schedule")[0]                   # утреннее окно закрыто роликом
+    assert g.decide(done, t(9, 50), "schedule")[0]                       # 12:50 — через 3 ч 50 мин можно
+    late = {"videos": [{"published": t(8, 30).isoformat(), "video_id": "x"}]}      # опоздал до 11:30
+    assert not g.decide(late, t(9, 50), "schedule")[0]                   # меньше 3 ч
+    assert g.decide(late, t(11, 47), "schedule")[0]                      # 14:47 — можно
+    mid = {"videos": [{"published": t(9, 55).isoformat(), "video_id": "x"}]}
+    assert not g.decide(mid, t(15, 50), "schedule")[0]                   # дневной вышел — 18:50 молчит
     dry = {"videos": [{"published": t(5, 55).isoformat(), "video_id": "dry-s1e1"}]}
     assert g.decide(dry, t(6, 20), "schedule")[0]                        # пробные не считаются
 
@@ -218,7 +269,11 @@ def test_season_posts(tmp_path):
     assert season_posts.needed(lg)
     start, cast = season_posts.texts(lg, state, names)
     assert "СЕЗОН 2" in start and "2-кратный чемпион — Созвон" in start and len(start) <= 1024
-    assert all(names[s] in cast for s in lg["pool"]) and "Отбор #4" in cast
+    assert all(names[s] in cast for s in lg["pool"]) and "подкорм" not in start + cast
+    lg["plan"] = {"1": {"format": "duel", "ids": ["boomer", "zoomer"], "teams": None, "team_names": None,
+                        "boss": None}}
+    start, cast = season_posts.texts(lg, state, names)
+    assert "Первый бой: Бумер против Зумера" in start and "13:00" in start and len(start) <= 1024
     a, c = season_posts.render(lg, state, tmp_path)
     assert a.exists() and c.exists()
     lg["announced"] = True
@@ -234,8 +289,8 @@ def test_themes_complete():
         assert set(th["locations"]) == set(LOCATIONS)
         assert all(th["locations"][l]["name"] != LOCATIONS[l]["name"] for l in LOCATIONS)
         assert set(th["finishers"]) == set(FINISHERS)
-        assert set(SPACE["hook"]) <= set(th["text"]["hooks"])
-        assert set(SPACE["jingle_timbre"]) <= set(th["music"]["timbres"]) or not th["music"]["timbres"]
+        assert "bet" in th["text"]["hooks"]
+        assert bandit.fixed(SPACE)["jingle_timbre"] in th["music"]["timbres"] or not th["music"]["timbres"]
         kinds = th["costume_kinds"]
         assert kinds and set(kinds) <= set(themes.COSTUMES)
         cost = themes.costume_map(tid, ROSTER)
@@ -295,7 +350,6 @@ def test_theme_lasts_one_season_and_rolls_back():
         by_season.setdefault(season, []).append((theme, sub, cost))
     assert all(t is None and c == {None} for t, _, c in by_season[1])
     assert all(t == "halloween" and None not in c for t, _, c in by_season[2])
-    assert by_season[2][0][1].startswith("тыквенная банка")
     assert all(t is None and c == {None} for t, _, c in by_season[3])                # откат
     assert state["season_themes"] == {"1": None, "2": "halloween", "3": None}
 
@@ -322,7 +376,7 @@ def test_theme_season_posts(tmp_path):
              "season_themes": {"2": None}}
     lg = tournament.new_season(3, ROSTER, random.Random(1), "halloween")
     start, cast = season_posts.texts(lg, state, NAMES, ROSTER)
-    assert "ХЭЛЛОУИНСКИЙ СЕЗОН 3" in start and "тыквенная банка" in start and len(start) <= 1024
+    assert "ХЭЛЛОУИНСКИЙ СЕЗОН 3" in start and len(start) <= 1024
     assert "Тарол" not in cast or "Таролог (колдун)" in cast
     assert "Нейронка (привидение)" in cast and "Комиссия (вампирша)" in cast
     a, c = season_posts.render(lg, state, tmp_path)
@@ -337,7 +391,7 @@ def test_theme_season_posts(tmp_path):
 def test_theme_generator_preview(tmp_path):
     from src import short_gen
     ep = short_gen.demo_episode(seed=5, stage=3, theme="halloween")
-    assert all(s["costume"] for s in ep["slots"]) and ep["intro_sub"].startswith("ведьмин котёл")
+    assert all(s["costume"] for s in ep["slots"]) and ep["location"] == "pot"
     res = short_gen.generate(ep, tmp_path / "t.mp4", tmp_path / "cache", candidates=1, preview=True,
                              frames=[0, 200], log=lambda *a: None)
     assert set(res["finishers"]) <= {f[0] for f in short_gen.themes.get("halloween")["finishers"].values()}
@@ -403,10 +457,10 @@ def test_event_titles(theme):
     assert "финал" in metadata.tags([], theme, "final") and "новый сезон" in metadata.tags([], theme, "premiere")
     slots = [dict(s, wildcard=k >= 4) for k, s in enumerate(ROSTER[:12])]
     d = metadata.description(fin, slots, [], ["#пауки"])
-    assert d.startswith("🏆 ФИНАЛ СЕЗОНА 7") and "По голосам зрителей:" in d
+    assert d.startswith("🏆 ФИНАЛ СЕЗОНА 7") and "лучшие по съеденному" in d
     d = metadata.description(dict(prem, prev_champ="Капча"), slots, [], ["#пауки"])
     assert d.startswith("🆕 Сезон 7 стартует") and "Действующий чемпион — Капча" in d
-    assert "Сезон 8" in metadata.first_comment(fin, True) and "стартовал" in metadata.first_comment(prem, False)
+    assert "Сезон 8" in metadata.first_comment(fin, True) and "Кто победит" in metadata.first_comment(prem, False)
 
 
 def test_event_title_trims_on_word():
@@ -421,31 +475,21 @@ def test_event_title_trims_on_word():
 
 
 def test_event_openers():
-    """Премьера и финал начинаются с 2-секундной заставки; обычный отбор — сразу со сброса пауков."""
+    """Заставок больше нет: и премьера, и финал начинаются с боя, а событие видно по плашке и ставке."""
     from src import short_gen as g
     seen = {}
     for stage in (1, 2, 5):
         ep = g.demo_episode(seed=21, stage=stage)
         g.EP = ep
-        res = None
-        for d in range(12):
-            res = g.simulate(21 * 31 + d)
-            if res:
-                break
+        res = next(r for r in (g.simulate(21 * 31 + d) for d in range(40)) if r)
         D = g.build_timeline(*res, cap_seed=2)
         seen[D["kind"]] = D
-        drops = [f for f, n in D["counter"] if n == 1]
-        assert drops and drops[0] / g.FPS >= D["pre_t"] + 0.3          # пауки падают после заставки
-    assert seen["qualifier"]["opener"] is None and seen["qualifier"]["pre_t"] == 0
-    for k in ("premiere", "final"):
-        assert seen[k]["opener"] == (0, int(g.OPENER_T[k] * g.FPS))
-    kinds = [e[1] for e in seen["premiere"]["ev"]]
-    assert {"lid_slam", "lid_twist", "lid_pop"} <= set(kinds) and "jingle" not in kinds[:3]
+        assert D["opener"] is None and D["pre_t"] == 0 and D["frames"][0]["mode"] == "sim"
+    assert seen["premiere"]["opening"]["premiere"] and seen["final"]["opening"]["final"]
+    assert not seen["qualifier"]["opening"]["premiere"] and not seen["qualifier"]["opening"]["final"]
     fin = seen["final"]
-    assert any(c["text"] == g.themes.get(None)["text"]["crown_fight"] for c in fin["caps"]) or \
-        not any(n == 2 for _, n in fin["counter"])
-    assert fin["crown_drop"] is not None and len(fin["fireworks"]) >= 3 and len(fin["confetti"]) == 2
-    assert {"drumroll", "fanfare", "crowd", "firework"} <= {e[1] for e in fin["ev"]}
+    assert fin["crown_drop"] is not None and len(fin["fireworks"]) >= 3 and len(fin["confetti"]) == 1
+    assert {"fanfare", "crowd", "firework"} <= {e[1] for e in fin["ev"]}
 
 
 @pytest.mark.parametrize("stage", [1, 5])
@@ -457,7 +501,7 @@ def test_event_frames_and_audio(stage, tmp_path):
     ep = g.demo_episode(seed=6, stage=stage)
     g.EP = ep
     _, _, S, _, _, D = g.direct(6, 1, log=lambda *a: None)
-    picks = [3, 9, 30, 48, 58, D["opener"][1] + 20, int(D["final_t"] * g.FPS) + 40, D["total"] - 30]
+    picks = [0, 3, 9, 30, 48, 58, int(D["final_t"] * g.FPS) + 40, D["total"] - 30, D["total"] - 3]
     r = g.Renderer(S, D, tmp_path / "cache")
     for fi in picks:
         r.draw(min(fi, D["total"] - 1))
@@ -496,8 +540,8 @@ def test_telegram_gets_only_season_posts(tmp_path):
         slots = episode["slots"]
         w = slots[0]["id"]
         return {"winner": w, "runner_up": slots[1]["id"], "kills": {w: 3, slots[1]["id"]: 1}, "champ_kills": 3,
-                "growth": 1.6, "eliminated": [s["id"] for s in slots if s["id"] != w], "duration": 50.0,
-                "spotlight": {"id": slots[2]["id"], "reason": "big"}}
+                "growth": 1.6, "eliminated": [s["id"] for s in slots if s["id"] != w], "duration": 25.0,
+                "spotlight": None, "qualifier": w, "survivors": [w], "format": episode["format"]}
 
     saved = (short_gen.generate, publishers.publish_photo, publishers.publish_telegram, main.OUT_DIR)
     short_gen.generate = fake_generate
@@ -582,7 +626,8 @@ def test_edgy_lexicon_peaks_only_late_and_never_in_metadata():
         roots = [lexicon.peak_root(w) for _, w in peaks]
         assert len(roots) == len(set(roots))
         last = max(D["comic"], key=lambda c: c["f"])
-        assert lexicon.is_peak(last["word"])                                         # финальный вылет
+        if last["f"] / g.FPS >= lexicon.PEAK_MIN_T:
+            assert lexicon.is_peak(last["word"])                                     # финальный вылет
     # названия, описания, комментарии, посты и постеры строятся без словаря «на грани»
     for src in ("src/metadata.py", "src/season_posts.py", "scripts/make_brand.py"):
         code = (ROOT / src).read_text(encoding="utf-8")
@@ -639,33 +684,15 @@ def test_roster_rotation():
 
 
 # ------------------------------------------------------------------ призыв: лайк = подкормка, подписка, 1000
-def test_like_feed_bonus_goes_to_winner_next_fight():
-    """Лайки ролика — подкормка его победителю в следующем бою: +0,5% за лайк, до +12%, один раз."""
-    from src import cta
+def test_like_and_vote_bonuses_are_gone():
+    """Подкормки за лайки и голоса больше нет: механики не было видно в ролике."""
     state = {"videos": []}
     lg = tournament.ensure_league(state, ROSTER, random.Random(3))
+    tournament.add_votes(state, {lg["pool"][0]: 10})
     slots = tournament.episode_slots(lg, state, ROSTER, random.Random(4))
-    assert all(s["like_bonus"] == 0.0 for s in slots)
-    w = slots[0]["id"]
-    tournament.record_episode(state, slots, {"winner": w, "kills": {w: 3},
-                                             "eliminated": [s["id"] for s in slots if s["id"] != w]})
-    tournament.feed_likes(state, w, "vid1")
-    state["videos"].append({"video_id": "vid1", "metrics": {"likes": 9}})
-    assert tournament.like_bonus(state, w) == 0.045
-    state["videos"][-1]["metrics"]["likes"] = 500
-    assert tournament.like_bonus(state, w) == cta.LIKE_BONUS_MAX
-    while not tournament.is_final(lg):                       # три отбора — победитель #1 ждёт финала
-        sl = tournament.episode_slots(lg, state, ROSTER, random.Random(lg["episode"]))
-        assert w not in [s["id"] for s in sl]
-        ww = sl[1]["id"]
-        tournament.record_episode(state, sl, {"winner": ww, "kills": {},
-                                              "eliminated": [s["id"] for s in sl if s["id"] != ww]})
-    fin = tournament.episode_slots(lg, state, ROSTER, random.Random(9))
-    assert next(s for s in fin if s["id"] == w)["like_bonus"] == cta.LIKE_BONUS_MAX
-    tournament.record_episode(state, fin, {"winner": fin[0]["id"], "kills": {},
-                                           "eliminated": [s["id"] for s in fin[1:]]})
-    assert tournament.like_bonus(state, w) == 0.0              # подкормка израсходована
-    assert tournament.like_bonus(state, "nobody") == 0.0
+    assert all(s["like_bonus"] == 0.0 and s["fan_bonus"] == 0.0 for s in slots)
+    tournament.feed_likes(state, slots[0]["id"], "vid1")
+    assert tournament.like_bonus(state, slots[0]["id"]) == 0.0
 
 
 def test_cta_goal_lines():
@@ -678,39 +705,36 @@ def test_cta_goal_lines():
     assert cta.goal(420)["bar"]
     assert cta.goal(1000)["reached"] and "СКОРО" in cta.goal_lines(cta.goal(1203))[0]
     assert cta.goal_text(cta.goal(1000)).startswith("🔓")
-    assert cta.like_lines("final", "Капча", True, 7)[1] == "Капча начнёт сезон 8 сытой"
-    assert cta.like_lines("qualifier", "Скуф", False, 7)[1] == "Скуф придёт в финал сытым"
+    assert cta.like_lines("qualifier", "Скуф", False, 7)[0] == "ЛАЙК, ЕСЛИ УГАДАЛ"
+    assert "Капча" in cta.like_lines("final", "Капча", True, 7)[1]
+    assert not any("подкорм" in x.lower() for x in cta.like_lines("qualifier", "Скуф", False, 7)
+                   + tuple(cta.description_lines(g)) + (cta.comment_line(g),))
     for v in cta.SUB_VARIANTS:
         for stage in range(1, 6):
             lines = cta.sub_lines(v, stage, 7)
             assert all(len(t) <= 24 for t, _ in lines.values())
-    assert set(cta.SUB_VARIANTS) == set(SPACE["sub_cta"])
+    assert bandit.fixed(SPACE)["sub_cta"] in cta.SUB_VARIANTS
 
 
 def test_cta_in_timeline_after_reveal():
-    """Плашка лайка — только после финального вылета (имя чемпиона не спойлер), подписка — на сетке,
-    видео длиннее ровно на сетку с призывом, а режиссёр не считает призыв длиной боя."""
+    """Лайк — после финального вылета, затем карточка: угадавшие, следующий бой, подписка; конец перетекает в начало."""
     from src import short_gen as g
-    for k, stage in enumerate((2, 5)):
-        ep = g.demo_episode(seed=20 + k, stage=stage)
+    for k, (stage, fmt) in enumerate(((2, "duel"), (5, "royale"))):
+        ep = g.demo_episode(seed=20 + k, stage=stage, fmt_=fmt,
+                            guesses={"x": ["@a"]})
         ep["subs"] = 15
         g.EP = ep
-        res = None
-        for d in range(12):
-            res = g.simulate(ep["seed"] * 31 + d)
-            if res:
-                break
+        res = next(r for r in (g.simulate(ep["seed"] * 31 + d) for d in range(40)) if r)
         D = g.build_timeline(*res, cap_seed=k)
         end = D["final_t"] * g.FPS
-        L, S = D["like_cta"], D["sub_cta"]
-        assert end < L["f0"] < L["press"] < L["f1"] == D["bracket"][0]
+        L, E = D["like_cta"], D["end"]
+        assert end < L["f0"] < L["press"] < L["f1"] == E["f0"] < E["press"] < D["total"] - D["loop"]
         champ = D["names"][D["champ"]]
-        assert L["lines"][1].startswith(champ)
-        assert ("сезон" in L["lines"][1]) == (stage == 5)
-        assert D["bracket"][0] < S["f0"] < S["press"] < D["total"] - 20
-        assert D["goal"]["left"] == 985 and D["cta_t"] == g.CTA_EXT
+        assert champ in L["lines"][1]
+        assert D["goal"]["left"] == 985 and E["card"]
+        assert (E["card"]["guess"]) == (stage != 5)
         kinds = [e[1] for e in D["ev"]]
-        assert "cta_like" in kinds and "cta_sub" in kinds
+        assert "cta_like" in kinds and "cta_sub" in kinds and "meme" in kinds
 
 
 def test_cta_frames_and_audio(tmp_path):
@@ -733,13 +757,17 @@ def test_cta_frames_and_audio(tmp_path):
 def test_cta_in_metadata_and_goal_notice():
     from src import cta, main
     state = {}
-    lg = tournament.ensure_league(state, ROSTER, random.Random(1))
-    lab = tournament.labels(lg, NAMES)
-    slots = tournament.episode_slots(lg, state, ROSTER, random.Random(2))
+    rng = random.Random(1)
+    lg = tournament.ensure_league(state, ROSTER, rng)
+    spec = tournament.current_spec(state, rng)
+    nxt = tournament.plan_next(state, rng)
+    lab = tournament.labels(lg, NAMES, spec=spec, next_spec=nxt, by_id=BY_ID)
+    slots = tournament.episode_slots(lg, state, ROSTER, random.Random(2), spec)
     desc = metadata.description(lab, slots, [], ["#shorts"], cta.goal(15))
-    assert "👍 Лайк = подкормка" in desc and "Осталось 985" in desc and len(desc) < 4900
+    assert "👍 Лайк, если угадал" in desc and "Осталось 985" in desc and len(desc) < 4900
+    assert "ники угадавших" in desc and "подкорм" not in desc and "13:00" in desc
     com = metadata.first_comment(lab, False, cta.goal(15))
-    assert "Лайк = подкормка" in com and "1000 подписчиков" in com
+    assert "Кто победит" in com and "1000 подписчиков" in com and "подкорм" not in com
     cfg = {"subscriber_goal": 1000}
     st = {"subscribers": [{"at": "x", "n": 999}]}
     assert main.check_goal(st, cfg) is None
@@ -748,11 +776,51 @@ def test_cta_in_metadata_and_goal_notice():
     assert main.check_goal(st, cfg) is None                    # уведомление — один раз
 
 
+def test_guesses_and_nicks():
+    """Ответы из комментариев: один на автора, неоднозначные не считаются, ники в кадре — без мата и ссылок."""
+    from src import formats
+    duel = {"format": "duel", "ids": ["boomer", "zoomer"], "teams": None, "team_names": None, "boss": None}
+    com = [{"author": "@vasya", "text": "Бумер вывезет", "at": "1"},
+           {"author": "@petya", "text": "зумера жалко, но он победит", "at": "2"},
+           {"author": "@vasya", "text": "нет, зумер", "at": "3"},              # второй ответ того же — не считается
+           {"author": "@kolya", "text": "бумер или зумер, не знаю", "at": "4"},
+           {"author": "@misha", "text": "крутой канал", "at": "5"}]
+    assert formats.match_guesses(duel, com, BY_ID) == {"boomer": ["@vasya"], "zoomer": ["@petya"]}
+    boss = formats.plan_boss([s["id"] for s in ROSTER], set(), random.Random(1))
+    g = formats.match_guesses(boss, [{"author": "@a", "text": "толпа задавит", "at": "1"},
+                                     {"author": "@b", "text": "босс сильнее", "at": "2"}], BY_ID)
+    assert g == {"crowd": ["@a"], "boss": ["@b"]}
+    team = formats.plan_team([s["id"] for s in ROSTER], set(), random.Random(2))
+    tn = team["team_names"][1]["nom"]
+    assert formats.match_guesses(team, [{"author": "@c", "text": f"{tn} вперёд", "at": "1"}], BY_ID) == {"1": ["@c"]}
+    assert formats.safe_nick("@нормальный_ник") == "@нормальный_ник"
+    assert formats.safe_nick("@сука123") is None and formats.safe_nick("t.me/spam") is None
+    assert formats.safe_nick("@очень_длинный_ник_человека").endswith("…")
+    assert formats.guess_line(["@a1", "@b2", "@c3", "@d4", "@e5"]) == "@a1, @b2, @c3 и ещё 2"
+    assert formats.guess_line([]) == ""
+
+
+def test_formats_config():
+    """Каждый паук ростера — в одной команде; пары соперников — из ростера; падежи для «против»."""
+    from src import formats
+    teams = formats.cfg()["teams"]
+    seen = [sid for t in teams.values() for sid in t["ids"]]
+    assert len(seen) == len(set(seen)) and set(BY_ID) <= set(seen)
+    assert all(len(t["ids"]) >= formats.TEAM_SIZE for t in teams.values())
+    assert all(a in BY_ID and b in BY_ID for a, b in formats.cfg()["rivals"])
+    assert formats.gen_case(BY_ID["neuronka"]) == "Нейронки" and formats.gen_case(BY_ID["zoomer"]) == "Зумера"
+    assert formats.gen_case(BY_ID["captcha"]) == "Капчи" and formats.gen_case(BY_ID["pvz"]) == "Пункта Выдачи"
+    assert formats.gen_case(BY_ID["komissiya"]) == "Комиссии" and formats.gen_case(BY_ID["sigma"]) == "Сигмы"
+    for f, d in formats.FORMATS.items():
+        assert d["target"]["tight"] < d["target"]["normal"] < d["target"]["loose"] <= 40
+
+
 # ------------------------------------------------------------------ озвучка поверх ролика (src/jokes.py)
 JOKE_THEMES = ("halloween", "pixel", "casting", "anime", "none")
 SWEAR = re.compile(r"\b(ёб|еб[аеуи]|бля|ху[йеёи]|пизд|сук[аи]\b|муда|залуп|пидор|гандон)", re.I)
 STING_S = {"бадумтсс": 1.6, "сверчки": 2.0, "тромбон": 1.9, "бум": 1.6, "сирена": 1.0, "нет": 0.0}
-SPOKEN_MAX = {"tease": 70, "payoff": 60, "cta_like": 40, "cta_sub": 45, "cta_comment": 50, "hook": 30}
+SPOKEN_MAX = {"tease": 70, "payoff": 60, "cta_like": 40, "cta_sub": 45, "cta_comment": 50, "hook": 30,
+              "comm": 110, "comm_name": 20}
 
 
 def _est_dur(j):
@@ -797,7 +865,8 @@ def test_jokes_config_valid():
                 assert k in jokes.NEED_KEYS, (j["id"], k)
                 vals = v if isinstance(v, list) else [v]
                 ok = {"spider": spider_ids, "theme": JOKE_THEMES, "kind": ("premiere", "qualifier", "final"),
-                      "loc": STAGE_LOCATIONS, "part": ("morning", "evening"), "weekday": range(7)}[k]
+                      "loc": STAGE_LOCATIONS, "part": ("morning", "evening"), "weekday": range(7),
+                      "format": ("duel", "boss", "team", "royale"), "g": ("m", "f")}[k]
                 assert all(x in ok for x in vals), (j["id"], k, v)
         spoken = 0
         for voice, text in j["lines"]:
@@ -823,6 +892,17 @@ def test_jokes_config_valid():
     assert count("tease") >= 20 and count("cta_like") >= 20 and count("cta_sub") >= 20
     assert count("cta_comment") >= 12 and count("hook") >= 8
     assert sum(1 for j in J if j["kind"] in jokes.CONTENT and j["kind"] != "joke") >= 70
+    # комментатор: имя каждого паука и не меньше двух реплик на событие
+    assert {s["id"] for s in ROSTER} <= {j["spider"] for j in J if j["kind"] == "comm_name"}
+    events = {}
+    for j in J:
+        if j["kind"] == "comm":
+            events.setdefault(j["event"], []).append(j)
+    for ev in set(jokes.COMM_PRI) | {"win_boss", "win_crowd", "win_team"}:
+        if ev != "winner":
+            assert len(events.get(ev, [])) >= 2, ev
+    for f in ("duel", "boss", "team", "royale"):
+        assert sum(1 for j in events["start"] if j["need"].get("format") == f) >= 2
 
 
 def test_jokes_conditions_and_relevance():
@@ -954,13 +1034,13 @@ def test_jokes_mix_voice_over_fight(tmp_path):
     vj.write_ogg(x, tmp_path / "v.ogg")
     y, _ = vj.render_joke(tts, jokes.by_id()["cta_sub_lid"], 3)
     vj.write_ogg(y, tmp_path / "s.ogg")
-    ep = g.demo_episode(seed=4, stage=2)
+    ep = g.demo_episode(seed=4, stage=5)
     g.EP = ep
     _, seed, S, kills, size0, D = g.direct(4, 1, log=lambda *a: None)
-    t0 = jokes.place(D, len(x) / vj.SR)
-    assert t0 is not None
+    t0 = 2.5
+    assert t0 + len(x) / vj.SR < D["final_t"] - 1
     segs = [{"file": str(tmp_path / "v.ogg"), "t0": t0, "dur": len(x) / vj.SR},
-            {"file": str(tmp_path / "s.ogg"), "t0": D["final_t"] + 9.0, "dur": len(y) / vj.SR}]
+            {"file": str(tmp_path / "s.ogg"), "t0": D["final_t"] + 2.5, "dur": len(y) / vj.SR}]
     seen = {}
     orig = audio.add_voice
 
@@ -993,7 +1073,8 @@ def test_jokes_mix_voice_over_fight(tmp_path):
     _, a = wavfile.read(tmp_path / "a.wav")
     _, b = wavfile.read(tmp_path / "b.wav")
     a, b = a.astype(float), b.astype(float)
-    assert abs(db(a[: max(sr, i0 - sr)]) - db(b[: max(sr, i0 - sr)])) < 2.0      # до озвучки — как было
+    # до озвучки — как было (с точностью до общей нормализации громкости ролика)
+    assert abs(db(a[: max(sr, i0 - sr)]) - db(b[: max(sr, i0 - sr)])) < 3.0
 
 
 def test_jokes_ducking_releases_in_pauses():
@@ -1013,6 +1094,35 @@ def test_jokes_ducking_releases_in_pauses():
     assert p[int(3.7 * sr)] < 0.05 and bed[int(3.7 * sr)] > 0.97               # пауза — снова обычный уровень
     assert p[int(4.45 * sr)] > 0.5                                             # и приседает чуть заранее
     assert p[int(6.0 * sr):].max() < 0.01 and np.allclose(sfx[-sr:], 1.0, atol=0.01)
+
+
+def test_commentator_plan(tmp_path):
+    """Комментатор: старт с первых секунд, имя перед репликой про паука, без наложений, тишина на вылете,
+    анекдот — в паузе боя; реплики — по кругу (давно не звучавшие первыми)."""
+    from src import jokes, short_gen as g
+    saved = jokes.ASSETS, jokes.INDEX
+    jokes.ASSETS, jokes.INDEX = tmp_path, tmp_path / "index.json"
+    try:
+        idx = _fake_joke_index(tmp_path)
+        used = []
+        for k, fmt in enumerate(("duel", "boss", "team", "royale")):
+            ep = g.demo_episode(seed=30 + k, stage=5 if fmt == "royale" else 2, fmt_=fmt, joke=True)
+            g.EP = ep
+            _, seed, S, kills, size0, D = g.direct(ep["seed"], 1, log=lambda *a: None)
+            segs = jokes.plan_v2(D, ep, used=used, seed=seed, idx=idx)
+            assert segs[0]["slot"] == "comm" and segs[0]["t0"] < 0.5
+            for a, b in zip(segs, segs[1:]):
+                assert a["t0"] + a["dur"] <= b["t0"] + 1e-6, (a["id"], b["id"])
+            for i, s_ in enumerate(segs):
+                assert not (s_["t0"] < D["final_t"] + 0.4 and s_["t0"] + s_["dur"] > D["final_t"] - 0.6), s_["id"]
+                assert s_["t0"] + s_["dur"] <= D["total"] / g.FPS
+                if s_["slot"] == "name":
+                    assert segs[i + 1]["slot"] == "comm" and jokes.by_id()[segs[i + 1]["id"]]["named"]
+            starts = [s_ for s_ in segs if s_["slot"] == "comm" and jokes.by_id()[s_["id"]]["event"] == "start"]
+            assert starts and jokes.by_id()[starts[0]["id"]]["need"]["format"] == fmt
+            used += jokes.used_ids(segs)
+    finally:
+        jokes.ASSETS, jokes.INDEX = saved
 
 
 def test_produce_remembers_jokes(tmp_path):

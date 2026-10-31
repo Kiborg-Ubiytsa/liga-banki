@@ -48,7 +48,7 @@ from matplotlib.path import Path as MPath
 import matplotlib.patheffects as pe
 
 from . import spider_sim as sim
-from . import cta, jokes, lexicon, look, themes
+from . import cta, formats, jokes, lexicon, look, themes
 from .audio import build_audio
 from .brand import BRAND, GOLD, RED, BLUE, ORANGE, CREAM
 
@@ -137,21 +137,122 @@ def episode_kind() -> str:
 
 
 # ------------------------------------------------------------------ физика поверх модели
+ALLY_R = 0.34          # союзники в этом радиусе «наваливаются» вместе (команды и толпа против босса)
+TEAM_HUNT = 0.18       # в командных боях охотятся раньше: бой не должен ждать голода
+
+
 class PhysJar(sim.Jar):
-    """Модель из spider_sim.py + импульсы: удары отбрасывают, тела не перекрываются."""
+    """Модель из spider_sim.py + команды + импульсы: удары отбрасывают, тела не перекрываются.
+
+    team[i] = -1 — каждый сам за себя (битва, дуэль: поведение как в исходной модели);
+    0/1 — команда: своих не трогает, охотится на ближайшего чужого и смелеет рядом с союзниками
+    (сила стаи = сумма сил союзников рядом) — так толпа мелких наваливается на босса."""
     STRIKE_P = 0.10      # вероятность «удара» за шаг для пары в схватке
     KNOCK = 0.9          # скорость отбрасывания проигравшего обмен ударами
     FLING = 1.3          # скорость, с которой отшвыривает выбывшего
     DAMP = 7.0
 
-    def __init__(self, n, seed):
+    def __init__(self, n, seed, team=None):
         super().__init__(n, seed)
         self.vel = np.zeros((n, 2))
         self.strikes = []
+        self.team = np.array(team if team is not None else [-1] * n, dtype=int)
+        self.teamed = bool((self.team >= 0).any())
+        self.hp_max = np.ones(n)                 # у босса запас здоровья больше (make_jar)
+        self.dmg = 1.0                           # множитель урона: в дуэли меньше — бой дольше, больше обменов
+        t = self.team
+        self.enemy = (t[:, None] < 0) | (t[None, :] < 0) | (t[:, None] != t[None, :])
+        np.fill_diagonal(self.enemy, False)
+
+    def _base_step(self):
+        """sim.Jar.step с командами (без команд — то же самое, что исходная модель)."""
+        rng = self.rng
+        alive_idx = np.flatnonzero(self.alive)
+        if len(alive_idx) == 0:
+            return
+        self.hunger[alive_idx] = np.minimum(1.0, self.hunger[alive_idx] + sim.HUNGER_RATE * sim.DT)
+        F = self.strength()
+        diff = self.pos[None, :, :] - self.pos[:, None, :]
+        dist = np.linalg.norm(diff, axis=2)
+        dist[~self.alive, :] = np.inf
+        dist[:, ~self.alive] = np.inf
+        np.fill_diagonal(dist, np.inf)
+        dist_e = np.where(self.enemy, dist, np.inf)
+        thresh = TEAM_HUNT if self.teamed else sim.HUNT_THRESH
+
+        self.state[:] = sim.WANDER
+        speed = np.full(self.n, sim.V_WANDER)
+        for i in alive_idx:
+            j = int(np.argmin(dist_e[i]))
+            if not np.isfinite(dist_e[i, j]):
+                self.head[i] += sim.TURN_NOISE * np.sqrt(sim.DT) * rng.standard_normal()
+                continue
+            sense = sim.SENSE_R * (1 + 2 * self.hunger[i] ** 2) * (1.6 if self.teamed else 1.0)
+            if dist_e[i, j] < sense:
+                ang = np.arctan2(diff[i, j, 1], diff[i, j, 0])
+                Fi = F[i]
+                if self.teamed:
+                    near = (~self.enemy[i]) & (dist[i] < ALLY_R) & self.alive
+                    Fi = F[i] + F[near].sum()
+                if self.hunger[i] > thresh and Fi >= 0.85 * F[j]:
+                    target, self.state[i] = ang, sim.HUNT
+                    speed[i] = sim.V_HUNT * (0.5 + self.hunger[i])
+                elif Fi < F[j]:
+                    target, self.state[i] = ang + np.pi, sim.FLEE
+                    speed[i] = sim.V_FLEE
+                else:
+                    self.head[i] += sim.TURN_NOISE * np.sqrt(sim.DT) * rng.standard_normal()
+                    speed[i] = 0.5 * sim.V_WANDER
+                    continue
+                d = sim.wrap(target - self.head[i])
+                self.head[i] += np.clip(d, -sim.TURN_RATE * sim.DT, sim.TURN_RATE * sim.DT)
+                self.head[i] += 0.3 * np.sqrt(sim.DT) * rng.standard_normal()
+            else:
+                self.head[i] += sim.TURN_NOISE * np.sqrt(sim.DT) * rng.standard_normal()
+                if self.teamed:                     # в командах бродят к центру, а не замирают
+                    to_c = np.arctan2(-self.pos[i, 1], -self.pos[i, 0])
+                    self.head[i] += 0.25 * sim.wrap(to_c - self.head[i]) * sim.DT * 4
+                elif rng.random() < 0.3:
+                    speed[i] = 0.2 * sim.V_WANDER
+
+        r = np.linalg.norm(self.pos, axis=1)
+        phi = np.arctan2(self.pos[:, 1], self.pos[:, 0])
+        near_w = self.alive & (r > sim.R_JAR - 3 * self.size)
+        for i in np.flatnonzero(near_w):
+            if np.cos(self.head[i] - phi[i]) > 0:
+                t1, t2 = phi[i] + np.pi / 2, phi[i] - np.pi / 2
+                self.head[i] = t1 if abs(sim.wrap(t1 - self.head[i])) < abs(sim.wrap(t2 - self.head[i])) else t2
+
+        fighting = np.zeros(self.n, dtype=bool)
+        for i in alive_idx:
+            for j in alive_idx:
+                if j <= i or not (self.alive[i] and self.alive[j]) or not self.enemy[i, j]:
+                    continue
+                if dist[i, j] < sim.CONTACT_K * (self.size[i] + self.size[j]):
+                    fighting[[i, j]] = True
+                    share_i = F[j] / (F[i] + F[j])
+                    self.hp[i] -= self.dmg * sim.DAMAGE_K * sim.DT * share_i * rng.uniform(0.5, 1.5)
+                    self.hp[j] -= self.dmg * sim.DAMAGE_K * sim.DT * (1 - share_i) * rng.uniform(0.5, 1.5)
+                    self.head[i] = np.arctan2(diff[i, j, 1], diff[i, j, 0])
+                    self.head[j] = self.head[i] + np.pi
+                    self._resolve(i, j)
+                    self._resolve(j, i)
+        self.state[fighting & self.alive] = sim.FIGHT
+        speed[fighting] = 0.02
+
+        speed[~self.alive] = 0.0
+        self.speed = speed
+        self.pos += (speed * sim.DT)[:, None] * np.c_[np.cos(self.head), np.sin(self.head)]
+        r = np.linalg.norm(self.pos, axis=1)
+        lim = sim.R_JAR - self.size * 1.5
+        out = r > lim
+        self.pos[out] *= (lim[out] / r[out])[:, None]
+        self.phase += speed * sim.DT * 120
+        self.t += sim.DT
 
     def step(self):
         alive0 = self.alive.copy()
-        super().step()
+        self._base_step()
         rng, pos, size = self.rng, self.pos, self.size
         self.strikes = []
         F = self.strength()
@@ -162,7 +263,8 @@ class PhysJar(sim.Jar):
                 d = pos[j] - pos[i]
                 dist = float(np.hypot(*d)) + 1e-9
                 u = d / dist
-                if fighting[i] and fighting[j] and dist < sim.CONTACT_K * (size[i] + size[j]) * 1.05:
+                if (fighting[i] and fighting[j] and self.enemy[i, j]
+                        and dist < sim.CONTACT_K * (size[i] + size[j]) * 1.05):
                     if rng.random() < self.STRIKE_P:
                         p_i = F[i] / (F[i] + F[j] + 1e-12)          # кто кого — по силе
                         w, l = (i, j) if rng.random() < p_i else (j, i)
@@ -170,7 +272,7 @@ class PhysJar(sim.Jar):
                         self.vel[l] += sgn * u * self.KNOCK
                         self.vel[w] -= sgn * u * self.KNOCK * 0.25
                         self.strikes.append((int(w), int(l), (pos[i] + pos[j]) / 2))
-                elif not (fighting[i] and fighting[j]):
+                else:
                     min_d = 1.05 * (size[i] + size[j])               # тела не проходят насквозь
                     if dist < min_d:
                         push = (min_d - dist) / 2
@@ -192,30 +294,114 @@ class PhysJar(sim.Jar):
             self.vel[out] -= (1.4 * np.maximum(vn, 0))[:, None] * nrm
             pos[out] = nrm * lim[out][:, None]
 
+    def _resolve(self, victim, killer):
+        """Как в модели, но лечение — до своего запаса здоровья (у босса он больше единицы)."""
+        if self.hp[victim] > 0 or not self.alive[victim]:
+            return
+        self.alive[victim] = False
+        self.state[victim] = sim.WANDER
+        if self.alive[killer] and self.hp[killer] > 0:
+            self.size[killer] = np.sqrt(self.size[killer] ** 2 + 0.5 * self.size[victim] ** 2)
+            self.hunger[killer] = 0.0
+            self.hp[killer] = min(self.hp_max[killer], self.hp[killer] + 0.5)
+            self.kills[killer] += 1
+            self.events.append((self.t, f"#{killer} съел #{victim}"))
+        else:
+            self.alive[killer] = False
+            self.events.append((self.t, f"#{killer} и #{victim} убили друг друга"))
+
+    def teams_alive(self) -> set:
+        return {int(t) for t in self.team[self.alive]}
+
 
 # ------------------------------------------------------------------ симуляция
-def make_jar(seed):
-    j = PhysJar(N, seed)
-    rng = np.random.default_rng(seed + 77)
+BOSS_K = 2.15          # во сколько раз босс крупнее мелких
+DUEL_DMG = 0.4         # в дуэли урон слабее: больше обменов ударами, бой не кончается за секунду
+BOSS_HP = 2.0          # запас здоровья босса (у остальных 1): толпа наваливается разом
+
+
+def fmt() -> str:
+    return EP.get("format") or "royale"
+
+
+def team_array() -> np.ndarray:
+    return np.array([s["team"] if s.get("team") is not None else -1 for s in EP["slots"]], dtype=int)
+
+
+def _spread(rng, n, r_max=0.82, gap=0.33, region=None):
     pts, tries = [], 0
-    while len(pts) < N:
+    while len(pts) < n:
         tries += 1
         if tries > 5000:
-            pts, tries = [], 0
-        r = 0.82 * np.sqrt(rng.random())
+            pts, tries, gap = [], 0, gap * 0.9
+        r = r_max * np.sqrt(rng.random())
         a = 2 * np.pi * rng.random()
         p = np.array([r * np.cos(a), r * np.sin(a)])
-        if all(np.linalg.norm(p - q) > 0.33 for q in pts):
+        if region is not None and not region(p):
+            continue
+        if all(np.linalg.norm(p - q) > gap for q in pts):
             pts.append(p)
-    j.pos = np.array(pts)
-    j.hunger[:] = rng.uniform(0, 0.12, N)
-    j.size[:] = rng.uniform(0.034, 0.058, N)
-    bonus = np.array([s.get("fan_bonus", 0.0) + s.get("like_bonus", 0.0) for s in EP["slots"]])
-    j.size[:] *= 1 + bonus                     # подкормка болельщиков: голоса в комментах + лайки
+    return pts
+
+
+def make_jar(seed):
+    f = fmt()
+    team = team_array()
+    j = PhysJar(N, seed, team if (team >= 0).any() else None)
+    rng = np.random.default_rng(seed + 77)
+    if f == "duel":                            # друг напротив друга
+        a = 2 * np.pi * rng.random()
+        r = rng.uniform(0.38, 0.5)
+        j.pos = np.array([[r * np.cos(a), r * np.sin(a)], [-r * np.cos(a), -r * np.sin(a)]])
+        j.head = np.array([a + np.pi, a]) + rng.uniform(-0.6, 0.6, 2)
+        base = rng.uniform(0.045, 0.055)
+        j.size[:] = base * rng.uniform(0.94, 1.06, N)
+        j.hunger[:] = rng.uniform(0.38, 0.5, N)
+        j.dmg = DUEL_DMG
+    elif f == "boss":                          # босс в центре, толпа по кругу
+        b = int(np.flatnonzero(team == 0)[0])
+        small = [i for i in range(N) if i != b]
+        ring = rng.uniform(0, 2 * np.pi)
+        pos = np.zeros((N, 2))
+        for k, i in enumerate(small):
+            a = ring + 2 * np.pi * k / len(small) + rng.uniform(-0.15, 0.15)
+            r = rng.uniform(0.62, 0.8)
+            pos[i] = (r * np.cos(a), r * np.sin(a))
+        pos[b] = rng.uniform(-0.08, 0.08, 2)
+        j.pos = pos
+        j.size[:] = rng.uniform(0.03, 0.04, N)
+        j.size[b] = BOSS_K * float(np.mean(j.size[small])) * rng.uniform(0.95, 1.05)
+        j.hp[b] = j.hp_max[b] = BOSS_HP
+        j.hunger[:] = rng.uniform(0.2, 0.35, N)
+    elif f == "team":                          # команды на своих половинах
+        a = 2 * np.pi * rng.random()
+        u = np.array([np.cos(a), np.sin(a)])
+        pos = np.zeros((N, 2))
+        for t in (0, 1):
+            idx = np.flatnonzero(team == t)
+            sgn = 1 if t == 0 else -1
+            pts = _spread(rng, len(idx), 0.82, 0.25, region=lambda p, s=sgn: s * float(p @ u) > 0.22)
+            for i, p in zip(idx, pts):
+                pos[i] = p
+        j.pos = pos
+        j.size[:] = rng.uniform(0.036, 0.052, N)
+        j.hunger[:] = rng.uniform(0.15, 0.3, N)
+    else:
+        j.pos = np.array(_spread(rng, N))
+        j.hunger[:] = rng.uniform(0, 0.12, N)
+        j.size[:] = rng.uniform(0.034, 0.058, N)
     return j
 
 
+def finished(j) -> bool:
+    if j.teamed:
+        return len(j.teams_alive()) <= 1
+    return j.alive.sum() <= 1
+
+
 def simulate(seed, max_steps=6000):
+    global N
+    N = len(EP["slots"])                       # число пауков — по формату эпизода
     j = make_jar(seed)
     size0 = j.size.copy()
     keys = ("pos", "head", "size", "alive", "state", "hp", "phase", "hunger", "speed")
@@ -227,6 +413,7 @@ def simulate(seed, max_steps=6000):
 
     snap()
     kills, strikes, step, final = [], [], 0, None
+    tail = 120 if fmt() != "royale" else 300
     while step < max_steps:
         a0, k0, p0 = j.alive.copy(), j.kills.copy(), j.pos.copy()
         j.step()
@@ -243,14 +430,20 @@ def simulate(seed, max_steps=6000):
                 kl = -1
             kills.append(dict(step=step, killer=kl, victim=int(v), pos=p0[v].copy(),
                               alive_after=int(j.alive.sum())))
-        if final is None and j.alive.sum() <= 1:
+        if final is None and finished(j):
             final = step
-        if final is not None and step >= final + 300:
+        if final is not None and step >= final + tail:
             break
-    if final is None or j.alive.sum() != 1 or len(kills) < 6 or kills[-1]["killer"] < 0:
+    need = FORMATS_MIN_KILLS.get(fmt(), 6)
+    if final is None or not j.alive.any() or len(kills) < need or kills[-1]["killer"] < 0:
+        return None
+    if not j.teamed and j.alive.sum() != 1:
         return None
     S = {k: np.array(v) for k, v in snaps.items()}
     return S, kills, size0, strikes
+
+
+FORMATS_MIN_KILLS = {"duel": 1, "boss": 3, "team": 4, "royale": 6}
 
 
 def interp(S, s):
@@ -272,7 +465,13 @@ def interp(S, s):
 # ------------------------------------------------------------------ режиссёр
 # Принцип: до финального вылета ролик ничем не выдаёт победителя. Всё, что видно в бою
 # (подписи, цвета, слоу-мо, камера, VS), строится по правилам, одинаковым для любого паука,
-# или по фактам, известным до боя. Победитель впервые выделяется в аутро.
+# или по фактам, известным до боя. Победитель впервые выделяется в концовке.
+#
+# Раскладка ролика (короткий формат, 2026-11-01): бой с первого кадра — пауки уже в банке и бегут,
+# поверх 2 секунды висит ставка (opening: «НА КОГО СТАВИШЬ?», имена через VS или ставки формата).
+# Пустые отрезки идут быстро, слоу-мо — короткое. Концовка ≈ 5 с: имя победителя, «лайк, если угадал»,
+# ники угадавших и карточка следующего боя с кнопкой подписки; последние кадры перетекают в первый
+# (ролик закольцован: повтор в Shorts засчитывается и поднимает досмотр).
 SPOT_SUB = {
     "big": ("самый крупный. главный фаворит", "самая крупная. главный фаворит"),
     "small": ("самый мелкий. шансов — ноль?", "самая мелкая. шансов — ноль?"),
@@ -284,7 +483,7 @@ SPOT_OUT = lexicon.SPOT_OUT                    # подпись, если «за
 
 
 def spotlight_reason(slots: list[dict], seed: int) -> str:
-    """Кого представить в интро — решается по эпизоду, до боя и без знания исхода."""
+    """Кого представить в интро — решается по эпизоду, до боя и без знания исхода (старые выпуски)."""
     reasons = ["big", "small", "any"]
     if any(s.get("fan_bonus", 0) > 0.005 for s in slots):
         reasons.append("fan")
@@ -309,28 +508,66 @@ def spotlight_index(slots: list[dict], size0, reason: str, seed: int) -> int:
     return int(rng.integers(0, len(slots)))
 
 
-def build_timeline(S, kills, size0, strikes, cap_seed=0):
+OPEN_T = 2.2            # ставка поверх банки, с
+RULES_T = (2.3, 2.6)    # подсказка «правила банки»: начало, длительность
+FREEZE_F = 14           # стоп-кадр на финальном вылете, кадров
+REVEAL_O = 0.45         # имя победителя — через столько секунд после вылета
+LIKE_O = (1.0, 1.7)     # плашка «лайк, если угадал»: появилась / паук нажал (с после вылета)
+END_O = 2.2             # карточка «угадавшие + следующий бой + подписка»
+END_PRESS = 1.15        # паук жмёт «подписаться» через столько секунд после карточки
+LOOP_F = 12             # кадров перетекания в первый кадр
+OUTRO_LEN = 5.3         # длина концовки после вылета, с (без перетекания)
+SPEED = {"tight": 1.25, "normal": 1.0, "loose": 0.8}
+
+
+def winner_info(S, kills, slots) -> dict:
+    """Кто победил и кто проходит дальше — по концу симуляции (известно только режиссёру)."""
+    team = np.array([s["team"] if s.get("team") is not None else -1 for s in slots], dtype=int)
+    alive = [int(i) for i in np.flatnonzero(S["alive"][-1])]
+    f = fmt()
+    kills_by = {}
+    for k in kills:
+        if k["killer"] >= 0:
+            kills_by[k["killer"]] = kills_by.get(k["killer"], 0) + 1
+    teams_alive = {int(team[i]) for i in alive}
+    if f in ("team", "boss"):
+        wt = min(teams_alive) if teams_alive else 0
+        if f == "boss" and wt == 1:                       # толпа победила: дальше тот, кто добил босса
+            b = int(np.flatnonzero(team == 0)[0])
+            q = next((k["killer"] for k in kills if k["victim"] == b and k["killer"] >= 0), alive[0])
+        else:
+            mates = [i for i in range(len(slots)) if team[i] == wt]
+            q = max(mates, key=lambda i: (kills_by.get(i, 0), i in alive, float(S["size"][-1][i])))
+        return {"champ": int(q), "alive": alive, "teams_alive": teams_alive, "win_team": wt, "kills_by": kills_by}
+    return {"champ": alive[0], "alive": alive, "teams_alive": teams_alive, "win_team": None, "kills_by": kills_by}
+
+
+def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
     P_ = EP["params"]
-    pace = float(P_.get("pace", 1.0))
+    f = fmt()
     rich = P_.get("comic", "normal") == "rich"
-    champ = int(np.flatnonzero(S["alive"][-1])[0])
-    boss = kills[-1]["victim"]
     slots = EP["slots"]
-    names = {i: slots[i]["name"] for i in range(N)}
-    acc = {i: slots[i]["acc"] for i in range(N)}
-    fem = {i: slots[i].get("g") == "f" for i in range(N)}
+    n = len(slots)
+    team = np.array([s["team"] if s.get("team") is not None else -1 for s in slots], dtype=int)
+    W = winner_info(S, kills, slots)
+    champ = W["champ"]
+    boss = kills[-1]["victim"]                         # последний выбывший (у дуэли — проигравший)
+    names = {i: slots[i]["name"] for i in range(n)}
+    acc = {i: slots[i]["acc"] for i in range(n)}
+    fem = {i: slots[i].get("g") == "f" for i in range(n)}
     rank = int(np.flatnonzero(np.argsort(size0) == champ)[0])
-    reason = spotlight_reason(slots, EP.get("seed", 0))
-    spot = spotlight_index(slots, size0, reason, EP.get("seed", 0))
-    SP = names[spot].upper()
+    boss_i = int(np.flatnonzero(team == 0)[0]) if f == "boss" else -1
+    tnames = EP.get("team_names") or [{"nom": "Красные", "gen": "Красных"}, {"nom": "Синие", "gen": "Синих"}]
+    length = P_.get("length", "normal")
+    mult = SPEED.get(length, 1.0) * speed_k
 
     rng = np.random.default_rng(5)
     rc = np.random.default_rng(cap_seed + 991)
     th = TH()
     TX = th["text"]
 
-    def gx(i, m, f):
-        return f if fem[i] else m
+    def gx(i, m, f_):
+        return f_ if fem[i] else m
 
     def verb(i):
         return pick(rc, th["verbs"])[1 if fem[i] else 0]
@@ -357,25 +594,27 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
 
     # стороны VS-плашки — монеткой, цвета нейтральные: по плашке исход не угадать
     vs_pair = (champ, boss) if rc.random() < 0.5 else (boss, champ)
-    duel_step = kills[-2]["step"]
+    duel_step = kills[-2]["step"] if len(kills) >= 2 else 0
     duel_sizes = (float(S["size"][duel_step][champ]), float(S["size"][duel_step][boss]))
+    kind = episode_kind()
+    final_ep = kind == "final"
     D = dict(frames=[], ev=[], caps=[], feed=[], shocks=[], flashes=[], counter=[],
              fatal=[], shrink={}, comic=[], action=[], names=names, champ=champ, boss=boss,
              rank=rank, rules=None, bracket=None, bk=EP.get("bracket"),
-             loc=EP.get("location", "pickles"), spot=spot, spot_reason=reason,
+             loc=EP.get("location", "pickles"), spot=-1, spot_reason=None, spot_sub="",
              vs_pair=vs_pair, duel_sizes=duel_sizes, theme=EP.get("theme"),
-             crown_drop=None, confetti=[], fireworks=[], like_cta=None, sub_cta=None,
-             cta_t=CTA_EXT if EP.get("bracket") else 0.0,
-             goal=cta.goal(EP.get("subs"), EP.get("subs_goal") or cta.SUBS_GOAL))
-    kind = episode_kind()
-    final_ep = kind == "final"
-    PRE = OPENER_T.get(kind, 0.0)
-    P0 = int(round(PRE * FPS))
-    D.update(kind=kind, pre_t=PRE, opener=(0, P0) if P0 else None)
+             crown_drop=None, confetti=[], fireworks=[], like_cta=None, sub_cta=None, cta_t=0.0,
+             goal=cta.goal(EP.get("subs"), EP.get("subs_goal") or cta.SUBS_GOAL),
+             fmt=f, team=team, team_names=tnames, boss_i=boss_i, win=W, calls=[], end=None,
+             opening=None, loop=LOOP_F, target_len=EP.get("target_len"))
+    D.update(kind=kind, pre_t=0.0, opener=None)
     fi = 0
 
-    def ev(kind, at=None, **kw):
-        D["ev"].append(((fi if at is None else at) / FPS, kind, kw))
+    def ev(kind_, at=None, **kw):
+        D["ev"].append(((fi if at is None else at) / FPS, kind_, kw))
+
+    def call(kind_, at=None, **kw):                   # события для комментатора (src/jokes.py)
+        D["calls"].append(((fi if at is None else at) / FPS, kind_, kw))
 
     def cap(text, sub="", color="white", dur=1.6, big=False, at=None, sfx=True):
         f0 = fi if at is None else at
@@ -397,29 +636,32 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         ev("comic", big=big)
 
     cam = HOME.copy()
-    logz = np.log(1.3)
-    st = dict(shake=0.0, punch=0.0, slow=0.0, letter=1.0)
+    logz = np.log(1.0)
+    if f == "duel":                                    # двое — сразу крупнее
+        cam = (S["pos"][0][0] + S["pos"][0][1]) / 2 + np.array([0.0, 0.08])
+        logz = np.log(1.55)
+    st = dict(shake=0.0, punch=0.0, slow=0.0, letter=0.0)
     P = dict(p=np.zeros((0, 2)), v=np.zeros((0, 2)), life=np.zeros(0), life0=np.zeros(0),
              r=np.zeros(0), c=np.zeros((0, 3)))
     stains = dict(p=np.zeros((0, 2)), r=np.zeros(0), c=np.zeros((0, 3)))
 
-    def spawn(pos, n, power, color, fluid=None):
+    def spawn(pos, k, power, color, fluid=None):
         """Брызги в цвет паука (или «соус» приёма) + золотые искры. Без крови."""
-        ang = rng.uniform(0, 2 * np.pi, n)
-        spd = rng.uniform(0.25, 1.4, n) * power
+        ang = rng.uniform(0, 2 * np.pi, k)
+        spd = rng.uniform(0.25, 1.4, k) * power
         v = np.c_[np.cos(ang), np.sin(ang)] * spd[:, None]
         base = np.array(matplotlib.colors.to_rgb(color))
         pal = np.array(fluid if fluid is not None else
                        [np.clip(base * 1.35, 0, 1), base * 0.75, np.clip(base * 1.1 + 0.1, 0, 1)])
-        cols = pal[rng.integers(0, 3, n)]
-        sparks = rng.random(n) < 0.2
+        cols = pal[rng.integers(0, 3, k)]
+        sparks = rng.random(k) < 0.2
         cols[sparks] = matplotlib.colors.to_rgb(GOLD)
-        life0 = rng.uniform(0.25, 0.8, n)
-        P["p"] = np.vstack([P["p"], np.repeat(pos[None], n, 0)])
+        life0 = rng.uniform(0.25, 0.8, k)
+        P["p"] = np.vstack([P["p"], np.repeat(pos[None], k, 0)])
         P["v"] = np.vstack([P["v"], v])
         P["life"] = np.r_[P["life"], life0]
         P["life0"] = np.r_[P["life0"], life0]
-        P["r"] = np.r_[P["r"], rng.uniform(0.0022, 0.0065, n) * (1 + 0.25 * power)]
+        P["r"] = np.r_[P["r"], rng.uniform(0.0022, 0.0065, k) * (1 + 0.25 * power)]
         P["c"] = np.vstack([P["c"], cols])
 
     def step_particles(dt):
@@ -433,8 +675,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             stains["p"] = np.vstack([stains["p"], P["p"][dead]])
             stains["r"] = np.r_[stains["r"], P["r"][dead] * 1.1]
             stains["c"] = np.vstack([stains["c"], P["c"][dead] * 0.85])
-            for k in P:
-                P[k] = P[k][~dead]
+            for k_ in P:
+                P[k_] = P[k_][~dead]
         r = np.linalg.norm(P["p"], axis=1)
         out = r > 0.985
         if out.any():
@@ -463,139 +705,59 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         cam = cam + (np.asarray(target) - cam) * kc
         logz = logz + (np.log(z_target) - logz) * kz
 
-    # ---------------- ЗАСТАВКА СОБЫТИЯ (премьера / финал) ----------------
-    # Идёт до сброса пауков; всё интро ниже сдвигается на P0 кадров.
-    if kind == "premiere":
-        ev("lid_drop", at=0)
-        ev("lid_slam", at=int(LID["slam"] * FPS))
-        ev("lid_twist", at=int(LID["twist"] * FPS))
-        ev("lid_pop", at=int(LID["pop"] * FPS))
-        D["flashes"].append((int(LID["pop"] * FPS) + 1, "white", 0.55))
-        D["comic"].append(dict(f=int(LID["pop"] * FPS) + 1, word="ЧПОК!", pos=np.array([0.0, 0.25]), big=True,
-                               rot=-8.0, jit=np.random.default_rng(cap_seed + 3).uniform(0.85, 1.15, 8)))
-    elif final_ep:
-        ev("drumroll", at=0)
-        ev("fanfare", at=int(FIN["slam"] * FPS))
-        ev("crowd", at=int(FIN["slam"] * FPS), dur=3.2)
-        ev("whoosh_out", at=P0 - 9)
-        D["flashes"].append((int(FIN["slam"] * FPS), "white", 0.45))
-        D["flashes"].append((P0, GOLD, 0.35))
-        D["confetti"].append((int(FIN["slam"] * FPS), 21))
+    # ---------------- ПЕРВАЯ СЕКУНДА: ставка поверх уже идущего боя ----------------
+    opening = P_.get("opening", "bet")
+    big_t, small_t = EP.get("stakes") or ("ВЫЖИВЕТ ОДИН", "")
+    sides = EP.get("sides") or ("", "")
+    if opening == "versus" and not sides[0]:
+        opening = "bet"                                 # у битвы двенадцати сторон нет
+    hook_txt = TX["hooks"].get("bet", "НА КОГО\nСТАВИШЬ?")
+    D["opening"] = dict(f0=0, f1=int(OPEN_T * FPS), kind=opening, sides=sides, big=big_t, small=small_t,
+                        hook=hook_txt, final=final_ep, premiere=kind == "premiere",
+                        season=EP.get("season"), theme_name=th.get("name") or "")
+    ev("jingle", at=0)
+    ev("slam", at=1)
+    ev("whoosh_out", at=int(OPEN_T * FPS) - 8)
+    call("start", at=int(0.15 * FPS))
+    D["rules"] = (int(RULES_T[0] * FPS), int((RULES_T[0] + RULES_T[1]) * FPS))
+    if f == "royale":
+        D["counter"].append((0, n))
 
-    # ---------------- ИНТРО ----------------
-    INTRO = P0 + int(5.4 * FPS)
-    order = [int(i) for i in np.random.default_rng(cap_seed + 13).permutation(N)]
-    drop_t = {i: PRE + 0.35 + 0.1 * k for k, i in enumerate(order)}
-    dropped = 0
-    if not P0:
-        ev("jingle", at=0)
-    cap(TX["count_final"] if final_ep else TX["count"], EP.get("intro_sub", "1 банка"), at=P0 + 1, dur=1.75,
-        sfx=False)
-    ev("slam", at=P0 + 1)
-    k_feed = 0
-    for i in range(N):
-        b = slots[i].get("fan_bonus", 0.0)
-        bl = slots[i].get("like_bonus", 0.0)
-        if slots[i].get("wildcard"):
-            D["feed"].append((P0 + int(0.5 * FPS) + 14 * k_feed, f"{names[i]} — wildcard от зрителей", False, -1))
-            k_feed += 1
-        elif b > 0.005 or bl > 0.0:
-            if b > 0.005 and bl > 0.0:
-                line = f"{names[i]}: +{cta.pct(b + bl)}% от фанатов и лайков"
-            elif bl > 0.0:
-                line = f"лайки подкормили {acc[i]}: +{cta.pct(bl)}%"
-            else:
-                line = f"фанаты подкормили {acc[i]}: +{round(b * 100)}%"
-            D["feed"].append((P0 + int(0.5 * FPS) + 14 * k_feed, line, False, -1))
-            k_feed += 1
-    hook_txt = TX["hooks"][P_.get("hook", "one_left")]
-    if reason in SPOT_SUB:
-        spot_sub = SPOT_SUB[reason][1 if fem[spot] else 0].format(
-            bonus=round(slots[spot].get("fan_bonus", 0) * 100))
-    else:
-        spot_sub = slots[spot].get("tag") or "запомни. посмотрим, как далеко зайдёт"
-    D["spot_sub"] = spot_sub
-    pos0 = S["pos"][0]
-    for fi in range(INTRO):
-        t = fi / FPS                       # время от начала ролика (сброс пауков сдвинут на заставку)
-        u = t - PRE                        # время от конца заставки — по нему идёт обычное интро
-        vis = np.zeros((N, 2))
-        nd = 0
-        for i in range(N):
-            p = (t - drop_t[i]) / 0.22
-            if p >= 0:
-                nd += 1
-                e = ease(p)
-                vis[i] = (1 + 1.8 * (1 - e) ** 2, min(1.0, p * 1.5))
-        if nd > dropped:
-            for _ in range(nd - dropped):
-                ev("thud")
-            dropped = nd
-            D["counter"].append((fi, nd))
-        if kind == "premiere" and fi == int(LID["slam"] * FPS):
-            st["shake"] += 0.03
-            st["punch"] += 0.08
-        if final_ep and fi == int(FIN["slam"] * FPS):
-            st["shake"] += 0.04
-            st["punch"] += 0.1
-        if fi == P0 + int(1.95 * FPS):
-            cap(hook_txt, color=RED, dur=1.35, sfx=False)
-            ev("slam_big")
-            st["shake"] += 0.02
-            st["punch"] += 0.06
-        if fi == P0 + int(3.25 * FPS):
-            ev("whoosh_in")
-        if fi == P0 + int(3.4 * FPS):
-            cap(f"ЭТО {SP}", spot_sub, color=CREAM, dur=1.6)
-        if fi == P0 + int(5.0 * FPS):
-            ev("whoosh_out")
-        if 3.25 <= u < 5.0:
-            move_cam(pos0[spot] + np.array([0, 0.05]), 3.0, 0.16, 0.14)
-        elif u < 3.25:
-            move_cam(HOME, 1.0, 0.05, 0.03)
-        else:
-            move_cam(HOME, 1.0, 0.18, 0.16)
-        st["shake"] *= 0.85
-        st["punch"] *= 0.85
-        st["letter"] = 1.0
-        record(0.0, vis, "intro", dict(idle=fi))
-
-    # ---------------- СИМУЛЯЦИЯ ----------------
-    fi = INTRO
-    ev("drop")
-    ev("lid", at=fi)
-    cap(pick(rc, TX["start_title"]), pick(rc, TX["start_sub"]), dur=1.5)
-    D["rules"] = (INTRO + 4, INTRO + 4 + int(3.8 * FPS))
-    # слоу-мо: первый вылет, всё начиная с тройки, любой второй+ вылет на счету паука
-    # и всё, что касается паука из интро. Одинаково для всех — победителя так не вычислить.
+    # ---------------- БОЙ ----------------
     key, so_far = [], {}
     for i, k in enumerate(kills):
         kl = k["killer"]
         so_far[kl] = so_far.get(kl, 0) + 1
-        key.append(i == 0 or k["alive_after"] <= 3 or (kl >= 0 and so_far[kl] >= 2)
-                   or spot in (kl, k["victim"]))
+        if f == "royale":
+            kk = i == 0 or k["alive_after"] <= 3 or (kl >= 0 and so_far[kl] >= 2)
+        elif f == "duel":
+            kk = True
+        else:
+            vt = team[k["victim"]]
+            left_v = int(sum(1 for j_ in range(n) if team[j_] == vt and S["alive"][k["step"]][j_]))
+            kk = i == 0 or left_v <= 1 or k["victim"] == boss_i or (kl >= 0 and so_far[kl] >= 3)
+        key.append(kk)
     final_step = kills[-1]["step"]
     windows = []
     for k, kk in zip(kills, key):
         if kk:
             last = k["step"] == final_step
-            windows.append((k["step"] - (34 if last else 14), k["step"] + (6 if last else 8),
-                            last, k))
+            windows.append((k["step"] - (12 if last else 6), k["step"] + (5 if last else 4), last, k))
     triggered = [False] * len(kills)
     first_step = kills[0]["step"]
     champ_kills = boss_kills = 0
-    run_kills = {}                               # счёт вылетов по ходу боя (для подписей)
-    hot = []                                     # кто уже получил подпись «в ударе»
+    run_kills = {}
+    hot = []
     chaos_done = False
     vs_start = vs_end = None
     vs_wait_step = None
-    close_said = False
+    close_said = contact_said = boss_low_said = False
     freeze = 0
     outro_start = None
-    s, speed = 0.0, 3.0
+    s, speed = 0.0, 1.0 * mult
     in_window_prev = False
     T = len(S["pos"])
-    sp_i = 0                                 # указатель по ударам (strikes отсортированы по шагу)
+    sp_i = 0
 
     def pair_dist(i_step):
         A = np.flatnonzero(S["alive"][i_step])
@@ -603,8 +765,14 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             return 9.0, A
         p = S["pos"][i_step][A]
         d = np.linalg.norm(p[:, None] - p[None], axis=2)
+        if f in ("team", "boss"):
+            tA = team[A]
+            d[tA[:, None] == tA[None, :]] = 9
         np.fill_diagonal(d, 9)
         return float(d.min()), A
+
+    def team_left(i_step, t):
+        return int(sum(1 for j_ in range(n) if team[j_] == t and S["alive"][i_step][j_]))
 
     while True:
         i = min(int(s), T - 2)
@@ -615,21 +783,24 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 break
         dmin, A = pair_dist(i)
         n_alive = len(A)
+        action = (S["state"][i][A] == sim.FIGHT).any() or dmin < 0.3
 
         if outro_start is not None:
             tgt = 0.25
         elif vs_start is not None and fi < vs_end:
-            tgt = 0.08
+            tgt = 0.12
         elif win is not None:
-            tgt = 0.09 if win[2] else 0.2
+            tgt = 0.16 if win[2] else 0.35
+        elif f == "duel":
+            tgt = (0.9 if action else 2.6 if dmin > 0.5 else 1.6) * mult
         elif n_alive == 2:
-            tgt = (2.4 if dmin > 0.8 else 1.2 if dmin > 0.45 else 0.55) * pace
+            tgt = (3.0 if dmin > 0.8 else 1.6 if dmin > 0.45 else 0.8) * mult
+        elif s < first_step:
+            tgt = (1.6 if action else 4.0) * mult
         else:
-            action = (S["state"][i][A] == sim.FIGHT).any() or dmin < 0.3
-            if s < first_step:
-                tgt = (1.0 if action else 3.2) * pace
-            else:
-                tgt = (0.55 if action else 1.9) * pace
+            tgt = (1.0 if action else 2.8) * mult
+        if fi < int(0.6 * FPS) and outro_start is None:      # первая секунда — бег, но без мельтешения
+            tgt = min(tgt, 1.6 * mult)
         speed += (tgt - speed) * 0.25
         if freeze > 0:
             freeze -= 1
@@ -643,7 +814,6 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
 
         s_new = min(s + spd, T - 2.0)
 
-        # --- комикс-удары по событиям физики ---
         while sp_i < len(strikes) and strikes[sp_i]["step"] <= s_new:
             sk_ = strikes[sp_i]
             sp_i += 1
@@ -653,7 +823,23 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             if visible:
                 comic(pick(rc, th["hit_words"]), sk_["pos"])
 
-        # --- вылеты ---
+        if f == "duel" and not contact_said and outro_start is None and (S["state"][i] == sim.FIGHT).any():
+            contact_said = True
+            cap(pick(rc, ["СХЛЕСТНУЛИСЬ!", "ПОНЕСЛАСЬ!", "ЛОБ В ЛОБ!", "ЗАРУБА!"]), color=RED, dur=1.0)
+            call("contact")
+        if (f == "duel" and not close_said and outro_start is None
+                and min(float(S["hp"][i][0]), float(S["hp"][i][1])) < 0.35):
+            close_said = True
+            cap(peaky("close", lexicon.PEAK_P["close"]), color=RED, dur=1.2)
+            call("close")
+            ev("meme", sound="boom")
+        if f == "boss" and not boss_low_said and outro_start is None and S["alive"][i][boss_i] \
+                and float(S["hp"][i][boss_i]) < 0.6:
+            boss_low_said = True
+            cap("БОСС ШАТАЕТСЯ!", "толпа, жми!", color=RED, dur=1.3)
+            call("boss_low", who=boss_i)
+            ev("meme", sound="error")
+
         for idx, k in enumerate(kills):
             if triggered[idx] or k["step"] > s_new:
                 continue
@@ -665,11 +851,10 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
             D["shocks"].append((fi, vpos.copy(), 2 if last else 1 if big else 0))
             spawn(vpos, 130 if last else 70 if big else 32, 2.2 if last else 1.5 if big else 1.0,
                   slots[vc].get("color", "#8b5a2b"), th["finishers"][fin][2] if fin else None)
-            D["flashes"].append((fi, "white" if big else GOLD,
-                                 0.95 if last else 0.5 if big else 0.22))
+            D["flashes"].append((fi, "white" if big else GOLD, 0.95 if last else 0.5 if big else 0.22))
             st["shake"] += 0.05 if last else 0.028 if big else 0.012
             st["punch"] += 0.2 if last else 0.1 if big else 0.04
-            word = pick(rc, th["kill_words"])        # финальный и поздние вылеты — пиковая реакция
+            word = pick(rc, th["kill_words"])
             if peak_ok() and (last or (big and k["alive_after"] <= 3
                                        and rc.random() < lexicon.PEAK_P["late_kill"])):
                 word = peak_pick(th["peak_kill_words"])
@@ -684,7 +869,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                     st["shake"] += 0.03
                 if fin == "smoothie":
                     D["shrink"][vc] = fi
-            D["counter"].append((fi, k["alive_after"]))
+            if f == "royale":
+                D["counter"].append((fi, k["alive_after"]))
             if kl >= 0:
                 D["feed"].append((fi, f"{names[kl]} {verb(kl)} {acc[vc]}", False, kl))
                 run_kills[kl] = run_kills.get(kl, 0) + 1
@@ -695,57 +881,73 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
                 boss_kills += 1
             alive_now = np.flatnonzero(S["alive"][k["step"]])
             if last:
-                freeze = 26
+                freeze = FREEZE_F
                 outro_start = fi
                 D["freeze"] = (fi / FPS, (fi + freeze) / FPS)
-            elif idx == 0:
+                call("final_kill", at=fi)
+                ev("meme", sound="scratch")                  # стоп-кадр под скретч пластинки
+                continue
+            if idx == 0:
                 cap(pick(rc, TX["first_kill"]),
                     f"{names[kl]} {verb(kl)} {acc[vc]}" if kl >= 0 else "столкнулись лбами", color=RED, dur=1.4)
-                if vc == spot:
-                    cap(f"МИНУС {SP}", pick(rc, SPOT_OUT.get(reason, TX["spot_out_any"])),
-                        color=RED, dur=1.5, at=fi + int(1.4 * FPS))
-            elif vc == spot and k["alive_after"] > 3:
-                cap(gpick("spot_out_title", spot), pick(rc, SPOT_OUT.get(reason, TX["spot_out_any"])),
-                    color=RED, dur=1.5)
-            elif idx == 2 and k["step"] - first_step < 40:
-                cap(pick(rc, TX["rush"]), color=RED, dur=1.1)
-            elif kl == spot and run_kills[kl] == 1 and k["alive_after"] > 3:
-                cap(gpick("spot_up", spot), f"и {verb(spot)} {acc[vc]}", dur=1.6)
-            elif kl >= 0 and run_kills[kl] == 2 and k["alive_after"] > 3 and kl not in hot and len(hot) < 2:
+                call("first_kill", who=kl, victim=vc)
+                ev("meme", at=fi + 3, sound="boom")
+            elif f == "boss" and kl == boss_i and run_kills[kl] >= 3 and run_kills[kl] % 3 == 0:
+                cap(f"БОСС ЕСТ УЖЕ {run_kills[kl]}-ГО", "толпа тает", color=RED, dur=1.3)
+                call("multi", who=kl, k=run_kills[kl])
+                ev("meme", sound="airhorn")
+            elif f in ("team", "boss") and team_left(k["step"], team[vc]) == 1:
+                t_ = int(team[vc])
+                last_i = next(j_ for j_ in alive_now if team[j_] == t_)
+                if f == "boss":
+                    cap("ОСТАЛСЯ ОДИН МЕЛКИЙ", f"{names[last_i].upper()} ПРОТИВ БОССА", color=RED, dur=1.4)
+                else:
+                    cap(f"У {tnames[t_]['gen'].upper()} ОСТАЛСЯ ОДИН", names[last_i].upper(), color=RED, dur=1.4)
+                call("last_one", who=last_i)
+                vs_wait_step = k["step"] + 8 if team_left(k["step"], 1 - t_) == 1 else vs_wait_step
+            elif kl >= 0 and run_kills[kl] == 2 and kl not in hot and len(hot) < 2 and f != "duel":
                 hot.append(kl)
                 if len(hot) == 1:
                     cap(gpick("hot_title", kl), pick(rc, TX["hot_sub"]), dur=1.3)
                 else:
                     cap(gpick("hot2_title", kl), pick(rc, TX["hot2_sub"]), dur=1.3)
-            elif k["alive_after"] == 3:
+                call("multi", who=kl, k=2)
+                ev("meme", sound="airhorn")
+            elif f == "royale" and k["alive_after"] == 3:
                 three = [names[int(a)] for a in rc.permutation(alive_now)]
                 cap(pick(rc, TX["three"]), f"{three[0]}, {three[1]} и {three[2]}", color=RED, dur=1.6)
-            elif k["alive_after"] == 2:
+                call("three_left")
+            elif f == "royale" and k["alive_after"] == 2:
                 if final_ep:
                     cap(TX["crown_fight"], color=RED, dur=1.2, big=True)
                 else:
                     cap(peaky("two_left", lexicon.PEAK_P["two_left"]), color=RED, dur=1.0, big=True)
                 vs_wait_step = k["step"] + 8
-            if (not chaos_done and idx >= 3 and k["alive_after"] > 3
+                call("two_left")
+            elif kl >= 0 and fin:
+                call("finisher", who=kl)
+            if (f == "royale" and not chaos_done and idx >= 3 and k["alive_after"] > 3
                     and k["step"] - first_step < 100
                     and (idx + 1 >= len(kills) or kills[idx + 1]["step"] - k["step"] > 50)):
                 chaos_done = True
-                nd = 12 - k["alive_after"]
+                nd = n - k["alive_after"]
                 sec = max(1, round((k["step"] - first_step) * sim.DT))
                 cap(f"МИНУС {nd}", f"за {sec} {plural(sec, 'секунду', 'секунды', 'секунд')}. "
-                    + pick(rc, TX["chaos_sub"]),
-                    color=RED, dur=1.6, at=fi + 20)
+                    + pick(rc, TX["chaos_sub"]), color=RED, dur=1.6, at=fi + 20)
+            if f in ("team", "boss") and outro_start is None:
+                D["counter"].append((fi, (team_left(k["step"], 0), team_left(k["step"], 1))))
 
         if (vs_wait_step is not None and vs_start is None and s_new >= vs_wait_step
                 and outro_start is None and n_alive == 2):
-            vs_start, vs_end = fi, fi + int(2.3 * FPS)
+            vs_start, vs_end = fi, fi + int(1.3 * FPS)
             ev("vs")
         if vs_start is not None and fi == vs_end and outro_start is None:
-            cap(peaky("vs", lexicon.PEAK_P["vs"]), dur=1.3)
-        if (vs_start is not None and fi > vs_end and not close_said and n_alive == 2
+            cap(peaky("vs", lexicon.PEAK_P["vs"]), dur=1.1)
+        if (f == "royale" and vs_start is not None and fi > vs_end and not close_said and n_alive == 2
                 and dmin < 0.42 and outro_start is None):
             close_said = True
-            cap(peaky("close", lexicon.PEAK_P["close"]), color=RED, dur=1.2)
+            cap(peaky("close", lexicon.PEAK_P["close"]), color=RED, dur=1.1)
+            call("close")
 
         step_particles(spd * sim.DT)
         s = s_new
@@ -756,12 +958,15 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         st["letter"] += (max(slow_tgt, 0.0) - st["letter"]) * 0.15
 
         I = interp(S, s)
-        if outro_start is not None:
+        end_on = outro_start is not None and fi - outro_start >= int(END_O * FPS)
+        if end_on:                                         # к перетеканию в первый кадр — общий план
+            move_cam(HOME, 1.0, 0.1, 0.1)
+        elif outro_start is not None:
             move_cam(I["pos"][champ] + np.array([0, 0.04]), 2.7, 0.08, 0.06)
         elif win is not None:
             k = win[3]
-            mid = (I["pos"][k["killer"]] + I["pos"][k["victim"]]) / 2
-            move_cam(mid + np.array([0, 0.03]), 3.2 if win[2] else 2.5, 0.14, 0.12)
+            mid = (I["pos"][max(k["killer"], 0)] + I["pos"][k["victim"]]) / 2
+            move_cam(mid + np.array([0, 0.03]), 3.0 if win[2] else 2.3, 0.14, 0.12)
         elif n_alive == 2:
             a, b = A
             mid = (I["pos"][a] + I["pos"][b]) / 2
@@ -781,111 +986,131 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0):
         extra = dict(vs=vs_a, vs_age=(fi - vs_start) if vs_start is not None else 0,
                      hb=(n_alive == 2 or win is not None), dmin=dmin,
                      outro=(fi - outro_start) if outro_start is not None else -1)
-        record(s, np.ones((N, 2)), "sim", extra)
+        record(s, np.ones((n, 2)), "sim", extra)
         fi += 1
 
         if outro_start is not None:
             o = fi - outro_start
-            if o == int(0.9 * FPS):
-                champ_sub = EP.get("champ_sub", "ЧЕМПИОН БАНКИ")
-                if TX.get("champ_final") and D["bk"] and D["bk"]["stage"] > 4:
-                    champ_sub = TX["champ_final"][1 if fem[champ] else 0]
-                cap(names[champ].upper(), champ_sub, color=GOLD, dur=2.1, big=True, sfx=False)
+            if o == int(REVEAL_O * FPS):
+                head, sub = names[champ].upper(), EP.get("champ_sub", "ЧЕМПИОН БАНКИ")
+                if f == "team":
+                    head, sub = f"ПОБЕДА: {tnames[W['win_team']]['nom'].upper()}", \
+                        f"{names[champ]} — {gx(champ, 'лучший', 'лучшая')} в команде. в финал!"
+                elif f == "boss" and W["win_team"] == 0:
+                    head, sub = f"БОСС {names[champ].upper()} ВЫСТОЯЛ", "один против десятерых. в финал!"
+                elif f == "boss":
+                    head, sub = "ТОЛПА ПОБЕДИЛА!", f"{names[champ]} {gx(champ, 'добил', 'добила')} босса. в финал!"
+                elif final_ep and TX.get("champ_final"):
+                    sub = TX["champ_final"][1 if fem[champ] else 0]
+                cap(head, sub, color=GOLD, dur=2.0, big=True, sfx=False)
                 ev("reveal")
-                if final_ep:                      # церемония: корона на голову, фанфары, трибуны, конфетти
+                call("winner", who=champ, team=W["win_team"])
+                if final_ep:                      # церемония: корона на голову, фанфары, конфетти
                     ev("fanfare", big=True)
-                    ev("crowd", dur=6.0, big=True)
+                    ev("crowd", dur=4.0, big=True)
                     D["crown_drop"] = fi
                     D["confetti"].append((fi, 77))
-                    for k_, (dt_, xy, colr) in enumerate(((0.35, (0.2, 0.7), GOLD), (0.85, (0.8, 0.74), RED),
-                                                          (1.45, (0.27, 0.6), CREAM), (2.2, (0.74, 0.64), GOLD),
-                                                          (3.1, (0.5, 0.86), "#ff9a3d"))):
+                    for k_, (dt_, xy, colr) in enumerate(((0.3, (0.2, 0.7), GOLD), (0.8, (0.8, 0.74), RED),
+                                                          (1.4, (0.5, 0.86), "#ff9a3d"))):
                         f_fw = fi + int(dt_ * FPS)
                         D["fireworks"].append((f_fw, xy, colr, cap_seed + k_))
                         ev("firework", at=f_fw)
                 else:
                     ev("jingle")
-            if o == int(LIKE_T[0] * FPS):           # «ЛАЙК = ПОДКОРМКА»: паук спускается и жмёт лайк
-                press = fi + int((LIKE_T[1] - LIKE_T[0]) * FPS)
-                D["like_cta"] = dict(f0=fi, press=press, f1=None,
+                    ev("meme", at=fi + 4, sound="airhorn")       # победа — под эйрхорн
+            if o == int(LIKE_O[0] * FPS):           # «лайк, если угадал»: паук спускается и жмёт лайк
+                press = fi + int((LIKE_O[1] - LIKE_O[0]) * FPS)
+                D["like_cta"] = dict(f0=fi, press=press, f1=outro_start + int(END_O * FPS),
                                      lines=cta.like_lines(kind, names[champ], fem[champ], EP.get("season")))
                 ev("whoosh_in", at=press - 14)
                 ev("cta_like", at=press)
             if final_ep and D["crown_drop"] is not None and fi == D["crown_drop"] + CROWN_LAND:
                 D["shocks"].append((fi, interp(S, s)["pos"][champ].copy(), 1))
                 ev("crown_land")
-            if o == int(3.0 * FPS):
-                g = S["size"][-1][champ] / size0[champ]
-                gs = f"{g:.1f}".replace(".", ",")
-                cap(f"{verb(champ).upper()} {champ_kills}",
-                    pick(rc, TX["growth"]).format(grew=gx(champ, "вырос", "выросла"), gs=gs),
-                    color=GOLD, dur=1.6)
-            if o == int(4.7 * FPS):
-                octa = P_.get("outro_cta", "bet")
-                if D["bk"] and D["bk"]["stage"] > 4 and octa != "bet":
-                    octa = "bet"                   # в финале сезона возвращать уже некого
-                if octa == "vote":
-                    cap("КОГО ВЕРНУТЬ\nВ ФИНАЛ?", "пиши имя в комментах", dur=2.4)
-                elif octa == "next" and EP.get("next_label"):
-                    cap(EP["next_label"].upper(), "болей в комментах — фанаты кормят", dur=2.4)
-                else:
-                    cap("УГАДАЛ\nПОБЕДИТЕЛЯ?", "пиши в комментах, на кого ставил", dur=2.4)
-            if o == int(7.2 * FPS) and D["bk"]:
-                D["bracket"] = (fi, fi + int((BRACKET_T + CTA_EXT) * FPS))
-                if D["like_cta"]:
-                    D["like_cta"]["f1"] = fi
-                ev("jingle")
-                for kk in range(4):
-                    ev("tick", at=fi + 4 + 5 * kk)
-                stage = D["bk"]["stage"]
-                D["sub_cta"] = dict(f0=fi + SUB_AGE, press=fi + SUB_AGE + SUB_PRESS,
-                                    lines=cta.sub_lines(P_.get("sub_cta", "spider"), stage, EP.get("season")))
-                ev("whoosh_in", at=fi + SUB_AGE + SUB_PRESS - 14)
-                ev("cta_sub", at=fi + SUB_AGE + SUB_PRESS)
-            end_o = (11.0 + CTA_EXT if D["bk"] else 7.4) + (0.6 if final_ep else 0.0)
-            if o >= int(end_o * FPS):
+            if o == int(END_O * FPS):               # угадавшие + следующий бой + подписка
+                key_ = outcome_key(W)
+                nicks = (EP.get("guesses") or {}).get(key_, [])
+                card = EP.get("next_card") or {}
+                D["end"] = dict(f0=fi, press=fi + int(END_PRESS * FPS), guess=formats.guess_line(nicks),
+                                n_guess=len(nicks), card=card,
+                                sub=cta.sub_lines(P_.get("sub_cta", "spider"), D["bk"]["stage"] if D["bk"] else 1,
+                                                  EP.get("season")))
+                D["sub_cta"] = D["end"]
+                ev("whoosh_in")
+                ev("tick", at=fi + 4)
+                ev("whoosh_in", at=D["end"]["press"] - 14)
+                ev("cta_sub", at=D["end"]["press"])
+                call("next", at=fi + 6)
+            if o >= int((OUTRO_LEN + (0.5 if final_ep else 0.0)) * FPS) + LOOP_F:
                 break
 
     D["total"] = len(D["frames"])
     D["final_t"] = outro_start / FPS
-    D["intro_t"] = INTRO / FPS
+    D["intro_t"] = 0.0
     D["champ_kills"] = champ_kills
     D["boss_kills"] = boss_kills
     D["growth"] = float(S["size"][-1][champ] / size0[champ])
+    D["fight_t"] = D["final_t"]
     return D
 
 
+def outcome_key(W: dict) -> str:
+    """Ключ исхода для угадываний (как в formats.outcome_key)."""
+    slots = EP["slots"]
+    f = fmt()
+    if f == "boss":
+        return "boss" if W["teams_alive"] == {0} else "crowd"
+    if f == "team":
+        return str(W["win_team"])
+    return slots[W["champ"]]["id"]
+
+
 # ------------------------------------------------------------------ выбор сида
-def target_rank(base_seed: int) -> int:
+def target_rank(base_seed: int, n: int = 12) -> int:
     """Каким по размеру на старте должен оказаться победитель: случайно и равновероятно
     для каждого эпизода. Иначе режиссёр раз за разом выбирал бы, например, мелкого —
     и зрители научились бы угадывать победителя по размеру."""
-    return int(np.random.default_rng(int(base_seed) + 4242).integers(0, N))
+    return int(np.random.default_rng(int(base_seed) + 4242).integers(0, n))
+
+
+def target_side(base_seed: int) -> int:
+    """Дуэль, босс, стенка: какая сторона должна победить — монеткой на эпизод (0/1)."""
+    return int(np.random.default_rng(int(base_seed) + 4343).integers(0, 2))
 
 
 def drama_score(D, target: int | None = None) -> float:
-    total = D["total"] / FPS - D.get("pre_t", 0.0) - D.get("cta_t", 0.0)   # заставка и призыв — не бой
-    fit = 1 - abs(D["rank"] - (D["rank"] if target is None else target)) / (N - 1)
-    duel = sum(1 for f in D["frames"] if f["mode"] == "sim" and f["alive"] == 2 and f["outro"] < 0) / FPS
-    # вылеты финалистов — симметрично: у кого больше «в меню» на VS-плашке, не значит, кто победит
-    score = 3.0 * fit + 0.35 * min(D["champ_kills"], 4) + 0.35 * min(D["boss_kills"], 4)
-    a, b = D["duel_sizes"]
-    gap = abs(a - b) / max(a, b)                     # равные по силе финалисты — честная дуэль
-    score += 0.8 * (1 - min(gap / 0.3, 1.0))
-    score += 1.0 - abs(duel - 6.0) / 6.0 if duel > 1.0 else -1.0
+    total = D["total"] / FPS
+    tlen = D.get("target_len") or 32.0
+    f = D.get("fmt", "royale")
+    score = -0.5 * abs(total - tlen)                 # длина — главное: короткий ролик досматривают
+    if f == "royale":
+        fit = 1 - abs(D["rank"] - (D["rank"] if target is None else target)) / max(N - 1, 1)
+        score += 3.0 * fit + 0.35 * min(D["champ_kills"], 4) + 0.35 * min(D["boss_kills"], 4)
+        a, b = D["duel_sizes"]
+        gap = abs(a - b) / max(a, b)
+        score += 0.8 * (1 - min(gap / 0.3, 1.0))
+    else:
+        W = D["win"]
+        side = (0 if W["champ"] == 0 else 1) if f == "duel" else W["win_team"]
+        if target is not None:
+            score += 3.0 if side == target else 0.0
+        if f == "duel":
+            score += 1.5 * min(1.0, D.get("duel_hits", 0) / 6)
+        elif f == "team":
+            score += 0.6 * (1.0 if len(W["alive"]) <= 2 else 0.0)      # концовка на волоске
+        elif f == "boss":
+            score += 0.15 * min(len(D["feed"]), 8)
     score += 0.4 * len(D["fatal"]) + 0.05 * min(len(D["comic"]), 20)
-    if total < 42:
-        score -= (42 - total) * 0.3
-    if total > 64:
-        score -= (total - 64) * 0.3
     return score
 
 
 def direct(base_seed: int, candidates: int = 8, log=print):
     best = None
-    target = target_rank(base_seed)
-    log(f"  цель режиссёра: победитель — {target + 1}-й по размеру из {N}")
-    for k in range(candidates * 3):
+    f = fmt()
+    target = target_rank(base_seed, len(EP["slots"])) if f == "royale" else target_side(base_seed)
+    tlen = EP.get("target_len") or 32.0
+    log(f"  формат {f}, цель длины {tlen:.0f} с, цель исхода {target}")
+    for k in range(candidates * 4):
         if best is not None and k >= candidates:
             break
         seed = base_seed + 101 * k
@@ -894,13 +1119,21 @@ def direct(base_seed: int, candidates: int = 8, log=print):
             continue
         S, kills, size0, strikes = res
         D = build_timeline(S, kills, size0, strikes, cap_seed=seed)
+        # подогнать темп под цель длины (один пересчёт): бой быстрее/медленнее, концовка та же
+        fight = D["final_t"]
+        want = max(6.0, tlen - OUTRO_LEN - 0.5)
+        if abs(fight - want) > 1.5:
+            k_ = float(np.clip(fight / want, 0.45, 2.2))
+            D = build_timeline(S, kills, size0, strikes, cap_seed=seed, speed_k=k_)
+            D["speed_k"] = k_
+        D["duel_hits"] = sum(1 for s_ in strikes if s_["step"] <= kills[-1]["step"])
         sc = drama_score(D, target)
-        log(f"  сид {seed}: {D['total'] / FPS:.1f} с, чемпион ранг {D['rank']}, слопал {D['champ_kills']}, "
-            f"комикс {len(D['comic'])}, score {sc:.2f}")
+        log(f"  сид {seed}: {D['total'] / FPS:.1f} с, бой {D['final_t']:.1f} с, победитель {D['champ']}, "
+            f"вылетов {len(kills)}, score {sc:.2f}")
         if best is None or sc > best[0]:
             best = (sc, seed, S, kills, size0, D)
     if best is None:
-        raise RuntimeError("ни один сид не дал единственного победителя")
+        raise RuntimeError("ни один сид не дал развязки")
     return best
 
 
@@ -1514,6 +1747,8 @@ class Renderer:
             phase = phase + 0.35 * np.sin(R["idle"] * 0.25 + i)
         self.add(Circle(pos + np.array([0.012, -0.02]) * sc_, size * (1.9 if alive else 1.25),
                         fc="black", ec="none", alpha=(0.28 if alive else 0.15) * al, zorder=7))
+        if alive:
+            self.team_ring(i, pos, size, al)
         stt = I["state"][i]
         if alive and R["mode"] == "sim" and stt in (sim.HUNT, sim.FIGHT, sim.FLEE):
             gc = {sim.HUNT: ORANGE, sim.FIGHT: RED, sim.FLEE: BLUE}[stt]
@@ -1580,7 +1815,8 @@ class Renderer:
                     self.add(a_)
             fs = float(np.clip(13 * z ** 0.75, 12, 30))
             won = R.get("outro", -1) >= 0 and i == D["champ"]       # золото — только после финального вылета
-            self.text(pos[0], pos[1] - size * 2.9 - 0.02 / z ** 0.3, sl["name"], fs, GOLD if won else "white",
+            label = ("БОСС " + sl["name"]) if sl.get("boss") and D.get("fmt") == "boss" else sl["name"]
+            self.text(pos[0], pos[1] - size * 2.9 - 0.02 / z ** 0.3, label, fs, GOLD if won else "white",
                       alpha=0.92 * al, bold=True, axes=self.ax, zorder=30, stroke=fs * 0.25)
 
     # --- комикс-графика ---
@@ -1965,6 +2201,179 @@ class Renderer:
         else:
             self.text(0.5, gy - 0.03, small, 12, "white", alpha=0.85 * a, bold=True, zorder=76, stroke=2)
 
+    # ------------------------------------------------ короткий формат: ставка, HUD формата, концовка
+    TEAM_COL = ((1.0, 0.36, 0.3), (0.35, 0.68, 1.0))
+
+    def opening_overlay(self, fi):
+        """Первая секунда: бой уже идёт, поверх — ставка («НА КОГО СТАВИШЬ?», VS или ставки формата)."""
+        O = self.D.get("opening")
+        if not O or not O["f0"] <= fi < O["f1"]:
+            return
+        age, left = fi - O["f0"], O["f1"] - fi
+        a = min(1.0, (age + 3) / 3) * min(1.0, left / 7)
+        pop = 1 + 0.18 * np.exp(-age / 3)
+        self.add(Rectangle((0, 0.6), 1, 0.25, fc=(0, 0, 0, 0.42 * a), ec="none", zorder=58), self.ov)
+        top = None
+        if O["final"]:
+            top = (self.th["text"]["final_title"] + " СЕЗОНА" + (f" {O['season']}" if O.get("season") else ""), GOLD)
+        elif O["premiere"]:
+            nm = O.get("theme_name")
+            top = ("НОВЫЙ СЕЗОН" + (f" {O['season']}" if O.get("season") else "") + (f" · {nm.upper()}" if nm else ""),
+                   self.th["accent"] if self.th["id"] else RED)
+        if top:
+            self.text(0.5, 0.835, top[0], 24 * min(1.0, 30 / max(len(top[0]), 1)), top[1], alpha=a, zorder=59.5)
+        if O["kind"] == "versus":
+            l, r = O["sides"]
+            sz = float(np.clip(58 * 8 / max(len(l), len(r), 8), 30, 58))
+            self.text(0.5, 0.775, l.upper(), sz * pop, self.TEAM_COL[0], alpha=a, zorder=59)
+            self.text(0.5, 0.725, "VS", 46 * pop, "white", alpha=a, zorder=59)
+            self.text(0.5, 0.675, r.upper(), sz * pop, self.TEAM_COL[1], alpha=a, zorder=59)
+            self.text(0.5, 0.627, "на кого ставишь?", 22, CREAM, alpha=a, bold=True, zorder=59, stroke=3)
+        elif O["kind"] == "stakes":
+            self.text(0.5, 0.745, O["big"], 64 * pop * min(1.0, 13 / max(len(O["big"]), 1)), RED, alpha=a, zorder=59)
+            self.text(0.5, 0.672, O["small"], 24 * min(1.0, 34 / max(len(O["small"]), 1)), "white", alpha=a,
+                      bold=True, zorder=59, stroke=3)
+        else:
+            longest = max(len(x) for x in O["hook"].split("\n"))
+            self.text(0.5, 0.745, O["hook"], 56 * pop * min(1.0, 13 / max(longest, 1)), RED, alpha=a, zorder=59)
+            if O["sides"][0]:
+                line = f"{O['sides'][0]} или {O['sides'][1]}?"
+            else:
+                line = O["small"]
+            self.text(0.5, 0.645, line, 24 * min(1.0, 32 / max(len(line), 1)), "white", alpha=a, bold=True,
+                      zorder=59, stroke=3)
+
+    def bar(self, x, y, w, h, frac, col, a, flip=False, z=46):
+        self.add(Rectangle((x, y), w, h, fc=(0, 0, 0, 0.55 * a), ec=(1, 1, 1, 0.5 * a), lw=1.5, zorder=z), self.ov)
+        fw = w * float(np.clip(frac, 0, 1))
+        self.add(Rectangle((x + (w - fw if flip else 0), y), fw, h, fc=col, alpha=a, ec="none", zorder=z + 0.5),
+                 self.ov)
+
+    def format_hud(self, fi, I, R):
+        """Вместо «ОСТАЛОСЬ N»: у дуэли — полоски здоровья, у босса — его здоровье и толпа, у стенки — счёт."""
+        D = self.D
+        f = D.get("fmt", "royale")
+        if f == "royale":
+            return False
+        outro = R.get("outro", -1)
+        a = 1.0 if outro < 0 else max(0.0, 1 - outro / 12)
+        if a <= 0.01:
+            return True
+        hp = np.clip(I["hp"], 0, None)
+        if f == "duel":
+            for i, (x, flip) in enumerate(((0.05, False), (0.55, True))):
+                frac = float(hp[i]) if I["alive"][i] else 0.0
+                col = self.TEAM_COL[i]
+                self.bar(x, 0.872, 0.4, 0.024, frac, col, a, flip=flip)
+                nm = self.slots[i]["name"].upper()
+                self.text(x + (0.4 - 0.01 if flip else 0.01), 0.915, nm, float(np.clip(30 * 9 / max(len(nm), 9), 18, 30)),
+                          col, alpha=a, ha="right" if flip else "left")
+            self.text(0.5, 0.884, "VS", 34, "white", alpha=a)
+            return True
+        cnt = None
+        for (f0, v) in D["counter"]:
+            if f0 <= fi:
+                cnt = v
+        T = D["team"]
+        live = [int(sum(1 for j in range(len(T)) if T[j] == t and I["alive"][j])) for t in (0, 1)]
+        if f == "boss":
+            b = D["boss_i"]
+            frac = float(hp[b] / BOSS_HP) if I["alive"][b] else 0.0
+            nm = "БОСС " + self.slots[b]["name"].upper()
+            self.text(0.5, 0.918, nm, float(np.clip(28 * 12 / max(len(nm), 12), 18, 28)), self.TEAM_COL[0], alpha=a)
+            self.bar(0.15, 0.882, 0.7, 0.022, frac, self.TEAM_COL[0], a)
+            self.text(0.5, 0.845, f"ТОЛПА: {live[1]}", 30, self.TEAM_COL[1], alpha=a)
+            return True
+        tn = D["team_names"]
+        pop = 1.0
+        if cnt is not None:
+            last_f = max((f0 for f0, _ in D["counter"] if f0 <= fi), default=-99)
+            pop = 1 + 0.4 * np.exp(-(fi - last_f) / 4)
+        self.text(0.27, 0.912, tn[0]["nom"].upper(), float(np.clip(26 * 9 / max(len(tn[0]["nom"]), 9), 16, 26)),
+                  self.TEAM_COL[0], alpha=a)
+        self.text(0.73, 0.912, tn[1]["nom"].upper(), float(np.clip(26 * 9 / max(len(tn[1]["nom"]), 9), 16, 26)),
+                  self.TEAM_COL[1], alpha=a)
+        self.text(0.5, 0.86, f"{live[0]} : {live[1]}", 60 * pop, "white", alpha=a)
+        return True
+
+    def team_ring(self, i, pos, size, al):
+        T = self.D.get("team")
+        if T is None or T[i] < 0 or self.D.get("fmt") == "duel":
+            return
+        col = self.TEAM_COL[int(T[i])]
+        self.add(Circle(pos, size * 2.15, fc="none", ec=(*col, 0.85 * al), lw=max(1.5, 0.006 * self.lwz_), zorder=7.5))
+
+    def end_card(self, fi):
+        """Концовка: ники угадавших, следующий бой, кнопка подписки (её жмёт паук) и замок «1000»."""
+        E = self.D.get("end")
+        if not E or fi < E["f0"]:
+            return
+        age = fi - E["f0"]
+        a = ease((age + 2) / 8)
+        y_top = 0.62
+        self.add(FancyBboxPatch((0.05, 0.075), 0.9, y_top - 0.075, boxstyle="round,pad=0,rounding_size=0.03",
+                                mutation_aspect=W_PX / H_PX, fc=(0.03, 0.03, 0.04, 0.9 * a),
+                                ec=(*matplotlib.colors.to_rgb(self.th["accent"]), 0.6 * a), lw=2.5, zorder=74.5),
+                 self.ov)
+        if E["guess"]:
+            self.text(0.5, 0.585, "УГАДАЛИ:", 26, GOLD, alpha=a, zorder=79)
+            self.text(0.5, 0.548, E["guess"], 22 * min(1.0, 34 / max(len(E["guess"]), 1)), "white", alpha=a,
+                      bold=True, zorder=79, stroke=3)
+        else:
+            self.text(0.5, 0.585, "А ТЫ УГАДАЛ?", 28, GOLD, alpha=a, zorder=79)
+            self.text(0.5, 0.548, "пиши в комментах — покажем твой ник", 18, "white", alpha=a, bold=True,
+                      zorder=79, stroke=3)
+        self.add(Rectangle((0.15, 0.523), 0.7, 0.003, fc=(1, 1, 1, 0.35 * a), ec="none", zorder=79), self.ov)
+        c = E["card"] or {}
+        if c:
+            self.text(0.5, 0.494, c.get("head", ""), 19, CREAM, alpha=a, bold=True, zorder=79, stroke=3)
+            line = c.get("line", "")
+            sz = 40 * min(1.0, 19 / max(len(line), 1))
+            pop = 1 + 0.12 * np.exp(-max(0, age - 4) / 4)
+            self.text(0.5, 0.455, line, sz * pop, RED, alpha=a, zorder=79)
+            self.text(0.5, 0.417, c.get("q", ""), 18 * min(1.0, 38 / max(len(c.get("q", "")), 1)), "white",
+                      alpha=a, bold=True, zorder=79, stroke=3)
+        # кнопка «ПОДПИСАТЬСЯ» и замок — как раньше, но ниже и компактнее
+        pressed = fi >= E["press"]
+        pa = fi - E["press"]
+        lines = E["sub"]
+        title, sub_line = lines["after" if pressed else "before"]
+        self.text(0.5, 0.372, title, 24 * min(1.0, 21 / max(len(title), 1)), GOLD, alpha=a, zorder=79)
+        self.text(0.5, 0.343, sub_line, 15, "white", alpha=a, bold=True, zorder=79, stroke=3)
+        pop = 1 + (0.22 * np.exp(-pa / 4) * np.cos(pa * 0.7) if pressed else 0.0)
+        bw, bh, by = 0.5 * pop, 0.045 * pop, 0.288
+        fc = (0.24, 0.24, 0.26) if pressed else (0.86, 0.1, 0.1)
+        self.add(FancyBboxPatch((0.5 - bw / 2, by - bh / 2), bw, bh, boxstyle="round,pad=0,rounding_size=0.0225",
+                                mutation_aspect=W_PX / H_PX, fc=fc, ec="white", lw=2.5, alpha=a, zorder=75), self.ov)
+        if pressed:
+            self.text(0.5 - 0.02, by, "ПОДПИСАН ✓", 22 * pop, (0.85, 0.85, 0.85), alpha=a, zorder=76, stroke=0.01)
+            ring = 26 * np.sin(pa * 0.9) * np.exp(-pa / 12)
+            self.bell(0.5 + bw / 2 - 0.05, by + 0.002, 32 * pop, ring, a, 77)
+            self.burst(0.5 + 0.17, by + bh / 2, pa, "white", n=9, r0=24, r1=80)
+        else:
+            self.text(0.5, by, "ПОДПИСАТЬСЯ", 23, "white", alpha=a, zorder=76, stroke=0.01)
+        if fi < E["press"] + 40:
+            self.dangle(0.5 + 0.17, 0.52, E["f0"] - 2, E["press"], fi, by + bh / 2 + 0.005, s=28, al=a)
+        g = self.D["goal"]
+        head, small = cta.goal_lines(g)
+        gy = 0.215
+        size = 15 * min(1.0, 34 / max(len(head), 1))
+        wt = self.text_w(head, size)
+        lx = 0.5 - (wt + 0.045) / 2
+        col = GOLD if g["reached"] else CREAM
+        self.lock(lx + 0.012, gy + 0.002, 24, g["reached"], GOLD, a, 76)
+        self.text(lx + 0.045, gy, head, size, col, alpha=a, ha="left", zorder=76, stroke=2.5)
+        if g["bar"]:
+            w = 0.42
+            self.add(Rectangle((0.5 - w / 2, gy - 0.03), w, 0.009, fc=(1, 1, 1, 0.18 * a), ec="none", zorder=75),
+                     self.ov)
+            self.add(Rectangle((0.5 - w / 2, gy - 0.03), w * g["frac"], 0.009, fc=GOLD, alpha=a, ec="none",
+                               zorder=75.5), self.ov)
+            self.text(0.5, gy - 0.047, small, 12, "white", alpha=0.85 * a, bold=True, zorder=76, stroke=2)
+        else:
+            self.text(0.5, gy - 0.03, small, 12, "white", alpha=0.85 * a, bold=True, zorder=76, stroke=2)
+
+
     def draw(self, fi):
         S, D, R = self.S, self.D, self.D["frames"][fi]
         for a in self.dyn:
@@ -1977,6 +2386,7 @@ class Renderer:
         ax.set_ylim(cy - VIEW_H / z, cy + VIEW_H / z)
         ppw = W_PX / (2 * VIEW_W / z)
         lwz = ppw * 72 / DPI
+        self.lwz_ = lwz
 
         self.rim.set_linewidth(0.012 * lwz)
         self.rim_outer.set_linewidth(0.03 * lwz)
@@ -2032,15 +2442,16 @@ class Renderer:
         self.logo(0.06, 0.965, scale=1.0, alpha=0.9, sub=EP.get("label", ""))
 
         cnt, cf = None, 0
+        hud = self.format_hud(fi, I, R)
         for (f0, v) in D["counter"]:
             if f0 <= fi:
                 cnt, cf = v, f0
-        if cnt is not None:
+        if cnt is not None and not hud:
             pop = 1 + 0.55 * np.exp(-(fi - cf) / 4)
             ccol = GOLD if cnt == 1 else RED if cnt <= 3 else "white"
             self.text(0.5, 0.952, "ОСТАЛОСЬ", 19, (1, 1, 1), alpha=0.75, bold=True)
             self.text(0.5, 0.902, str(cnt), 74 * pop, ccol)
-        if R["mode"] == "sim" and outro < 0:
+        if R["mode"] == "sim" and outro < 0 and not hud:
             x0, w, y = 0.34, 0.32, 0.848
             h = R["hunger"]
             self.add(Rectangle((x0, y), w, 0.008, fc=(1, 1, 1, 0.15), ec="none", zorder=45), ov)
@@ -2109,20 +2520,23 @@ class Renderer:
         if fl > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc=flc, ec="none", alpha=min(fl, 0.9), zorder=70), ov)
 
+        self.opening_overlay(fi)
         self.opener_final(fi)
         self.opener_premiere(fi)
         self.badge(fi)
         self.bracket(fi)
+        self.end_card(fi)
         self.confetti(fi)
         self.gold_frame(fi)
         self.theme_overlay(fi)
 
         fade = 0.0
-        if fi < 6:
-            fade = 1 - fi / 6
-        tail = D["total"] - fi
-        if tail < 20:
-            fade = max(fade, 1 - tail / 20)
+        if not D.get("loop"):                         # старые ролики: из чёрного и в чёрное
+            if fi < 6:
+                fade = 1 - fi / 6
+            tail = D["total"] - fi
+            if tail < 20:
+                fade = max(fade, 1 - tail / 20)
         if fade > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc="black", ec="none", alpha=fade, zorder=80), ov)
 
@@ -2517,7 +2931,20 @@ class Renderer:
     def frame_bytes(self, fi):
         self.draw(fi)
         self.fig.canvas.draw()
-        return bytes(self.fig.canvas.buffer_rgba())
+        buf = np.asarray(self.fig.canvas.buffer_rgba())
+        L = self.D.get("loop") or 0
+        tail = self.D["total"] - fi
+        if L and tail <= L:                         # последние кадры перетекают в первый: ролик закольцован
+            if getattr(self, "_first", None) is None:
+                self.draw(0)
+                self.fig.canvas.draw()
+                self._first = np.asarray(self.fig.canvas.buffer_rgba()).astype(np.float32)
+                self.draw(fi)
+                self.fig.canvas.draw()
+                buf = np.asarray(self.fig.canvas.buffer_rgba())
+            w = ease_io(1 - (tail - 1) / L)
+            buf = (buf.astype(np.float32) * (1 - w) + self._first * w).astype(np.uint8)
+        return bytes(buf)
 
 
 # ------------------------------------------------------------------ рендер (несколько процессов)
@@ -2538,12 +2965,28 @@ def render_chunk(args):
     return path
 
 
+def loop_audio(wav: Path, seconds: float) -> None:
+    """Конец звука перетекает в начало (как и картинка): повтор ролика в ленте звучит без шва."""
+    from scipy.io import wavfile
+    sr, x = wavfile.read(str(wav))
+    n = min(int(seconds * sr), len(x) // 4)
+    if n <= 0:
+        return
+    y = x.astype(np.float32)
+    w = np.linspace(0, 1, n)[:, None] if y.ndim == 2 else np.linspace(0, 1, n)
+    y[-n:] = y[-n:] * (1 - w) + y[:n] * w
+    wavfile.write(str(wav), sr, np.clip(y, -32768, 32767).astype(np.int16))
+
+
 # ------------------------------------------------------------------ точка входа для конвейера
 def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, workers: int | None = None,
              candidates: int = 8, preview: bool = False, frames: list[int] | None = None, log=print) -> dict:
-    global EP
+    global EP, N
     EP = episode
-    assert len(EP["slots"]) == N, "в эпизоде должно быть 12 пауков"
+    EP.setdefault("format", "royale")
+    N = len(EP["slots"])
+    assert N == formats.n_slots(EP["format"]), f"формат {EP['format']}: нужно {formats.n_slots(EP['format'])} пауков"
+    EP.setdefault("target_len", formats.target_len(EP["format"], EP["params"].get("length")))
     out_path = Path(out_path)
     work = out_path.parent / (out_path.stem + "_build")
     work.mkdir(parents=True, exist_ok=True)
@@ -2553,11 +2996,11 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
     log(f"выбран сид {seed}: {D['total'] / FPS:.1f} с, финал на {D['final_t']:.1f} с")
     _G["S"], _G["D"], _G["cache"] = S, D, cache_dir
     D["voice"] = []
-    if EP.get("jokes") is not None and not preview:      # озвучка поверх ролика (src/jokes.py)
+    if EP.get("jokes") is not None and not preview:      # комментатор + анекдот в паузах (src/jokes.py)
         try:
             J = EP["jokes"]
             when = datetime.fromisoformat(J["when"]) if J.get("when") else None
-            D["voice"] = jokes.plan(D, EP, used=J.get("used", ()), seed=seed, when=when)
+            D["voice"] = jokes.plan_v2(D, EP, used=J.get("used", ()), seed=seed, when=when)
             log("озвучка: " + (jokes.describe(D["voice"]) or "нет подходящего"))
         except Exception as e:                        # без озвучки ролик всё равно выходит
             log(f"озвучка: {e}")
@@ -2565,20 +3008,22 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
 
     if preview:
         r = Renderer(S, D, cache_dir)
-        picks = frames or sorted(set([20, 60, 115, D["rules"][0] + 30]
+        picks = frames or sorted(set([0, 20, 60, D["rules"][0] + 30]
                                      + [c["f"] + 8 for c in D["caps"]]
                                      + [f[0] + 10 for f in D["fatal"]]
                                      + [c["f"] + 4 for c in D["comic"][:4]]
-                                     + ([D["bracket"][0] + 50] if D["bracket"] else [])
-                                     + [D["total"] - 25]))
+                                     + ([D["end"]["f0"] + 20, D["end"]["press"] + 10] if D.get("end") else [])
+                                     + [D["total"] - 25, D["total"] - 4]))
         for fi in picks:
             if fi < D["total"]:
-                r.draw(fi)
-                r.fig.savefig(work / f"prev_{fi:04d}.png", dpi=DPI / 2)
+                buf = np.frombuffer(r.frame_bytes(fi), np.uint8).reshape(H_PX, W_PX, 4)
+                plt.imsave(work / f"prev_{fi:04d}.png", buf[::2, ::2])
         log(f"превью: {work}")
     else:
         wav = work / "audio.wav"
         build_audio(D, str(wav), EP["params"])
+        if D.get("loop"):
+            loop_audio(wav, D["loop"] / FPS)
         nw = workers or max(1, os.cpu_count() or 2)
         bounds = np.linspace(0, D["total"], nw + 1).astype(int)
         jobs = [(bounds[k], bounds[k + 1], str(work / f"part{k}.mp4")) for k in range(nw)]
@@ -2602,6 +3047,7 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
 
     slots = EP["slots"]
     champ, boss = D["champ"], D["boss"]
+    W = D["win"]
     kills_by, eaten = {}, []
     for k in kills:
         if k["killer"] >= 0:
@@ -2613,46 +3059,64 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
         "duration": D["total"] / FPS, "seed": seed, "drama": round(score, 2),
         "champ_rank": D["rank"], "champ_kills": D["champ_kills"], "growth": round(D["growth"], 2),
         "kills": kills_by, "eliminated": eaten,
-        # паук из интро — известен до боя, поэтому годится для названия ролика
-        "spotlight": {"id": slots[D["spot"]]["id"], "reason": D["spot_reason"], "sub": D["spot_sub"]},
+        "format": EP["format"], "qualifier": slots[champ]["id"],
+        "survivors": [slots[i]["id"] for i in W["alive"]], "outcome": outcome_key(W),
+        "win_team": W["win_team"], "fight_t": round(D["final_t"], 2),
+        "guessed": (EP.get("guesses") or {}).get(outcome_key(W), []),
+        "spotlight": None,
         "finishers": [TH()["finishers"][f[1]][0] for f in D["fatal"]],
         "voice": [{k: v[k] for k in ("id", "base", "kind", "slot", "t0", "dur")} for v in D.get("voice") or []],
     }
 
 
-def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2, joke=False) -> dict:
+def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2, joke=False, fmt_=None,
+                 opening="bet", length="normal", guesses=None) -> dict:
+    """Пробный выпуск без лиги. fmt_ — duel / boss / team / royale (по умолчанию: финал — битва,
+    отборы — по кругу дуэль, босс, стенка)."""
+    import random as _random
     from .brand import STAGE_LOCATIONS
     from . import roster as rosters
     roster = rosters.active()                     # состав лиги с учётом всех запланированных ротаций
-    rng = np.random.default_rng(seed)
-    idx = rng.permutation(len(roster))[:12]
-    cost = themes.costume_map(theme, roster)
-    slots = [dict(roster[i], fan_bonus=0.0, costume=cost.get(roster[i]["id"])) for i in idx]
-    LOCATIONS = themes.get(theme)["locations"]
-    slots[3]["fan_bonus"] = 0.12
-    slots[5]["crowned"] = True
-    loc = STAGE_LOCATIONS[stage - 1]
-    locs = [LOCATIONS[l]["name"] for l in STAGE_LOCATIONS]
+    by_id = {s["id"]: s for s in roster}
+    names = {s["id"]: s["name"] for s in roster}
     final = stage > 4
     kind = kind or ("final" if final else "premiere" if stage == 1 else "qualifier")
-    if final:                                   # в финале 8 мест — по голосам зрителей
-        for s_ in slots[4:]:
-            s_["wildcard"] = True
+    f = fmt_ or ("royale" if kind == "final" else formats.QUALIFIER_FORMATS[(stage - 1) % 3])
+    r = _random.Random(seed)
+    pool = [s["id"] for s in roster]
+    r.shuffle(pool)
+    if f == "royale":
+        spec = formats.plan_final(pool[:4], {}, pool, r)
+    else:
+        spec = formats.plan(f, pool, set(), [], r)
+    cost = themes.costume_map(theme, roster)
+    teams = spec.get("teams") or [None] * len(spec["ids"])
+    slots = [dict(by_id[sid], fan_bonus=0.0, like_bonus=0.0, costume=cost.get(sid), team=teams[k],
+                  boss=sid == spec.get("boss"), crowned=k == 1) for k, sid in enumerate(spec["ids"])]
+    nxt = formats.plan(formats.QUALIFIER_FORMATS[stage % 3], pool, set(spec["ids"]), [], r,
+                       exclude=set(spec["ids"])) if not final else None
+    LOCATIONS = themes.get(theme)["locations"]
+    loc = STAGE_LOCATIONS[stage - 1]
+    locs = [LOCATIONS[l]["name"] for l in STAGE_LOCATIONS]
     n = season
-    return {"seed": seed, "slots": slots, "location": loc, "kind": kind, "season": n,
+    big, small = formats.stakes(spec)
+    return {"seed": seed, "slots": slots, "location": loc, "kind": kind, "season": n, "format": f,
+            "team_names": spec.get("team_names"), "sides": formats.sides(spec, names),
+            "stakes": (big, small), "matchup": formats.matchup(spec, names, by_id),
+            "next_card": formats.next_card(nxt, names, n) if not final else formats.next_card(None, names, n),
+            "guesses": guesses or {},
             "prev_champ": "Капча" if kind == "premiere" else None,
             "label": f"финал сезона {n}" if final else f"сезон {n} · отбор #{stage}",
-            "intro_sub": "4 победителя отборов + 8 по голосам" if final
-            else f"{LOCATIONS[loc]['name']} · отбор #{stage}" + (" из 4" if stage == 1 else ""),
+            "intro_sub": small,
             "champ_sub": f"ЧЕМПИОН СЕЗОНА {n}" if final else f"ПЕРВЫЙ ФИНАЛИСТ СЕЗОНА {n}" if stage == 1
             else "ПРОХОДИТ В ФИНАЛ СЕЗОНА",
             "next_label": "Дальше — финал сезона" if stage == 4 else f"Дальше — отбор #{stage + 1}",
             "bracket": {"season": n, "stage": stage, "locations": locs[:4],
                         "qualified": ["Кэшбэк", "Душнила", "Нейронка", "Сигма"][:stage - 1] if not final
                         else ["Кэшбэк", "Душнила", "Нейронка", "Сигма"]},
-            "params": {"hook": "one_left", "pace": 1.0, "bpm": 140, "scale": "a_minor",
-                       "jingle_timbre": "pluck", "comic": "normal", "outro_cta": "vote",
-                       "title_style": "story"},
+            "params": {"hook": "bet", "pace": 1.0, "bpm": 140, "scale": "e_phrygian",
+                       "jingle_timbre": "brass", "comic": "normal", "outro_cta": "next", "sub_cta": "spider",
+                       "title_style": "format", "length": length, "opening": opening, "format": f},
             "theme": theme, "jokes": {"used": []} if joke else None}
 
 
@@ -2669,9 +3133,13 @@ if __name__ == "__main__":
                     help="вид выпуска (по умолчанию: этап 1 — премьера, 5 — финал)")
     ap.add_argument("--season", type=int, default=2, help="номер сезона на заставке и в подписях")
     ap.add_argument("--joke", action="store_true", help="с озвучкой поверх ролика (нужны файлы в assets/jokes)")
+    ap.add_argument("--format", default=None, choices=["duel", "boss", "team", "royale"])
+    ap.add_argument("--opening", default="bet", choices=["bet", "versus", "stakes"])
+    ap.add_argument("--length", default="normal", choices=["tight", "normal", "loose"])
     args = ap.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind, args.season, args.joke), Path(args.out),
+    res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind, args.season, args.joke, args.format,
+                                args.opening, args.length), Path(args.out),
                    Path("cache"),
                    candidates=args.candidates, preview=args.preview)
     print(res)
