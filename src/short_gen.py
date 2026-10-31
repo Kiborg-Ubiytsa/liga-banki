@@ -48,7 +48,7 @@ from matplotlib.path import Path as MPath
 import matplotlib.patheffects as pe
 
 from . import spider_sim as sim
-from . import cta, formats, jokes, lexicon, look, themes
+from . import cta, fatal_girl, formats, jokes, lexicon, look, themes
 from .audio import build_audio
 from .brand import BRAND, GOLD, RED, BLUE, ORANGE, CREAM
 
@@ -582,18 +582,18 @@ def spotlight_index(slots: list[dict], size0, reason: str, seed: int) -> int:
 
 
 BLOOD = [(0.78, 0.02, 0.05), (0.55, 0.0, 0.03), (0.95, 0.12, 0.12)]   # gore: true в config/channel.yaml
-FATAL_TEAR = 38         # gore: на этом кадре добивания брюшко отрывается от головогруди
-FATAL_F = 46            # сцена добивания на финальном вылете (≈1,5 с): крупный план, лапы отлетают
-FATAL_LEG0, FATAL_LEG_DT = 8, 3
+FATAL_F = fatal_girl.SPAN     # сцена добивания на финальном вылете (2 с): крупный план, спортсменка, лапы отлетают
+FATAL_LEG0, FATAL_LEG_DT = fatal_girl.HIT, 3      # первая лапа отлетает, когда снаряд долетел
+FATAL_TEAR = FATAL_LEG0 + 8 * FATAL_LEG_DT + 3    # gore: брюшко отрывается после последней лапы
 OPEN_T = 2.2            # ставка поверх банки, с
 RULES_T = (2.3, 2.6)    # подсказка «правила банки»: начало, длительность
 FREEZE_F = 14           # стоп-кадр на финальном вылете, кадров
-REVEAL_O = 1.6          # имя победителя — после сцены добивания
-LIKE_O = (2.1, 2.8)     # плашка «лайк, если угадал»: появилась / паук нажал (с после вылета)
-END_O = 3.3             # карточка «угадавшие + следующий бой + подписка»
+REVEAL_O = 2.1          # имя победителя — после сцены добивания (2 с)
+LIKE_O = (2.6, 3.3)     # плашка «лайк, если угадал»: появилась / паук нажал (с после вылета)
+END_O = 3.8             # карточка «угадавшие + следующий бой + подписка»
 END_PRESS = 1.15        # паук жмёт «подписаться» через столько секунд после карточки
 LOOP_F = 12             # кадров перетекания в первый кадр
-OUTRO_LEN = 6.4         # длина концовки после вылета, с (без перетекания; 1,5 с из них — добивание)
+OUTRO_LEN = 6.9         # длина концовки после вылета, с (без перетекания; 2 с из них — добивание)
 SPEED = {"tight": 1.25, "normal": 1.0, "loose": 0.8}
 
 
@@ -985,8 +985,13 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
                                      head=float(S["head"][k["step"]][vc]), size=float(S["size"][k["step"]][vc]),
                                      phase=float(S["phase"][k["step"]][vc]), label=fin_lab,
                                      color=slots[vc].get("color", "#8b5a2b"), gore=bool(EP.get("gore")),
-                                     fluid=th["finishers"][slots[kl]["finisher"]][2] if kl >= 0 else None)
-                ev("meme", at=fi + 5, sound="boom")
+                                     fluid=th["finishers"][slots[kl]["finisher"]][2] if kl >= 0 else None,
+                                     girl=fatal_girl.look_for(slots[kl]["id"], slots[kl].get("color", "#8b5a2b"),
+                                                              slots[kl].get("sport")) if kl >= 0 else None)
+                if kl >= 0:
+                    ev("whoosh_in", at=fi + 1)                       # въезжает плашка со спортсменкой
+                    ev("whoosh_out", at=fi + fatal_girl.LAUNCH)      # удар — снаряд летит в жертву
+                ev("meme", at=fi + FATAL_LEG0, sound="boom")
                 for leg in range(8):
                     ev("leg_pop", at=fi + FATAL_LEG0 + FATAL_LEG_DT * leg, gore=bool(EP.get("gore")))
                 if EP.get("gore"):
@@ -1069,7 +1074,7 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
         if end_on:                                         # к перетеканию в первый кадр — общий план
             move_cam(HOME, 1.0, 0.1, 0.1)
         elif outro_start is not None and fi - outro_start < FATAL_F:      # добивание: крупно на жертву
-            move_cam(D["fatality"]["pos"] + np.array([0, 0.02]), 3.4, 0.22, 0.16)
+            move_cam(D["fatality"]["pos"] - np.array([0, 0.035]), 3.4, 0.22, 0.16)    # жертва выше плашки
         elif outro_start is not None:
             move_cam(I["pos"][champ] + np.array([0, 0.04]), 2.7, 0.08, 0.06)
         elif win is not None:
@@ -2013,8 +2018,8 @@ class Renderer:
                     th0 = age * 0.5 + k * 2.1
                     self.add(Wedge(p, sz * (2.4 - 0.3 * k), np.degrees(th0), np.degrees(th0) + 70,
                                    width=sz * 0.3, fc=col, ec="none", alpha=0.45 * (1 - q), zorder=14))
-            if f0 != newest:                          # подпись — только у последнего приёма
-                continue
+            if f0 != newest or self.cutin(fi):        # подпись — только у последнего приёма (в добивании —
+                continue                              # она уже в строке под «ПАУКОЛИТИ!»)
             a = min(1, age / 3) * min(1, (48 - age) / 8)
             fs = float(np.clip(22 * z ** 0.6, 20, 40)) * (1 + 0.4 * np.exp(-age / 3))
             sx, sy = self.to_screen((p[0], p[1] - sz * 3.0))     # под местом вылета (звезда — над ним)
@@ -2459,8 +2464,14 @@ class Renderer:
             self.text(pk["pos"][0], pk["pos"][1] + 0.06 + 0.08 * q, sub.upper(), float(np.clip(0.03 * lwz, 10, 24)),
                       col, alpha=1 - q, axes=self.ax, zorder=31)
 
+    def cutin(self, fi):
+        """Идёт вырезка со спортсменкой (низ кадра занят плашкой)."""
+        F_ = self.D.get("fatality")
+        return bool(F_ and F_.get("girl") is not None and F_["f0"] <= fi < F_["f1"])
+
     def fatality_fx(self, fi, lwz):
-        """Сцена добивания: темнеет, крупный план, лапы отлетают по одной. С gore — фонтаны крови,
+        """Сцена добивания: темнеет, крупный план, по низу въезжает победитель в образе спортсменки
+        (src/fatal_girl.py), её снаряд прилетает в жертву — и лапы отлетают по одной. С gore — фонтаны крови,
         капли за лапами, брызги на «экран», брюшко отрывается; без gore — «соус» приёма и искры."""
         F_ = self.D.get("fatality")
         if not F_ or not F_["f0"] <= fi < F_["f1"] + 30:
@@ -2528,23 +2539,28 @@ class Renderer:
                                                 linewidths=0, zorder=36.6))
         if e > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc=(0.02, 0.0, 0.02), ec="none", alpha=0.42 * e, zorder=35), self.ov)
-            if F_.get("gore") and age >= 6:                # кровь брызгает на «экран»
+            if F_.get("gore") and age >= FATAL_LEG0 + 2:   # кровь брызгает на «экран» (выше плашки)
                 rs = np.random.default_rng(F_["victim"] + 77)
                 for k_ in range(9):
-                    q = min(1.0, (age - 6 - 2 * k_) / 3)
+                    q = min(1.0, (age - FATAL_LEG0 - 2 - 2 * k_) / 3)
                     if q <= 0:
                         continue
-                    cx_, cy_ = rs.uniform(0.08, 0.92), rs.uniform(0.25, 0.85)
+                    cx_, cy_ = rs.uniform(0.08, 0.92), rs.uniform(0.42, 0.88)
                     r_ = rs.uniform(0.02, 0.06) * ease(q)
                     self.add(Ellipse((cx_, cy_), 2 * r_, 2 * r_ * W_PX / H_PX * rs.uniform(0.7, 1.3), fc=BLOOD[k_ % 3],
                                      ec="none", alpha=0.7 * e, zorder=59), self.ov)
                     for _ in range(3):                     # потёки вниз
                         dx = rs.uniform(-r_ * 0.6, r_ * 0.6)
-                        ln = rs.uniform(0.02, 0.07) * ease(min(1.0, (age - 6 - 2 * k_) / 12))
+                        ln = rs.uniform(0.02, 0.07) * ease(min(1.0, (age - FATAL_LEG0 - 2 - 2 * k_) / 12))
                         self.add(Rectangle((cx_ + dx - 0.003, cy_ - ln), 0.006, ln, fc=BLOOD[1], ec="none",
                                            alpha=0.7 * e, zorder=59), self.ov)
-            pop = 1 + 0.5 * np.exp(-max(0, age - 4) / 3)
-            if age >= 4:
+        if F_.get("girl") is not None and age < span:     # победитель — паучиха-спортсменка (src/fatal_girl.py)
+            fatal_girl.draw(self.ov, lambda a_: self.add(a_, self.ov), F_["girl"], age,
+                            self.to_screen(F_["pos"]), fig_h_pt=H_PX / DPI * 72)
+        if e > 0.01:
+            t_hit = FATAL_LEG0 if F_.get("girl") is not None else 4
+            pop = 1 + 0.5 * np.exp(-max(0, age - t_hit) / 3)
+            if age >= t_hit:
                 self.text(0.5, 0.74, "ПАУКОЛИТИ!", 78 * pop, RED, alpha=e, zorder=60, rot=-4)
                 killer = self.D["names"].get(F_["killer"], "")
                 line = f"{killer.upper()} · {F_['label']}" if F_["label"] else killer.upper()
@@ -2781,7 +2797,7 @@ class Renderer:
                           alpha=a * min(1, age / 6), bold=True)
 
         rules_on = D["rules"] is not None and D["rules"][0] <= fi < D["rules"][1]
-        shown = [e for e in D["feed"] if 0 <= fi - e[0] < 120][-(1 if rules_on else 3):]
+        shown = [] if self.cutin(fi) else [e for e in D["feed"] if 0 <= fi - e[0] < 120][-(1 if rules_on else 3):]
         for k, (f0, txt, _hl, _kl) in enumerate(reversed(shown)):
             age = fi - f0
             a = min(1, age / 4) * min(1, (120 - age) / 25)
