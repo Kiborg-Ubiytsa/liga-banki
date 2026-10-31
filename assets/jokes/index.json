@@ -512,6 +512,54 @@
    "рассказчик"
   ]
  },
+ "c_boost_1": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.57,
+  "file": "c_boost_1.ogg",
+  "hash": "42b86ce3763b",
+  "kind": "comm",
+  "text": "Бесплатная жрачка! Хватай, пока горячая!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_boost_2": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.67,
+  "file": "c_boost_2.ogg",
+  "hash": "073491070914",
+  "kind": "comm",
+  "text": "Буст на поле! Кто первый встал — того и тапки!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_boost_3": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.23,
+  "file": "c_boost_3.ogg",
+  "hash": "2398ed7b2c71",
+  "kind": "comm",
+  "text": "Подкрепился! Теперь держитесь, пацаны!",
+  "voices": [
+   "комментатор"
+  ]
+ },
+ "c_boost_4": {
+  "bleep": false,
+  "bleep_at": null,
+  "dur": 2.37,
+  "file": "c_boost_4.ogg",
+  "hash": "2114fbd445bf",
+  "kind": "comm",
+  "text": "Доставка прямо в банку! Чаевые не забудь!",
+  "voices": [
+   "комментатор"
+  ]
+ },
  "c_bosslow_1": {
   "bleep": false,
   "bleep_at": null,
