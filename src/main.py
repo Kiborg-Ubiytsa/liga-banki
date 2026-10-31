@@ -243,7 +243,8 @@ def produce(state: dict, space: dict, cfg: dict, chan: dict, roster: list[dict],
                "subs": goal["subs"], "subs_goal": target, "format": spec["format"],
                "team_names": spec.get("team_names"), "sides": formats.sides(spec, names),
                "stakes": (lab["stakes"], lab["intro_sub"]), "guesses": guesses,
-               "target_len": formats.target_len(spec["format"], params.get("length"))}
+               "target_len": formats.target_len(spec["format"], params.get("length")),
+               "gore": bool(cfg.get("gore"))}
     if (cfg.get("jokes") or {}).get("enabled", True):     # комментатор и анекдот в паузах (src/jokes.py)
         episode["jokes"] = {"used": list(state.get("jokes_used", []))}
     standings = tournament.standings_lines(state, names)   # до боя: иначе в «В финале» уже победитель

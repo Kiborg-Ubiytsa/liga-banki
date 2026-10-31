@@ -581,7 +581,9 @@ def spotlight_index(slots: list[dict], size0, reason: str, seed: int) -> int:
     return int(rng.integers(0, len(slots)))
 
 
-FATAL_F = 46            # сцена добивания на финальном вылете (≈1,5 с): наклон камеры, лапы отлетают
+BLOOD = [(0.78, 0.02, 0.05), (0.55, 0.0, 0.03), (0.95, 0.12, 0.12)]   # gore: true в config/channel.yaml
+FATAL_TEAR = 38         # gore: на этом кадре добивания брюшко отрывается от головогруди
+FATAL_F = 46            # сцена добивания на финальном вылете (≈1,5 с): крупный план, лапы отлетают
 FATAL_LEG0, FATAL_LEG_DT = 8, 3
 OPEN_T = 2.2            # ставка поверх банки, с
 RULES_T = (2.3, 2.6)    # подсказка «правила банки»: начало, длительность
@@ -937,8 +939,10 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
             vpos = S["pos"][k["step"]][vc]
             fin = slots[kl]["finisher"] if (big and kl >= 0) else None
             D["shocks"].append((fi, vpos.copy(), 2 if last else 1 if big else 0))
-            spawn(vpos, 130 if last else 70 if big else 32, 2.2 if last else 1.5 if big else 1.0,
-                  slots[vc].get("color", "#8b5a2b"), th["finishers"][fin][2] if fin else None)
+            gore = bool(EP.get("gore"))
+            spawn(vpos, int((130 if last else 70 if big else 32) * (1.6 if gore else 1.0)),
+                  2.2 if last else 1.5 if big else 1.0, slots[vc].get("color", "#8b5a2b"),
+                  BLOOD if gore else (th["finishers"][fin][2] if fin else None))
             D["flashes"].append((fi, "white" if big else GOLD, 0.95 if last else 0.5 if big else 0.22))
             st["shake"] += 0.05 if last else 0.028 if big else 0.012
             st["punch"] += 0.2 if last else 0.1 if big else 0.04
@@ -980,11 +984,13 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
                 D["fatality"] = dict(f0=fi, f1=fi + FATAL_F, victim=vc, killer=kl, pos=vpos.copy(),
                                      head=float(S["head"][k["step"]][vc]), size=float(S["size"][k["step"]][vc]),
                                      phase=float(S["phase"][k["step"]][vc]), label=fin_lab,
-                                     color=slots[vc].get("color", "#8b5a2b"),
+                                     color=slots[vc].get("color", "#8b5a2b"), gore=bool(EP.get("gore")),
                                      fluid=th["finishers"][slots[kl]["finisher"]][2] if kl >= 0 else None)
                 ev("meme", at=fi + 5, sound="boom")
                 for leg in range(8):
-                    ev("leg_pop", at=fi + FATAL_LEG0 + FATAL_LEG_DT * leg)
+                    ev("leg_pop", at=fi + FATAL_LEG0 + FATAL_LEG_DT * leg, gore=bool(EP.get("gore")))
+                if EP.get("gore"):
+                    ev("tear", at=fi + FATAL_TEAR)
                 continue
             if idx == 0:
                 cap(pick(rc, TX["first_kill"]),
@@ -1770,7 +1776,7 @@ class Renderer:
         im = ax.imshow(floor, extent=(-1, 1, -1, 1), origin="lower", zorder=1,
                        interpolation=interp_)
         im.set_clip_path(Circle((0, 0), 1.0, transform=ax.transData))
-        ax.set_aspect("auto")          # imshow ставит «equal»; наклон камеры в добивании сжимает пол, а не кадр
+        ax.set_aspect("auto")          # imshow ставит «equal»; кадр всегда заполнен целиком
         rim = L["rim"]
         self.rim_shadow = Circle((0, 0), 0.975, fc="none", ec=(0, 0, 0, 0.28), zorder=2)
         self.rim = Circle((0, 0), 1.0, fc="none", ec=(*rim, 0.6), zorder=20)
@@ -1875,6 +1881,10 @@ class Renderer:
             abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, True)
             gone = {L for L in range(8) if fi - F_["f0"] >= FATAL_LEG0 + FATAL_LEG_DT * L}
             s16 = [sg for k_, sg in enumerate(s16) if k_ // 2 not in gone]
+            ta = (fi - F_["f0"] - FATAL_TEAR) / FPS
+            if F_.get("gore") and ta >= 0:          # брюшко отрывается и отлетает
+                back = -np.array([np.cos(head), np.sin(head)])
+                abd = abd + back * min(0.9 * ta, 0.25) + np.array([0, -0.5]) * min(ta, 0.5) ** 2
         else:
             abd, ceph, s16 = sim.spider_geometry(pos, head, size, phase, alive)
         if alive:
@@ -2450,7 +2460,8 @@ class Renderer:
                       col, alpha=1 - q, axes=self.ax, zorder=31)
 
     def fatality_fx(self, fi, lwz):
-        """Сцена добивания: темнеет, камера наклонена, лапы отлетают по одной (мультяшно, без крови)."""
+        """Сцена добивания: темнеет, крупный план, лапы отлетают по одной. С gore — фонтаны крови,
+        капли за лапами, брызги на «экран», брюшко отрывается; без gore — «соус» приёма и искры."""
         F_ = self.D.get("fatality")
         if not F_ or not F_["f0"] <= fi < F_["f1"] + 30:
             return 0.0
@@ -2482,7 +2493,20 @@ class Renderer:
                                     zorder=35.9))
             self.add(LineCollection(segs, colors=[(*np.clip(col * 2.2, 0, 1), fade)], linewidths=lw_,
                                     capstyle="round", zorder=36))
-            if t < 0.35:                                 # «соус» фирменного приёма и искры в месте отрыва
+            if F_.get("gore"):                           # фонтан крови из места отрыва и капли за лапой
+                if t < 0.6:
+                    k = 28
+                    ang2 = np.arctan2(out[1], out[0]) + rng.normal(0, 0.55, k)
+                    sp = rng.uniform(0.25, 0.9, k)
+                    pts = a[0] + np.c_[np.cos(ang2), np.sin(ang2)] * (sp * t)[:, None] + np.array([0, -0.9]) * t * t
+                    cols = [BLOOD[j % 3] for j in range(k)]
+                    self.dyn.append(self.ax.scatter(pts[:, 0], pts[:, 1], s=(0.009 * lwz) ** 2 * rng.uniform(2, 7, k),
+                                                    c=cols, alpha=max(0.0, 1 - t / 0.6), linewidths=0, zorder=36.5))
+                tip = segs[1][1]
+                drops = np.array([tip - off * (j / 6.0) * 0.5 for j in range(1, 6)])
+                self.dyn.append(self.ax.scatter(drops[:, 0], drops[:, 1], s=(0.006 * lwz) ** 2 * 3,
+                                                c=[BLOOD[0]], alpha=0.8 * fade, linewidths=0, zorder=35.8))
+            elif t < 0.35:                               # «соус» фирменного приёма и искры в месте отрыва
                 k = 10
                 ang2 = rng.uniform(0, 2 * np.pi, k)
                 rr = (0.02 + 0.12 * t) * rng.uniform(0.4, 1.0, k)
@@ -2490,8 +2514,35 @@ class Renderer:
                 cols = [fluid[j % len(fluid)] for j in range(k)]
                 self.dyn.append(self.ax.scatter(pts[:, 0], pts[:, 1], s=(0.006 * lwz) ** 2 * 4, c=cols,
                                                 alpha=1 - t / 0.35, linewidths=0, zorder=36.5))
+        if F_.get("gore"):
+            ta = (age - FATAL_TEAR) / FPS                 # отрыв брюшка: фонтан из головогруди
+            if 0 <= ta < 0.7:
+                d_ = np.array([np.cos(F_["head"]), np.sin(F_["head"])])
+                j0 = F_["pos"] - d_ * F_["size"] * 0.2
+                k = 40
+                ang2 = np.arctan2(-d_[1], -d_[0]) + rng.normal(0, 0.8, k)
+                sp = rng.uniform(0.2, 1.1, k)
+                pts = j0 + np.c_[np.cos(ang2), np.sin(ang2)] * (sp * ta)[:, None] + np.array([0, -1.0]) * ta * ta
+                self.dyn.append(self.ax.scatter(pts[:, 0], pts[:, 1], s=(0.01 * lwz) ** 2 * rng.uniform(2, 8, k),
+                                                c=[BLOOD[j % 3] for j in range(k)], alpha=max(0.0, 1 - ta / 0.7),
+                                                linewidths=0, zorder=36.6))
         if e > 0.01:
             self.add(Rectangle((0, 0), 1, 1, fc=(0.02, 0.0, 0.02), ec="none", alpha=0.42 * e, zorder=35), self.ov)
+            if F_.get("gore") and age >= 6:                # кровь брызгает на «экран»
+                rs = np.random.default_rng(F_["victim"] + 77)
+                for k_ in range(9):
+                    q = min(1.0, (age - 6 - 2 * k_) / 3)
+                    if q <= 0:
+                        continue
+                    cx_, cy_ = rs.uniform(0.08, 0.92), rs.uniform(0.25, 0.85)
+                    r_ = rs.uniform(0.02, 0.06) * ease(q)
+                    self.add(Ellipse((cx_, cy_), 2 * r_, 2 * r_ * W_PX / H_PX * rs.uniform(0.7, 1.3), fc=BLOOD[k_ % 3],
+                                     ec="none", alpha=0.7 * e, zorder=59), self.ov)
+                    for _ in range(3):                     # потёки вниз
+                        dx = rs.uniform(-r_ * 0.6, r_ * 0.6)
+                        ln = rs.uniform(0.02, 0.07) * ease(min(1.0, (age - 6 - 2 * k_) / 12))
+                        self.add(Rectangle((cx_ + dx - 0.003, cy_ - ln), 0.006, ln, fc=BLOOD[1], ec="none",
+                                           alpha=0.7 * e, zorder=59), self.ov)
             pop = 1 + 0.5 * np.exp(-max(0, age - 4) / 3)
             if age >= 4:
                 self.text(0.5, 0.74, "ПАУКОЛИТИ!", 78 * pop, RED, alpha=e, zorder=60, rot=-4)
@@ -2623,13 +2674,8 @@ class Renderer:
         ax, ov = self.ax, self.ov
         z = R["z"]
         cx, cy = R["cam"]
-        sq = 1.0
-        F_ = D.get("fatality")
-        if F_ and F_["f0"] <= fi < F_["f1"]:          # добивание: камера наклонена — пол «ложится», как в 3D
-            age = fi - F_["f0"]
-            sq = 1 - 0.36 * ease(min(1.0, age / 7)) * ease(min(1.0, (F_["f1"] - fi) / 8))
         ax.set_xlim(cx - VIEW_W / z, cx + VIEW_W / z)
-        ax.set_ylim(cy - VIEW_H / z / sq, cy + VIEW_H / z / sq)
+        ax.set_ylim(cy - VIEW_H / z, cy + VIEW_H / z)
         ppw = W_PX / (2 * VIEW_W / z)
         lwz = ppw * 72 / DPI
         self.lwz_ = lwz
@@ -2674,6 +2720,13 @@ class Renderer:
             self.dyn.append(ax.scatter(R["pp"][:, 0], R["pp"][:, 1], s=(2 * R["pr"] * lwz) ** 2,
                                        c=rgba, linewidths=0, zorder=13))
 
+        F_ = D.get("fatality")
+        if F_ and F_.get("gore") and fi >= F_["f0"]:      # лужа крови под жертвой — до конца ролика
+            q = ease(min(1.0, (fi - F_["f0"]) / 40))
+            for k_, (dx, dy, rr) in enumerate(((0, 0, 3.2), (1.5, -1.0, 1.9), (-1.7, 0.8, 1.6), (0.6, 1.8, 1.3))):
+                c_ = F_["pos"] + np.array([dx, dy]) * F_["size"]
+                self.add(Ellipse(c_, 2 * rr * F_["size"] * q, 1.6 * rr * F_["size"] * q, fc=BLOOD[1 if k_ else 0],
+                                 ec="none", alpha=0.85, zorder=6.8))
         self.boosts_fx(fi, I, lwz)
         self.fatality_fx(fi, lwz)
         self.lid(fi, z, lwz)
@@ -3322,7 +3375,7 @@ def generate(episode: dict, out_path: Path, cache_dir: Path | None = None, worke
 
 
 def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2, joke=False, fmt_=None,
-                 opening="bet", length="normal", guesses=None) -> dict:
+                 opening="bet", length="normal", guesses=None, gore=False) -> dict:
     """Пробный выпуск без лиги. fmt_ — duel / boss / team / royale (по умолчанию: финал — битва,
     отборы — по кругу дуэль, босс, стенка)."""
     import random as _random
@@ -3369,7 +3422,7 @@ def demo_episode(seed=0, stage=1, theme=None, kind=None, season=2, joke=False, f
             "params": {"hook": "bet", "pace": 1.0, "bpm": 140, "scale": "e_phrygian",
                        "jingle_timbre": "brass", "comic": "normal", "outro_cta": "next", "sub_cta": "spider",
                        "title_style": "format", "length": length, "opening": opening, "format": f},
-            "theme": theme, "jokes": {"used": []} if joke else None}
+            "theme": theme, "jokes": {"used": []} if joke else None, "gore": gore}
 
 
 if __name__ == "__main__":
@@ -3388,10 +3441,11 @@ if __name__ == "__main__":
     ap.add_argument("--format", default=None, choices=["duel", "boss", "team", "royale"])
     ap.add_argument("--opening", default="bet", choices=["bet", "versus", "stakes"])
     ap.add_argument("--length", default="normal", choices=["tight", "normal", "loose"])
+    ap.add_argument("--gore", action="store_true", help="кровь и расчленёнка (как gore: true в config/channel.yaml)")
     args = ap.parse_args()
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     res = generate(demo_episode(args.seed, args.stage, args.theme, args.kind, args.season, args.joke, args.format,
-                                args.opening, args.length), Path(args.out),
+                                args.opening, args.length, gore=args.gore), Path(args.out),
                    Path("cache"),
                    candidates=args.candidates, preview=args.preview)
     print(res)

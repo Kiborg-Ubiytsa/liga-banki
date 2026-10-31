@@ -157,6 +157,20 @@ def error_buzz():
     return np.concatenate(out) * 0.7
 
 
+def squelch(dur=0.2):
+    """Мокрый «чвяк» (gore): шум с падающей полосой и бульканьем."""
+    n = int(dur * SR)
+    t = _t(n)
+    x = noise(n) * np.exp(-t / (dur * 0.35))
+    fc = 1800 * np.exp(-t / (dur * 0.4)) + 250
+    out = np.zeros(n)
+    for k in range(0, n, 512):                    # полоса скользит вниз блоками
+        seg = x[k:k + 512]
+        out[k:k + len(seg)] = bfilt(seg, "bandpass", [max(80, fc[k] * 0.6), fc[k] * 1.4], 2)
+    out += 0.4 * np.sin(2 * np.pi * (120 + 300 * np.exp(-t / 0.03)) * t) * np.exp(-t / 0.06)
+    return np.tanh(2.0 * out / (np.abs(out).max() or 1)) * 0.8
+
+
 MEMES = {"airhorn": (airhorn, 0.42), "boom": (vine_boom, 0.7), "scratch": (record_scratch, 0.55),
          "error": (error_buzz, 0.4)}
 
@@ -969,7 +983,10 @@ def build_audio(D, path, params):
             place(music, t + 0.05, ding(1567.98, 0.4), 0.2)
         elif kind == "leg_pop":                               # добивание: лапа отлетает
             place(sfx, t, crunch(), 0.55)
-            place(sfx, t, comic_whap(False), 0.25)
+            place(sfx, t, squelch(0.18) if kw.get("gore") else comic_whap(False), 0.45 if kw.get("gore") else 0.25)
+        elif kind == "tear":                                  # gore: брюшко отрывается
+            place(sfx, t, squelch(0.45), 0.7)
+            place(sfx, t + 0.02, vine_boom(), 0.35)
         elif kind == "meme" and kw.get("sound") in MEMES:     # свои мем-звуки (см. MEMES)
             fn, g = MEMES[kw["sound"]]
             place(sfx, t, fn(), g)

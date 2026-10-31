@@ -1125,6 +1125,27 @@ def test_commentator_plan(tmp_path):
         jokes.ASSETS, jokes.INDEX = saved
 
 
+def test_gore_toggle(tmp_path):
+    """gore: true — красные брызги на вылетах, отрыв брюшка и «чвяки» в добивании; false — «соусы», как раньше.
+    В названиях и описаниях крови нет при любом значении."""
+    from src import short_gen as g
+    cfg = yaml.safe_load((ROOT / "config/channel.yaml").read_text(encoding="utf-8"))
+    assert "gore" in cfg
+    for gore in (False, True):
+        ep = g.demo_episode(seed=7, stage=2, fmt_="duel", gore=gore)
+        g.EP = ep
+        _, _, S, kills, size0, D = g.direct(ep["seed"], 1, log=lambda *a: None)
+        assert D["fatality"]["gore"] == gore
+        kinds = [e[1] for e in D["ev"]]
+        assert ("tear" in kinds) == gore
+        assert all(kw.get("gore", False) == gore for _, k, kw in D["ev"] if k == "leg_pop")
+        r = g.Renderer(S, D)
+        for fi in (D["fatality"]["f0"] + 12, D["fatality"]["f0"] + g.FATAL_TEAR + 4, D["total"] - 20):
+            r.draw(fi)
+            r.fig.canvas.draw()
+        g.plt.close(r.fig)
+
+
 def test_produce_remembers_jokes(tmp_path):
     from src import main, short_gen
     cfg = yaml.safe_load((ROOT / "config/channel.yaml").read_text(encoding="utf-8"))
