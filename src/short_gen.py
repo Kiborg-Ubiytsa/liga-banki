@@ -871,8 +871,8 @@ def build_timeline(S, kills, size0, strikes, cap_seed=0, speed_k=1.0):
             tgt = 0.16 if win[2] else 0.35
         elif f == "duel":
             tgt = (0.9 if action else 2.6 if dmin > 0.5 else 1.6) * mult
-        elif n_alive == 2:
-            tgt = (3.0 if dmin > 0.8 else 1.6 if dmin > 0.45 else 0.8) * mult
+        elif n_alive == 2:                                   # двое далеко друг от друга — быстро
+            tgt = (4.2 if dmin > 0.8 else 2.0 if dmin > 0.45 else 0.9) * mult
         elif s < first_step:
             tgt = (1.6 if action else 4.0) * mult
         else:
