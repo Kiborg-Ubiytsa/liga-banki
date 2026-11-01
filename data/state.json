@@ -5398,6 +5398,15 @@
           "averageViewDuration": 19,
           "averageViewPercentage": 33.7,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-01T12:04:41.853559+00:00",
+          "views": 1001,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 33.7,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -5603,6 +5612,15 @@
         },
         {
           "at": "2026-11-01T05:51:30.581367+00:00",
+          "views": 1119,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 33.29,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-01T12:04:42.056503+00:00",
           "views": 1119,
           "likes": 13,
           "comments": 1,
@@ -5815,6 +5833,15 @@
           "averageViewDuration": 19,
           "averageViewPercentage": 31.91,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-01T12:04:42.255091+00:00",
+          "views": 816,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 31.91,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -5985,7 +6012,7 @@
         "stock": 115
       },
       "metrics": {
-        "views": 287,
+        "views": 288,
         "likes": 3,
         "comments": 1
       },
@@ -6011,6 +6038,12 @@
         {
           "at": "2026-11-01T05:51:30.808192+00:00",
           "views": 287,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-01T12:04:42.308425+00:00",
+          "views": 288,
           "likes": 3,
           "comments": 1
         }
@@ -6195,8 +6228,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 269,
-        "likes": 1,
+        "views": 299,
+        "likes": 3,
         "comments": 1
       },
       "snapshots": [
@@ -6216,6 +6249,12 @@
           "at": "2026-11-01T05:51:30.886589+00:00",
           "views": 269,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-01T12:04:42.374267+00:00",
+          "views": 299,
+          "likes": 3,
           "comments": 1
         }
       ],
@@ -6381,7 +6420,7 @@
         "stock": 114
       },
       "metrics": {
-        "views": 1048,
+        "views": 1049,
         "likes": 14,
         "comments": 1
       },
@@ -6395,6 +6434,12 @@
         {
           "at": "2026-11-01T05:51:30.945587+00:00",
           "views": 1048,
+          "likes": 14,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-01T12:04:42.429842+00:00",
+          "views": 1049,
           "likes": 14,
           "comments": 1
         }
@@ -6561,8 +6606,8 @@
         "stock": 113
       },
       "metrics": {
-        "views": 1088,
-        "likes": 11,
+        "views": 1117,
+        "likes": 13,
         "comments": 1
       },
       "snapshots": [
@@ -6570,6 +6615,12 @@
           "at": "2026-11-01T05:51:31.022342+00:00",
           "views": 1088,
           "likes": 11,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-01T12:04:42.490904+00:00",
+          "views": 1117,
+          "likes": 13,
           "comments": 1
         }
       ],
@@ -6735,6 +6786,203 @@
           "c_boost_4",
           "c_winb_1",
           "c_next_4"
+        ],
+        "stock": 129
+      },
+      "metrics": {
+        "views": 1074,
+        "likes": 3,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-01T12:04:42.535370+00:00",
+          "views": 1074,
+          "likes": 3,
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "video_id": "SnBWzKmRQe0",
+      "episode": "Финал сезона 8",
+      "title": "🎃🏆 ФИНАЛ ХЭЛЛОУИНА: Битва двенадцати. Кто заберёт корону? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "royale",
+        "length": "tight",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "neuronka",
+        "runner_up": "deploy",
+        "duration": 27.966666666666665,
+        "seed": 590219,
+        "drama": 7.79,
+        "champ_rank": 5,
+        "champ_kills": 5,
+        "growth": 2.26,
+        "kills": {
+          "autopay": 1,
+          "deploy": 3,
+          "deepfake": 1,
+          "neuronka": 5,
+          "miner": 1
+        },
+        "eliminated": [
+          "coach",
+          "itshnik",
+          "boomer",
+          "merkuriy",
+          "numerolog",
+          "deepfake",
+          "timlid",
+          "autopay",
+          "selfemp",
+          "miner",
+          "deploy"
+        ],
+        "format": "royale",
+        "qualifier": "neuronka",
+        "survivors": [
+          "neuronka"
+        ],
+        "outcome": "neuronka",
+        "win_team": null,
+        "fight_t": 20.17,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "КОТЁЛ!",
+          "МУМИЯ!",
+          "МУМИЯ!",
+          "ТЫКВА!",
+          "ТЫКВА!",
+          "МУМИЯ!",
+          "МУМИЯ!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_r1",
+            "base": "c_start_r1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.16
+          },
+          {
+            "id": "deepfake_or_not",
+            "base": "deepfake_or_not",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 4.6433333333333335,
+            "dur": 6.77
+          },
+          {
+            "id": "c_three_2",
+            "base": "c_three_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.566666666666666,
+            "dur": 1.72
+          },
+          {
+            "id": "c_two_1",
+            "base": "c_two_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 13.9,
+            "dur": 2.21
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 17.6,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_neuronka",
+            "base": "cn_neuronka",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 22.366666666666667,
+            "dur": 0.58
+          },
+          {
+            "id": "c_win_1",
+            "base": "c_win_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 22.996666666666666,
+            "dur": 2.47
+          }
+        ]
+      },
+      "published": "2026-11-01T12:11:04.824089+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s8e5.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "SnBWzKmRQe0",
+          "url": "https://youtube.com/shorts/SnBWzKmRQe0"
+        }
+      },
+      "upload": {
+        "description": "🏆 ФИНАЛ СЕЗОНА 8 — полночная банка. Победители отборов и лучшие по съеденному за сезон в одной банке, корона — одна.\nЛИГА БАНКИ · Финал сезона 8 · 12 пауков, одна корона · локация: полночная банка.\n🎃 Хэллоуинский сезон: пауки в костюмах, банки в паутине, музыка — для храбрых.\nБитва двенадцати: все против всех, останется только один.\nУчастники: Деплой, Самозанятый, Нейронка, Нумеролог, Айтишник, Майнер, Тимлид, Коуч, Меркурий, Дипфейк, Автоплатёж, Бумер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 969.\n\nСезон 8\nВ финале: Тимлид, Деплой, Самозанятый, Нумеролог\nБольше всех съели: Нумеролог (10), Тимлид (5), Айтишник (5)\n\nСезон 9 — уже в следующем выпуске\n\n#shorts #лигабанки #пауки #spiders #симуляция #хэллоуин #halloween",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "финал",
+          "финал сезона",
+          "чемпион",
+          "королевская битва",
+          "хэллоуин",
+          "halloween",
+          "пауки в костюмах",
+          "Деплой",
+          "Самозанятый",
+          "Нейронка",
+          "Нумеролог",
+          "Айтишник",
+          "Майнер"
+        ],
+        "comment": "🎃 🏆 Финал сезона 8! Угадал чемпиона? Сезон 9 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 969."
+      },
+      "v2": true,
+      "format": "royale",
+      "matchup": "12 пауков, одна корона",
+      "guesses": {},
+      "theme": "halloween",
+      "kind": "final",
+      "voice": {
+        "plan": "комментатор c_start_r1 → анекдот deepfake_or_not → комментатор c_three_2 → комментатор c_two_1 → комментатор c_close_1 → имя cn_neuronka → комментатор c_win_1",
+        "ids": [
+          "c_start_r1",
+          "deepfake_or_not",
+          "c_three_2",
+          "c_two_1",
+          "c_close_1",
+          "cn_neuronka",
+          "c_win_1"
         ],
         "stock": 129
       }
@@ -6919,7 +7167,7 @@
   "insights": [],
   "league": {
     "season": 8,
-    "episode": 5,
+    "episode": 6,
     "pool": [
       "crush",
       "coach",
@@ -6986,13 +7234,13 @@
       "energetik": 0,
       "kriptan": 1,
       "pvz": 0,
-      "deepfake": 1,
+      "deepfake": 2,
       "senior": 0,
       "captcha": 1,
       "sigma": 1,
       "streamer": 0,
       "like": 0,
-      "deploy": 4,
+      "deploy": 7,
       "zoomer": 0,
       "vibecoder": 0,
       "hr": 0,
@@ -7000,16 +7248,16 @@
       "deadline": 0,
       "itshnik": 5,
       "ficha": 0,
-      "neuronka": 1,
+      "neuronka": 6,
       "spam": 0,
-      "miner": 1,
+      "miner": 2,
       "selfemp": 4,
       "sozvon": 0,
       "boomer": 2,
       "zhdun": 0,
       "jun": 0,
       "podpiska": 0,
-      "autopay": 3,
+      "autopay": 4,
       "bug": 0,
       "skuf": 0,
       "freelancer": 1,
@@ -7059,9 +7307,20 @@
       "courier",
       "miner",
       "selfemp",
-      "jun"
+      "jun",
+      "coach",
+      "itshnik",
+      "boomer",
+      "merkuriy",
+      "numerolog",
+      "deepfake",
+      "timlid",
+      "autopay",
+      "selfemp",
+      "miner",
+      "deploy"
     ],
-    "champion": null,
+    "champion": "neuronka",
     "theme": "halloween",
     "announced": true,
     "plan": {
@@ -7145,9 +7404,7 @@
   "fan_votes": {
     "like": 2
   },
-  "season_votes": {
-    "like": 4
-  },
+  "season_votes": {},
   "career": {
     "hype": {
       "fights": 11,
@@ -7158,7 +7415,7 @@
       "votes": 1
     },
     "itshnik": {
-      "fights": 10,
+      "fights": 11,
       "wins": 0,
       "kills": 10,
       "finals": 0,
@@ -7193,9 +7450,9 @@
       "titles": 0
     },
     "deepfake": {
-      "fights": 9,
+      "fights": 10,
       "wins": 1,
-      "kills": 7,
+      "kills": 8,
       "finals": 1,
       "titles": 0
     },
@@ -7228,9 +7485,9 @@
       "titles": 0
     },
     "deploy": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
-      "kills": 12,
+      "kills": 15,
       "finals": 1,
       "titles": 0
     },
@@ -7249,7 +7506,7 @@
       "titles": 0
     },
     "numerolog": {
-      "fights": 10,
+      "fights": 11,
       "wins": 2,
       "kills": 18,
       "finals": 2,
@@ -7263,7 +7520,7 @@
       "titles": 0
     },
     "merkuriy": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 7,
       "finals": 0,
@@ -7326,43 +7583,43 @@
       "titles": 0
     },
     "autopay": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
-      "kills": 8,
+      "kills": 9,
       "finals": 0,
       "titles": 1,
       "votes": 1
     },
     "neuronka": {
-      "fights": 10,
-      "wins": 2,
-      "kills": 13,
+      "fights": 11,
+      "wins": 3,
+      "kills": 18,
       "finals": 1,
-      "titles": 1
+      "titles": 2
     },
     "boomer": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 8,
       "finals": 0,
       "titles": 0
     },
     "miner": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
-      "kills": 1,
+      "kills": 2,
       "finals": 0,
       "titles": 0
     },
     "selfemp": {
-      "fights": 11,
+      "fights": 12,
       "wins": 3,
       "kills": 17,
       "finals": 2,
       "titles": 1
     },
     "timlid": {
-      "fights": 10,
+      "fights": 11,
       "wins": 3,
       "kills": 17,
       "finals": 3,
@@ -7432,7 +7689,7 @@
       "titles": 0
     },
     "coach": {
-      "fights": 10,
+      "fights": 11,
       "wins": 2,
       "kills": 8,
       "finals": 2,
@@ -7645,6 +7902,10 @@
     {
       "at": "2026-11-01T05:51:31.221058+00:00",
       "n": 31
+    },
+    {
+      "at": "2026-11-01T12:04:42.535589+00:00",
+      "n": 31
     }
   ],
   "champions": [
@@ -7675,6 +7936,10 @@
     {
       "season": 7,
       "champion": "like"
+    },
+    {
+      "season": 8,
+      "champion": "neuronka"
     }
   ],
   "season_results": {
@@ -8203,6 +8468,94 @@
         "bot",
         "tarolog"
       ]
+    },
+    "8": {
+      "season": 8,
+      "theme": "halloween",
+      "champion": "neuronka",
+      "runner_up": "deploy",
+      "champ_kills": 5,
+      "growth": 2.26,
+      "qualified": [
+        "timlid",
+        "deploy",
+        "selfemp",
+        "numerolog"
+      ],
+      "wildcards": [],
+      "top_eaters": [
+        [
+          "numerolog",
+          10
+        ],
+        [
+          "deploy",
+          7
+        ],
+        [
+          "neuronka",
+          6
+        ]
+      ],
+      "fans": [
+        [
+          "like",
+          4
+        ]
+      ],
+      "titles": 2,
+      "final_video": "SnBWzKmRQe0",
+      "posted": false,
+      "pool": [
+        "crush",
+        "coach",
+        "captcha",
+        "toxic",
+        "kriptan",
+        "deepfake",
+        "promokod",
+        "senior",
+        "merkuriy",
+        "energetik",
+        "timlid",
+        "pvz",
+        "sigma",
+        "zoomer",
+        "neuronka",
+        "cringe",
+        "itshnik",
+        "like",
+        "vibecoder",
+        "ficha",
+        "streamer",
+        "deploy",
+        "deadline",
+        "hr",
+        "selfemp",
+        "freelancer",
+        "bug",
+        "miner",
+        "zhdun",
+        "boomer",
+        "podpiska",
+        "sozvon",
+        "autopay",
+        "jun",
+        "spam",
+        "skuf",
+        "cashback",
+        "bot",
+        "dushnila",
+        "marketplace",
+        "hater",
+        "komissiya",
+        "tarolog",
+        "courier",
+        "ipotechnik",
+        "hype",
+        "shlyopa",
+        "numerolog"
+      ]
     }
   },
   "season_themes": {
@@ -8282,6 +8635,13 @@
     "hw_candy_dentist",
     "c_boost_4",
     "c_winb_1",
-    "c_next_4"
+    "c_next_4",
+    "c_start_r1",
+    "deepfake_or_not",
+    "c_three_2",
+    "c_two_1",
+    "c_close_1",
+    "cn_neuronka",
+    "c_win_1"
   ]
 }
