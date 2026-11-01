@@ -69,7 +69,7 @@
         }
       },
       "metrics": {
-        "views": 651,
+        "views": 753,
         "likes": 6,
         "comments": 1,
         "averageViewDuration": 27,
@@ -203,7 +203,7 @@
         }
       },
       "metrics": {
-        "views": 711,
+        "views": 1262,
         "likes": 7,
         "comments": 0,
         "averageViewDuration": 23,
@@ -331,7 +331,7 @@
         }
       },
       "metrics": {
-        "views": 852,
+        "views": 1017,
         "likes": 8,
         "comments": 1,
         "averageViewDuration": 27,
@@ -481,7 +481,7 @@
         "comment": "Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1203,
+        "views": 1257,
         "likes": 13,
         "comments": 0,
         "averageViewDuration": 35,
@@ -637,7 +637,7 @@
         "comment": "Новый сезон Лиги Банки скоро! За кого будешь болеть? Пиши имя — голоса дают подкормку в бою."
       },
       "metrics": {
-        "views": 1402,
+        "views": 1599,
         "likes": 17,
         "comments": 2,
         "averageViewDuration": 28,
@@ -793,7 +793,7 @@
         "comment": "Дальше — отбор #2. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1317,
+        "views": 1480,
         "likes": 19,
         "comments": 0,
         "averageViewDuration": 23,
@@ -950,7 +950,7 @@
         "comment": "Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1020,
+        "views": 1133,
         "likes": 5,
         "comments": 0,
         "averageViewDuration": 29,
@@ -1102,7 +1102,7 @@
         "comment": "Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!"
       },
       "metrics": {
-        "views": 1658,
+        "views": 1694,
         "likes": 19,
         "comments": 1,
         "averageViewDuration": 33,
@@ -1261,7 +1261,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 387,
+        "views": 392,
         "likes": 6,
         "comments": 1,
         "averageViewDuration": 24,
@@ -1421,7 +1421,7 @@
       },
       "kind": "final",
       "metrics": {
-        "views": 25,
+        "views": 28,
         "likes": 1,
         "comments": 0,
         "averageViewDuration": 23,
@@ -1592,7 +1592,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 9,
+        "views": 11,
         "likes": 0,
         "comments": 0,
         "averageViewDuration": 22,
@@ -1918,7 +1918,7 @@
       "theme": "pixel",
       "kind": "qualifier",
       "metrics": {
-        "views": 64,
+        "views": 88,
         "likes": 4,
         "comments": 0,
         "averageViewDuration": 19,
@@ -2247,7 +2247,7 @@
       "theme": "pixel",
       "kind": "final",
       "metrics": {
-        "views": 279,
+        "views": 305,
         "likes": 2,
         "comments": 0,
         "averageViewDuration": 15,
@@ -2411,7 +2411,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 91,
+        "views": 128,
         "likes": 1,
         "comments": 0,
         "averageViewDuration": 32,
@@ -2571,7 +2571,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 5,
+        "views": 103,
         "likes": 0,
         "comments": 0,
         "averageViewDuration": 25,
@@ -2727,7 +2727,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 150,
+        "views": 194,
         "likes": 1,
         "comments": 1,
         "averageViewDuration": 34,
@@ -2885,7 +2885,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 1135,
+        "views": 1159,
         "likes": 12,
         "comments": 1,
         "averageViewDuration": 29,
@@ -3045,7 +3045,7 @@
       },
       "kind": "final",
       "metrics": {
-        "views": 965,
+        "views": 975,
         "likes": 5,
         "comments": 0,
         "averageViewDuration": 22,
@@ -3219,7 +3219,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 729,
+        "views": 927,
         "likes": 1,
         "comments": 1,
         "averageViewDuration": 24,
@@ -3382,7 +3382,7 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 554,
+        "views": 582,
         "likes": 3,
         "comments": 0,
         "averageViewDuration": 24,
@@ -3547,7 +3547,7 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 733,
+        "views": 770,
         "likes": 4,
         "comments": 1,
         "averageViewDuration": 25,
@@ -3711,7 +3711,7 @@
       "theme": "casting",
       "kind": "qualifier",
       "metrics": {
-        "views": 198,
+        "views": 233,
         "likes": 5,
         "comments": 0,
         "averageViewDuration": 18,
@@ -3879,7 +3879,7 @@
       "theme": "casting",
       "kind": "final",
       "metrics": {
-        "views": 56,
+        "views": 105,
         "likes": 2,
         "comments": 0,
         "averageViewDuration": 25,
@@ -4042,7 +4042,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 135,
+        "views": 168,
         "likes": 1,
         "comments": 0,
         "averageViewDuration": 29,
@@ -4203,7 +4203,7 @@
       },
       "kind": "qualifier",
       "metrics": {
-        "views": 910,
+        "views": 1051,
         "likes": 16,
         "comments": 2,
         "averageViewDuration": 27,
@@ -4423,7 +4423,7 @@
         "stock": 116
       },
       "metrics": {
-        "views": 317,
+        "views": 346,
         "likes": 4,
         "comments": 1,
         "averageViewDuration": 27,
@@ -4645,7 +4645,7 @@
         "stock": 116
       },
       "metrics": {
-        "views": 932,
+        "views": 962,
         "likes": 6,
         "comments": 0,
         "averageViewDuration": 20,
@@ -4876,7 +4876,7 @@
         "stock": 115
       },
       "metrics": {
-        "views": 194,
+        "views": 198,
         "likes": 4,
         "comments": 1,
         "averageViewDuration": 21,
@@ -5109,7 +5109,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 273,
+        "views": 310,
         "likes": 4,
         "comments": 0,
         "averageViewDuration": 22,
@@ -5340,11 +5340,11 @@
         "stock": 115
       },
       "metrics": {
-        "views": 703,
-        "likes": 8,
-        "comments": 0,
-        "averageViewDuration": 18,
-        "averageViewPercentage": 31.8,
+        "views": 1001,
+        "likes": 10,
+        "comments": 1,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 33.7,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -5388,6 +5388,15 @@
           "comments": 0,
           "averageViewDuration": 18,
           "averageViewPercentage": 31.8,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-01T05:51:30.397684+00:00",
+          "views": 1001,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 33.7,
           "subscribersGained": 0
         }
       ],
@@ -5554,9 +5563,12 @@
         "stock": 115
       },
       "metrics": {
-        "views": 1117,
+        "views": 1119,
         "likes": 13,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 33.29,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -5588,6 +5600,15 @@
           "views": 1117,
           "likes": 13,
           "comments": 1
+        },
+        {
+          "at": "2026-11-01T05:51:30.581367+00:00",
+          "views": 1119,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 33.29,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -5754,9 +5775,12 @@
         "stock": 115
       },
       "metrics": {
-        "views": 814,
+        "views": 816,
         "likes": 6,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 31.91,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -5782,6 +5806,15 @@
           "views": 814,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2026-11-01T05:51:30.755343+00:00",
+          "views": 816,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 31.91,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -5952,7 +5985,7 @@
         "stock": 115
       },
       "metrics": {
-        "views": 274,
+        "views": 287,
         "likes": 3,
         "comments": 1
       },
@@ -5972,6 +6005,12 @@
         {
           "at": "2026-10-31T15:51:39.613795+00:00",
           "views": 274,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-01T05:51:30.808192+00:00",
+          "views": 287,
           "likes": 3,
           "comments": 1
         }
@@ -6156,8 +6195,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 244,
-        "likes": 0,
+        "views": 269,
+        "likes": 1,
         "comments": 1
       },
       "snapshots": [
@@ -6171,6 +6210,12 @@
           "at": "2026-10-31T15:51:39.764218+00:00",
           "views": 244,
           "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-01T05:51:30.886589+00:00",
+          "views": 269,
+          "likes": 1,
           "comments": 1
         }
       ],
@@ -6336,7 +6381,7 @@
         "stock": 114
       },
       "metrics": {
-        "views": 1032,
+        "views": 1048,
         "likes": 14,
         "comments": 1
       },
@@ -6344,6 +6389,12 @@
         {
           "at": "2026-10-31T15:51:39.873950+00:00",
           "views": 1032,
+          "likes": 14,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-01T05:51:30.945587+00:00",
+          "views": 1048,
           "likes": 14,
           "comments": 1
         }
@@ -6508,6 +6559,184 @@
           "cta_sub_robot_joke"
         ],
         "stock": 113
+      },
+      "metrics": {
+        "views": 1088,
+        "likes": 11,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-01T05:51:31.022342+00:00",
+          "views": 1088,
+          "likes": 11,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🎃 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 971."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "pxBg-ypsk1Q",
+      "episode": "Сезон 8 · отбор #4",
+      "title": "🎃 Босс Нумеролог против десятерых: выстоит? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "normal",
+        "opening": "bet",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "numerolog",
+        "runner_up": "jun",
+        "duration": 25.2,
+        "seed": 691280,
+        "drama": 7.4,
+        "champ_rank": 10,
+        "champ_kills": 10,
+        "growth": 1.47,
+        "kills": {
+          "numerolog": 10
+        },
+        "eliminated": [
+          "toxic",
+          "itshnik",
+          "vibecoder",
+          "streamer",
+          "podpiska",
+          "sozvon",
+          "courier",
+          "miner",
+          "selfemp",
+          "jun"
+        ],
+        "format": "boss",
+        "qualifier": "numerolog",
+        "survivors": [
+          "numerolog"
+        ],
+        "outcome": "boss",
+        "win_team": 0,
+        "fight_t": 17.9,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!",
+          "МЕТЛА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b3",
+            "base": "c_start_b3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.18
+          },
+          {
+            "id": "hw_candy_dentist",
+            "base": "hw_candy_dentist",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.6633333333333336,
+            "dur": 10.47
+          },
+          {
+            "id": "c_boost_4",
+            "base": "c_boost_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 14.366666666666667,
+            "dur": 2.37
+          },
+          {
+            "id": "c_winb_1",
+            "base": "c_winb_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 20.1,
+            "dur": 1.76
+          },
+          {
+            "id": "c_next_4",
+            "base": "c_next_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 22.01,
+            "dur": 2.91
+          }
+        ]
+      },
+      "published": "2026-11-01T05:57:55.332867+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s8e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "pxBg-ypsk1Q",
+          "url": "https://youtube.com/shorts/pxBg-ypsk1Q"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 8 · отбор #4 · Босс Нумеролог против десятерых · локация: банка с конфетами.\n🎃 Хэллоуинский сезон: пауки в костюмах, банки в паутине, музыка — для храбрых.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Нумеролог. Толпа: Айтишник, Майнер, Самозанятый, Токсик, Стример, Созвон, Подписка, Джун, Курьер, Вайбкодер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 969.\n\nСезон 8\nВ финале: Тимлид, Деплой, Самозанятый\nБольше всех съели: Тимлид (5), Айтишник (5), Деплой (4)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция #хэллоуин #halloween",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "хэллоуин",
+          "halloween",
+          "пауки в костюмах",
+          "Айтишник",
+          "Майнер",
+          "Самозанятый",
+          "Токсик",
+          "Стример",
+          "Созвон"
+        ],
+        "comment": "🎃 ⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 969."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Нумеролог против десятерых",
+      "guesses": {},
+      "theme": "halloween",
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b3 → анекдот hw_candy_dentist → комментатор c_boost_4 → комментатор c_winb_1 → комментатор c_next_4",
+        "ids": [
+          "c_start_b3",
+          "hw_candy_dentist",
+          "c_boost_4",
+          "c_winb_1",
+          "c_next_4"
+        ],
+        "stock": 129
       }
     }
   ],
@@ -6633,12 +6862,64 @@
         1.7413999999999998,
         3.2586
       ]
+    },
+    "format": {
+      "duel": [
+        1.0,
+        1.0
+      ],
+      "boss": [
+        1.0,
+        1.0
+      ],
+      "team": [
+        1.0,
+        1.0
+      ]
+    },
+    "length": {
+      "tight": [
+        1.0,
+        1.0
+      ],
+      "normal": [
+        1.0,
+        1.0
+      ],
+      "loose": [
+        1.0,
+        1.0
+      ]
+    },
+    "opening": {
+      "bet": [
+        1.0,
+        1.0
+      ],
+      "versus": [
+        1.0,
+        1.0
+      ],
+      "stakes": [
+        1.0,
+        1.0
+      ]
+    },
+    "slot": {
+      "morning": [
+        1.0,
+        1.0
+      ],
+      "midday": [
+        1.0,
+        1.0
+      ]
     }
   },
   "insights": [],
   "league": {
     "season": 8,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "crush",
       "coach",
@@ -6692,7 +6973,8 @@
     "qualified": [
       "timlid",
       "deploy",
-      "selfemp"
+      "selfemp",
+      "numerolog"
     ],
     "season_kills": {
       "coach": 1,
@@ -6730,7 +7012,9 @@
       "autopay": 3,
       "bug": 0,
       "skuf": 0,
-      "freelancer": 1
+      "freelancer": 1,
+      "courier": 0,
+      "numerolog": 10
     },
     "eliminated": [
       "promokod",
@@ -6765,17 +7049,104 @@
       "autopay",
       "boomer",
       "sozvon",
-      "miner"
+      "miner",
+      "toxic",
+      "itshnik",
+      "vibecoder",
+      "streamer",
+      "podpiska",
+      "sozvon",
+      "courier",
+      "miner",
+      "selfemp",
+      "jun"
     ],
     "champion": null,
     "theme": "halloween",
-    "announced": true
+    "announced": true,
+    "plan": {
+      "4": {
+        "format": "boss",
+        "ids": [
+          "itshnik",
+          "miner",
+          "selfemp",
+          "toxic",
+          "streamer",
+          "sozvon",
+          "podpiska",
+          "jun",
+          "courier",
+          "numerolog",
+          "vibecoder"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "numerolog"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "deploy",
+          "selfemp",
+          "neuronka",
+          "numerolog",
+          "itshnik",
+          "miner",
+          "timlid",
+          "coach",
+          "merkuriy",
+          "deepfake",
+          "autopay",
+          "boomer"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "pxBg-ypsk1Q"
+      }
+    },
+    "used": [
+      "itshnik",
+      "miner",
+      "selfemp",
+      "toxic",
+      "streamer",
+      "sozvon",
+      "podpiska",
+      "jun",
+      "courier",
+      "numerolog",
+      "vibecoder"
+    ]
   },
   "fan_votes": {
-    "like": 1
+    "like": 2
   },
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
@@ -6787,7 +7158,7 @@
       "votes": 1
     },
     "itshnik": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 10,
       "finals": 0,
@@ -6808,14 +7179,14 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 12,
+      "fights": 13,
       "wins": 2,
       "kills": 14,
       "finals": 2,
       "titles": 0
     },
     "toxic": {
-      "fights": 11,
+      "fights": 12,
       "wins": 0,
       "kills": 10,
       "finals": 0,
@@ -6843,7 +7214,7 @@
       "titles": 0
     },
     "vibecoder": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 3,
       "finals": 0,
@@ -6871,21 +7242,21 @@
       "titles": 0
     },
     "jun": {
-      "fights": 11,
+      "fights": 12,
       "wins": 1,
       "kills": 16,
       "finals": 1,
       "titles": 0
     },
     "numerolog": {
-      "fights": 9,
-      "wins": 1,
-      "kills": 8,
-      "finals": 1,
+      "fights": 10,
+      "wins": 2,
+      "kills": 18,
+      "finals": 2,
       "titles": 0
     },
     "streamer": {
-      "fights": 10,
+      "fights": 11,
       "wins": 0,
       "kills": 7,
       "finals": 0,
@@ -6977,14 +7348,14 @@
       "titles": 0
     },
     "miner": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 1,
       "finals": 0,
       "titles": 0
     },
     "selfemp": {
-      "fights": 10,
+      "fights": 11,
       "wins": 3,
       "kills": 17,
       "finals": 2,
@@ -6998,7 +7369,7 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 12,
+      "fights": 13,
       "wins": 3,
       "kills": 16,
       "finals": 2,
@@ -7012,7 +7383,7 @@
       "titles": 0
     },
     "courier": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
       "kills": 3,
       "finals": 0,
@@ -7094,7 +7465,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 14
+      "votes": 15
     },
     "captcha": {
       "fights": 9,
@@ -7270,6 +7641,10 @@
     {
       "at": "2026-10-31T15:51:40.329418+00:00",
       "n": 29
+    },
+    {
+      "at": "2026-11-01T05:51:31.221058+00:00",
+      "n": 31
     }
   ],
   "champions": [
@@ -7902,6 +8277,11 @@
     "aff_not_food",
     "hw_witch_potion",
     "cta_like_human",
-    "cta_sub_robot_joke"
+    "cta_sub_robot_joke",
+    "c_start_b3",
+    "hw_candy_dentist",
+    "c_boost_4",
+    "c_winb_1",
+    "c_next_4"
   ]
 }
