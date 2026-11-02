@@ -5646,13 +5646,23 @@
           "averageViewDuration": 19,
           "averageViewPercentage": 33.26,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-02T13:53:37.242834+00:00",
+          "views": 1119,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 33.26,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "🎃 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 978."
       ],
       "votes_counted": true,
-      "reward": 0.4375
+      "reward": 0.4375,
+      "final": true
     },
     {
       "video_id": "AJjlxdZ5icw",
@@ -5864,6 +5874,15 @@
         },
         {
           "at": "2026-11-02T05:51:55.387819+00:00",
+          "views": 816,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 32.14,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-02T13:53:37.445535+00:00",
           "views": 816,
           "likes": 6,
           "comments": 1,
@@ -6086,6 +6105,15 @@
           "averageViewDuration": 26,
           "averageViewPercentage": 39.4,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-02T13:53:37.650924+00:00",
+          "views": 290,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 26,
+          "averageViewPercentage": 39.4,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -6268,7 +6296,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 343,
+        "views": 345,
         "likes": 3,
         "comments": 1,
         "averageViewDuration": 64,
@@ -6303,6 +6331,15 @@
         {
           "at": "2026-11-02T05:51:55.790006+00:00",
           "views": 343,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 64,
+          "averageViewPercentage": 113.88000000000001,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-02T13:53:37.847444+00:00",
+          "views": 345,
           "likes": 3,
           "comments": 1,
           "averageViewDuration": 64,
@@ -6472,8 +6509,8 @@
         "stock": 114
       },
       "metrics": {
-        "views": 1053,
-        "likes": 14,
+        "views": 1055,
+        "likes": 15,
         "comments": 1
       },
       "snapshots": [
@@ -6499,6 +6536,12 @@
           "at": "2026-11-02T05:51:55.853100+00:00",
           "views": 1053,
           "likes": 14,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-02T13:53:37.905169+00:00",
+          "views": 1055,
+          "likes": 15,
           "comments": 1
         }
       ],
@@ -6686,6 +6729,12 @@
           "views": 1127,
           "likes": 13,
           "comments": 1
+        },
+        {
+          "at": "2026-11-02T13:53:38.034564+00:00",
+          "views": 1127,
+          "likes": 13,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -6854,7 +6903,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1086,
+        "views": 1088,
         "likes": 3,
         "comments": 1
       },
@@ -6868,6 +6917,12 @@
         {
           "at": "2026-11-02T05:51:56.079902+00:00",
           "views": 1086,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-02T13:53:38.132877+00:00",
+          "views": 1088,
           "likes": 3,
           "comments": 1
         }
@@ -7061,7 +7116,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 895,
+        "views": 899,
         "likes": 1,
         "comments": 1
       },
@@ -7069,6 +7124,12 @@
         {
           "at": "2026-11-02T05:51:56.454602+00:00",
           "views": 895,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-02T13:53:38.252031+00:00",
+          "views": 899,
           "likes": 1,
           "comments": 1
         }
@@ -7217,7 +7278,175 @@
         "итоги сезона 8",
         "анонс сезона 9",
         "участники"
+      ],
+      "metrics": {
+        "views": 634,
+        "likes": 5,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-02T13:53:38.326268+00:00",
+          "views": 634,
+          "likes": 5,
+          "comments": 1
+        }
       ]
+    },
+    {
+      "video_id": "GrfvOK-v44E",
+      "episode": "Сезон 9 · отбор #2",
+      "title": "Босс или толпа? Босс Душнила против десятерых #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "loose",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "cashback",
+        "runner_up": "dushnila",
+        "duration": 26.633333333333333,
+        "seed": 100922,
+        "drama": 4.37,
+        "champ_rank": 3,
+        "champ_kills": 1,
+        "growth": 2.29,
+        "kills": {
+          "dushnila": 6,
+          "cashback": 1
+        },
+        "eliminated": [
+          "energetik",
+          "jun",
+          "neuronka",
+          "marketplace",
+          "kriptan",
+          "skuf",
+          "dushnila"
+        ],
+        "format": "boss",
+        "qualifier": "cashback",
+        "survivors": [
+          "cashback",
+          "sozvon",
+          "komissiya",
+          "ipotechnik"
+        ],
+        "outcome": "crowd",
+        "win_team": 1,
+        "fight_t": 19.33,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "СМУЗИ!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b2",
+            "base": "c_start_b2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.34
+          },
+          {
+            "id": "cn_dushnila",
+            "base": "cn_dushnila",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 5.033333333333333,
+            "dur": 0.56
+          },
+          {
+            "id": "c_first_4",
+            "base": "c_first_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.6433333333333335,
+            "dur": 1.46
+          },
+          {
+            "id": "kriptan_coin",
+            "base": "kriptan_coin",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 7.3533333333333335,
+            "dur": 7.65
+          },
+          {
+            "id": "c_winc_1",
+            "base": "c_winc_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 21.533333333333335,
+            "dur": 3.22
+          }
+        ]
+      },
+      "published": "2026-11-02T13:57:25.847292+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s9e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "GrfvOK-v44E",
+          "url": "https://youtube.com/shorts/GrfvOK-v44E"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 9 · отбор #2 · Босс Душнила против десятерых · локация: старый аквариум.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Душнила. Толпа: Маркетплейс, Кэшбэк, Скуф, Криптан, Созвон, Комиссия, Ипотечник, Нейронка, Джун, Энергетик.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: НУМЕРОЛОГ vs МЕРКУРИЙ. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968.\n\nСезон 9\nВ финале: Баг\nБольше всех съели: Баг (2), Вайбкодер (1), Сеньор (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Маркетплейс",
+          "Кэшбэк",
+          "Скуф",
+          "Криптан",
+          "Созвон",
+          "Комиссия"
+        ],
+        "comment": "⏭ Следующий бой: НУМЕРОЛОГ vs МЕРКУРИЙ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Душнила против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b2 → имя cn_dushnila → комментатор c_first_4 → анекдот kriptan_coin → комментатор c_winc_1",
+        "ids": [
+          "c_start_b2",
+          "cn_dushnila",
+          "c_first_4",
+          "kriptan_coin",
+          "c_winc_1"
+        ],
+        "stock": 129
+      }
     }
   ],
   "bandit": {
@@ -7399,7 +7628,7 @@
   "insights": [],
   "league": {
     "season": 9,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "zoomer",
       "ipotechnik",
@@ -7451,7 +7680,8 @@
       "autopay"
     ],
     "qualified": [
-      "bug"
+      "bug",
+      "cashback"
     ],
     "season_kills": {
       "vibecoder": 1,
@@ -7461,7 +7691,18 @@
       "pvz": 0,
       "zhdun": 1,
       "bug": 2,
-      "freelancer": 0
+      "freelancer": 0,
+      "marketplace": 0,
+      "cashback": 1,
+      "skuf": 0,
+      "kriptan": 0,
+      "sozvon": 0,
+      "komissiya": 0,
+      "ipotechnik": 0,
+      "neuronka": 0,
+      "jun": 0,
+      "dushnila": 6,
+      "energetik": 0
     },
     "eliminated": [
       "timlid",
@@ -7469,7 +7710,14 @@
       "courier",
       "vibecoder",
       "freelancer",
-      "zhdun"
+      "zhdun",
+      "energetik",
+      "jun",
+      "neuronka",
+      "marketplace",
+      "kriptan",
+      "skuf",
+      "dushnila"
     ],
     "champion": null,
     "theme": null,
@@ -7548,6 +7796,17 @@
         ],
         "boss": "dushnila",
         "announced": "9XykkEKkFRk"
+      },
+      "3": {
+        "format": "duel",
+        "ids": [
+          "numerolog",
+          "merkuriy"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "announced": "GrfvOK-v44E"
       }
     },
     "used": [
@@ -7569,7 +7828,9 @@
       "neuronka",
       "jun",
       "dushnila",
-      "energetik"
+      "energetik",
+      "numerolog",
+      "merkuriy"
     ],
     "announced": true
   },
@@ -7610,7 +7871,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 13,
+      "fights": 14,
       "wins": 2,
       "kills": 14,
       "finals": 2,
@@ -7638,7 +7899,7 @@
       "titles": 0
     },
     "kriptan": {
-      "fights": 11,
+      "fights": 12,
       "wins": 0,
       "kills": 12,
       "finals": 0,
@@ -7673,7 +7934,7 @@
       "titles": 0
     },
     "jun": {
-      "fights": 12,
+      "fights": 13,
       "wins": 1,
       "kills": 16,
       "finals": 1,
@@ -7715,17 +7976,17 @@
       "titles": 0
     },
     "ipotechnik": {
-      "fights": 8,
+      "fights": 9,
       "wins": 1,
       "kills": 8,
       "finals": 1,
       "titles": 0
     },
     "cashback": {
-      "fights": 9,
-      "wins": 0,
-      "kills": 8,
-      "finals": 0,
+      "fights": 10,
+      "wins": 1,
+      "kills": 9,
+      "finals": 1,
       "titles": 0
     },
     "zhdun": {
@@ -7765,7 +8026,7 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 11,
+      "fights": 12,
       "wins": 3,
       "kills": 18,
       "finals": 1,
@@ -7807,7 +8068,7 @@
       "titles": 1
     },
     "energetik": {
-      "fights": 9,
+      "fights": 10,
       "wins": 1,
       "kills": 4,
       "finals": 1,
@@ -7821,9 +8082,9 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
-      "kills": 16,
+      "kills": 22,
       "finals": 1,
       "titles": 0
     },
@@ -7835,7 +8096,7 @@
       "titles": 0
     },
     "komissiya": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
       "kills": 12,
       "finals": 1,
@@ -7906,14 +8167,14 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 11,
+      "fights": 12,
       "wins": 2,
       "kills": 14,
       "finals": 2,
       "titles": 0
     },
     "marketplace": {
-      "fights": 7,
+      "fights": 8,
       "wins": 0,
       "kills": 3,
       "finals": 0,
@@ -8083,6 +8344,10 @@
     },
     {
       "at": "2026-11-02T05:51:56.587917+00:00",
+      "n": 32
+    },
+    {
+      "at": "2026-11-02T13:53:38.326480+00:00",
       "n": 32
     }
   ],
@@ -8824,6 +9089,14 @@
     "c_win_1",
     "c_start_t3",
     "c_last_2",
-    "c_wint_2"
+    "c_wint_2",
+    "c_start_b2",
+    "cn_dushnila",
+    "c_first_4",
+    "kriptan_coin",
+    "c_winc_1"
+  ],
+  "rivals_done": [
+    "merkuriy|numerolog"
   ]
 }
