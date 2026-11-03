@@ -5826,7 +5826,7 @@
         "likes": 6,
         "comments": 1,
         "averageViewDuration": 19,
-        "averageViewPercentage": 32.14,
+        "averageViewPercentage": 32.45,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -5889,13 +5889,23 @@
           "averageViewDuration": 19,
           "averageViewPercentage": 32.14,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-03T05:51:24.682717+00:00",
+          "views": 816,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 32.45,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "🎃 Дальше — финал сезона. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 977."
       ],
       "votes_counted": true,
-      "reward": 0.3333
+      "reward": 0.3333,
+      "final": true
     },
     {
       "video_id": "RHYk2KaW2-E",
@@ -6063,7 +6073,7 @@
         "likes": 3,
         "comments": 1,
         "averageViewDuration": 26,
-        "averageViewPercentage": 39.4,
+        "averageViewPercentage": 39.7,
         "subscribersGained": 2
       },
       "snapshots": [
@@ -6113,6 +6123,15 @@
           "comments": 1,
           "averageViewDuration": 26,
           "averageViewPercentage": 39.4,
+          "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-03T05:51:24.859633+00:00",
+          "views": 290,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 26,
+          "averageViewPercentage": 39.7,
           "subscribersGained": 2
         }
       ],
@@ -6299,8 +6318,8 @@
         "views": 345,
         "likes": 3,
         "comments": 1,
-        "averageViewDuration": 64,
-        "averageViewPercentage": 113.88000000000001,
+        "averageViewDuration": 50,
+        "averageViewPercentage": 88.91,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -6345,12 +6364,22 @@
           "averageViewDuration": 64,
           "averageViewPercentage": 113.88000000000001,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-03T05:51:25.042655+00:00",
+          "views": 345,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 50,
+          "averageViewPercentage": 88.91,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🎃 🆕 Сезон 8 стартовал! Это первый из 4 отборов. За кого болеешь? Пиши имя паука — голоса дают ему подкормку, а любимцы зрителей получат wildcard в финал.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 975."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.7771
     },
     {
       "video_id": "jalEctb3s6Y",
@@ -6509,9 +6538,12 @@
         "stock": 114
       },
       "metrics": {
-        "views": 1055,
+        "views": 1059,
         "likes": 15,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 29,
+        "averageViewPercentage": 43.87,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -6543,6 +6575,15 @@
           "views": 1055,
           "likes": 15,
           "comments": 1
+        },
+        {
+          "at": "2026-11-03T05:51:25.233208+00:00",
+          "views": 1059,
+          "likes": 15,
+          "comments": 1,
+          "averageViewDuration": 29,
+          "averageViewPercentage": 43.87,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -6707,9 +6748,12 @@
         "stock": 113
       },
       "metrics": {
-        "views": 1127,
+        "views": 1131,
         "likes": 13,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 22,
+        "averageViewPercentage": 37.13,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -6735,6 +6779,15 @@
           "views": 1127,
           "likes": 13,
           "comments": 1
+        },
+        {
+          "at": "2026-11-03T05:51:25.427805+00:00",
+          "views": 1131,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 37.13,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -6922,6 +6975,12 @@
         },
         {
           "at": "2026-11-02T13:53:38.132877+00:00",
+          "views": 1088,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-03T05:51:25.479141+00:00",
           "views": 1088,
           "likes": 3,
           "comments": 1
@@ -7116,7 +7175,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 899,
+        "views": 901,
         "likes": 1,
         "comments": 1
       },
@@ -7130,6 +7189,12 @@
         {
           "at": "2026-11-02T13:53:38.252031+00:00",
           "views": 899,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-03T05:51:25.581699+00:00",
+          "views": 901,
           "likes": 1,
           "comments": 1
         }
@@ -7280,8 +7345,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 634,
-        "likes": 5,
+        "views": 950,
+        "likes": 7,
         "comments": 1
       },
       "snapshots": [
@@ -7290,8 +7355,18 @@
           "views": 634,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-11-03T05:51:25.635391+00:00",
+          "views": 950,
+          "likes": 7,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС ДУШНИЛА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968."
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "GrfvOK-v44E",
@@ -7444,6 +7519,159 @@
           "c_first_4",
           "kriptan_coin",
           "c_winc_1"
+        ],
+        "stock": 129
+      },
+      "metrics": {
+        "views": 1075,
+        "likes": 11,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-03T05:51:25.898888+00:00",
+          "views": 1075,
+          "likes": 11,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: НУМЕРОЛОГ vs МЕРКУРИЙ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "6q7JFSF-lUI",
+      "episode": "Сезон 9 · отбор #3",
+      "title": "Нумеролог против Меркурия — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": true,
+      "result": {
+        "winner": "numerolog",
+        "runner_up": "merkuriy",
+        "duration": 18.933333333333334,
+        "seed": 157855,
+        "drama": 3.72,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.19,
+        "kills": {
+          "numerolog": 1
+        },
+        "eliminated": [
+          "merkuriy"
+        ],
+        "format": "duel",
+        "qualifier": "numerolog",
+        "survivors": [
+          "numerolog"
+        ],
+        "outcome": "numerolog",
+        "win_team": null,
+        "fight_t": 11.63,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d2",
+            "base": "c_start_d2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "c_contact_1",
+            "base": "c_contact_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 3.5733333333333333,
+            "dur": 2.29
+          },
+          {
+            "id": "c_close_2",
+            "base": "c_close_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 6.8999999999999995,
+            "dur": 2.82
+          },
+          {
+            "id": "cn_numerolog",
+            "base": "cn_numerolog",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 13.833333333333332,
+            "dur": 0.62
+          },
+          {
+            "id": "c_win_4",
+            "base": "c_win_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 14.503333333333332,
+            "dur": 3.55
+          }
+        ]
+      },
+      "published": "2026-11-03T05:53:43.316970+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s9e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "6q7JFSF-lUI",
+          "url": "https://youtube.com/shorts/6q7JFSF-lUI"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 9 · отбор #3 · Нумеролог против Меркурия · локация: бабушкина кастрюля.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Нумеролог (его число — единица) и Меркурий (опять ретроградный).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС СТРИМЕР vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968.\n\nСезон 9\nВ финале: Баг, Кэшбэк\nБольше всех съели: Душнила (6), Баг (2), Вайбкодер (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Нумеролог",
+          "Меркурий"
+        ],
+        "comment": "⏭ Следующий бой: БОСС СТРИМЕР vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Нумеролог против Меркурия",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d2 → комментатор c_contact_1 → комментатор c_close_2 → имя cn_numerolog → комментатор c_win_4",
+        "ids": [
+          "c_start_d2",
+          "c_contact_1",
+          "c_close_2",
+          "cn_numerolog",
+          "c_win_4"
         ],
         "stock": 129
       }
@@ -7628,7 +7856,7 @@
   "insights": [],
   "league": {
     "season": 9,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "zoomer",
       "ipotechnik",
@@ -7681,7 +7909,8 @@
     ],
     "qualified": [
       "bug",
-      "cashback"
+      "cashback",
+      "numerolog"
     ],
     "season_kills": {
       "vibecoder": 1,
@@ -7702,7 +7931,9 @@
       "neuronka": 0,
       "jun": 0,
       "dushnila": 6,
-      "energetik": 0
+      "energetik": 0,
+      "numerolog": 1,
+      "merkuriy": 0
     },
     "eliminated": [
       "timlid",
@@ -7717,7 +7948,8 @@
       "marketplace",
       "kriptan",
       "skuf",
-      "dushnila"
+      "dushnila",
+      "merkuriy"
     ],
     "champion": null,
     "theme": null,
@@ -7807,6 +8039,47 @@
         "team_names": null,
         "boss": null,
         "announced": "GrfvOK-v44E"
+      },
+      "4": {
+        "format": "boss",
+        "ids": [
+          "hr",
+          "like",
+          "ficha",
+          "promokod",
+          "boomer",
+          "autopay",
+          "podpiska",
+          "bot",
+          "deploy",
+          "streamer",
+          "deepfake"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "streamer",
+        "announced": "6q7JFSF-lUI"
       }
     },
     "used": [
@@ -7830,15 +8103,26 @@
       "dushnila",
       "energetik",
       "numerolog",
-      "merkuriy"
+      "merkuriy",
+      "hr",
+      "like",
+      "ficha",
+      "promokod",
+      "boomer",
+      "autopay",
+      "podpiska",
+      "bot",
+      "deploy",
+      "streamer",
+      "deepfake"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 4
+    "like": 6
   },
   "season_votes": {
-    "like": 2
+    "like": 4
   },
   "career": {
     "hype": {
@@ -7941,10 +8225,10 @@
       "titles": 0
     },
     "numerolog": {
-      "fights": 11,
-      "wins": 2,
-      "kills": 18,
-      "finals": 2,
+      "fights": 12,
+      "wins": 3,
+      "kills": 19,
+      "finals": 3,
       "titles": 0
     },
     "streamer": {
@@ -7955,7 +8239,7 @@
       "titles": 0
     },
     "merkuriy": {
-      "fights": 10,
+      "fights": 11,
       "wins": 0,
       "kills": 7,
       "finals": 0,
@@ -8157,7 +8441,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 17
+      "votes": 19
     },
     "captcha": {
       "fights": 9,
@@ -8348,6 +8632,10 @@
     },
     {
       "at": "2026-11-02T13:53:38.326480+00:00",
+      "n": 32
+    },
+    {
+      "at": "2026-11-03T05:51:26.126860+00:00",
       "n": 32
     }
   ],
@@ -9094,7 +9382,12 @@
     "cn_dushnila",
     "c_first_4",
     "kriptan_coin",
-    "c_winc_1"
+    "c_winc_1",
+    "c_start_d2",
+    "c_contact_1",
+    "c_close_2",
+    "cn_numerolog",
+    "c_win_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog"
