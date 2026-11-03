@@ -6069,7 +6069,7 @@
         "stock": 115
       },
       "metrics": {
-        "views": 290,
+        "views": 291,
         "likes": 3,
         "comments": 1,
         "averageViewDuration": 26,
@@ -6133,13 +6133,23 @@
           "averageViewDuration": 26,
           "averageViewPercentage": 39.7,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-03T13:02:55.326405+00:00",
+          "views": 291,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 26,
+          "averageViewPercentage": 39.7,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "🎃 🏆 Финал сезона 7! Кто достоин короны? Сезон 8 — уже в следующем выпуске: пиши, за кого будешь болеть, — голоса дают подкормку в бою.\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 977."
       ],
       "votes_counted": true,
-      "reward": 0.2206
+      "reward": 0.2206,
+      "final": true
     },
     {
       "video_id": "RL-D_EKo654",
@@ -6315,7 +6325,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 345,
+        "views": 346,
         "likes": 3,
         "comments": 1,
         "averageViewDuration": 50,
@@ -6368,6 +6378,15 @@
         {
           "at": "2026-11-03T05:51:25.042655+00:00",
           "views": 345,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 50,
+          "averageViewPercentage": 88.91,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-03T13:02:55.558148+00:00",
+          "views": 346,
           "likes": 3,
           "comments": 1,
           "averageViewDuration": 50,
@@ -6538,8 +6557,8 @@
         "stock": 114
       },
       "metrics": {
-        "views": 1059,
-        "likes": 15,
+        "views": 1061,
+        "likes": 16,
         "comments": 1,
         "averageViewDuration": 29,
         "averageViewPercentage": 43.87,
@@ -6584,12 +6603,22 @@
           "averageViewDuration": 29,
           "averageViewPercentage": 43.87,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-03T13:02:55.755936+00:00",
+          "views": 1061,
+          "likes": 16,
+          "comments": 1,
+          "averageViewDuration": 29,
+          "averageViewPercentage": 43.87,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "🎃 Дальше — отбор #3. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 974."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.6556
     },
     {
       "video_id": "OBIklfk1AB8",
@@ -6748,7 +6777,7 @@
         "stock": 113
       },
       "metrics": {
-        "views": 1131,
+        "views": 1134,
         "likes": 13,
         "comments": 1,
         "averageViewDuration": 22,
@@ -6783,6 +6812,15 @@
         {
           "at": "2026-11-03T05:51:25.427805+00:00",
           "views": 1131,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 37.13,
+          "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-03T13:02:55.952321+00:00",
+          "views": 1134,
           "likes": 13,
           "comments": 1,
           "averageViewDuration": 22,
@@ -6956,7 +6994,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1088,
+        "views": 1089,
         "likes": 3,
         "comments": 1
       },
@@ -6982,6 +7020,12 @@
         {
           "at": "2026-11-03T05:51:25.479141+00:00",
           "views": 1088,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-03T13:02:55.993947+00:00",
+          "views": 1089,
           "likes": 3,
           "comments": 1
         }
@@ -7175,8 +7219,8 @@
         "stock": 129
       },
       "metrics": {
-        "views": 901,
-        "likes": 1,
+        "views": 934,
+        "likes": 2,
         "comments": 1
       },
       "snapshots": [
@@ -7196,6 +7240,12 @@
           "at": "2026-11-03T05:51:25.581699+00:00",
           "views": 901,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-03T13:02:56.023891+00:00",
+          "views": 934,
+          "likes": 2,
           "comments": 1
         }
       ],
@@ -7345,8 +7395,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 950,
-        "likes": 7,
+        "views": 953,
+        "likes": 8,
         "comments": 1
       },
       "snapshots": [
@@ -7360,6 +7410,12 @@
           "at": "2026-11-03T05:51:25.635391+00:00",
           "views": 950,
           "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-03T13:02:56.064542+00:00",
+          "views": 953,
+          "likes": 8,
           "comments": 1
         }
       ],
@@ -7523,7 +7579,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1075,
+        "views": 1081,
         "likes": 11,
         "comments": 1
       },
@@ -7531,6 +7587,12 @@
         {
           "at": "2026-11-03T05:51:25.898888+00:00",
           "views": 1075,
+          "likes": 11,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-03T13:02:56.096201+00:00",
+          "views": 1081,
           "likes": 11,
           "comments": 1
         }
@@ -7672,6 +7734,167 @@
           "c_close_2",
           "cn_numerolog",
           "c_win_4"
+        ],
+        "stock": 129
+      },
+      "metrics": {
+        "views": 1115,
+        "likes": 9,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-03T13:02:56.134269+00:00",
+          "views": 1115,
+          "likes": 9,
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "video_id": "g3--7fiQVZs",
+      "episode": "Сезон 9 · отбор #4",
+      "title": "Босс Стример против десятерых. На кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "tight",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "bot",
+        "runner_up": "streamer",
+        "duration": 22.533333333333335,
+        "seed": 322654,
+        "drama": 8.17,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 2.53,
+        "kills": {
+          "streamer": 8,
+          "bot": 1
+        },
+        "eliminated": [
+          "ficha",
+          "like",
+          "hr",
+          "deepfake",
+          "autopay",
+          "boomer",
+          "podpiska",
+          "promokod",
+          "streamer"
+        ],
+        "format": "boss",
+        "qualifier": "bot",
+        "survivors": [
+          "bot",
+          "deploy"
+        ],
+        "outcome": "crowd",
+        "win_team": 1,
+        "fight_t": 15.23,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b1",
+            "base": "c_start_b1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "podpiska_renew",
+            "base": "podpiska_renew",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.6733333333333333,
+            "dur": 6.93
+          },
+          {
+            "id": "c_bosslow_2",
+            "base": "c_bosslow_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 12.033333333333333,
+            "dur": 2.11
+          },
+          {
+            "id": "c_winc_2",
+            "base": "c_winc_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 17.433333333333334,
+            "dur": 2.82
+          }
+        ]
+      },
+      "published": "2026-11-03T13:08:36.232929+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s9e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "g3--7fiQVZs",
+          "url": "https://youtube.com/shorts/g3--7fiQVZs"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 9 · отбор #4 · Босс Стример против десятерых · локация: банка варенья.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Стример. Толпа: Эйчар, Лайк, Фича, Промокод, Бумер, Автоплатёж, Подписка, Бот, Деплой, Дипфейк.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968.\n\nСезон 9\nВ финале: Баг, Кэшбэк, Нумеролог\nБольше всех съели: Душнила (6), Баг (2), Вайбкодер (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Эйчар",
+          "Лайк",
+          "Фича",
+          "Промокод",
+          "Бумер",
+          "Автоплатёж"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Стример против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b1 → анекдот podpiska_renew → комментатор c_bosslow_2 → комментатор c_winc_2",
+        "ids": [
+          "c_start_b1",
+          "podpiska_renew",
+          "c_bosslow_2",
+          "c_winc_2"
         ],
         "stock": 129
       }
@@ -7856,7 +8079,7 @@
   "insights": [],
   "league": {
     "season": 9,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "zoomer",
       "ipotechnik",
@@ -7910,7 +8133,8 @@
     "qualified": [
       "bug",
       "cashback",
-      "numerolog"
+      "numerolog",
+      "bot"
     ],
     "season_kills": {
       "vibecoder": 1,
@@ -7933,7 +8157,18 @@
       "dushnila": 6,
       "energetik": 0,
       "numerolog": 1,
-      "merkuriy": 0
+      "merkuriy": 0,
+      "hr": 0,
+      "like": 0,
+      "ficha": 0,
+      "promokod": 0,
+      "boomer": 0,
+      "autopay": 0,
+      "podpiska": 0,
+      "bot": 1,
+      "deploy": 0,
+      "streamer": 8,
+      "deepfake": 0
     },
     "eliminated": [
       "timlid",
@@ -7949,7 +8184,16 @@
       "kriptan",
       "skuf",
       "dushnila",
-      "merkuriy"
+      "merkuriy",
+      "ficha",
+      "like",
+      "hr",
+      "deepfake",
+      "autopay",
+      "boomer",
+      "podpiska",
+      "promokod",
+      "streamer"
     ],
     "champion": null,
     "theme": null,
@@ -8080,6 +8324,28 @@
         ],
         "boss": "streamer",
         "announced": "6q7JFSF-lUI"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "bot",
+          "streamer",
+          "courier",
+          "senior",
+          "merkuriy",
+          "numerolog",
+          "bug",
+          "cashback",
+          "spam",
+          "dushnila",
+          "vibecoder",
+          "zhdun"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "g3--7fiQVZs"
       }
     },
     "used": [
@@ -8118,9 +8384,7 @@
     ],
     "announced": true
   },
-  "fan_votes": {
-    "like": 6
-  },
+  "fan_votes": {},
   "season_votes": {
     "like": 4
   },
@@ -8169,7 +8433,7 @@
       "titles": 0
     },
     "deepfake": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
       "kills": 8,
       "finals": 1,
@@ -8197,14 +8461,14 @@
       "titles": 0
     },
     "hr": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 0,
       "finals": 0,
       "titles": 0
     },
     "deploy": {
-      "fights": 11,
+      "fights": 12,
       "wins": 1,
       "kills": 15,
       "finals": 1,
@@ -8232,9 +8496,9 @@
       "titles": 0
     },
     "streamer": {
-      "fights": 11,
+      "fights": 12,
       "wins": 0,
-      "kills": 7,
+      "kills": 15,
       "finals": 0,
       "titles": 0
     },
@@ -8246,7 +8510,7 @@
       "titles": 0
     },
     "ficha": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 4,
       "finals": 0,
@@ -8302,7 +8566,7 @@
       "titles": 0
     },
     "autopay": {
-      "fights": 11,
+      "fights": 12,
       "wins": 1,
       "kills": 9,
       "finals": 0,
@@ -8317,7 +8581,7 @@
       "titles": 2
     },
     "boomer": {
-      "fights": 10,
+      "fights": 11,
       "wins": 0,
       "kills": 8,
       "finals": 0,
@@ -8345,7 +8609,7 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 13,
+      "fights": 14,
       "wins": 3,
       "kills": 16,
       "finals": 2,
@@ -8387,10 +8651,10 @@
       "titles": 0
     },
     "bot": {
-      "fights": 8,
-      "wins": 0,
-      "kills": 3,
-      "finals": 0,
+      "fights": 9,
+      "wins": 1,
+      "kills": 4,
+      "finals": 1,
       "titles": 0
     },
     "bug": {
@@ -8429,14 +8693,14 @@
       "titles": 0
     },
     "promokod": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 5,
       "finals": 0,
       "titles": 0
     },
     "like": {
-      "fights": 13,
+      "fights": 14,
       "wins": 3,
       "kills": 12,
       "finals": 2,
@@ -8636,6 +8900,10 @@
     },
     {
       "at": "2026-11-03T05:51:26.126860+00:00",
+      "n": 32
+    },
+    {
+      "at": "2026-11-03T13:02:56.134663+00:00",
       "n": 32
     }
   ],
@@ -9387,7 +9655,11 @@
     "c_contact_1",
     "c_close_2",
     "cn_numerolog",
-    "c_win_4"
+    "c_win_4",
+    "c_start_b1",
+    "podpiska_renew",
+    "c_bosslow_2",
+    "c_winc_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog"
