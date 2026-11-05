@@ -6806,11 +6806,11 @@
         "stock": 113
       },
       "metrics": {
-        "views": 1154,
+        "views": 1161,
         "likes": 13,
         "comments": 1,
         "averageViewDuration": 22,
-        "averageViewPercentage": 36.88,
+        "averageViewPercentage": 36.82,
         "subscribersGained": 2
       },
       "snapshots": [
@@ -6873,13 +6873,23 @@
           "averageViewDuration": 22,
           "averageViewPercentage": 36.88,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-05T05:51:23.177252+00:00",
+          "views": 1161,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 36.82,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "🎃 Дальше — отбор #4. Кого из выбывших вернуть в финал сезона? Пиши имя паука — голоса решают 8 wildcard-мест!\n\n👍 Лайк = подкормка победителю этого боя. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 971."
       ],
       "votes_counted": true,
-      "reward": 0.4649
+      "reward": 0.4649,
+      "final": true
     },
     {
       "video_id": "pxBg-ypsk1Q",
@@ -7046,7 +7056,7 @@
         "likes": 3,
         "comments": 1,
         "averageViewDuration": 14,
-        "averageViewPercentage": 54.67999999999999,
+        "averageViewPercentage": 54.59,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -7096,6 +7106,15 @@
           "comments": 1,
           "averageViewDuration": 14,
           "averageViewPercentage": 54.67999999999999,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-05T05:51:23.347289+00:00",
+          "views": 1092,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 54.59,
           "subscribersGained": 1
         }
       ],
@@ -7289,11 +7308,11 @@
         "stock": 129
       },
       "metrics": {
-        "views": 980,
+        "views": 981,
         "likes": 2,
         "comments": 1,
         "averageViewDuration": 11,
-        "averageViewPercentage": 42.21,
+        "averageViewPercentage": 42.13,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -7337,6 +7356,15 @@
           "comments": 1,
           "averageViewDuration": 11,
           "averageViewPercentage": 42.21,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-05T05:51:23.512220+00:00",
+          "views": 981,
+          "likes": 2,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 42.13,
           "subscribersGained": 1
         }
       ],
@@ -7487,9 +7515,12 @@
         "участники"
       ],
       "metrics": {
-        "views": 981,
+        "views": 986,
         "likes": 8,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 72.23,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -7521,6 +7552,15 @@
           "views": 981,
           "likes": 8,
           "comments": 1
+        },
+        {
+          "at": "2026-11-05T05:51:23.685213+00:00",
+          "views": 986,
+          "likes": 8,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 72.23,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -7683,9 +7723,12 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1091,
+        "views": 1098,
         "likes": 11,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 64.95,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -7711,6 +7754,15 @@
           "views": 1091,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-11-05T05:51:23.843249+00:00",
+          "views": 1098,
+          "likes": 11,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 64.95,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -7854,7 +7906,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1395,
+        "views": 1458,
         "likes": 9,
         "comments": 1
       },
@@ -7874,6 +7926,12 @@
         {
           "at": "2026-11-04T13:18:32.958381+00:00",
           "views": 1395,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-05T05:51:23.879174+00:00",
+          "views": 1458,
           "likes": 9,
           "comments": 1
         }
@@ -8031,7 +8089,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1098,
+        "views": 1100,
         "likes": 6,
         "comments": 2
       },
@@ -8045,6 +8103,12 @@
         {
           "at": "2026-11-04T13:18:33.009524+00:00",
           "views": 1098,
+          "likes": 6,
+          "comments": 2
+        },
+        {
+          "at": "2026-11-05T05:51:23.939546+00:00",
+          "views": 1100,
           "likes": 6,
           "comments": 2
         }
@@ -8225,8 +8289,8 @@
         "stock": 129
       },
       "metrics": {
-        "views": 391,
-        "likes": 3,
+        "views": 516,
+        "likes": 4,
         "comments": 1
       },
       "snapshots": [
@@ -8235,8 +8299,18 @@
           "views": 391,
           "likes": 3,
           "comments": 1
+        },
+        {
+          "at": "2026-11-05T05:51:23.978229+00:00",
+          "views": 516,
+          "likes": 4,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "🏆 Финал сезона 9! Угадал чемпиона? Сезон 10 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 966."
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "FpkHkeyJmcg",
@@ -8386,7 +8460,151 @@
         "итоги сезона 9",
         "анонс сезона 10",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 240,
+        "likes": 4,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-05T05:51:24.206470+00:00",
+          "views": 240,
+          "likes": 4,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: СИГМА vs СКУФ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 966."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "p4mR3aliFZ8",
+      "episode": "Сезон 10 · отбор #2",
+      "title": "Сигма против Скуфа. Выйдет только один #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "skuf",
+        "runner_up": "sigma",
+        "duration": 16.466666666666665,
+        "seed": 336388,
+        "drama": 4.43,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.36,
+        "kills": {
+          "skuf": 1
+        },
+        "eliminated": [
+          "sigma"
+        ],
+        "format": "duel",
+        "qualifier": "skuf",
+        "survivors": [
+          "skuf"
+        ],
+        "outcome": "skuf",
+        "win_team": null,
+        "fight_t": 9.17,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d3",
+            "base": "c_start_d3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.76
+          },
+          {
+            "id": "c_close_4",
+            "base": "c_close_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.833333333333333,
+            "dur": 2.69
+          },
+          {
+            "id": "cn_skuf",
+            "base": "cn_skuf",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 11.366666666666667,
+            "dur": 0.37
+          },
+          {
+            "id": "c_win_2",
+            "base": "c_win_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.786666666666667,
+            "dur": 2.89
+          }
+        ]
+      },
+      "published": "2026-11-05T05:54:44.120393+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s10e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "p4mR3aliFZ8",
+          "url": "https://youtube.com/shorts/p4mR3aliFZ8"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 10 · отбор #2 · Сигма против Скуфа · локация: старый аквариум.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Сигма (одиночка по жизни) и Скуф (диван — его крепость).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС БАГ vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 966.\n\nСезон 10\nВ финале: Фрилансер\nБольше всех съели: Фрилансер (3), Хайп (2), Пункт Выдачи (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Сигма",
+          "Скуф"
+        ],
+        "comment": "⏭ Следующий бой: БОСС БАГ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 966."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Сигма против Скуфа",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d3 → комментатор c_close_4 → имя cn_skuf → комментатор c_win_2",
+        "ids": [
+          "c_start_d3",
+          "c_close_4",
+          "cn_skuf",
+          "c_win_2"
+        ],
+        "stock": 129
+      }
     }
   ],
   "bandit": {
@@ -8568,7 +8786,7 @@
   "insights": [],
   "league": {
     "season": 10,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "cashback",
       "komissiya",
@@ -8620,7 +8838,8 @@
       "shlyopa"
     ],
     "qualified": [
-      "freelancer"
+      "freelancer",
+      "skuf"
     ],
     "season_kills": {
       "crush": 0,
@@ -8630,7 +8849,9 @@
       "zhdun": 0,
       "courier": 0,
       "hype": 2,
-      "streamer": 1
+      "streamer": 1,
+      "sigma": 0,
+      "skuf": 1
     },
     "eliminated": [
       "crush",
@@ -8639,7 +8860,8 @@
       "zhdun",
       "streamer",
       "pvz",
-      "hype"
+      "hype",
+      "sigma"
     ],
     "champion": null,
     "theme": null,
@@ -8688,6 +8910,47 @@
         "team_names": null,
         "boss": null,
         "announced": "FpkHkeyJmcg"
+      },
+      "3": {
+        "format": "boss",
+        "ids": [
+          "shlyopa",
+          "ipotechnik",
+          "timlid",
+          "deploy",
+          "toxic",
+          "tarolog",
+          "deadline",
+          "vibecoder",
+          "autopay",
+          "promokod",
+          "bug"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "bug",
+        "announced": "p4mR3aliFZ8"
       }
     },
     "used": [
@@ -8700,14 +8963,27 @@
       "hype",
       "streamer",
       "sigma",
-      "skuf"
+      "skuf",
+      "shlyopa",
+      "ipotechnik",
+      "timlid",
+      "deploy",
+      "toxic",
+      "tarolog",
+      "deadline",
+      "vibecoder",
+      "autopay",
+      "promokod",
+      "bug"
     ],
     "announced": true
   },
   "fan_votes": {
+    "like": 4
+  },
+  "season_votes": {
     "like": 2
   },
-  "season_votes": {},
   "career": {
     "hype": {
       "fights": 12,
@@ -8760,7 +9036,7 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
       "kills": 9,
       "finals": 1,
@@ -9025,7 +9301,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 21
+      "votes": 23
     },
     "captcha": {
       "fights": 9,
@@ -9035,10 +9311,10 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 12,
-      "wins": 2,
-      "kills": 14,
-      "finals": 2,
+      "fights": 13,
+      "wins": 3,
+      "kills": 15,
+      "finals": 3,
       "titles": 0
     },
     "marketplace": {
@@ -9232,6 +9508,10 @@
     },
     {
       "at": "2026-11-04T13:18:33.092719+00:00",
+      "n": 34
+    },
+    {
+      "at": "2026-11-05T05:51:24.435014+00:00",
       "n": 34
     }
   ],
@@ -10090,7 +10370,11 @@
     "c_start_t2",
     "c_last_1",
     "c_last_3",
-    "c_wint_1"
+    "c_wint_1",
+    "c_start_d3",
+    "c_close_4",
+    "cn_skuf",
+    "c_win_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
