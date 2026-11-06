@@ -7535,11 +7535,11 @@
         "участники"
       ],
       "metrics": {
-        "views": 989,
+        "views": 992,
         "likes": 8,
         "comments": 1,
-        "averageViewDuration": 15,
-        "averageViewPercentage": 72.23,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 71.21,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -7589,6 +7589,15 @@
           "comments": 1,
           "averageViewDuration": 15,
           "averageViewPercentage": 72.23,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-06T05:51:29.539919+00:00",
+          "views": 992,
+          "likes": 8,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 71.21,
           "subscribersGained": 0
         }
       ],
@@ -7753,11 +7762,11 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1108,
+        "views": 1112,
         "likes": 11,
         "comments": 1,
         "averageViewDuration": 17,
-        "averageViewPercentage": 64.95,
+        "averageViewPercentage": 65.35,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -7802,12 +7811,22 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 64.95,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-06T05:51:29.731427+00:00",
+          "views": 1112,
+          "likes": 11,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 65.35,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: НУМЕРОЛОГ vs МЕРКУРИЙ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.8098
     },
     {
       "video_id": "6q7JFSF-lUI",
@@ -7945,9 +7964,12 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1464,
+        "views": 1470,
         "likes": 9,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 63.11,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -7979,6 +8001,15 @@
           "views": 1464,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-11-06T05:51:29.891685+00:00",
+          "views": 1470,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 63.11,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -8134,9 +8165,12 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1106,
+        "views": 1134,
         "likes": 6,
-        "comments": 2
+        "comments": 2,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 62.580000000000005,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -8162,6 +8196,15 @@
           "views": 1106,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2026-11-06T05:51:30.066431+00:00",
+          "views": 1134,
+          "likes": 6,
+          "comments": 2,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 62.580000000000005,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -8340,7 +8383,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 572,
+        "views": 648,
         "likes": 4,
         "comments": 1
       },
@@ -8360,6 +8403,12 @@
         {
           "at": "2026-11-05T13:31:39.696707+00:00",
           "views": 572,
+          "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-06T05:51:30.109954+00:00",
+          "views": 648,
           "likes": 4,
           "comments": 1
         }
@@ -8519,8 +8568,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 261,
-        "likes": 4,
+        "views": 286,
+        "likes": 5,
         "comments": 1
       },
       "snapshots": [
@@ -8534,6 +8583,12 @@
           "at": "2026-11-05T13:31:39.801448+00:00",
           "views": 261,
           "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-06T05:51:30.173890+00:00",
+          "views": 286,
+          "likes": 5,
           "comments": 1
         }
       ],
@@ -8669,7 +8724,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 755,
+        "views": 956,
         "likes": 14,
         "comments": 1
       },
@@ -8679,8 +8734,18 @@
           "views": 755,
           "likes": 14,
           "comments": 1
+        },
+        {
+          "at": "2026-11-06T05:51:30.223340+00:00",
+          "views": 956,
+          "likes": 14,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС БАГ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 966."
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "UZYxPBuJwHo",
@@ -8837,6 +8902,159 @@
           "c_winb_2"
         ],
         "stock": 129
+      },
+      "metrics": {
+        "views": 1137,
+        "likes": 12,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-06T05:51:30.487681+00:00",
+          "views": 1137,
+          "likes": 12,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ДИПФЕЙК vs НЕЙРОНКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 965."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "9aoWS4S5Pjc",
+      "episode": "Сезон 10 · отбор #4",
+      "title": "Дипфейк против Нейронки — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": true,
+      "result": {
+        "winner": "neuronka",
+        "runner_up": "deepfake",
+        "duration": 20.533333333333335,
+        "seed": 120676,
+        "drama": 4.62,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.31,
+        "kills": {
+          "neuronka": 1
+        },
+        "eliminated": [
+          "deepfake"
+        ],
+        "format": "duel",
+        "qualifier": "neuronka",
+        "survivors": [
+          "neuronka"
+        ],
+        "outcome": "neuronka",
+        "win_team": null,
+        "fight_t": 13.23,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d1",
+            "base": "c_start_d1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.06
+          },
+          {
+            "id": "megaphone_distance",
+            "base": "megaphone_distance",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 4.543333333333333,
+            "dur": 5.14
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 10.233333333333333,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_neuronka",
+            "base": "cn_neuronka",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 15.433333333333334,
+            "dur": 0.58
+          },
+          {
+            "id": "c_win_3",
+            "base": "c_win_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 16.063333333333333,
+            "dur": 1.95
+          }
+        ]
+      },
+      "published": "2026-11-06T05:55:59.890968+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s10e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "9aoWS4S5Pjc",
+          "url": "https://youtube.com/shorts/9aoWS4S5Pjc"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 10 · отбор #4 · Дипфейк против Нейронки · локация: банка варенья.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Дипфейк (это был не он) и Нейронка (сгенерирует победу).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 965.\n\nСезон 10\nВ финале: Фрилансер, Скуф, Баг\nБольше всех съели: Баг (10), Фрилансер (3), Хайп (2)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Дипфейк",
+          "Нейронка"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 965."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Дипфейк против Нейронки",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d1 → анекдот megaphone_distance → комментатор c_close_1 → имя cn_neuronka → комментатор c_win_3",
+        "ids": [
+          "c_start_d1",
+          "megaphone_distance",
+          "c_close_1",
+          "cn_neuronka",
+          "c_win_3"
+        ],
+        "stock": 128
       }
     }
   ],
@@ -8969,8 +9187,8 @@
         1.0
       ],
       "boss": [
-        1.7421,
-        1.2579
+        2.5519,
+        1.4481000000000002
       ],
       "team": [
         1.77,
@@ -8987,8 +9205,8 @@
         1.2579
       ],
       "loose": [
-        1.0,
-        1.0
+        1.8098,
+        1.1902
       ]
     },
     "opening": {
@@ -8997,8 +9215,8 @@
         1.2579
       ],
       "versus": [
-        1.0,
-        1.0
+        1.8098,
+        1.1902
       ],
       "stakes": [
         2.1803,
@@ -9011,15 +9229,15 @@
         1.4879
       ],
       "midday": [
-        1.4102999999999999,
-        1.5897000000000001
+        2.2201,
+        1.7799
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 10,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "cashback",
       "komissiya",
@@ -9073,7 +9291,8 @@
     "qualified": [
       "freelancer",
       "skuf",
-      "bug"
+      "bug",
+      "neuronka"
     ],
     "season_kills": {
       "crush": 0,
@@ -9096,7 +9315,9 @@
       "vibecoder": 0,
       "autopay": 0,
       "promokod": 0,
-      "bug": 10
+      "bug": 10,
+      "deepfake": 0,
+      "neuronka": 1
     },
     "eliminated": [
       "crush",
@@ -9116,7 +9337,8 @@
       "shlyopa",
       "timlid",
       "ipotechnik",
-      "deadline"
+      "deadline",
+      "deepfake"
     ],
     "champion": null,
     "theme": null,
@@ -9217,6 +9439,28 @@
         "team_names": null,
         "boss": null,
         "announced": "UZYxPBuJwHo"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "streamer",
+          "merkuriy",
+          "hype",
+          "pvz",
+          "neuronka",
+          "sigma",
+          "deploy",
+          "bug",
+          "freelancer",
+          "cashback",
+          "itshnik",
+          "skuf"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "9aoWS4S5Pjc"
       }
     },
     "used": [
@@ -9247,10 +9491,10 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 4
+    "like": 6
   },
   "season_votes": {
-    "like": 2
+    "like": 4
   },
   "career": {
     "hype": {
@@ -9297,7 +9541,7 @@
       "titles": 0
     },
     "deepfake": {
-      "fights": 11,
+      "fights": 12,
       "wins": 1,
       "kills": 8,
       "finals": 1,
@@ -9438,10 +9682,10 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 12,
-      "wins": 3,
-      "kills": 18,
-      "finals": 1,
+      "fights": 13,
+      "wins": 4,
+      "kills": 19,
+      "finals": 2,
       "titles": 2
     },
     "boomer": {
@@ -9569,7 +9813,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 23
+      "votes": 25
     },
     "captcha": {
       "fights": 9,
@@ -9784,6 +10028,10 @@
     },
     {
       "at": "2026-11-05T13:31:39.899143+00:00",
+      "n": 35
+    },
+    {
+      "at": "2026-11-06T05:51:30.673806+00:00",
       "n": 35
     }
   ],
@@ -10651,7 +10899,12 @@
     "cn_bug",
     "c_first_3",
     "ipotechnik_2056",
-    "c_winb_2"
+    "c_winb_2",
+    "c_start_d1",
+    "megaphone_distance",
+    "c_close_1",
+    "cn_neuronka",
+    "c_win_3"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
