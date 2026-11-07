@@ -7984,11 +7984,11 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1471,
+        "views": 1475,
         "likes": 9,
         "comments": 1,
         "averageViewDuration": 11,
-        "averageViewPercentage": 63.11,
+        "averageViewPercentage": 63.01,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -8038,6 +8038,15 @@
           "comments": 1,
           "averageViewDuration": 11,
           "averageViewPercentage": 63.11,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-07T05:51:50.770522+00:00",
+          "views": 1475,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 63.01,
           "subscribersGained": 1
         }
       ],
@@ -8195,11 +8204,11 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1143,
+        "views": 1189,
         "likes": 6,
         "comments": 2,
         "averageViewDuration": 14,
-        "averageViewPercentage": 62.580000000000005,
+        "averageViewPercentage": 62.64999999999999,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -8243,6 +8252,15 @@
           "comments": 2,
           "averageViewDuration": 14,
           "averageViewPercentage": 62.580000000000005,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-07T05:51:50.980581+00:00",
+          "views": 1189,
+          "likes": 6,
+          "comments": 2,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 62.64999999999999,
           "subscribersGained": 1
         }
       ],
@@ -8423,9 +8441,12 @@
         "stock": 129
       },
       "metrics": {
-        "views": 674,
+        "views": 675,
         "likes": 4,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 65.47,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -8457,6 +8478,15 @@
           "views": 674,
           "likes": 4,
           "comments": 1
+        },
+        {
+          "at": "2026-11-07T05:51:51.165922+00:00",
+          "views": 675,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 65.47,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -8614,9 +8644,12 @@
         "участники"
       ],
       "metrics": {
-        "views": 297,
+        "views": 309,
         "likes": 5,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 60.68,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -8642,6 +8675,15 @@
           "views": 297,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-11-07T05:51:51.373467+00:00",
+          "views": 309,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 60.68,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -8776,7 +8818,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 957,
+        "views": 963,
         "likes": 14,
         "comments": 1
       },
@@ -8796,6 +8838,12 @@
         {
           "at": "2026-11-06T14:15:31.209212+00:00",
           "views": 957,
+          "likes": 14,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-07T05:51:51.414030+00:00",
+          "views": 963,
           "likes": 14,
           "comments": 1
         }
@@ -8962,7 +9010,7 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1168,
+        "views": 1275,
         "likes": 13,
         "comments": 1
       },
@@ -8976,6 +9024,12 @@
         {
           "at": "2026-11-06T14:15:31.280046+00:00",
           "views": 1168,
+          "likes": 13,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-07T05:51:51.453812+00:00",
+          "views": 1275,
           "likes": 13,
           "comments": 1
         }
@@ -9121,8 +9175,8 @@
         "stock": 128
       },
       "metrics": {
-        "views": 467,
-        "likes": 1,
+        "views": 972,
+        "likes": 4,
         "comments": 1
       },
       "snapshots": [
@@ -9130,6 +9184,12 @@
           "at": "2026-11-06T14:15:31.349719+00:00",
           "views": 467,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-07T05:51:51.491333+00:00",
+          "views": 972,
+          "likes": 4,
           "comments": 1
         }
       ],
@@ -9315,7 +9375,184 @@
           "c_win_1"
         ],
         "stock": 128
-      }
+      },
+      "metrics": {
+        "views": 244,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-07T05:51:51.536602+00:00",
+          "views": 244,
+          "likes": 1,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🏆 Финал сезона 10! Угадал чемпиона? Сезон 11 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 965."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "5OraPql7KHM",
+      "episode": "Сезон 11 · отбор #1",
+      "title": "🆕 СЕЗОН 11 СТАРТУЕТ: Офис против Доставки: стенка на стенку #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "normal",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "hr",
+        "runner_up": "courier",
+        "duration": 26.466666666666665,
+        "seed": 486281,
+        "drama": 5.53,
+        "champ_rank": 2,
+        "champ_kills": 3,
+        "growth": 2.31,
+        "kills": {
+          "coach": 1,
+          "pvz": 1,
+          "courier": 1,
+          "zhdun": 1,
+          "hr": 3
+        },
+        "eliminated": [
+          "marketplace",
+          "coach",
+          "deadline",
+          "selfemp",
+          "zhdun",
+          "pvz",
+          "courier"
+        ],
+        "format": "team",
+        "qualifier": "hr",
+        "survivors": [
+          "hr"
+        ],
+        "outcome": "0",
+        "win_team": 0,
+        "fight_t": 19.17,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "ШАУРМА!",
+          "СМУЗИ!",
+          "СМУЗИ!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t1",
+            "base": "c_start_t1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.96
+          },
+          {
+            "id": "c_last_2",
+            "base": "c_last_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.6,
+            "dur": 1.86
+          },
+          {
+            "id": "c_last_1",
+            "base": "c_last_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 6.61,
+            "dur": 2.62
+          },
+          {
+            "id": "marketplace_return",
+            "base": "marketplace_return",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 9.48,
+            "dur": 6.86
+          },
+          {
+            "id": "c_wint_2",
+            "base": "c_wint_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 21.366666666666667,
+            "dur": 2.21
+          }
+        ]
+      },
+      "published": "2026-11-07T05:56:34.386841+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s11e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "5OraPql7KHM",
+          "url": "https://youtube.com/shorts/5OraPql7KHM"
+        }
+      },
+      "upload": {
+        "description": "🆕 Сезон 11 стартует!\n👑 Действующий чемпион — Пункт Выдачи.\nЛИГА БАНКИ · Сезон 11 · отбор #1 · Офис против Доставки · локация: банка из-под огурцов.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nОфис: Дедлайн, Самозанятый, Эйчар, Коуч.\nДоставка: Ждун, Маркетплейс, Курьер, Пункт Выдачи.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: СТРИМЕР vs ХЕЙТЕР. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 965.\n\nСезон 11\n\nДальше — отбор #2\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "новый сезон",
+          "старт сезона",
+          "стенка на стенку",
+          "команда на команду",
+          "Ждун",
+          "Дедлайн",
+          "Маркетплейс",
+          "Курьер",
+          "Самозанятый",
+          "Пункт Выдачи"
+        ],
+        "comment": "⏭ Следующий бой: СТРИМЕР vs ХЕЙТЕР. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 965."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Офис против Доставки",
+      "guesses": {},
+      "kind": "premiere",
+      "voice": {
+        "plan": "комментатор c_start_t1 → комментатор c_last_2 → комментатор c_last_1 → анекдот marketplace_return → комментатор c_wint_2",
+        "ids": [
+          "c_start_t1",
+          "c_last_2",
+          "c_last_1",
+          "marketplace_return",
+          "c_wint_2"
+        ],
+        "stock": 128
+      },
+      "season_posts": [
+        "итоги сезона 10",
+        "анонс сезона 11",
+        "участники"
+      ]
     }
   ],
   "bandit": {
@@ -9496,153 +9733,109 @@
   },
   "insights": [],
   "league": {
-    "season": 10,
-    "episode": 6,
+    "season": 11,
+    "episode": 2,
     "pool": [
-      "cashback",
-      "komissiya",
-      "sozvon",
-      "like",
-      "dushnila",
-      "bug",
-      "jun",
-      "neuronka",
-      "freelancer",
-      "hype",
-      "pvz",
-      "boomer",
-      "coach",
-      "hr",
-      "zoomer",
       "spam",
-      "zhdun",
-      "itshnik",
-      "toxic",
       "deploy",
-      "timlid",
-      "skuf",
-      "crush",
       "promokod",
-      "deepfake",
-      "sigma",
-      "merkuriy",
-      "podpiska",
-      "autopay",
-      "energetik",
-      "hater",
-      "cringe",
-      "streamer",
-      "courier",
-      "captcha",
-      "bot",
-      "miner",
-      "vibecoder",
-      "marketplace",
-      "numerolog",
+      "crush",
       "ipotechnik",
-      "ficha",
+      "autopay",
+      "cringe",
+      "hater",
+      "hr",
+      "skuf",
+      "komissiya",
+      "captcha",
+      "energetik",
       "selfemp",
+      "marketplace",
       "tarolog",
-      "senior",
+      "deepfake",
+      "zoomer",
+      "merkuriy",
+      "timlid",
+      "coach",
+      "numerolog",
+      "hype",
       "kriptan",
+      "vibecoder",
+      "podpiska",
+      "toxic",
+      "cashback",
+      "sigma",
       "deadline",
-      "shlyopa"
+      "freelancer",
+      "shlyopa",
+      "zhdun",
+      "boomer",
+      "sozvon",
+      "streamer",
+      "senior",
+      "bot",
+      "bug",
+      "dushnila",
+      "pvz",
+      "ficha",
+      "courier",
+      "neuronka",
+      "jun",
+      "miner",
+      "like",
+      "itshnik"
     ],
     "qualified": [
-      "freelancer",
-      "skuf",
-      "bug",
-      "neuronka"
+      "hr"
     ],
     "season_kills": {
-      "crush": 0,
-      "pvz": 6,
-      "hater": 0,
-      "freelancer": 4,
-      "zhdun": 0,
-      "courier": 0,
-      "hype": 2,
-      "streamer": 1,
-      "sigma": 0,
-      "skuf": 1,
-      "shlyopa": 0,
-      "ipotechnik": 0,
-      "timlid": 0,
-      "deploy": 2,
-      "toxic": 0,
-      "tarolog": 0,
+      "zhdun": 1,
       "deadline": 0,
-      "vibecoder": 0,
-      "autopay": 0,
-      "promokod": 0,
-      "bug": 10,
-      "deepfake": 0,
-      "neuronka": 2,
-      "merkuriy": 0,
-      "cashback": 1,
-      "itshnik": 1
+      "marketplace": 0,
+      "courier": 1,
+      "selfemp": 0,
+      "pvz": 1,
+      "hr": 3,
+      "coach": 1
     },
     "eliminated": [
-      "crush",
-      "hater",
-      "courier",
-      "zhdun",
-      "streamer",
-      "pvz",
-      "hype",
-      "sigma",
-      "deploy",
-      "toxic",
-      "vibecoder",
-      "tarolog",
-      "autopay",
-      "promokod",
-      "shlyopa",
-      "timlid",
-      "ipotechnik",
+      "marketplace",
+      "coach",
       "deadline",
-      "deepfake",
-      "skuf",
-      "streamer",
-      "sigma",
-      "freelancer",
-      "bug",
-      "merkuriy",
-      "hype",
-      "neuronka",
-      "itshnik",
-      "cashback",
-      "deploy"
+      "selfemp",
+      "zhdun",
+      "pvz",
+      "courier"
     ],
-    "champion": "pvz",
+    "champion": null,
     "theme": null,
     "plan": {
       "1": {
         "format": "team",
         "ids": [
-          "crush",
-          "pvz",
-          "hater",
-          "freelancer",
           "zhdun",
+          "deadline",
+          "marketplace",
           "courier",
-          "hype",
-          "streamer"
+          "selfemp",
+          "pvz",
+          "hr",
+          "coach"
         ],
         "teams": [
-          0,
           1,
           0,
           1,
           1,
+          0,
           1,
           0,
           0
         ],
         "team_names": [
           {
-            "nom": "Соцсети",
-            "gen": "Соцсетей"
+            "nom": "Офис",
+            "gen": "Офиса"
           },
           {
             "nom": "Доставка",
@@ -9654,120 +9847,35 @@
       "2": {
         "format": "duel",
         "ids": [
-          "sigma",
-          "skuf"
-        ],
-        "teams": null,
-        "team_names": null,
-        "boss": null,
-        "announced": "FpkHkeyJmcg"
-      },
-      "3": {
-        "format": "boss",
-        "ids": [
-          "shlyopa",
-          "ipotechnik",
-          "timlid",
-          "deploy",
-          "toxic",
-          "tarolog",
-          "deadline",
-          "vibecoder",
-          "autopay",
-          "promokod",
-          "bug"
-        ],
-        "teams": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0
-        ],
-        "team_names": [
-          {
-            "nom": "Босс",
-            "gen": "Босса"
-          },
-          {
-            "nom": "Толпа",
-            "gen": "Толпы"
-          }
-        ],
-        "boss": "bug",
-        "announced": "p4mR3aliFZ8"
-      },
-      "4": {
-        "format": "duel",
-        "ids": [
-          "deepfake",
-          "neuronka"
-        ],
-        "teams": null,
-        "team_names": null,
-        "boss": null,
-        "announced": "UZYxPBuJwHo"
-      },
-      "5": {
-        "format": "royale",
-        "ids": [
           "streamer",
-          "merkuriy",
-          "hype",
-          "pvz",
-          "neuronka",
-          "sigma",
-          "deploy",
-          "bug",
-          "freelancer",
-          "cashback",
-          "itshnik",
-          "skuf"
+          "hater"
         ],
         "teams": null,
         "team_names": null,
         "boss": null,
-        "final": true,
-        "announced": "9aoWS4S5Pjc"
+        "announced": "5OraPql7KHM"
       }
     },
     "used": [
-      "crush",
-      "pvz",
-      "hater",
-      "freelancer",
       "zhdun",
-      "courier",
-      "hype",
-      "streamer",
-      "sigma",
-      "skuf",
-      "shlyopa",
-      "ipotechnik",
-      "timlid",
-      "deploy",
-      "toxic",
-      "tarolog",
       "deadline",
-      "vibecoder",
-      "autopay",
-      "promokod",
-      "bug",
-      "deepfake",
-      "neuronka"
+      "marketplace",
+      "courier",
+      "selfemp",
+      "pvz",
+      "hr",
+      "coach",
+      "streamer",
+      "hater"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 7
+    "like": 8
   },
-  "season_votes": {},
+  "season_votes": {
+    "like": 1
+  },
   "career": {
     "hype": {
       "fights": 13,
@@ -9841,10 +9949,10 @@
       "titles": 0
     },
     "hr": {
-      "fights": 9,
-      "wins": 0,
-      "kills": 0,
-      "finals": 0,
+      "fights": 10,
+      "wins": 1,
+      "kills": 3,
+      "finals": 1,
       "titles": 0
     },
     "deploy": {
@@ -9855,7 +9963,7 @@
       "titles": 0
     },
     "deadline": {
-      "fights": 10,
+      "fights": 11,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -9918,9 +10026,9 @@
       "titles": 0
     },
     "zhdun": {
-      "fights": 11,
+      "fights": 12,
       "wins": 0,
-      "kills": 2,
+      "kills": 3,
       "finals": 0,
       "titles": 0
     },
@@ -9939,9 +10047,9 @@
       "titles": 0
     },
     "pvz": {
-      "fights": 13,
+      "fights": 14,
       "wins": 1,
-      "kills": 15,
+      "kills": 16,
       "finals": 0,
       "titles": 1
     },
@@ -9975,7 +10083,7 @@
       "titles": 0
     },
     "selfemp": {
-      "fights": 12,
+      "fights": 13,
       "wins": 3,
       "kills": 17,
       "finals": 2,
@@ -10003,9 +10111,9 @@
       "titles": 0
     },
     "courier": {
-      "fights": 11,
+      "fights": 12,
       "wins": 0,
-      "kills": 4,
+      "kills": 5,
       "finals": 0,
       "titles": 0
     },
@@ -10052,9 +10160,9 @@
       "titles": 0
     },
     "coach": {
-      "fights": 11,
+      "fights": 12,
       "wins": 2,
-      "kills": 8,
+      "kills": 9,
       "finals": 2,
       "titles": 0
     },
@@ -10085,7 +10193,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 26
+      "votes": 27
     },
     "captcha": {
       "fights": 9,
@@ -10102,7 +10210,7 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 8,
+      "fights": 9,
       "wins": 0,
       "kills": 3,
       "finals": 0,
@@ -10308,6 +10416,10 @@
     },
     {
       "at": "2026-11-06T14:15:31.668017+00:00",
+      "n": 35
+    },
+    {
+      "at": "2026-11-07T05:51:51.721863+00:00",
       "n": 35
     }
   ],
@@ -11092,7 +11204,7 @@
       ],
       "titles": 1,
       "final_video": "_w8Qz6-upk8",
-      "posted": false,
+      "posted": true,
       "pool": [
         "cashback",
         "komissiya",
@@ -11153,7 +11265,8 @@
     "7": "halloween",
     "8": "halloween",
     "9": null,
-    "10": null
+    "10": null,
+    "11": null
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
@@ -11278,11 +11391,17 @@
     "cn_pvz",
     "c_multi_1",
     "c_three_1",
-    "c_win_1"
+    "c_win_1",
+    "c_start_t1",
+    "c_last_2",
+    "c_last_1",
+    "marketplace_return",
+    "c_wint_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
     "sigma|skuf",
-    "deepfake|neuronka"
+    "deepfake|neuronka",
+    "hater|streamer"
   ]
 }
