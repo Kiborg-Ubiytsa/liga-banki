@@ -8218,7 +8218,7 @@
         "likes": 6,
         "comments": 2,
         "averageViewDuration": 14,
-        "averageViewPercentage": 62.64999999999999,
+        "averageViewPercentage": 62.34,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -8281,13 +8281,23 @@
           "averageViewDuration": 14,
           "averageViewPercentage": 62.64999999999999,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-08T05:51:25.638973+00:00",
+          "views": 1204,
+          "likes": 6,
+          "comments": 2,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 62.34,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 968."
       ],
       "votes_counted": true,
-      "reward": 0.56
+      "reward": 0.56,
+      "final": true
     },
     {
       "video_id": "Wh6nHqy_VBw",
@@ -8460,11 +8470,11 @@
         "stock": 129
       },
       "metrics": {
-        "views": 680,
+        "views": 682,
         "likes": 4,
         "comments": 1,
         "averageViewDuration": 18,
-        "averageViewPercentage": 65.47,
+        "averageViewPercentage": 64.75,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -8514,6 +8524,15 @@
           "comments": 1,
           "averageViewDuration": 18,
           "averageViewPercentage": 65.47,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-08T05:51:25.778105+00:00",
+          "views": 682,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 64.75,
           "subscribersGained": 0
         }
       ],
@@ -8676,8 +8695,8 @@
         "views": 311,
         "likes": 5,
         "comments": 1,
-        "averageViewDuration": 15,
-        "averageViewPercentage": 60.68,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 63.42,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -8722,12 +8741,22 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 60.68,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-08T05:51:25.910034+00:00",
+          "views": 311,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 63.42,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: СИГМА vs СКУФ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 966."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.5429
     },
     {
       "video_id": "p4mR3aliFZ8",
@@ -8856,9 +8885,12 @@
         "stock": 129
       },
       "metrics": {
-        "views": 970,
+        "views": 1013,
         "likes": 14,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 74.97,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -8890,6 +8922,15 @@
           "views": 970,
           "likes": 14,
           "comments": 1
+        },
+        {
+          "at": "2026-11-08T05:51:26.064929+00:00",
+          "views": 1013,
+          "likes": 14,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 74.97,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -9054,9 +9095,12 @@
         "stock": 129
       },
       "metrics": {
-        "views": 1288,
+        "views": 1331,
         "likes": 13,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 64.33,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -9082,6 +9126,15 @@
           "views": 1288,
           "likes": 13,
           "comments": 1
+        },
+        {
+          "at": "2026-11-08T05:51:26.211843+00:00",
+          "views": 1331,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 64.33,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -9244,6 +9297,12 @@
         },
         {
           "at": "2026-11-07T11:57:15.004815+00:00",
+          "views": 1018,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-08T05:51:26.262295+00:00",
           "views": 1018,
           "likes": 5,
           "comments": 1
@@ -9433,7 +9492,7 @@
         "stock": 128
       },
       "metrics": {
-        "views": 274,
+        "views": 415,
         "likes": 1,
         "comments": 1
       },
@@ -9447,6 +9506,12 @@
         {
           "at": "2026-11-07T11:57:15.101489+00:00",
           "views": 274,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-08T05:51:26.327960+00:00",
+          "views": 415,
           "likes": 1,
           "comments": 1
         }
@@ -9616,8 +9681,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 1097,
-        "likes": 6,
+        "views": 1131,
+        "likes": 7,
         "comments": 2
       },
       "snapshots": [
@@ -9626,8 +9691,19 @@
           "views": 1097,
           "likes": 6,
           "comments": 2
+        },
+        {
+          "at": "2026-11-08T05:51:26.380405+00:00",
+          "views": 1131,
+          "likes": 7,
+          "comments": 2
         }
-      ]
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: СТРИМЕР vs ХЕЙТЕР. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 965.",
+        "Стример"
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "jsLsaN1-Zts",
@@ -9763,6 +9839,207 @@
           "c_close_3",
           "cn_hater",
           "c_win_4"
+        ],
+        "stock": 128
+      },
+      "metrics": {
+        "views": 1114,
+        "likes": 9,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-08T05:51:26.637827+00:00",
+          "views": 1114,
+          "likes": 9,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС ДЖУН vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 964."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "VLDQMuEpfZA",
+      "episode": "Сезон 11 · отбор #3",
+      "title": "Босс Джун против десятерых. На кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "loose",
+        "opening": "bet",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "jun",
+        "runner_up": "ficha",
+        "duration": 29.133333333333333,
+        "seed": 8295,
+        "drama": 6.72,
+        "champ_rank": 10,
+        "champ_kills": 10,
+        "growth": 1.49,
+        "kills": {
+          "jun": 10
+        },
+        "eliminated": [
+          "skuf",
+          "cringe",
+          "sigma",
+          "ipotechnik",
+          "shlyopa",
+          "neuronka",
+          "merkuriy",
+          "zoomer",
+          "podpiska",
+          "ficha"
+        ],
+        "format": "boss",
+        "qualifier": "jun",
+        "survivors": [
+          "jun"
+        ],
+        "outcome": "boss",
+        "win_team": 0,
+        "fight_t": 21.83,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b2",
+            "base": "c_start_b2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.34
+          },
+          {
+            "id": "cn_jun",
+            "base": "cn_jun",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 4.133333333333333,
+            "dur": 0.35
+          },
+          {
+            "id": "c_first_2",
+            "base": "c_first_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.533333333333333,
+            "dur": 2.71
+          },
+          {
+            "id": "c_fin_1",
+            "base": "c_fin_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 7.699999999999999,
+            "dur": 2.03
+          },
+          {
+            "id": "c_bosslow_1",
+            "base": "c_bosslow_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.1,
+            "dur": 2.51
+          },
+          {
+            "id": "shlyopa_sits",
+            "base": "shlyopa_sits",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 13.86,
+            "dur": 6.96
+          },
+          {
+            "id": "c_winb_1",
+            "base": "c_winb_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 24.033333333333335,
+            "dur": 1.76
+          },
+          {
+            "id": "c_next_4",
+            "base": "c_next_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 25.943333333333335,
+            "dur": 2.91
+          }
+        ]
+      },
+      "published": "2026-11-08T05:58:09.673246+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s11e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "VLDQMuEpfZA",
+          "url": "https://youtube.com/shorts/VLDQMuEpfZA"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 11 · отбор #3 · Босс Джун против десятерых · локация: бабушкина кастрюля.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Джун. Толпа: Меркурий, Кринж, Ипотечник, Фича, Шлёпа, Нейронка, Сигма, Скуф, Зумер, Подписка.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: МИСТИКА vs АЙТИШНИКИ. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 962.\n\nСезон 11\nВ финале: Эйчар, Хейтер\nБольше всех съели: Эйчар (3), Ждун (1), Курьер (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Джун",
+          "Меркурий",
+          "Кринж",
+          "Ипотечник",
+          "Фича",
+          "Шлёпа"
+        ],
+        "comment": "⏭ Следующий бой: МИСТИКА vs АЙТИШНИКИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 962."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Джун против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b2 → имя cn_jun → комментатор c_first_2 → комментатор c_fin_1 → комментатор c_bosslow_1 → анекдот shlyopa_sits → комментатор c_winb_1 → комментатор c_next_4",
+        "ids": [
+          "c_start_b2",
+          "cn_jun",
+          "c_first_2",
+          "c_fin_1",
+          "c_bosslow_1",
+          "shlyopa_sits",
+          "c_winb_1",
+          "c_next_4"
         ],
         "stock": 128
       }
@@ -9901,8 +10178,8 @@
         1.8881000000000001
       ],
       "team": [
-        1.77,
-        1.23
+        2.3129,
+        1.6871
       ]
     },
     "length": {
@@ -9911,8 +10188,8 @@
         2.693
       ],
       "normal": [
-        2.5326,
-        1.4674
+        3.0755,
+        1.9245
       ],
       "loose": [
         1.8098,
@@ -9929,8 +10206,8 @@
         1.1902
       ],
       "stakes": [
-        4.0975,
-        2.9025000000000003
+        4.6404000000000005,
+        3.3596000000000004
       ]
     },
     "slot": {
@@ -9939,15 +10216,15 @@
         2.1307
       ],
       "midday": [
-        2.7801,
-        2.2199
+        3.323,
+        2.677
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 11,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "spam",
       "deploy",
@@ -10000,7 +10277,8 @@
     ],
     "qualified": [
       "hr",
-      "hater"
+      "hater",
+      "jun"
     ],
     "season_kills": {
       "zhdun": 1,
@@ -10012,7 +10290,18 @@
       "hr": 3,
       "coach": 1,
       "streamer": 0,
-      "hater": 1
+      "hater": 1,
+      "jun": 10,
+      "merkuriy": 0,
+      "cringe": 0,
+      "ipotechnik": 0,
+      "ficha": 0,
+      "shlyopa": 0,
+      "neuronka": 0,
+      "sigma": 0,
+      "skuf": 0,
+      "zoomer": 0,
+      "podpiska": 0
     },
     "eliminated": [
       "marketplace",
@@ -10022,7 +10311,17 @@
       "zhdun",
       "pvz",
       "courier",
-      "streamer"
+      "streamer",
+      "skuf",
+      "cringe",
+      "sigma",
+      "ipotechnik",
+      "shlyopa",
+      "neuronka",
+      "merkuriy",
+      "zoomer",
+      "podpiska",
+      "ficha"
     ],
     "champion": null,
     "theme": null,
@@ -10112,6 +10411,41 @@
         ],
         "boss": "jun",
         "announced": "jsLsaN1-Zts"
+      },
+      "4": {
+        "format": "team",
+        "ids": [
+          "bug",
+          "itshnik",
+          "bot",
+          "numerolog",
+          "captcha",
+          "senior",
+          "tarolog",
+          "deploy"
+        ],
+        "teams": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Мистика",
+            "gen": "Мистики"
+          },
+          {
+            "nom": "Айтишники",
+            "gen": "Айтишников"
+          }
+        ],
+        "boss": null,
+        "announced": "VLDQMuEpfZA"
       }
     },
     "used": [
@@ -10135,15 +10469,25 @@
       "sigma",
       "skuf",
       "zoomer",
-      "podpiska"
+      "podpiska",
+      "bug",
+      "itshnik",
+      "bot",
+      "numerolog",
+      "captcha",
+      "senior",
+      "tarolog",
+      "deploy"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 8
+    "like": 10,
+    "streamer": 1
   },
   "season_votes": {
-    "like": 1
+    "like": 3,
+    "streamer": 1
   },
   "career": {
     "hype": {
@@ -10197,7 +10541,7 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 12,
+      "fights": 13,
       "wins": 1,
       "kills": 9,
       "finals": 1,
@@ -10239,10 +10583,10 @@
       "titles": 0
     },
     "jun": {
-      "fights": 13,
-      "wins": 1,
-      "kills": 16,
-      "finals": 1,
+      "fights": 14,
+      "wins": 2,
+      "kills": 26,
+      "finals": 2,
       "titles": 0
     },
     "numerolog": {
@@ -10257,17 +10601,18 @@
       "wins": 0,
       "kills": 20,
       "finals": 0,
-      "titles": 0
+      "titles": 0,
+      "votes": 1
     },
     "merkuriy": {
-      "fights": 13,
+      "fights": 14,
       "wins": 0,
       "kills": 8,
       "finals": 0,
       "titles": 0
     },
     "ficha": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 4,
       "finals": 0,
@@ -10281,7 +10626,7 @@
       "titles": 0
     },
     "ipotechnik": {
-      "fights": 10,
+      "fights": 11,
       "wins": 1,
       "kills": 8,
       "finals": 1,
@@ -10302,14 +10647,14 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 12,
+      "fights": 13,
       "wins": 2,
       "kills": 17,
       "finals": 0,
       "titles": 2
     },
     "shlyopa": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 5,
       "finals": 0,
@@ -10331,7 +10676,7 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 14,
+      "fights": 15,
       "wins": 4,
       "kills": 20,
       "finals": 2,
@@ -10366,7 +10711,7 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 14,
+      "fights": 15,
       "wins": 3,
       "kills": 16,
       "finals": 2,
@@ -10436,7 +10781,7 @@
       "titles": 0
     },
     "cringe": {
-      "fights": 9,
+      "fights": 10,
       "wins": 0,
       "kills": 7,
       "finals": 0,
@@ -10462,7 +10807,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 27
+      "votes": 29
     },
     "captcha": {
       "fights": 9,
@@ -10472,7 +10817,7 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 14,
+      "fights": 15,
       "wins": 3,
       "kills": 15,
       "finals": 3,
@@ -10694,6 +11039,10 @@
     {
       "at": "2026-11-07T11:57:15.157630+00:00",
       "n": 36
+    },
+    {
+      "at": "2026-11-08T05:51:26.898776+00:00",
+      "n": 38
     }
   ],
   "champions": [
@@ -11674,7 +12023,15 @@
     "c_contact_3",
     "c_close_3",
     "cn_hater",
-    "c_win_4"
+    "c_win_4",
+    "c_start_b2",
+    "cn_jun",
+    "c_first_2",
+    "c_fin_1",
+    "c_bosslow_1",
+    "shlyopa_sits",
+    "c_winb_1",
+    "c_next_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
