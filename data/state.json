@@ -9365,11 +9365,11 @@
         "stock": 128
       },
       "metrics": {
-        "views": 1028,
+        "views": 1034,
         "likes": 6,
         "comments": 1,
         "averageViewDuration": 12,
-        "averageViewPercentage": 58.099999999999994,
+        "averageViewPercentage": 58.10999999999999,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -9419,6 +9419,15 @@
           "comments": 1,
           "averageViewDuration": 12,
           "averageViewPercentage": 58.099999999999994,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-10T05:52:04.220270+00:00",
+          "views": 1034,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 58.10999999999999,
           "subscribersGained": 1
         }
       ],
@@ -9607,12 +9616,12 @@
         "stock": 128
       },
       "metrics": {
-        "views": 489,
+        "views": 492,
         "likes": 2,
         "comments": 1,
         "averageViewDuration": 19,
-        "averageViewPercentage": 58.09000000000001,
-        "subscribersGained": 0
+        "averageViewPercentage": 60.47,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -9656,6 +9665,15 @@
           "averageViewDuration": 19,
           "averageViewPercentage": 58.09000000000001,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-10T05:52:04.422281+00:00",
+          "views": 492,
+          "likes": 2,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 60.47,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -9826,7 +9844,10 @@
       "metrics": {
         "views": 1153,
         "likes": 8,
-        "comments": 2
+        "comments": 2,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 62.53999999999999,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -9858,6 +9879,15 @@
           "views": 1153,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2026-11-10T05:52:04.620258+00:00",
+          "views": 1152,
+          "likes": 8,
+          "comments": 2,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 62.53999999999999,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -10004,9 +10034,12 @@
         "stock": 128
       },
       "metrics": {
-        "views": 1128,
+        "views": 1130,
         "likes": 10,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 76.08,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -10032,6 +10065,15 @@
           "views": 1128,
           "likes": 10,
           "comments": 1
+        },
+        {
+          "at": "2026-11-10T05:52:04.833294+00:00",
+          "views": 1130,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 76.08,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -10223,7 +10265,7 @@
         "stock": 128
       },
       "metrics": {
-        "views": 1013,
+        "views": 1030,
         "likes": 10,
         "comments": 1
       },
@@ -10243,6 +10285,12 @@
         {
           "at": "2026-11-09T14:25:03.267680+00:00",
           "views": 1013,
+          "likes": 10,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-10T05:52:04.880252+00:00",
+          "views": 1030,
           "likes": 10,
           "comments": 1
         }
@@ -10395,7 +10443,7 @@
         "stock": 128
       },
       "metrics": {
-        "views": 573,
+        "views": 575,
         "likes": 5,
         "comments": 1
       },
@@ -10409,6 +10457,12 @@
         {
           "at": "2026-11-09T14:25:03.321267+00:00",
           "views": 573,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-10T05:52:04.962057+00:00",
+          "views": 575,
           "likes": 5,
           "comments": 1
         }
@@ -10589,7 +10643,7 @@
         "stock": 128
       },
       "metrics": {
-        "views": 86,
+        "views": 88,
         "likes": 0,
         "comments": 1
       },
@@ -10597,6 +10651,12 @@
         {
           "at": "2026-11-09T14:25:03.380332+00:00",
           "views": 86,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-10T05:52:05.010089+00:00",
+          "views": 88,
           "likes": 0,
           "comments": 1
         }
@@ -10759,7 +10819,167 @@
         "итоги сезона 11",
         "анонс сезона 12",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 424,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-10T05:52:05.129298+00:00",
+          "views": 424,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ФИНАНСЫ vs ОФИС. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 961."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "Jaf0sMY8R88",
+      "episode": "Сезон 12 · отбор #2",
+      "title": "Стенка на стенку: Финансы против Офиса #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "tight",
+        "opening": "bet",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "selfemp",
+        "runner_up": "cashback",
+        "duration": 21.3,
+        "seed": 762426,
+        "drama": 2.35,
+        "champ_rank": 7,
+        "champ_kills": 2,
+        "growth": 1.59,
+        "kills": {
+          "kriptan": 1,
+          "selfemp": 2,
+          "dushnila": 2,
+          "cashback": 2
+        },
+        "eliminated": [
+          "sozvon",
+          "podpiska",
+          "kriptan",
+          "komissiya",
+          "hr",
+          "dushnila",
+          "cashback"
+        ],
+        "format": "team",
+        "qualifier": "selfemp",
+        "survivors": [
+          "selfemp"
+        ],
+        "outcome": "1",
+        "win_team": 1,
+        "fight_t": 14.0,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "СМУЗИ!",
+          "ШАУРМА!",
+          "СМУЗИ!",
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t2",
+            "base": "c_start_t2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.98
+          },
+          {
+            "id": "c_last_2",
+            "base": "c_last_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.3,
+            "dur": 1.86
+          },
+          {
+            "id": "c_last_1",
+            "base": "c_last_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 7.566666666666666,
+            "dur": 2.62
+          },
+          {
+            "id": "c_wint_2",
+            "base": "c_wint_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 16.200000000000003,
+            "dur": 2.21
+          }
+        ]
+      },
+      "published": "2026-11-10T05:56:58.031328+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s12e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "Jaf0sMY8R88",
+          "url": "https://youtube.com/shorts/Jaf0sMY8R88"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 12 · отбор #2 · Финансы против Офиса · локация: старый аквариум.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nФинансы: Кэшбэк, Комиссия, Подписка, Криптан.\nОфис: Самозанятый, Эйчар, Созвон, Душнила.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС КОУЧ vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 961.\n\nСезон 12\nВ финале: Бот\nБольше всех съели: Бот (10)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "стенка на стенку",
+          "команда на команду",
+          "Кэшбэк",
+          "Комиссия",
+          "Самозанятый",
+          "Подписка",
+          "Эйчар",
+          "Созвон"
+        ],
+        "comment": "⏭ Следующий бой: БОСС КОУЧ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 961."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Финансы против Офиса",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_t2 → комментатор c_last_2 → комментатор c_last_1 → комментатор c_wint_2",
+        "ids": [
+          "c_start_t2",
+          "c_last_2",
+          "c_last_1",
+          "c_wint_2"
+        ],
+        "stock": 128
+      }
     }
   ],
   "bandit": {
@@ -10941,7 +11161,7 @@
   "insights": [],
   "league": {
     "season": 12,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "energetik",
       "hype",
@@ -10993,7 +11213,8 @@
       "jun"
     ],
     "qualified": [
-      "bot"
+      "bot",
+      "selfemp"
     ],
     "season_kills": {
       "bot": 10,
@@ -11006,7 +11227,15 @@
       "spam": 0,
       "toxic": 0,
       "hater": 0,
-      "sigma": 0
+      "sigma": 0,
+      "cashback": 2,
+      "komissiya": 0,
+      "selfemp": 2,
+      "podpiska": 0,
+      "hr": 0,
+      "sozvon": 0,
+      "dushnila": 2,
+      "kriptan": 1
     },
     "eliminated": [
       "sigma",
@@ -11018,7 +11247,14 @@
       "promokod",
       "vibecoder",
       "courier",
-      "toxic"
+      "toxic",
+      "sozvon",
+      "podpiska",
+      "kriptan",
+      "komissiya",
+      "hr",
+      "dushnila",
+      "cashback"
     ],
     "champion": null,
     "theme": null,
@@ -11097,6 +11333,47 @@
         ],
         "boss": null,
         "announced": "wF4bJdDjYO0"
+      },
+      "3": {
+        "format": "boss",
+        "ids": [
+          "coach",
+          "miner",
+          "zoomer",
+          "pvz",
+          "merkuriy",
+          "captcha",
+          "neuronka",
+          "streamer",
+          "crush",
+          "numerolog",
+          "ipotechnik"
+        ],
+        "teams": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "coach",
+        "announced": "Jaf0sMY8R88"
       }
     },
     "used": [
@@ -11118,16 +11395,27 @@
       "hr",
       "sozvon",
       "dushnila",
-      "kriptan"
+      "kriptan",
+      "coach",
+      "miner",
+      "zoomer",
+      "pvz",
+      "merkuriy",
+      "captcha",
+      "neuronka",
+      "streamer",
+      "crush",
+      "numerolog",
+      "ipotechnik"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 13,
+    "like": 14,
     "streamer": 1
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
@@ -11160,7 +11448,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 14,
+      "fights": 15,
       "wins": 2,
       "kills": 14,
       "finals": 2,
@@ -11188,9 +11476,9 @@
       "titles": 0
     },
     "kriptan": {
-      "fights": 12,
+      "fights": 13,
       "wins": 0,
-      "kills": 12,
+      "kills": 13,
       "finals": 0,
       "titles": 0
     },
@@ -11202,7 +11490,7 @@
       "titles": 0
     },
     "hr": {
-      "fights": 11,
+      "fights": 12,
       "wins": 1,
       "kills": 3,
       "finals": 1,
@@ -11273,9 +11561,9 @@
       "titles": 0
     },
     "cashback": {
-      "fights": 12,
+      "fights": 13,
       "wins": 1,
-      "kills": 10,
+      "kills": 12,
       "finals": 1,
       "titles": 0
     },
@@ -11337,10 +11625,10 @@
       "titles": 0
     },
     "selfemp": {
-      "fights": 13,
-      "wins": 3,
-      "kills": 17,
-      "finals": 2,
+      "fights": 14,
+      "wins": 4,
+      "kills": 19,
+      "finals": 3,
       "titles": 1
     },
     "timlid": {
@@ -11351,7 +11639,7 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 15,
+      "fights": 16,
       "wins": 3,
       "kills": 16,
       "finals": 2,
@@ -11372,9 +11660,9 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 12,
+      "fights": 13,
       "wins": 1,
-      "kills": 22,
+      "kills": 24,
       "finals": 1,
       "titles": 0
     },
@@ -11386,7 +11674,7 @@
       "titles": 0
     },
     "komissiya": {
-      "fights": 11,
+      "fights": 12,
       "wins": 1,
       "kills": 12,
       "finals": 1,
@@ -11447,7 +11735,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 32
+      "votes": 33
     },
     "captcha": {
       "fights": 11,
@@ -11694,6 +11982,10 @@
     },
     {
       "at": "2026-11-09T14:25:03.629521+00:00",
+      "n": 39
+    },
+    {
+      "at": "2026-11-10T05:52:05.314079+00:00",
       "n": 39
     }
   ],
@@ -12794,7 +13086,11 @@
     "c_start_b1",
     "promokod_category",
     "c_boost_3",
-    "c_winb_2"
+    "c_winb_2",
+    "c_start_t2",
+    "c_last_2",
+    "c_last_1",
+    "c_wint_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
