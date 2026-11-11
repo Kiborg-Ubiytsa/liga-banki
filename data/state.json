@@ -9862,11 +9862,11 @@
         "участники"
       ],
       "metrics": {
-        "views": 1157,
-        "likes": 8,
+        "views": 1174,
+        "likes": 9,
         "comments": 2,
         "averageViewDuration": 16,
-        "averageViewPercentage": 62.53999999999999,
+        "averageViewPercentage": 62.64999999999999,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -9916,6 +9916,15 @@
           "comments": 2,
           "averageViewDuration": 16,
           "averageViewPercentage": 62.53999999999999,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-11T05:51:33.072103+00:00",
+          "views": 1174,
+          "likes": 9,
+          "comments": 2,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 62.64999999999999,
           "subscribersGained": 0
         }
       ],
@@ -10064,11 +10073,11 @@
         "stock": 128
       },
       "metrics": {
-        "views": 1130,
+        "views": 1136,
         "likes": 10,
         "comments": 1,
         "averageViewDuration": 12,
-        "averageViewPercentage": 76.08,
+        "averageViewPercentage": 76.37,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -10112,6 +10121,15 @@
           "comments": 1,
           "averageViewDuration": 12,
           "averageViewPercentage": 76.08,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-11T05:51:33.211277+00:00",
+          "views": 1136,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 76.37,
           "subscribersGained": 1
         }
       ],
@@ -10305,9 +10323,12 @@
         "stock": 128
       },
       "metrics": {
-        "views": 1040,
+        "views": 1042,
         "likes": 10,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 66.2,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -10339,6 +10360,15 @@
           "views": 1040,
           "likes": 10,
           "comments": 1
+        },
+        {
+          "at": "2026-11-11T05:51:33.400604+00:00",
+          "views": 1042,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 66.2,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -10491,7 +10521,10 @@
       "metrics": {
         "views": 575,
         "likes": 5,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 57.25,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -10517,6 +10550,15 @@
           "views": 575,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-11-11T05:51:33.540795+00:00",
+          "views": 575,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 57.25,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -10695,7 +10737,7 @@
         "stock": 128
       },
       "metrics": {
-        "views": 88,
+        "views": 90,
         "likes": 0,
         "comments": 1
       },
@@ -10715,6 +10757,12 @@
         {
           "at": "2026-11-10T14:51:33.169974+00:00",
           "views": 88,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-11T05:51:33.627601+00:00",
+          "views": 90,
           "likes": 0,
           "comments": 1
         }
@@ -10879,7 +10927,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 431,
+        "views": 453,
         "likes": 0,
         "comments": 1
       },
@@ -10893,6 +10941,12 @@
         {
           "at": "2026-11-10T14:51:33.237867+00:00",
           "views": 431,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-11T05:51:33.744099+00:00",
+          "views": 453,
           "likes": 0,
           "comments": 1
         }
@@ -11045,7 +11099,7 @@
         "stock": 128
       },
       "metrics": {
-        "views": 40,
+        "views": 51,
         "likes": 0,
         "comments": 1
       },
@@ -11053,6 +11107,12 @@
         {
           "at": "2026-11-10T14:51:33.292893+00:00",
           "views": 40,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-11T05:51:33.855422+00:00",
+          "views": 51,
           "likes": 0,
           "comments": 1
         }
@@ -11217,6 +11277,159 @@
           "c_next_4"
         ],
         "stock": 128
+      },
+      "metrics": {
+        "views": 591,
+        "likes": 3,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-11T05:51:33.959933+00:00",
+          "views": 591,
+          "likes": 3,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: КРИНЖ vs ХАЙП. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 961."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "2HxPRsgs6Gk",
+      "episode": "Сезон 12 · отбор #4",
+      "title": "Кринж против Хайпа. Выйдет только один #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "loose",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "cringe",
+        "runner_up": "hype",
+        "duration": 20.166666666666668,
+        "seed": 306299,
+        "drama": 1.23,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.27,
+        "kills": {
+          "cringe": 1
+        },
+        "eliminated": [
+          "hype"
+        ],
+        "format": "duel",
+        "qualifier": "cringe",
+        "survivors": [
+          "cringe"
+        ],
+        "outcome": "cringe",
+        "win_team": null,
+        "fight_t": 12.87,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d2",
+            "base": "c_start_d2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "beer_morning",
+            "base": "beer_morning",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.6733333333333333,
+            "dur": 4.83
+          },
+          {
+            "id": "c_close_4",
+            "base": "c_close_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 9.066666666666666,
+            "dur": 2.69
+          },
+          {
+            "id": "cn_cringe",
+            "base": "cn_cringe",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 15.066666666666666,
+            "dur": 0.37
+          },
+          {
+            "id": "c_win_2",
+            "base": "c_win_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.486666666666666,
+            "dur": 2.89
+          }
+        ]
+      },
+      "published": "2026-11-11T05:54:56.742494+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s12e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "2HxPRsgs6Gk",
+          "url": "https://youtube.com/shorts/2HxPRsgs6Gk"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 12 · отбор #4 · Кринж против Хайпа · локация: банка варенья.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Кринж (стыдно, но смешно) и Хайп (всегда в тренде).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 961.\n\nСезон 12\nВ финале: Бот, Самозанятый, Коуч\nБольше всех съели: Бот (10), Коуч (10), Кэшбэк (2)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Кринж",
+          "Хайп"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 961."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Кринж против Хайпа",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d2 → анекдот beer_morning → комментатор c_close_4 → имя cn_cringe → комментатор c_win_2",
+        "ids": [
+          "c_start_d2",
+          "beer_morning",
+          "c_close_4",
+          "cn_cringe",
+          "c_win_2"
+        ],
+        "stock": 127
       }
     }
   ],
@@ -11399,7 +11612,7 @@
   "insights": [],
   "league": {
     "season": 12,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "energetik",
       "hype",
@@ -11453,7 +11666,8 @@
     "qualified": [
       "bot",
       "selfemp",
-      "coach"
+      "coach",
+      "cringe"
     ],
     "season_kills": {
       "bot": 10,
@@ -11485,7 +11699,9 @@
       "streamer": 0,
       "crush": 0,
       "numerolog": 0,
-      "ipotechnik": 0
+      "ipotechnik": 0,
+      "cringe": 1,
+      "hype": 0
     },
     "eliminated": [
       "sigma",
@@ -11514,7 +11730,8 @@
       "zoomer",
       "neuronka",
       "miner",
-      "numerolog"
+      "numerolog",
+      "hype"
     ],
     "champion": null,
     "theme": null,
@@ -11645,6 +11862,28 @@
         "team_names": null,
         "boss": null,
         "announced": "sjGJOa031C4"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "marketplace",
+          "cashback",
+          "selfemp",
+          "coach",
+          "podpiska",
+          "kriptan",
+          "deadline",
+          "cringe",
+          "bot",
+          "dushnila",
+          "bug",
+          "deploy"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "2HxPRsgs6Gk"
       }
     },
     "used": [
@@ -11684,14 +11923,14 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 15
+    "like": 16
   },
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
-      "fights": 13,
+      "fights": 14,
       "wins": 2,
       "kills": 21,
       "finals": 2,
@@ -11981,10 +12220,10 @@
       "titles": 0
     },
     "cringe": {
-      "fights": 11,
-      "wins": 0,
-      "kills": 10,
-      "finals": 0,
+      "fights": 12,
+      "wins": 1,
+      "kills": 11,
+      "finals": 1,
       "titles": 0
     },
     "spam": {
@@ -12007,7 +12246,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 34
+      "votes": 35
     },
     "captcha": {
       "fights": 12,
@@ -12262,6 +12501,10 @@
     },
     {
       "at": "2026-11-10T14:51:33.473619+00:00",
+      "n": 39
+    },
+    {
+      "at": "2026-11-11T05:51:34.218781+00:00",
       "n": 39
     }
   ],
@@ -13371,7 +13614,12 @@
     "c_bosslow_3",
     "coach_comfort",
     "c_winb_1",
-    "c_next_4"
+    "c_next_4",
+    "c_start_d2",
+    "beer_morning",
+    "c_close_4",
+    "cn_cringe",
+    "c_win_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
