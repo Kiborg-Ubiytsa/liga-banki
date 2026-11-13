@@ -10870,6 +10870,15 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 55.60000000000001,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-13T05:51:38.124667+00:00",
+          "views": 90,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 55.60000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -11033,11 +11042,11 @@
         "участники"
       ],
       "metrics": {
-        "views": 465,
+        "views": 466,
         "likes": 0,
         "comments": 1,
         "averageViewDuration": 12,
-        "averageViewPercentage": 53.54,
+        "averageViewPercentage": 54.010000000000005,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -11082,12 +11091,22 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 53.54,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-13T05:51:38.292952+00:00",
+          "views": 466,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 54.010000000000005,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ФИНАНСЫ vs ОФИС. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 961."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.0588
     },
     {
       "video_id": "Jaf0sMY8R88",
@@ -11234,7 +11253,10 @@
       "metrics": {
         "views": 60,
         "likes": 0,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 13,
+        "averageViewPercentage": 60.19,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -11266,6 +11288,15 @@
           "views": 60,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-11-13T05:51:38.427161+00:00",
+          "views": 60,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 60.19,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -11430,9 +11461,12 @@
         "stock": 128
       },
       "metrics": {
-        "views": 704,
+        "views": 732,
         "likes": 3,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 67.9,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -11458,6 +11492,15 @@
           "views": 704,
           "likes": 3,
           "comments": 1
+        },
+        {
+          "at": "2026-11-13T05:51:38.558107+00:00",
+          "views": 732,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 67.9,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -11601,7 +11644,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 261,
+        "views": 268,
         "likes": 1,
         "comments": 1
       },
@@ -11621,6 +11664,12 @@
         {
           "at": "2026-11-12T14:00:53.083355+00:00",
           "views": 261,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-13T05:51:38.610419+00:00",
+          "views": 268,
           "likes": 1,
           "comments": 1
         }
@@ -11837,7 +11886,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 186,
+        "views": 197,
         "likes": 0,
         "comments": 1
       },
@@ -11851,6 +11900,12 @@
         {
           "at": "2026-11-12T14:00:53.137986+00:00",
           "views": 186,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-13T05:51:38.666946+00:00",
+          "views": 197,
           "likes": 0,
           "comments": 1
         }
@@ -12004,6 +12059,12 @@
           "views": 208,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-11-13T05:51:38.724797+00:00",
+          "views": 208,
+          "likes": 1,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -12145,6 +12206,150 @@
           "c_winc_1"
         ],
         "stock": 127
+      },
+      "metrics": {
+        "views": 59,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-13T05:51:38.777959+00:00",
+          "views": 59,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: СКУФ vs ШЛЁПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 960."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "AFarL62konQ",
+      "episode": "Сезон 13 · отбор #3",
+      "title": "Скуф против Шлёпы. Выйдет только один #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "shlyopa",
+        "runner_up": "skuf",
+        "duration": 20.2,
+        "seed": 971022,
+        "drama": 4.35,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.2,
+        "kills": {
+          "shlyopa": 1
+        },
+        "eliminated": [
+          "skuf"
+        ],
+        "format": "duel",
+        "qualifier": "shlyopa",
+        "survivors": [
+          "shlyopa"
+        ],
+        "outcome": "shlyopa",
+        "win_team": null,
+        "fight_t": 12.9,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d1",
+            "base": "c_start_d1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.06
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 9.7,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_shlyopa",
+            "base": "cn_shlyopa",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 15.1,
+            "dur": 0.52
+          },
+          {
+            "id": "c_win_4",
+            "base": "c_win_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.67,
+            "dur": 3.55
+          }
+        ]
+      },
+      "published": "2026-11-13T05:55:49.195456+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s13e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "AFarL62konQ",
+          "url": "https://youtube.com/shorts/AFarL62konQ"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 13 · отбор #3 · Скуф против Шлёпы · локация: бабушкина кастрюля.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Скуф (диван — его крепость) и Шлёпа (большой и мирный. пока).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: МИСТИКА vs ДОСТАВКА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 960.\n\nСезон 13\nВ финале: Кринж, Ипотечник\nБольше всех съели: Созвон (5), Кринж (1), Ипотечник (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Скуф",
+          "Шлёпа"
+        ],
+        "comment": "⏭ Следующий бой: МИСТИКА vs ДОСТАВКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 960."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Скуф против Шлёпы",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d1 → комментатор c_close_1 → имя cn_shlyopa → комментатор c_win_4",
+        "ids": [
+          "c_start_d1",
+          "c_close_1",
+          "cn_shlyopa",
+          "c_win_4"
+        ],
+        "stock": 127
       }
     }
   ],
@@ -12277,8 +12482,8 @@
         2.1022
       ],
       "boss": [
-        4.5215,
-        2.4785
+        4.580299999999999,
+        3.4196999999999997
       ],
       "team": [
         2.9762,
@@ -12287,8 +12492,8 @@
     },
     "length": {
       "tight": [
-        5.2743,
-        3.7257
+        5.3331,
+        4.6669
       ],
       "normal": [
         4.2243,
@@ -12301,8 +12506,8 @@
     },
     "opening": {
       "bet": [
-        4.044,
-        1.956
+        4.102799999999999,
+        2.8971999999999998
       ],
       "versus": [
         2.2953,
@@ -12319,15 +12524,15 @@
         4.5228
       ],
       "midday": [
-        5.2408,
-        4.7592
+        5.2996,
+        5.7004
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 13,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "zhdun",
       "courier",
@@ -12380,7 +12585,8 @@
     ],
     "qualified": [
       "cringe",
-      "ipotechnik"
+      "ipotechnik",
+      "shlyopa"
     ],
     "season_kills": {
       "crush": 0,
@@ -12395,7 +12601,9 @@
       "vibecoder": 0,
       "hype": 0,
       "zoomer": 0,
-      "pvz": 0
+      "pvz": 0,
+      "skuf": 0,
+      "shlyopa": 1
     },
     "eliminated": [
       "crush",
@@ -12404,7 +12612,8 @@
       "pvz",
       "zoomer",
       "bug",
-      "sozvon"
+      "sozvon",
+      "skuf"
     ],
     "champion": null,
     "theme": null,
@@ -12470,6 +12679,41 @@
         "team_names": null,
         "boss": null,
         "announced": "cLEJjKrJtaw"
+      },
+      "4": {
+        "format": "team",
+        "ids": [
+          "tarolog",
+          "freelancer",
+          "zhdun",
+          "marketplace",
+          "merkuriy",
+          "deepfake",
+          "captcha",
+          "courier"
+        ],
+        "teams": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Мистика",
+            "gen": "Мистики"
+          },
+          {
+            "nom": "Доставка",
+            "gen": "Доставки"
+          }
+        ],
+        "boss": null,
+        "announced": "AFarL62konQ"
       }
     },
     "used": [
@@ -12487,15 +12731,22 @@
       "zoomer",
       "pvz",
       "skuf",
-      "shlyopa"
+      "shlyopa",
+      "tarolog",
+      "freelancer",
+      "zhdun",
+      "marketplace",
+      "merkuriy",
+      "deepfake",
+      "captcha"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 19
+    "like": 20
   },
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
@@ -12662,10 +12913,10 @@
       "titles": 2
     },
     "shlyopa": {
-      "fights": 11,
-      "wins": 0,
-      "kills": 5,
-      "finals": 0,
+      "fights": 12,
+      "wins": 1,
+      "kills": 6,
+      "finals": 1,
       "titles": 0
     },
     "pvz": {
@@ -12815,7 +13066,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 38
+      "votes": 39
     },
     "captcha": {
       "fights": 12,
@@ -12825,7 +13076,7 @@
       "titles": 0
     },
     "skuf": {
-      "fights": 15,
+      "fights": 16,
       "wins": 3,
       "kills": 15,
       "finals": 3,
@@ -13086,6 +13337,10 @@
     },
     {
       "at": "2026-11-12T14:00:53.466942+00:00",
+      "n": 40
+    },
+    {
+      "at": "2026-11-13T05:51:38.955458+00:00",
       "n": 40
     }
   ],
@@ -14310,7 +14565,11 @@
     "c_win_1",
     "c_start_b2",
     "hype_trend",
-    "c_winc_1"
+    "c_winc_1",
+    "c_start_d1",
+    "c_close_1",
+    "cn_shlyopa",
+    "c_win_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
