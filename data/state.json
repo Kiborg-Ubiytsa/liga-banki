@@ -12678,7 +12678,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 603,
+        "views": 604,
         "likes": 8,
         "comments": 1,
         "averageViewDuration": 14,
@@ -12742,13 +12742,23 @@
           "averageViewDuration": 14,
           "averageViewPercentage": 68.2,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-17T14:56:41.753461+00:00",
+          "views": 604,
+          "likes": 8,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 68.2,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: МИСТИКА vs ДОСТАВКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 960."
       ],
       "votes_counted": true,
-      "reward": 0.65
+      "reward": 0.65,
+      "final": true
     },
     {
       "video_id": "fMT208hPOYM",
@@ -12902,7 +12912,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1125,
+        "views": 1126,
         "likes": 11,
         "comments": 1,
         "averageViewDuration": 20,
@@ -12960,13 +12970,23 @@
           "averageViewDuration": 20,
           "averageViewPercentage": 67.7,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-17T14:56:41.885875+00:00",
+          "views": 1126,
+          "likes": 11,
+          "comments": 1,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 67.7,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 958."
       ],
       "votes_counted": true,
-      "reward": 0.776
+      "reward": 0.776,
+      "final": true
     },
     {
       "video_id": "y1ABOhATDY4",
@@ -13175,7 +13195,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 997,
+        "views": 1000,
         "likes": 7,
         "comments": 1,
         "averageViewDuration": 20,
@@ -13221,12 +13241,22 @@
           "averageViewDuration": 20,
           "averageViewPercentage": 53.16,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-17T14:56:42.012796+00:00",
+          "views": 1000,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 53.16,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 13! Угадал чемпиона? Сезон 14 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 959."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2077
     },
     {
       "video_id": "fEaRKXqT-_0",
@@ -13371,7 +13401,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 936,
+        "views": 938,
         "likes": 2,
         "comments": 2,
         "averageViewDuration": 13,
@@ -13411,13 +13441,23 @@
           "averageViewDuration": 13,
           "averageViewPercentage": 66.2,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-17T14:56:42.120340+00:00",
+          "views": 938,
+          "likes": 2,
+          "comments": 2,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 66.2,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС ПОДПИСКА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 958.",
         "Поставь мне сердечко"
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.5259
     },
     {
       "video_id": "qOQZPQbwVEM",
@@ -13564,7 +13604,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1369,
+        "views": 1386,
         "likes": 9,
         "comments": 1
       },
@@ -13590,6 +13630,12 @@
         {
           "at": "2026-11-17T05:51:36.474640+00:00",
           "views": 1369,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-17T14:56:42.153686+00:00",
+          "views": 1386,
           "likes": 9,
           "comments": 1
         }
@@ -13751,7 +13797,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 936,
+        "views": 944,
         "likes": 8,
         "comments": 2
       },
@@ -13771,6 +13817,12 @@
         {
           "at": "2026-11-17T05:51:36.549555+00:00",
           "views": 936,
+          "likes": 8,
+          "comments": 2
+        },
+        {
+          "at": "2026-11-17T14:56:42.201376+00:00",
+          "views": 944,
           "likes": 8,
           "comments": 2
         }
@@ -13947,7 +13999,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 48,
+        "views": 88,
         "likes": 1,
         "comments": 1
       },
@@ -13961,6 +14013,12 @@
         {
           "at": "2026-11-17T05:51:36.605660+00:00",
           "views": 48,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-17T14:56:42.238945+00:00",
+          "views": 88,
           "likes": 1,
           "comments": 1
         }
@@ -14168,7 +14226,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 41,
+        "views": 68,
         "likes": 0,
         "comments": 1
       },
@@ -14176,6 +14234,12 @@
         {
           "at": "2026-11-17T05:51:36.673201+00:00",
           "views": 41,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-17T14:56:42.275485+00:00",
+          "views": 68,
           "likes": 0,
           "comments": 1
         }
@@ -14356,7 +14420,151 @@
         "итоги сезона 14",
         "анонс сезона 15",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 167,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-17T14:56:42.312749+00:00",
+          "views": 167,
+          "likes": 1,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ТОКСИК vs ДУШНИЛА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "KygE45plk0A",
+      "episode": "Сезон 15 · отбор #2",
+      "title": "Токсик против Душнилы — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "dushnila",
+        "runner_up": "toxic",
+        "duration": 16.9,
+        "seed": 485494,
+        "drama": 4.8,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.21,
+        "kills": {
+          "dushnila": 1
+        },
+        "eliminated": [
+          "toxic"
+        ],
+        "format": "duel",
+        "qualifier": "dushnila",
+        "survivors": [
+          "dushnila"
+        ],
+        "outcome": "dushnila",
+        "win_team": null,
+        "fight_t": 9.6,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d2",
+            "base": "c_start_d2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "c_close_4",
+            "base": "c_close_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 6.233333333333333,
+            "dur": 2.69
+          },
+          {
+            "id": "cn_dushnila",
+            "base": "cn_dushnila",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 11.799999999999999,
+            "dur": 0.56
+          },
+          {
+            "id": "c_win_1",
+            "base": "c_win_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 12.409999999999998,
+            "dur": 2.47
+          }
+        ]
+      },
+      "published": "2026-11-17T15:00:18.608550+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s15e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "KygE45plk0A",
+          "url": "https://youtube.com/shorts/KygE45plk0A"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 15 · отбор #2 · Токсик против Душнилы · локация: старый аквариум.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Токсик (без обид) и Душнила (вообще-то, по правилам…).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: МЕМЫ vs СОЦСЕТИ. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956.\n\nСезон 15\nВ финале: Созвон\nБольше всех съели: Созвон (10)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Токсик",
+          "Душнила"
+        ],
+        "comment": "⏭ Следующий бой: МЕМЫ vs СОЦСЕТИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Токсик против Душнилы",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d2 → комментатор c_close_4 → имя cn_dushnila → комментатор c_win_1",
+        "ids": [
+          "c_start_d2",
+          "c_close_4",
+          "cn_dushnila",
+          "c_win_1"
+        ],
+        "stock": 127
+      }
     }
   ],
   "bandit": {
@@ -14484,8 +14692,8 @@
     },
     "format": {
       "duel": [
-        5.4705,
-        3.5295
+        5.9964,
+        4.0036000000000005
       ],
       "boss": [
         5.947299999999999,
@@ -14506,8 +14714,8 @@
         5.125699999999999
       ],
       "loose": [
-        4.4835,
-        3.5164999999999997
+        5.2171,
+        4.7829
       ]
     },
     "opening": {
@@ -14520,25 +14728,25 @@
         2.9287
       ],
       "stakes": [
-        7.951400000000001,
-        7.0485999999999995
+        8.685000000000002,
+        8.315
       ]
     },
     "slot": {
       "morning": [
-        8.4277,
-        6.5723
+        8.6354,
+        7.3646
       ],
       "midday": [
-        7.6807,
-        7.3193
+        8.2066,
+        7.7934
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 15,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "cashback",
       "ipotechnik",
@@ -14590,7 +14798,8 @@
       "streamer"
     ],
     "qualified": [
-      "sozvon"
+      "sozvon",
+      "dushnila"
     ],
     "season_kills": {
       "captcha": 0,
@@ -14603,7 +14812,9 @@
       "itshnik": 0,
       "sozvon": 10,
       "autopay": 0,
-      "miner": 0
+      "miner": 0,
+      "toxic": 0,
+      "dushnila": 1
     },
     "eliminated": [
       "jun",
@@ -14615,7 +14826,8 @@
       "itshnik",
       "kriptan",
       "freelancer",
-      "deadline"
+      "deadline",
+      "toxic"
     ],
     "champion": null,
     "theme": null,
@@ -14670,6 +14882,41 @@
         "team_names": null,
         "boss": null,
         "announced": "VpDWOJ0GTV0"
+      },
+      "3": {
+        "format": "team",
+        "ids": [
+          "crush",
+          "shlyopa",
+          "skuf",
+          "hype",
+          "sigma",
+          "cringe",
+          "zoomer",
+          "spam"
+        ],
+        "teams": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Мемы",
+            "gen": "Мемов"
+          },
+          {
+            "nom": "Соцсети",
+            "gen": "Соцсетей"
+          }
+        ],
+        "boss": null,
+        "announced": "KygE45plk0A"
       }
     },
     "used": [
@@ -14685,15 +14932,23 @@
       "autopay",
       "miner",
       "toxic",
-      "dushnila"
+      "dushnila",
+      "crush",
+      "shlyopa",
+      "skuf",
+      "hype",
+      "sigma",
+      "cringe",
+      "zoomer",
+      "spam"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 28
+    "like": 29
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
@@ -14733,7 +14988,7 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 15,
+      "fights": 16,
       "wins": 0,
       "kills": 10,
       "finals": 0,
@@ -14938,10 +15193,10 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 14,
-      "wins": 1,
-      "kills": 25,
-      "finals": 1,
+      "fights": 15,
+      "wins": 2,
+      "kills": 26,
+      "finals": 2,
       "titles": 0
     },
     "tarolog": {
@@ -15013,7 +15268,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 47
+      "votes": 48
     },
     "captcha": {
       "fights": 17,
@@ -15321,6 +15576,10 @@
     },
     {
       "at": "2026-11-17T05:51:36.816634+00:00",
+      "n": 44
+    },
+    {
+      "at": "2026-11-17T14:56:42.493478+00:00",
       "n": 44
     }
   ],
@@ -16789,7 +17048,11 @@
     "c_first_4",
     "autopay_sms",
     "c_winb_1",
-    "c_next_4"
+    "c_next_4",
+    "c_start_d2",
+    "c_close_4",
+    "cn_dushnila",
+    "c_win_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
