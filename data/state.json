@@ -13199,7 +13199,7 @@
         "likes": 7,
         "comments": 1,
         "averageViewDuration": 20,
-        "averageViewPercentage": 53.16,
+        "averageViewPercentage": 53.06000000000001,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -13249,6 +13249,15 @@
           "comments": 1,
           "averageViewDuration": 20,
           "averageViewPercentage": 53.16,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-18T05:51:40.986970+00:00",
+          "views": 1000,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 53.06000000000001,
           "subscribersGained": 0
         }
       ],
@@ -13401,11 +13410,11 @@
         "участники"
       ],
       "metrics": {
-        "views": 938,
+        "views": 939,
         "likes": 2,
         "comments": 2,
-        "averageViewDuration": 13,
-        "averageViewPercentage": 66.2,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 68.6,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -13449,6 +13458,15 @@
           "comments": 2,
           "averageViewDuration": 13,
           "averageViewPercentage": 66.2,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-18T05:51:41.126547+00:00",
+          "views": 939,
+          "likes": 2,
+          "comments": 2,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 68.6,
           "subscribersGained": 0
         }
       ],
@@ -13604,9 +13622,12 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1386,
+        "views": 1410,
         "likes": 9,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 71.52,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -13638,6 +13659,15 @@
           "views": 1386,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-11-18T05:51:41.262016+00:00",
+          "views": 1410,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 71.52,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -13797,9 +13827,12 @@
         "stock": 127
       },
       "metrics": {
-        "views": 944,
+        "views": 951,
         "likes": 8,
-        "comments": 2
+        "comments": 2,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 60.52000000000001,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -13825,6 +13858,15 @@
           "views": 944,
           "likes": 8,
           "comments": 2
+        },
+        {
+          "at": "2026-11-18T05:51:41.415009+00:00",
+          "views": 951,
+          "likes": 8,
+          "comments": 2,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 60.52000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -13999,8 +14041,8 @@
         "stock": 127
       },
       "metrics": {
-        "views": 88,
-        "likes": 1,
+        "views": 114,
+        "likes": 2,
         "comments": 1
       },
       "snapshots": [
@@ -14020,6 +14062,12 @@
           "at": "2026-11-17T14:56:42.238945+00:00",
           "views": 88,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-18T05:51:41.469966+00:00",
+          "views": 114,
+          "likes": 2,
           "comments": 1
         }
       ],
@@ -14226,7 +14274,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 68,
+        "views": 84,
         "likes": 0,
         "comments": 1
       },
@@ -14240,6 +14288,12 @@
         {
           "at": "2026-11-17T14:56:42.275485+00:00",
           "views": 68,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-18T05:51:41.628023+00:00",
+          "views": 84,
           "likes": 0,
           "comments": 1
         }
@@ -14422,8 +14476,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 167,
-        "likes": 1,
+        "views": 275,
+        "likes": 2,
         "comments": 1
       },
       "snapshots": [
@@ -14431,6 +14485,12 @@
           "at": "2026-11-17T14:56:42.312749+00:00",
           "views": 167,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-18T05:51:41.700256+00:00",
+          "views": 275,
+          "likes": 2,
           "comments": 1
         }
       ],
@@ -14562,6 +14622,175 @@
           "c_close_4",
           "cn_dushnila",
           "c_win_1"
+        ],
+        "stock": 127
+      },
+      "metrics": {
+        "views": 60,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-18T05:51:41.874853+00:00",
+          "views": 60,
+          "likes": 1,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: МЕМЫ vs СОЦСЕТИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "zjf13j04W9k",
+      "episode": "Сезон 15 · отбор #3",
+      "title": "Стенка на стенку: Мемы против Соцсетей #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "loose",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "crush",
+        "runner_up": "zoomer",
+        "duration": 32.333333333333336,
+        "seed": 452222,
+        "drama": 5.48,
+        "champ_rank": 2,
+        "champ_kills": 3,
+        "growth": 1.88,
+        "kills": {
+          "spam": 1,
+          "sigma": 2,
+          "shlyopa": 1,
+          "crush": 3
+        },
+        "eliminated": [
+          "skuf",
+          "hype",
+          "spam",
+          "cringe",
+          "sigma",
+          "shlyopa",
+          "zoomer"
+        ],
+        "format": "team",
+        "qualifier": "crush",
+        "survivors": [
+          "crush"
+        ],
+        "outcome": "1",
+        "win_team": 1,
+        "fight_t": 25.03,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ОСТРЫЙ СОУС!",
+          "ШИНКОВКА!",
+          "СМУЗИ!",
+          "СМУЗИ!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t2",
+            "base": "c_start_t2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.98
+          },
+          {
+            "id": "c_last_2",
+            "base": "c_last_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.5,
+            "dur": 1.86
+          },
+          {
+            "id": "c_last_1",
+            "base": "c_last_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 8.2,
+            "dur": 2.62
+          },
+          {
+            "id": "sigma_skuf_pair",
+            "base": "sigma_skuf_pair",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 11.07,
+            "dur": 7.76
+          },
+          {
+            "id": "c_wint_1",
+            "base": "c_wint_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 27.233333333333334,
+            "dur": 3.17
+          }
+        ]
+      },
+      "published": "2026-11-18T05:56:47.417621+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s15e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "zjf13j04W9k",
+          "url": "https://youtube.com/shorts/zjf13j04W9k"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 15 · отбор #3 · Мемы против Соцсетей · локация: бабушкина кастрюля.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nМемы: Шлёпа, Скуф, Сигма, Зумер.\nСоцсети: Краш, Хайп, Кринж, Спам.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС БОТ vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956.\n\nСезон 15\nВ финале: Созвон, Душнила\nБольше всех съели: Созвон (10), Душнила (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "стенка на стенку",
+          "команда на команду",
+          "Краш",
+          "Шлёпа",
+          "Скуф",
+          "Хайп",
+          "Сигма",
+          "Кринж"
+        ],
+        "comment": "⏭ Следующий бой: БОСС БОТ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Мемы против Соцсетей",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_t2 → комментатор c_last_2 → комментатор c_last_1 → анекдот sigma_skuf_pair → комментатор c_wint_1",
+        "ids": [
+          "c_start_t2",
+          "c_last_2",
+          "c_last_1",
+          "sigma_skuf_pair",
+          "c_wint_1"
         ],
         "stock": 127
       }
@@ -14746,7 +14975,7 @@
   "insights": [],
   "league": {
     "season": 15,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "cashback",
       "ipotechnik",
@@ -14799,7 +15028,8 @@
     ],
     "qualified": [
       "sozvon",
-      "dushnila"
+      "dushnila",
+      "crush"
     ],
     "season_kills": {
       "captcha": 0,
@@ -14814,7 +15044,15 @@
       "autopay": 0,
       "miner": 0,
       "toxic": 0,
-      "dushnila": 1
+      "dushnila": 1,
+      "crush": 3,
+      "shlyopa": 1,
+      "skuf": 0,
+      "hype": 0,
+      "sigma": 2,
+      "cringe": 0,
+      "zoomer": 0,
+      "spam": 1
     },
     "eliminated": [
       "jun",
@@ -14827,7 +15065,14 @@
       "kriptan",
       "freelancer",
       "deadline",
-      "toxic"
+      "toxic",
+      "skuf",
+      "hype",
+      "spam",
+      "cringe",
+      "sigma",
+      "shlyopa",
+      "zoomer"
     ],
     "champion": null,
     "theme": null,
@@ -14917,6 +15162,47 @@
         ],
         "boss": null,
         "announced": "KygE45plk0A"
+      },
+      "4": {
+        "format": "boss",
+        "ids": [
+          "hr",
+          "boomer",
+          "deepfake",
+          "deploy",
+          "bot",
+          "timlid",
+          "zhdun",
+          "komissiya",
+          "courier",
+          "ficha",
+          "marketplace"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "bot",
+        "announced": "zjf13j04W9k"
       }
     },
     "used": [
@@ -14940,19 +15226,30 @@
       "sigma",
       "cringe",
       "zoomer",
-      "spam"
+      "spam",
+      "hr",
+      "boomer",
+      "deepfake",
+      "deploy",
+      "bot",
+      "timlid",
+      "zhdun",
+      "komissiya",
+      "courier",
+      "ficha",
+      "marketplace"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 29
+    "like": 30
   },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
-      "fights": 15,
+      "fights": 16,
       "wins": 2,
       "kills": 21,
       "finals": 2,
@@ -15002,9 +15299,9 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 14,
+      "fights": 15,
       "wins": 1,
-      "kills": 9,
+      "kills": 11,
       "finals": 1,
       "titles": 0
     },
@@ -15108,16 +15405,16 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 17,
+      "fights": 18,
       "wins": 3,
       "kills": 27,
       "finals": 1,
       "titles": 2
     },
     "shlyopa": {
-      "fights": 14,
+      "fights": 15,
       "wins": 1,
-      "kills": 7,
+      "kills": 8,
       "finals": 1,
       "titles": 0
     },
@@ -15228,10 +15525,10 @@
       "titles": 0
     },
     "crush": {
-      "fights": 13,
-      "wins": 0,
-      "kills": 7,
-      "finals": 0,
+      "fights": 14,
+      "wins": 1,
+      "kills": 10,
+      "finals": 1,
       "titles": 0
     },
     "coach": {
@@ -15242,16 +15539,16 @@
       "titles": 0
     },
     "cringe": {
-      "fights": 16,
+      "fights": 17,
       "wins": 3,
       "kills": 16,
       "finals": 2,
       "titles": 1
     },
     "spam": {
-      "fights": 14,
+      "fights": 15,
       "wins": 0,
-      "kills": 9,
+      "kills": 10,
       "finals": 0,
       "titles": 0
     },
@@ -15268,7 +15565,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 48
+      "votes": 49
     },
     "captcha": {
       "fights": 17,
@@ -15279,7 +15576,7 @@
       "votes": 1
     },
     "skuf": {
-      "fights": 17,
+      "fights": 18,
       "wins": 3,
       "kills": 15,
       "finals": 3,
@@ -15580,6 +15877,10 @@
     },
     {
       "at": "2026-11-17T14:56:42.493478+00:00",
+      "n": 44
+    },
+    {
+      "at": "2026-11-18T05:51:42.030969+00:00",
       "n": 44
     }
   ],
@@ -17052,7 +17353,12 @@
     "c_start_d2",
     "c_close_4",
     "cn_dushnila",
-    "c_win_1"
+    "c_win_1",
+    "c_start_t2",
+    "c_last_2",
+    "c_last_1",
+    "sigma_skuf_pair",
+    "c_wint_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
