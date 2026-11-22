@@ -15149,13 +15149,23 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 56.34,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-22T13:39:06.687718+00:00",
+          "views": 1000,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 56.34,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС БОТ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956."
       ],
       "votes_counted": true,
-      "reward": 0.2588
+      "reward": 0.2588,
+      "final": true
     },
     {
       "video_id": "8EidJcIKZ0M",
@@ -15332,7 +15342,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1156,
+        "views": 1160,
         "likes": 5,
         "comments": 1,
         "averageViewDuration": 20,
@@ -15385,6 +15395,15 @@
         {
           "at": "2026-11-22T05:51:55.774485+00:00",
           "views": 1156,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 63.35000000000001,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-22T13:39:06.826086+00:00",
+          "views": 1160,
           "likes": 5,
           "comments": 1,
           "averageViewDuration": 20,
@@ -15615,12 +15634,22 @@
           "averageViewDuration": 19,
           "averageViewPercentage": 73.55,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-22T13:39:06.948273+00:00",
+          "views": 1045,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 73.55,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 15! Угадал чемпиона? Сезон 16 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 955."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.675
     },
     {
       "video_id": "b0UR28P9Hsg",
@@ -15799,6 +15828,15 @@
         },
         {
           "at": "2026-11-22T05:51:56.006499+00:00",
+          "views": 637,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 72.53,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-22T13:39:07.072170+00:00",
           "views": 637,
           "likes": 5,
           "comments": 1,
@@ -16013,7 +16051,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1409,
+        "views": 1448,
         "likes": 9,
         "comments": 1
       },
@@ -16039,6 +16077,12 @@
         {
           "at": "2026-11-22T05:51:56.043755+00:00",
           "views": 1409,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-22T13:39:07.109856+00:00",
+          "views": 1448,
           "likes": 9,
           "comments": 1
         }
@@ -16192,7 +16236,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1154,
+        "views": 1162,
         "likes": 7,
         "comments": 1
       },
@@ -16212,6 +16256,12 @@
         {
           "at": "2026-11-22T05:51:56.086848+00:00",
           "views": 1154,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-22T13:39:07.148238+00:00",
+          "views": 1162,
           "likes": 7,
           "comments": 1
         }
@@ -16378,7 +16428,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 914,
+        "views": 928,
         "likes": 11,
         "comments": 1
       },
@@ -16392,6 +16442,12 @@
         {
           "at": "2026-11-22T05:51:56.126619+00:00",
           "views": 914,
+          "likes": 11,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-22T13:39:07.188205+00:00",
+          "views": 928,
           "likes": 11,
           "comments": 1
         }
@@ -16599,8 +16655,8 @@
         "stock": 127
       },
       "metrics": {
-        "views": 347,
-        "likes": 2,
+        "views": 551,
+        "likes": 3,
         "comments": 1
       },
       "snapshots": [
@@ -16608,6 +16664,12 @@
           "at": "2026-11-22T05:51:56.433307+00:00",
           "views": 347,
           "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-22T13:39:07.225259+00:00",
+          "views": 551,
+          "likes": 3,
           "comments": 1
         }
       ],
@@ -16777,7 +16839,173 @@
         "итоги сезона 16",
         "анонс сезона 17",
         "участники"
+      ],
+      "metrics": {
+        "views": 515,
+        "likes": 3,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-22T13:39:07.260228+00:00",
+          "views": 515,
+          "likes": 3,
+          "comments": 1
+        }
       ]
+    },
+    {
+      "video_id": "C7aKQIwITzc",
+      "episode": "Сезон 17 · отбор #2",
+      "title": "Офис против Мистики. Чья команда выживет? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "normal",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "coach",
+        "runner_up": "numerolog",
+        "duration": 26.066666666666666,
+        "seed": 857335,
+        "drama": 5.38,
+        "champ_rank": 0,
+        "champ_kills": 3,
+        "growth": 2.09,
+        "kills": {
+          "dushnila": 1,
+          "merkuriy": 1,
+          "coach": 3,
+          "captcha": 1,
+          "numerolog": 1
+        },
+        "eliminated": [
+          "tarolog",
+          "deadline",
+          "merkuriy",
+          "dushnila",
+          "hr",
+          "captcha",
+          "numerolog"
+        ],
+        "format": "team",
+        "qualifier": "coach",
+        "survivors": [
+          "coach"
+        ],
+        "outcome": "0",
+        "win_team": 0,
+        "fight_t": 18.77,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!",
+          "ШИНКОВКА!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t3",
+            "base": "c_start_t3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.29
+          },
+          {
+            "id": "c_last_1",
+            "base": "c_last_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 6.866666666666666,
+            "dur": 2.62
+          },
+          {
+            "id": "c_last_3",
+            "base": "c_last_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 9.666666666666666,
+            "dur": 3.02
+          },
+          {
+            "id": "c_boost_4",
+            "base": "c_boost_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 13.5,
+            "dur": 2.37
+          },
+          {
+            "id": "c_wint_1",
+            "base": "c_wint_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 20.96666666666667,
+            "dur": 3.17
+          }
+        ]
+      },
+      "published": "2026-11-22T13:43:30.473986+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s17e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "C7aKQIwITzc",
+          "url": "https://youtube.com/shorts/C7aKQIwITzc"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 17 · отбор #2 · Офис против Мистики · локация: старый аквариум.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nОфис: Душнила, Эйчар, Дедлайн, Коуч.\nМистика: Меркурий, Капча, Таролог, Нумеролог.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС ФИЧА vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952.\n\nСезон 17\nВ финале: Шлёпа\nБольше всех съели: Дипфейк (7), Шлёпа (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "стенка на стенку",
+          "команда на команду",
+          "Душнила",
+          "Эйчар",
+          "Меркурий",
+          "Капча",
+          "Таролог",
+          "Нумеролог"
+        ],
+        "comment": "⏭ Следующий бой: БОСС ФИЧА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Офис против Мистики",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_t3 → комментатор c_last_1 → комментатор c_last_3 → комментатор c_boost_4 → комментатор c_wint_1",
+        "ids": [
+          "c_start_t3",
+          "c_last_1",
+          "c_last_3",
+          "c_boost_4",
+          "c_wint_1"
+        ],
+        "stock": 127
+      }
     }
   ],
   "bandit": {
@@ -16919,8 +17147,8 @@
     },
     "length": {
       "tight": [
-        9.2753,
-        6.7247
+        9.9503,
+        7.0497000000000005
       ],
       "normal": [
         4.874300000000001,
@@ -16937,8 +17165,8 @@
         6.2222
       ],
       "versus": [
-        5.2953,
-        4.704699999999999
+        5.9703,
+        5.029699999999999
       ],
       "stakes": [
         9.686700000000004,
@@ -16947,8 +17175,8 @@
     },
     "slot": {
       "morning": [
-        10.587900000000003,
-        9.412099999999999
+        11.262900000000004,
+        9.737099999999998
       ],
       "midday": [
         10.1719,
@@ -16959,7 +17187,7 @@
   "insights": [],
   "league": {
     "season": 17,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "hype",
       "spam",
@@ -17011,7 +17239,8 @@
       "skuf"
     ],
     "qualified": [
-      "shlyopa"
+      "shlyopa",
+      "coach"
     ],
     "season_kills": {
       "marketplace": 0,
@@ -17024,7 +17253,15 @@
       "boomer": 0,
       "cashback": 0,
       "deepfake": 7,
-      "selfemp": 0
+      "selfemp": 0,
+      "dushnila": 1,
+      "hr": 0,
+      "merkuriy": 1,
+      "captcha": 1,
+      "tarolog": 0,
+      "numerolog": 1,
+      "deadline": 0,
+      "coach": 3
     },
     "eliminated": [
       "boomer",
@@ -17034,7 +17271,14 @@
       "pvz",
       "neuronka",
       "selfemp",
-      "deepfake"
+      "deepfake",
+      "tarolog",
+      "deadline",
+      "merkuriy",
+      "dushnila",
+      "hr",
+      "captcha",
+      "numerolog"
     ],
     "champion": null,
     "theme": null,
@@ -17113,6 +17357,47 @@
         ],
         "boss": null,
         "announced": "cuhmo0HmWco"
+      },
+      "3": {
+        "format": "boss",
+        "ids": [
+          "podpiska",
+          "ipotechnik",
+          "senior",
+          "autopay",
+          "hater",
+          "kriptan",
+          "cringe",
+          "ficha",
+          "skuf",
+          "toxic",
+          "crush"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "ficha",
+        "announced": "C7aKQIwITzc"
       }
     },
     "used": [
@@ -17134,7 +17419,18 @@
       "tarolog",
       "numerolog",
       "deadline",
-      "coach"
+      "coach",
+      "podpiska",
+      "ipotechnik",
+      "senior",
+      "autopay",
+      "hater",
+      "kriptan",
+      "cringe",
+      "ficha",
+      "skuf",
+      "toxic",
+      "crush"
     ],
     "announced": true
   },
@@ -17217,7 +17513,7 @@
       "titles": 0
     },
     "hr": {
-      "fights": 17,
+      "fights": 18,
       "wins": 1,
       "kills": 6,
       "finals": 1,
@@ -17231,7 +17527,7 @@
       "titles": 1
     },
     "deadline": {
-      "fights": 18,
+      "fights": 19,
       "wins": 0,
       "kills": 9,
       "finals": 0,
@@ -17245,9 +17541,9 @@
       "titles": 0
     },
     "numerolog": {
-      "fights": 17,
+      "fights": 18,
       "wins": 5,
-      "kills": 29,
+      "kills": 30,
       "finals": 3,
       "titles": 2
     },
@@ -17260,9 +17556,9 @@
       "votes": 1
     },
     "merkuriy": {
-      "fights": 19,
+      "fights": 20,
       "wins": 0,
-      "kills": 9,
+      "kills": 10,
       "finals": 0,
       "titles": 0
     },
@@ -17387,14 +17683,14 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 18,
+      "fights": 19,
       "wins": 3,
-      "kills": 30,
+      "kills": 31,
       "finals": 2,
       "titles": 1
     },
     "tarolog": {
-      "fights": 17,
+      "fights": 18,
       "wins": 1,
       "kills": 9,
       "finals": 1,
@@ -17429,10 +17725,10 @@
       "titles": 0
     },
     "coach": {
-      "fights": 18,
-      "wins": 3,
-      "kills": 21,
-      "finals": 3,
+      "fights": 19,
+      "wins": 4,
+      "kills": 24,
+      "finals": 4,
       "titles": 0
     },
     "cringe": {
@@ -17465,9 +17761,9 @@
       "votes": 57
     },
     "captcha": {
-      "fights": 18,
+      "fights": 19,
       "wins": 2,
-      "kills": 17,
+      "kills": 18,
       "finals": 2,
       "titles": 0,
       "votes": 1
@@ -17811,6 +18107,10 @@
     {
       "at": "2026-11-22T05:51:56.574304+00:00",
       "n": 47
+    },
+    {
+      "at": "2026-11-22T13:39:07.260658+00:00",
+      "n": 48
     }
   ],
   "champions": [
@@ -19523,7 +19823,12 @@
     "cn_deepfake",
     "c_first_2",
     "c_bosslow_1",
-    "c_winc_1"
+    "c_winc_1",
+    "c_start_t3",
+    "c_last_1",
+    "c_last_3",
+    "c_boost_4",
+    "c_wint_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
