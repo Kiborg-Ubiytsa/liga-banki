@@ -14848,11 +14848,11 @@
         "stock": 127
       },
       "metrics": {
-        "views": 269,
+        "views": 272,
         "likes": 2,
         "comments": 2,
         "averageViewDuration": 14,
-        "averageViewPercentage": 86.87,
+        "averageViewPercentage": 87.59,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -14915,13 +14915,23 @@
           "averageViewDuration": 14,
           "averageViewPercentage": 86.87,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-22T05:51:55.535274+00:00",
+          "views": 272,
+          "likes": 2,
+          "comments": 2,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 87.59,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: МЕМЫ vs СОЦСЕТИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 956."
       ],
       "votes_counted": true,
-      "reward": 0.7818
+      "reward": 0.7818,
+      "final": true
     },
     {
       "video_id": "zjf13j04W9k",
@@ -15075,11 +15085,11 @@
         "stock": 127
       },
       "metrics": {
-        "views": 999,
+        "views": 1000,
         "likes": 5,
         "comments": 1,
         "averageViewDuration": 18,
-        "averageViewPercentage": 56.04,
+        "averageViewPercentage": 56.34,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -15129,6 +15139,15 @@
           "comments": 1,
           "averageViewDuration": 18,
           "averageViewPercentage": 56.04,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-22T05:51:55.652779+00:00",
+          "views": 1000,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 56.34,
           "subscribersGained": 0
         }
       ],
@@ -15313,11 +15332,11 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1148,
+        "views": 1156,
         "likes": 5,
         "comments": 1,
         "averageViewDuration": 20,
-        "averageViewPercentage": 62.970000000000006,
+        "averageViewPercentage": 63.35000000000001,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -15362,12 +15381,22 @@
           "averageViewDuration": 20,
           "averageViewPercentage": 62.970000000000006,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-22T05:51:55.774485+00:00",
+          "views": 1156,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 63.35000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 955."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.4914
     },
     {
       "video_id": "eDvihVFz7v8",
@@ -15542,7 +15571,10 @@
       "metrics": {
         "views": 1054,
         "likes": 5,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 19,
+        "averageViewPercentage": 73.55,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -15574,6 +15606,15 @@
           "views": 1048,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-11-22T05:51:55.893820+00:00",
+          "views": 1045,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 73.55,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -15724,9 +15765,12 @@
         "участники"
       ],
       "metrics": {
-        "views": 612,
+        "views": 637,
         "likes": 5,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 72.53,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -15752,6 +15796,15 @@
           "views": 612,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-11-22T05:51:56.006499+00:00",
+          "views": 637,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 72.53,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -15960,8 +16013,8 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1302,
-        "likes": 8,
+        "views": 1409,
+        "likes": 9,
         "comments": 1
       },
       "snapshots": [
@@ -15981,6 +16034,12 @@
           "at": "2026-11-21T13:45:22.653291+00:00",
           "views": 1302,
           "likes": 8,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-22T05:51:56.043755+00:00",
+          "views": 1409,
+          "likes": 9,
           "comments": 1
         }
       ],
@@ -16133,7 +16192,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1135,
+        "views": 1154,
         "likes": 7,
         "comments": 1
       },
@@ -16147,6 +16206,12 @@
         {
           "at": "2026-11-21T13:45:22.799471+00:00",
           "views": 1135,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-22T05:51:56.086848+00:00",
+          "views": 1154,
           "likes": 7,
           "comments": 1
         }
@@ -16313,8 +16378,8 @@
         "stock": 127
       },
       "metrics": {
-        "views": 4,
-        "likes": 0,
+        "views": 914,
+        "likes": 11,
         "comments": 1
       },
       "snapshots": [
@@ -16323,8 +16388,18 @@
           "views": 4,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-11-22T05:51:56.126619+00:00",
+          "views": 914,
+          "likes": 11,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 953."
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "hjnPkB6sKXA",
@@ -16522,7 +16597,187 @@
           "c_win_2"
         ],
         "stock": 127
-      }
+      },
+      "metrics": {
+        "views": 347,
+        "likes": 2,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-22T05:51:56.433307+00:00",
+          "views": 347,
+          "likes": 2,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🏆 Финал сезона 16! Угадал чемпиона? Сезон 17 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 953."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "cuhmo0HmWco",
+      "episode": "Сезон 17 · отбор #1",
+      "title": "🆕 СЕЗОН 17 СТАРТУЕТ: Босс или толпа? Босс Дипфейк против десятерых #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "shlyopa",
+        "runner_up": "deepfake",
+        "duration": 20.6,
+        "seed": 862514,
+        "drama": 3.5,
+        "champ_rank": 7,
+        "champ_kills": 1,
+        "growth": 2.11,
+        "kills": {
+          "deepfake": 7,
+          "shlyopa": 1
+        },
+        "eliminated": [
+          "boomer",
+          "marketplace",
+          "itshnik",
+          "bot",
+          "pvz",
+          "neuronka",
+          "selfemp",
+          "deepfake"
+        ],
+        "format": "boss",
+        "qualifier": "shlyopa",
+        "survivors": [
+          "shlyopa",
+          "courier",
+          "cashback"
+        ],
+        "outcome": "crowd",
+        "win_team": 1,
+        "fight_t": 13.3,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b1",
+            "base": "c_start_b1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "cn_deepfake",
+            "base": "cn_deepfake",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 3.8000000000000003,
+            "dur": 0.6
+          },
+          {
+            "id": "c_first_2",
+            "base": "c_first_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.45,
+            "dur": 2.71
+          },
+          {
+            "id": "c_bosslow_1",
+            "base": "c_bosslow_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 7.766666666666667,
+            "dur": 2.51
+          },
+          {
+            "id": "c_winc_1",
+            "base": "c_winc_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.5,
+            "dur": 3.22
+          }
+        ]
+      },
+      "published": "2026-11-22T05:56:01.029839+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s17e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "cuhmo0HmWco",
+          "url": "https://youtube.com/shorts/cuhmo0HmWco"
+        }
+      },
+      "upload": {
+        "description": "🆕 Сезон 17 стартует!\n👑 Действующий чемпион — Нейронка.\nЛИГА БАНКИ · Сезон 17 · отбор #1 · Босс Дипфейк против десятерых · локация: банка из-под огурцов.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Дипфейк. Толпа: Маркетплейс, Бот, Айтишник, Пункт Выдачи, Нейронка, Шлёпа, Курьер, Бумер, Кэшбэк, Самозанятый.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: ОФИС vs МИСТИКА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 953.\n\nСезон 17\n\nДальше — отбор #2\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "новый сезон",
+          "старт сезона",
+          "босс",
+          "босс против толпы",
+          "Маркетплейс",
+          "Бот",
+          "Айтишник",
+          "Пункт Выдачи",
+          "Нейронка",
+          "Шлёпа"
+        ],
+        "comment": "⏭ Следующий бой: ОФИС vs МИСТИКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 953."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Дипфейк против десятерых",
+      "guesses": {},
+      "kind": "premiere",
+      "voice": {
+        "plan": "комментатор c_start_b1 → имя cn_deepfake → комментатор c_first_2 → комментатор c_bosslow_1 → комментатор c_winc_1",
+        "ids": [
+          "c_start_b1",
+          "cn_deepfake",
+          "c_first_2",
+          "c_bosslow_1",
+          "c_winc_1"
+        ],
+        "stock": 127
+      },
+      "season_posts": [
+        "итоги сезона 16",
+        "анонс сезона 17",
+        "участники"
+      ]
     }
   ],
   "bandit": {
@@ -16654,8 +16909,8 @@
         4.2218
       ],
       "boss": [
-        7.640999999999999,
-        5.359
+        8.132399999999999,
+        5.8675999999999995
       ],
       "team": [
         4.8164,
@@ -16672,8 +16927,8 @@
         5.125699999999999
       ],
       "loose": [
-        7.1188,
-        7.8812
+        7.6102,
+        8.3898
       ]
     },
     "opening": {
@@ -16682,8 +16937,8 @@
         6.2222
       ],
       "versus": [
-        4.8039000000000005,
-        4.1960999999999995
+        5.2953,
+        4.704699999999999
       ],
       "stakes": [
         9.686700000000004,
@@ -16696,174 +16951,108 @@
         9.412099999999999
       ],
       "midday": [
-        9.6805,
-        9.3195
+        10.1719,
+        9.8281
       ]
     }
   },
   "insights": [],
   "league": {
-    "season": 16,
-    "episode": 6,
+    "season": 17,
+    "episode": 2,
     "pool": [
-      "hr",
-      "numerolog",
-      "courier",
-      "neuronka",
-      "freelancer",
-      "komissiya",
-      "hater",
-      "promokod",
-      "sozvon",
-      "cashback",
-      "jun",
-      "deadline",
-      "energetik",
-      "deploy",
       "hype",
-      "streamer",
-      "miner",
-      "bug",
+      "spam",
+      "deploy",
       "dushnila",
-      "ipotechnik",
-      "merkuriy",
-      "sigma",
-      "tarolog",
-      "vibecoder",
-      "cringe",
-      "zoomer",
-      "like",
-      "coach",
-      "boomer",
-      "timlid",
-      "toxic",
-      "deepfake",
       "kriptan",
-      "ficha",
-      "marketplace",
-      "skuf",
-      "zhdun",
-      "autopay",
-      "senior",
-      "selfemp",
-      "pvz",
-      "crush",
-      "bot",
-      "shlyopa",
+      "coach",
+      "sozvon",
       "itshnik",
+      "cashback",
+      "hater",
+      "toxic",
+      "boomer",
+      "ipotechnik",
+      "tarolog",
+      "marketplace",
+      "timlid",
+      "shlyopa",
+      "deadline",
+      "sigma",
+      "neuronka",
+      "miner",
+      "ficha",
+      "courier",
+      "promokod",
+      "bot",
+      "komissiya",
+      "cringe",
+      "jun",
       "captcha",
+      "zhdun",
+      "selfemp",
       "podpiska",
-      "spam"
+      "vibecoder",
+      "bug",
+      "deepfake",
+      "like",
+      "energetik",
+      "pvz",
+      "freelancer",
+      "crush",
+      "numerolog",
+      "hr",
+      "autopay",
+      "zoomer",
+      "streamer",
+      "senior",
+      "merkuriy",
+      "skuf"
     ],
     "qualified": [
-      "komissiya",
-      "jun",
-      "energetik",
-      "courier"
+      "shlyopa"
     ],
     "season_kills": {
-      "komissiya": 1,
-      "autopay": 0,
-      "captcha": 0,
-      "promokod": 0,
-      "shlyopa": 0,
-      "streamer": 0,
-      "tarolog": 0,
-      "zoomer": 0,
-      "selfemp": 0,
-      "ficha": 0,
-      "jun": 10,
-      "like": 0,
       "marketplace": 0,
       "bot": 0,
-      "hr": 0,
-      "neuronka": 8,
-      "energetik": 2,
-      "merkuriy": 0,
-      "deepfake": 3,
-      "coach": 1,
-      "dushnila": 1,
-      "vibecoder": 0,
-      "kriptan": 0,
-      "deploy": 0,
-      "hype": 0,
-      "podpiska": 0,
-      "spam": 0,
-      "cringe": 0,
-      "courier": 11,
-      "skuf": 0,
-      "deadline": 2,
-      "freelancer": 0,
-      "miner": 0
+      "itshnik": 0,
+      "pvz": 0,
+      "neuronka": 0,
+      "shlyopa": 1,
+      "courier": 0,
+      "boomer": 0,
+      "cashback": 0,
+      "deepfake": 7,
+      "selfemp": 0
     },
     "eliminated": [
-      "autopay",
-      "like",
-      "promokod",
-      "captcha",
-      "shlyopa",
-      "selfemp",
-      "zoomer",
-      "streamer",
-      "tarolog",
-      "ficha",
+      "boomer",
       "marketplace",
-      "hr",
+      "itshnik",
       "bot",
-      "merkuriy",
-      "coach",
-      "deepfake",
-      "dushnila",
+      "pvz",
       "neuronka",
-      "cringe",
-      "freelancer",
-      "spam",
-      "podpiska",
-      "vibecoder",
-      "deploy",
-      "kriptan",
-      "skuf",
-      "deadline",
-      "hype",
-      "coach",
-      "komissiya",
-      "hr",
-      "tarolog",
-      "courier",
-      "dushnila",
-      "jun",
-      "miner",
-      "energetik",
-      "deadline",
+      "selfemp",
       "deepfake"
     ],
-    "champion": "neuronka",
+    "champion": null,
     "theme": null,
     "plan": {
       "1": {
-        "format": "duel",
-        "ids": [
-          "komissiya",
-          "autopay"
-        ],
-        "teams": null,
-        "team_names": null,
-        "boss": null
-      },
-      "2": {
         "format": "boss",
         "ids": [
-          "captcha",
-          "promokod",
+          "marketplace",
+          "bot",
+          "itshnik",
+          "pvz",
+          "neuronka",
           "shlyopa",
-          "streamer",
-          "tarolog",
-          "zoomer",
-          "selfemp",
-          "ficha",
-          "jun",
-          "like",
-          "marketplace"
+          "courier",
+          "boomer",
+          "cashback",
+          "deepfake",
+          "selfemp"
         ],
         "teams": [
           1,
@@ -16874,8 +17063,8 @@
           1,
           1,
           1,
-          0,
           1,
+          0,
           1
         ],
         "team_names": [
@@ -16888,148 +17077,73 @@
             "gen": "Толпы"
           }
         ],
-        "boss": "jun",
-        "announced": "b0UR28P9Hsg"
+        "boss": "deepfake"
       },
-      "3": {
+      "2": {
         "format": "team",
         "ids": [
-          "bot",
+          "dushnila",
           "hr",
-          "neuronka",
-          "energetik",
           "merkuriy",
-          "deepfake",
-          "coach",
-          "dushnila"
+          "captcha",
+          "tarolog",
+          "numerolog",
+          "deadline",
+          "coach"
         ],
         "teams": [
           0,
-          1,
           0,
           1,
-          0,
-          0,
           1,
-          1
+          1,
+          1,
+          0,
+          0
         ],
         "team_names": [
-          {
-            "nom": "Мистика",
-            "gen": "Мистики"
-          },
           {
             "nom": "Офис",
             "gen": "Офиса"
-          }
-        ],
-        "boss": null,
-        "announced": "953PRSR2SPQ"
-      },
-      "4": {
-        "format": "boss",
-        "ids": [
-          "vibecoder",
-          "kriptan",
-          "deploy",
-          "hype",
-          "podpiska",
-          "spam",
-          "cringe",
-          "courier",
-          "skuf",
-          "deadline",
-          "freelancer"
-        ],
-        "teams": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          1,
-          1,
-          1
-        ],
-        "team_names": [
-          {
-            "nom": "Босс",
-            "gen": "Босса"
           },
           {
-            "nom": "Толпа",
-            "gen": "Толпы"
+            "nom": "Мистика",
+            "gen": "Мистики"
           }
         ],
-        "boss": "courier",
-        "announced": "zH8qoat9Lt8"
-      },
-      "5": {
-        "format": "royale",
-        "ids": [
-          "coach",
-          "courier",
-          "miner",
-          "komissiya",
-          "hr",
-          "tarolog",
-          "jun",
-          "deepfake",
-          "dushnila",
-          "neuronka",
-          "energetik",
-          "deadline"
-        ],
-        "teams": null,
-        "team_names": null,
         "boss": null,
-        "final": true,
-        "announced": "sObe6mB97_w"
+        "announced": "cuhmo0HmWco"
       }
     },
     "used": [
-      "komissiya",
-      "autopay",
-      "captcha",
-      "promokod",
-      "shlyopa",
-      "streamer",
-      "tarolog",
-      "zoomer",
-      "selfemp",
-      "ficha",
-      "jun",
-      "like",
       "marketplace",
       "bot",
-      "hr",
+      "itshnik",
+      "pvz",
       "neuronka",
-      "energetik",
-      "merkuriy",
-      "deepfake",
-      "coach",
-      "dushnila",
-      "vibecoder",
-      "kriptan",
-      "deploy",
-      "hype",
-      "podpiska",
-      "spam",
-      "cringe",
+      "shlyopa",
       "courier",
-      "skuf",
+      "boomer",
+      "cashback",
+      "deepfake",
+      "selfemp",
+      "dushnila",
+      "hr",
+      "merkuriy",
+      "captcha",
+      "tarolog",
+      "numerolog",
       "deadline",
-      "freelancer"
+      "coach"
     ],
     "announced": true
   },
   "fan_votes": {
+    "like": 4
+  },
+  "season_votes": {
     "like": 2
   },
-  "season_votes": {},
   "career": {
     "hype": {
       "fights": 17,
@@ -17040,7 +17154,7 @@
       "votes": 1
     },
     "itshnik": {
-      "fights": 15,
+      "fights": 16,
       "wins": 0,
       "kills": 11,
       "finals": 0,
@@ -17075,9 +17189,9 @@
       "titles": 0
     },
     "deepfake": {
-      "fights": 19,
+      "fights": 20,
       "wins": 1,
-      "kills": 13,
+      "kills": 20,
       "finals": 1,
       "titles": 0
     },
@@ -17174,7 +17288,7 @@
       "titles": 1
     },
     "cashback": {
-      "fights": 15,
+      "fights": 16,
       "wins": 1,
       "kills": 13,
       "finals": 1,
@@ -17195,14 +17309,14 @@
       "titles": 2
     },
     "shlyopa": {
-      "fights": 17,
-      "wins": 1,
-      "kills": 9,
-      "finals": 1,
+      "fights": 18,
+      "wins": 2,
+      "kills": 10,
+      "finals": 2,
       "titles": 0
     },
     "pvz": {
-      "fights": 18,
+      "fights": 19,
       "wins": 1,
       "kills": 17,
       "finals": 0,
@@ -17217,14 +17331,14 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 20,
+      "fights": 21,
       "wins": 5,
       "kills": 28,
       "finals": 2,
       "titles": 3
     },
     "boomer": {
-      "fights": 14,
+      "fights": 15,
       "wins": 1,
       "kills": 9,
       "finals": 1,
@@ -17238,7 +17352,7 @@
       "titles": 0
     },
     "selfemp": {
-      "fights": 17,
+      "fights": 18,
       "wins": 4,
       "kills": 19,
       "finals": 3,
@@ -17266,7 +17380,7 @@
       "titles": 0
     },
     "courier": {
-      "fights": 22,
+      "fights": 23,
       "wins": 1,
       "kills": 21,
       "finals": 1,
@@ -17294,7 +17408,7 @@
       "titles": 0
     },
     "bot": {
-      "fights": 17,
+      "fights": 18,
       "wins": 3,
       "kills": 26,
       "finals": 3,
@@ -17348,7 +17462,7 @@
       "kills": 12,
       "finals": 2,
       "titles": 1,
-      "votes": 55
+      "votes": 57
     },
     "captcha": {
       "fights": 18,
@@ -17366,7 +17480,7 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 14,
+      "fights": 15,
       "wins": 0,
       "kills": 4,
       "finals": 0,
@@ -17692,6 +17806,10 @@
     },
     {
       "at": "2026-11-21T13:45:22.851058+00:00",
+      "n": 47
+    },
+    {
+      "at": "2026-11-22T05:51:56.574304+00:00",
       "n": 47
     }
   ],
@@ -19036,7 +19154,7 @@
       ],
       "titles": 3,
       "final_video": "hjnPkB6sKXA",
-      "posted": false,
+      "posted": true,
       "pool": [
         "hr",
         "numerolog",
@@ -19103,7 +19221,8 @@
     "13": null,
     "14": null,
     "15": null,
-    "16": null
+    "16": null,
+    "17": null
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
@@ -19399,7 +19518,12 @@
     "c_two_3",
     "c_close_2",
     "cn_neuronka",
-    "c_win_2"
+    "c_win_2",
+    "c_start_b1",
+    "cn_deepfake",
+    "c_first_2",
+    "c_bosslow_1",
+    "c_winc_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
