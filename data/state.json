@@ -15662,13 +15662,23 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 68.86,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-23T16:02:49.619369+00:00",
+          "views": 1045,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 68.86,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 15! Угадал чемпиона? Сезон 16 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 955."
       ],
       "votes_counted": true,
-      "reward": 0.675
+      "reward": 0.675,
+      "final": true
     },
     {
       "video_id": "b0UR28P9Hsg",
@@ -15871,13 +15881,23 @@
           "averageViewDuration": 16,
           "averageViewPercentage": 73.06,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-23T16:02:49.755680+00:00",
+          "views": 637,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 73.06,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС ДЖУН vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 955."
       ],
       "votes_counted": true,
-      "reward": 0.6865
+      "reward": 0.6865,
+      "final": true
     },
     {
       "video_id": "953PRSR2SPQ",
@@ -16080,7 +16100,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1528,
+        "views": 1551,
         "likes": 10,
         "comments": 1,
         "averageViewDuration": 20,
@@ -16126,12 +16146,22 @@
           "averageViewDuration": 20,
           "averageViewPercentage": 61.82,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-23T16:02:49.893978+00:00",
+          "views": 1551,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 61.82,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: МИСТИКА vs ОФИС. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 955."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.4895
     },
     {
       "video_id": "zH8qoat9Lt8",
@@ -16277,7 +16307,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1175,
+        "views": 1178,
         "likes": 7,
         "comments": 1,
         "averageViewDuration": 16,
@@ -16317,12 +16347,22 @@
           "averageViewDuration": 16,
           "averageViewPercentage": 73.24,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-23T16:02:50.032088+00:00",
+          "views": 1178,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 73.24,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС КУРЬЕР vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 954."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.8256
     },
     {
       "video_id": "sObe6mB97_w",
@@ -16481,7 +16521,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1008,
+        "views": 1012,
         "likes": 11,
         "comments": 1
       },
@@ -16507,6 +16547,12 @@
         {
           "at": "2026-11-23T05:52:37.754317+00:00",
           "views": 1008,
+          "likes": 11,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-23T16:02:50.078050+00:00",
+          "views": 1012,
           "likes": 11,
           "comments": 1
         }
@@ -16714,8 +16760,8 @@
         "stock": 127
       },
       "metrics": {
-        "views": 669,
-        "likes": 4,
+        "views": 776,
+        "likes": 5,
         "comments": 1
       },
       "snapshots": [
@@ -16735,6 +16781,12 @@
           "at": "2026-11-23T05:52:37.859052+00:00",
           "views": 669,
           "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-23T16:02:50.109924+00:00",
+          "views": 776,
+          "likes": 5,
           "comments": 1
         }
       ],
@@ -16906,7 +16958,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 635,
+        "views": 688,
         "likes": 5,
         "comments": 1
       },
@@ -16920,6 +16972,12 @@
         {
           "at": "2026-11-23T05:52:37.912605+00:00",
           "views": 635,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-23T16:02:50.149628+00:00",
+          "views": 688,
           "likes": 5,
           "comments": 1
         }
@@ -17082,7 +17140,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 378,
+        "views": 398,
         "likes": 1,
         "comments": 1
       },
@@ -17090,6 +17148,12 @@
         {
           "at": "2026-11-23T05:52:38.167225+00:00",
           "views": 378,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-23T16:02:50.178377+00:00",
+          "views": 398,
           "likes": 1,
           "comments": 1
         }
@@ -17271,6 +17335,173 @@
           "c_winc_2"
         ],
         "stock": 127
+      },
+      "metrics": {
+        "views": 710,
+        "likes": 4,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-23T16:02:50.242350+00:00",
+          "views": 710,
+          "likes": 4,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: СОЦСЕТИ vs АЙТИШНИКИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "KBKSwI1fdpA",
+      "episode": "Сезон 17 · отбор #4",
+      "title": "Стенка на стенку: Соцсети против Айтишников #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "like",
+        "runner_up": "jun",
+        "duration": 18.7,
+        "seed": 59789,
+        "drama": 3.65,
+        "champ_rank": 5,
+        "champ_kills": 4,
+        "growth": 1.67,
+        "kills": {
+          "streamer": 1,
+          "vibecoder": 1,
+          "like": 4
+        },
+        "eliminated": [
+          "bug",
+          "hype",
+          "spam",
+          "vibecoder",
+          "timlid",
+          "jun"
+        ],
+        "format": "team",
+        "qualifier": "like",
+        "survivors": [
+          "like",
+          "streamer"
+        ],
+        "outcome": "0",
+        "win_team": 0,
+        "fight_t": 11.4,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "СМУЗИ!",
+          "СМУЗИ!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t2",
+            "base": "c_start_t2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.98
+          },
+          {
+            "id": "cn_streamer",
+            "base": "cn_streamer",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 3.3633333333333333,
+            "dur": 0.46
+          },
+          {
+            "id": "c_first_5",
+            "base": "c_first_5",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 3.873333333333333,
+            "dur": 1.86
+          },
+          {
+            "id": "c_last_2",
+            "base": "c_last_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.883333333333334,
+            "dur": 1.86
+          },
+          {
+            "id": "c_wint_2",
+            "base": "c_wint_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 13.6,
+            "dur": 2.21
+          }
+        ]
+      },
+      "published": "2026-11-23T16:06:09.678233+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s17e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "KBKSwI1fdpA",
+          "url": "https://youtube.com/shorts/KBKSwI1fdpA"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 17 · отбор #4 · Соцсети против Айтишников · локация: банка варенья.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nСоцсети: Хайп, Лайк, Спам, Стример.\nАйтишники: Джун, Тимлид, Вайбкодер, Баг.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952.\n\nСезон 17\nВ финале: Шлёпа, Коуч, Краш\nБольше всех съели: Фича (8), Дипфейк (7), Коуч (3)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "стенка на стенку",
+          "команда на команду",
+          "Хайп",
+          "Джун",
+          "Лайк",
+          "Тимлид",
+          "Спам",
+          "Вайбкодер"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Соцсети против Айтишников",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_t2 → имя cn_streamer → комментатор c_first_5 → комментатор c_last_2 → комментатор c_wint_2",
+        "ids": [
+          "c_start_t2",
+          "cn_streamer",
+          "c_first_5",
+          "c_last_2",
+          "c_wint_2"
+        ],
+        "stock": 127
       }
     }
   ],
@@ -17403,26 +17634,26 @@
         4.5353
       ],
       "boss": [
-        8.132399999999999,
-        5.8675999999999995
+        8.621899999999998,
+        6.3781
       ],
       "team": [
-        4.8164,
-        5.183599999999999
+        5.6419999999999995,
+        5.358
       ]
     },
     "length": {
       "tight": [
-        9.9503,
-        7.0497000000000005
+        10.7759,
+        7.224100000000001
       ],
       "normal": [
         4.874300000000001,
         5.125699999999999
       ],
       "loose": [
-        8.2967,
-        8.703299999999999
+        8.7862,
+        9.213799999999999
       ]
     },
     "opening": {
@@ -17431,8 +17662,8 @@
         6.2222
       ],
       "versus": [
-        5.9703,
-        5.029699999999999
+        7.285399999999999,
+        5.714599999999999
       ],
       "stakes": [
         10.373200000000004,
@@ -17441,19 +17672,19 @@
     },
     "slot": {
       "morning": [
-        11.262900000000004,
-        9.737099999999998
+        11.752400000000003,
+        10.247599999999998
       ],
       "midday": [
-        10.858400000000001,
-        10.141599999999999
+        11.684000000000001,
+        10.315999999999999
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 17,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "hype",
       "spam",
@@ -17507,7 +17738,8 @@
     "qualified": [
       "shlyopa",
       "coach",
-      "crush"
+      "crush",
+      "like"
     ],
     "season_kills": {
       "marketplace": 0,
@@ -17539,7 +17771,15 @@
       "ficha": 8,
       "skuf": 0,
       "toxic": 0,
-      "crush": 1
+      "crush": 1,
+      "hype": 0,
+      "jun": 0,
+      "like": 4,
+      "timlid": 0,
+      "spam": 0,
+      "vibecoder": 1,
+      "streamer": 1,
+      "bug": 0
     },
     "eliminated": [
       "boomer",
@@ -17565,7 +17805,13 @@
       "skuf",
       "cringe",
       "hater",
-      "ficha"
+      "ficha",
+      "bug",
+      "hype",
+      "spam",
+      "vibecoder",
+      "timlid",
+      "jun"
     ],
     "champion": null,
     "theme": null,
@@ -17720,6 +17966,28 @@
         ],
         "boss": null,
         "announced": "HpNKE-3ZLpM"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "merkuriy",
+          "numerolog",
+          "deepfake",
+          "captcha",
+          "crush",
+          "dushnila",
+          "ficha",
+          "streamer",
+          "coach",
+          "shlyopa",
+          "like",
+          "vibecoder"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "KBKSwI1fdpA"
       }
     },
     "used": [
@@ -17764,15 +18032,13 @@
     ],
     "announced": true
   },
-  "fan_votes": {
-    "like": 6
-  },
+  "fan_votes": {},
   "season_votes": {
-    "like": 4
+    "like": 5
   },
   "career": {
     "hype": {
-      "fights": 17,
+      "fights": 18,
       "wins": 2,
       "kills": 21,
       "finals": 2,
@@ -17836,9 +18102,9 @@
       "titles": 0
     },
     "vibecoder": {
-      "fights": 16,
+      "fights": 17,
       "wins": 0,
-      "kills": 4,
+      "kills": 5,
       "finals": 0,
       "titles": 0
     },
@@ -17864,7 +18130,7 @@
       "titles": 0
     },
     "jun": {
-      "fights": 20,
+      "fights": 21,
       "wins": 3,
       "kills": 38,
       "finals": 3,
@@ -17878,9 +18144,9 @@
       "titles": 2
     },
     "streamer": {
-      "fights": 19,
+      "fights": 20,
       "wins": 0,
-      "kills": 20,
+      "kills": 21,
       "finals": 0,
       "titles": 0,
       "votes": 1
@@ -17985,7 +18251,7 @@
       "titles": 1
     },
     "timlid": {
-      "fights": 14,
+      "fights": 15,
       "wins": 3,
       "kills": 17,
       "finals": 3,
@@ -18041,7 +18307,7 @@
       "titles": 0
     },
     "bug": {
-      "fights": 17,
+      "fights": 18,
       "wins": 3,
       "kills": 25,
       "finals": 3,
@@ -18069,7 +18335,7 @@
       "titles": 1
     },
     "spam": {
-      "fights": 17,
+      "fights": 18,
       "wins": 0,
       "kills": 10,
       "finals": 0,
@@ -18083,12 +18349,12 @@
       "titles": 0
     },
     "like": {
-      "fights": 15,
-      "wins": 3,
-      "kills": 12,
-      "finals": 2,
+      "fights": 16,
+      "wins": 4,
+      "kills": 16,
+      "finals": 3,
       "titles": 1,
-      "votes": 59
+      "votes": 60
     },
     "captcha": {
       "fights": 19,
@@ -18444,6 +18710,10 @@
     },
     {
       "at": "2026-11-23T05:52:38.333104+00:00",
+      "n": 48
+    },
+    {
+      "at": "2026-11-23T16:02:50.362258+00:00",
       "n": 48
     }
   ],
@@ -20168,7 +20438,12 @@
     "c_first_1",
     "c_bosslow_3",
     "c_multi_4",
-    "c_winc_2"
+    "c_winc_2",
+    "c_start_t2",
+    "cn_streamer",
+    "c_first_5",
+    "c_last_2",
+    "c_wint_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
