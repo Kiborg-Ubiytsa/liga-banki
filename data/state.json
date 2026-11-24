@@ -16100,12 +16100,12 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1551,
+        "views": 1563,
         "likes": 10,
         "comments": 1,
         "averageViewDuration": 20,
-        "averageViewPercentage": 61.82,
-        "subscribersGained": 1
+        "averageViewPercentage": 63.1,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -16155,6 +16155,15 @@
           "averageViewDuration": 20,
           "averageViewPercentage": 61.82,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-24T05:51:29.288469+00:00",
+          "views": 1563,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 20,
+          "averageViewPercentage": 63.1,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -16307,11 +16316,11 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1178,
+        "views": 1183,
         "likes": 7,
         "comments": 1,
         "averageViewDuration": 16,
-        "averageViewPercentage": 73.24,
+        "averageViewPercentage": 73.53,
         "subscribersGained": 2
       },
       "snapshots": [
@@ -16355,6 +16364,15 @@
           "comments": 1,
           "averageViewDuration": 16,
           "averageViewPercentage": 73.24,
+          "subscribersGained": 2
+        },
+        {
+          "at": "2026-11-24T05:51:29.439930+00:00",
+          "views": 1183,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 73.53,
           "subscribersGained": 2
         }
       ],
@@ -16521,9 +16539,12 @@
         "stock": 127
       },
       "metrics": {
-        "views": 1012,
+        "views": 1013,
         "likes": 11,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 57.15,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -16555,6 +16576,15 @@
           "views": 1012,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-11-24T05:51:29.567353+00:00",
+          "views": 1013,
+          "likes": 11,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 57.15,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -16760,9 +16790,12 @@
         "stock": 127
       },
       "metrics": {
-        "views": 776,
+        "views": 779,
         "likes": 5,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 47.07,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -16788,6 +16821,15 @@
           "views": 776,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-11-24T05:51:29.699614+00:00",
+          "views": 779,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 47.07,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -16958,7 +17000,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 688,
+        "views": 752,
         "likes": 5,
         "comments": 1
       },
@@ -16978,6 +17020,12 @@
         {
           "at": "2026-11-23T16:02:50.149628+00:00",
           "views": 688,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-24T05:51:29.748167+00:00",
+          "views": 752,
           "likes": 5,
           "comments": 1
         }
@@ -17140,7 +17188,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 398,
+        "views": 428,
         "likes": 1,
         "comments": 1
       },
@@ -17154,6 +17202,12 @@
         {
           "at": "2026-11-23T16:02:50.178377+00:00",
           "views": 398,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-24T05:51:29.810618+00:00",
+          "views": 428,
           "likes": 1,
           "comments": 1
         }
@@ -17337,8 +17391,8 @@
         "stock": 127
       },
       "metrics": {
-        "views": 710,
-        "likes": 4,
+        "views": 947,
+        "likes": 6,
         "comments": 1
       },
       "snapshots": [
@@ -17346,6 +17400,12 @@
           "at": "2026-11-23T16:02:50.242350+00:00",
           "views": 710,
           "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-24T05:51:29.856831+00:00",
+          "views": 947,
+          "likes": 6,
           "comments": 1
         }
       ],
@@ -17500,6 +17560,212 @@
           "c_first_5",
           "c_last_2",
           "c_wint_2"
+        ],
+        "stock": 127
+      },
+      "metrics": {
+        "views": 718,
+        "likes": 4,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-24T05:51:29.916726+00:00",
+          "views": 718,
+          "likes": 4,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "VZ4p2h4GYb8",
+      "episode": "Финал сезона 17",
+      "title": "🏆 ФИНАЛ СЕЗОНА 17: Битва двенадцати. Кто заберёт корону? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "royale",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "dushnila",
+        "runner_up": "coach",
+        "duration": 26.6,
+        "seed": 459563,
+        "drama": 8.91,
+        "champ_rank": 10,
+        "champ_kills": 4,
+        "growth": 1.84,
+        "kills": {
+          "dushnila": 4,
+          "streamer": 1,
+          "vibecoder": 1,
+          "like": 1,
+          "coach": 3,
+          "deepfake": 1
+        },
+        "eliminated": [
+          "shlyopa",
+          "crush",
+          "captcha",
+          "numerolog",
+          "ficha",
+          "merkuriy",
+          "streamer",
+          "like",
+          "vibecoder",
+          "deepfake",
+          "coach"
+        ],
+        "format": "royale",
+        "qualifier": "dushnila",
+        "survivors": [
+          "dushnila"
+        ],
+        "outcome": "dushnila",
+        "win_team": null,
+        "fight_t": 18.8,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_r3",
+            "base": "c_start_r3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.45
+          },
+          {
+            "id": "like_put_me",
+            "base": "like_put_me",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.9333333333333336,
+            "dur": 5.65
+          },
+          {
+            "id": "c_boost_3",
+            "base": "c_boost_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 9.733333333333334,
+            "dur": 2.23
+          },
+          {
+            "id": "cn_coach",
+            "base": "cn_coach",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 12.6,
+            "dur": 0.37
+          },
+          {
+            "id": "c_multi_1",
+            "base": "c_multi_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 13.02,
+            "dur": 1.99
+          },
+          {
+            "id": "c_two_2",
+            "base": "c_two_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.766666666666666,
+            "dur": 1.87
+          },
+          {
+            "id": "cn_dushnila",
+            "base": "cn_dushnila",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 21.0,
+            "dur": 0.56
+          },
+          {
+            "id": "c_win_3",
+            "base": "c_win_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 21.61,
+            "dur": 1.95
+          }
+        ]
+      },
+      "published": "2026-11-24T05:58:23.708305+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s17e5.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "VZ4p2h4GYb8",
+          "url": "https://youtube.com/shorts/VZ4p2h4GYb8"
+        }
+      },
+      "upload": {
+        "description": "🏆 ФИНАЛ СЕЗОНА 17 — золотая банка. Победители отборов и лучшие по съеденному за сезон в одной банке, корона — одна.\nЛИГА БАНКИ · Финал сезона 17 · 12 пауков, одна корона · локация: золотая банка.\nБитва двенадцати: все против всех, останется только один.\nУчастники: Меркурий, Нумеролог, Дипфейк, Капча, Краш, Душнила, Фича, Стример, Коуч, Шлёпа, Лайк, Вайбкодер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952.\n\nСезон 17\nВ финале: Шлёпа, Коуч, Краш, Лайк\nБольше всех съели: Фича (8), Дипфейк (7), Лайк (4)\n\nСезон 18 — уже в следующем выпуске\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "финал",
+          "финал сезона",
+          "чемпион",
+          "королевская битва",
+          "Меркурий",
+          "Нумеролог",
+          "Дипфейк",
+          "Капча",
+          "Краш",
+          "Душнила"
+        ],
+        "comment": "🏆 Финал сезона 17! Угадал чемпиона? Сезон 18 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
+      },
+      "v2": true,
+      "format": "royale",
+      "matchup": "12 пауков, одна корона",
+      "guesses": {},
+      "kind": "final",
+      "voice": {
+        "plan": "комментатор c_start_r3 → анекдот like_put_me → комментатор c_boost_3 → имя cn_coach → комментатор c_multi_1 → комментатор c_two_2 → имя cn_dushnila → комментатор c_win_3",
+        "ids": [
+          "c_start_r3",
+          "like_put_me",
+          "c_boost_3",
+          "cn_coach",
+          "c_multi_1",
+          "c_two_2",
+          "cn_dushnila",
+          "c_win_3"
         ],
         "stock": 127
       }
@@ -17684,7 +17950,7 @@
   "insights": [],
   "league": {
     "season": 17,
-    "episode": 5,
+    "episode": 6,
     "pool": [
       "hype",
       "spam",
@@ -17751,16 +18017,16 @@
       "courier": 0,
       "boomer": 0,
       "cashback": 0,
-      "deepfake": 7,
+      "deepfake": 8,
       "selfemp": 0,
-      "dushnila": 1,
+      "dushnila": 5,
       "hr": 0,
       "merkuriy": 1,
       "captcha": 1,
       "tarolog": 0,
       "numerolog": 1,
       "deadline": 0,
-      "coach": 3,
+      "coach": 6,
       "podpiska": 0,
       "ipotechnik": 0,
       "senior": 0,
@@ -17774,11 +18040,11 @@
       "crush": 1,
       "hype": 0,
       "jun": 0,
-      "like": 4,
+      "like": 5,
       "timlid": 0,
       "spam": 0,
-      "vibecoder": 1,
-      "streamer": 1,
+      "vibecoder": 2,
+      "streamer": 2,
       "bug": 0
     },
     "eliminated": [
@@ -17811,9 +18077,20 @@
       "spam",
       "vibecoder",
       "timlid",
-      "jun"
+      "jun",
+      "shlyopa",
+      "crush",
+      "captcha",
+      "numerolog",
+      "ficha",
+      "merkuriy",
+      "streamer",
+      "like",
+      "vibecoder",
+      "deepfake",
+      "coach"
     ],
-    "champion": null,
+    "champion": "dushnila",
     "theme": null,
     "plan": {
       "1": {
@@ -18033,9 +18310,7 @@
     "announced": true
   },
   "fan_votes": {},
-  "season_votes": {
-    "like": 5
-  },
+  "season_votes": {},
   "career": {
     "hype": {
       "fights": 18,
@@ -18081,9 +18356,9 @@
       "titles": 0
     },
     "deepfake": {
-      "fights": 20,
+      "fights": 21,
       "wins": 1,
-      "kills": 20,
+      "kills": 21,
       "finals": 1,
       "titles": 0
     },
@@ -18102,9 +18377,9 @@
       "titles": 0
     },
     "vibecoder": {
-      "fights": 17,
+      "fights": 18,
       "wins": 0,
-      "kills": 5,
+      "kills": 6,
       "finals": 0,
       "titles": 0
     },
@@ -18137,29 +18412,29 @@
       "titles": 0
     },
     "numerolog": {
-      "fights": 18,
+      "fights": 19,
       "wins": 5,
       "kills": 30,
       "finals": 3,
       "titles": 2
     },
     "streamer": {
-      "fights": 20,
+      "fights": 21,
       "wins": 0,
-      "kills": 21,
+      "kills": 22,
       "finals": 0,
       "titles": 0,
       "votes": 1
     },
     "merkuriy": {
-      "fights": 20,
+      "fights": 21,
       "wins": 0,
       "kills": 10,
       "finals": 0,
       "titles": 0
     },
     "ficha": {
-      "fights": 14,
+      "fights": 15,
       "wins": 0,
       "kills": 12,
       "finals": 0,
@@ -18201,7 +18476,7 @@
       "titles": 2
     },
     "shlyopa": {
-      "fights": 18,
+      "fights": 19,
       "wins": 2,
       "kills": 10,
       "finals": 2,
@@ -18279,11 +18554,11 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 19,
-      "wins": 3,
-      "kills": 31,
+      "fights": 20,
+      "wins": 4,
+      "kills": 35,
       "finals": 2,
-      "titles": 1
+      "titles": 2
     },
     "tarolog": {
       "fights": 18,
@@ -18314,16 +18589,16 @@
       "titles": 0
     },
     "crush": {
-      "fights": 16,
+      "fights": 17,
       "wins": 2,
       "kills": 11,
       "finals": 2,
       "titles": 0
     },
     "coach": {
-      "fights": 19,
+      "fights": 20,
       "wins": 4,
-      "kills": 24,
+      "kills": 27,
       "finals": 4,
       "titles": 0
     },
@@ -18349,15 +18624,15 @@
       "titles": 0
     },
     "like": {
-      "fights": 16,
+      "fights": 17,
       "wins": 4,
-      "kills": 16,
+      "kills": 17,
       "finals": 3,
       "titles": 1,
-      "votes": 60
+      "votes": 61
     },
     "captcha": {
-      "fights": 19,
+      "fights": 20,
       "wins": 2,
       "kills": 18,
       "finals": 2,
@@ -18715,6 +18990,10 @@
     {
       "at": "2026-11-23T16:02:50.362258+00:00",
       "n": 48
+    },
+    {
+      "at": "2026-11-24T05:51:30.053390+00:00",
+      "n": 48
     }
   ],
   "champions": [
@@ -18781,6 +19060,10 @@
     {
       "season": 16,
       "champion": "neuronka"
+    },
+    {
+      "season": 17,
+      "champion": "dushnila"
     }
   ],
   "season_results": {
@@ -20109,6 +20392,94 @@
         "podpiska",
         "spam"
       ]
+    },
+    "17": {
+      "season": 17,
+      "theme": null,
+      "champion": "dushnila",
+      "runner_up": "coach",
+      "champ_kills": 4,
+      "growth": 1.84,
+      "qualified": [
+        "shlyopa",
+        "coach",
+        "crush",
+        "like"
+      ],
+      "wildcards": [],
+      "top_eaters": [
+        [
+          "deepfake",
+          8
+        ],
+        [
+          "ficha",
+          8
+        ],
+        [
+          "coach",
+          6
+        ]
+      ],
+      "fans": [
+        [
+          "like",
+          6
+        ]
+      ],
+      "titles": 2,
+      "final_video": "VZ4p2h4GYb8",
+      "posted": false,
+      "pool": [
+        "hype",
+        "spam",
+        "deploy",
+        "dushnila",
+        "kriptan",
+        "coach",
+        "sozvon",
+        "itshnik",
+        "cashback",
+        "hater",
+        "toxic",
+        "boomer",
+        "ipotechnik",
+        "tarolog",
+        "marketplace",
+        "timlid",
+        "shlyopa",
+        "deadline",
+        "sigma",
+        "neuronka",
+        "miner",
+        "ficha",
+        "courier",
+        "promokod",
+        "bot",
+        "komissiya",
+        "cringe",
+        "jun",
+        "captcha",
+        "zhdun",
+        "selfemp",
+        "podpiska",
+        "vibecoder",
+        "bug",
+        "deepfake",
+        "like",
+        "energetik",
+        "pvz",
+        "freelancer",
+        "crush",
+        "numerolog",
+        "hr",
+        "autopay",
+        "zoomer",
+        "streamer",
+        "senior",
+        "merkuriy",
+        "skuf"
+      ]
     }
   },
   "season_themes": {
@@ -20443,7 +20814,15 @@
     "cn_streamer",
     "c_first_5",
     "c_last_2",
-    "c_wint_2"
+    "c_wint_2",
+    "c_start_r3",
+    "like_put_me",
+    "c_boost_3",
+    "cn_coach",
+    "c_multi_1",
+    "c_two_2",
+    "cn_dushnila",
+    "c_win_3"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
