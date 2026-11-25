@@ -16623,13 +16623,23 @@
           "averageViewDuration": 16,
           "averageViewPercentage": 58.31000000000001,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-25T15:51:51.260109+00:00",
+          "views": 1019,
+          "likes": 11,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 58.31000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 953."
       ],
       "votes_counted": true,
-      "reward": 0.39
+      "reward": 0.39,
+      "final": true
     },
     {
       "video_id": "hjnPkB6sKXA",
@@ -16887,13 +16897,23 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 47.51,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-25T15:51:51.413762+00:00",
+          "views": 780,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 47.51,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 16! Угадал чемпиона? Сезон 17 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 953."
       ],
       "votes_counted": true,
-      "reward": 0.1707
+      "reward": 0.1707,
+      "final": true
     },
     {
       "video_id": "cuhmo0HmWco",
@@ -17058,7 +17078,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 764,
+        "views": 767,
         "likes": 5,
         "comments": 1,
         "averageViewDuration": 16,
@@ -17104,12 +17124,22 @@
           "averageViewDuration": 16,
           "averageViewPercentage": 76.49,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-25T15:51:51.553822+00:00",
+          "views": 767,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 76.49,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ОФИС vs МИСТИКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 953."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.7048
     },
     {
       "video_id": "C7aKQIwITzc",
@@ -17304,12 +17334,22 @@
           "averageViewDuration": 36,
           "averageViewPercentage": 135.76,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-25T15:51:51.692015+00:00",
+          "views": 475,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 36,
+          "averageViewPercentage": 135.76,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС ФИЧА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.6605
     },
     {
       "video_id": "HpNKE-3ZLpM",
@@ -17485,7 +17525,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 974,
+        "views": 978,
         "likes": 5,
         "comments": 1
       },
@@ -17511,6 +17551,12 @@
         {
           "at": "2026-11-25T05:51:35.320309+00:00",
           "views": 974,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-25T15:51:51.749062+00:00",
+          "views": 978,
           "likes": 5,
           "comments": 1
         }
@@ -17670,7 +17716,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 898,
+        "views": 973,
         "likes": 6,
         "comments": 1
       },
@@ -17690,6 +17736,12 @@
         {
           "at": "2026-11-25T05:51:35.373471+00:00",
           "views": 898,
+          "likes": 6,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-25T15:51:51.806964+00:00",
+          "views": 973,
           "likes": 6,
           "comments": 1
         }
@@ -17888,7 +17940,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 663,
+        "views": 921,
         "likes": 7,
         "comments": 1
       },
@@ -17902,6 +17954,12 @@
         {
           "at": "2026-11-25T05:51:35.436562+00:00",
           "views": 663,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-25T15:51:51.863878+00:00",
+          "views": 921,
           "likes": 7,
           "comments": 1
         }
@@ -18045,7 +18103,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 2,
+        "views": 3,
         "likes": 0,
         "comments": 1
       },
@@ -18053,6 +18111,12 @@
         {
           "at": "2026-11-25T05:51:35.488259+00:00",
           "views": 2,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-25T15:51:51.929693+00:00",
+          "views": 3,
           "likes": 0,
           "comments": 1
         }
@@ -18208,6 +18272,159 @@
           "c_next_4"
         ],
         "stock": 127
+      },
+      "metrics": {
+        "views": 10,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-25T15:51:51.974825+00:00",
+          "views": 10,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ТАРОЛОГ vs ДУШНИЛА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "vWkKq68XnVY",
+      "episode": "Сезон 18 · отбор #3",
+      "title": "Таролог против Душнилы — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "bet",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "tarolog",
+        "runner_up": "dushnila",
+        "duration": 19.7,
+        "seed": 469990,
+        "drama": 3.8,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.24,
+        "kills": {
+          "tarolog": 1
+        },
+        "eliminated": [
+          "dushnila"
+        ],
+        "format": "duel",
+        "qualifier": "tarolog",
+        "survivors": [
+          "tarolog"
+        ],
+        "outcome": "tarolog",
+        "win_team": null,
+        "fight_t": 12.4,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d4",
+            "base": "c_start_d4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.44
+          },
+          {
+            "id": "anekdot_end",
+            "base": "anekdot_end",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 2.9233333333333333,
+            "dur": 5.4
+          },
+          {
+            "id": "c_close_4",
+            "base": "c_close_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 8.933333333333334,
+            "dur": 2.69
+          },
+          {
+            "id": "cn_tarolog",
+            "base": "cn_tarolog",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 14.6,
+            "dur": 0.49
+          },
+          {
+            "id": "c_win_4",
+            "base": "c_win_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.14,
+            "dur": 3.55
+          }
+        ]
+      },
+      "published": "2026-11-25T15:55:11.177544+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s18e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "vWkKq68XnVY",
+          "url": "https://youtube.com/shorts/vWkKq68XnVY"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 18 · отбор #3 · Таролог против Душнилы · локация: бабушкина кастрюля.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Таролог (карты сказали: победит) и Душнила (вообще-то, по правилам…).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС ТОКСИК vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951.\n\nСезон 18\nВ финале: Кэшбэк, Лайк\nБольше всех съели: Лайк (10), Кэшбэк (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Таролог",
+          "Душнила"
+        ],
+        "comment": "⏭ Следующий бой: БОСС ТОКСИК vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Таролог против Душнилы",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d4 → анекдот anekdot_end → комментатор c_close_4 → имя cn_tarolog → комментатор c_win_4",
+        "ids": [
+          "c_start_d4",
+          "anekdot_end",
+          "c_close_4",
+          "cn_tarolog",
+          "c_win_4"
+        ],
+        "stock": 126
       }
     }
   ],
@@ -18340,22 +18557,22 @@
         4.5353
       ],
       "boss": [
-        9.011899999999999,
-        6.9881
+        9.7167,
+        7.2833000000000006
       ],
       "team": [
-        5.6419999999999995,
-        5.358
+        6.302499999999999,
+        5.6975
       ]
     },
     "length": {
       "tight": [
-        10.7759,
-        7.224100000000001
+        11.4807,
+        7.519300000000001
       ],
       "normal": [
-        5.2643,
-        5.7357
+        5.9248,
+        6.0752
       ],
       "loose": [
         8.9569,
@@ -18368,8 +18585,8 @@
         6.2222
       ],
       "versus": [
-        7.675399999999999,
-        6.324599999999999
+        9.0407,
+        6.9593
       ],
       "stakes": [
         10.543900000000004,
@@ -18378,19 +18595,19 @@
     },
     "slot": {
       "morning": [
-        12.142400000000004,
-        10.857599999999998
+        12.847200000000004,
+        11.152799999999997
       ],
       "midday": [
-        11.854700000000001,
-        11.145299999999999
+        12.515200000000002,
+        11.484799999999998
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 18,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "courier",
       "deepfake",
@@ -18443,7 +18660,8 @@
     ],
     "qualified": [
       "cashback",
-      "like"
+      "like",
+      "tarolog"
     ],
     "season_kills": {
       "cashback": 1,
@@ -18458,7 +18676,9 @@
       "bug": 0,
       "timlid": 0,
       "numerolog": 0,
-      "like": 10
+      "like": 10,
+      "tarolog": 1,
+      "dushnila": 0
     },
     "eliminated": [
       "promokod",
@@ -18471,7 +18691,8 @@
       "bug",
       "timlid",
       "cringe",
-      "ficha"
+      "ficha",
+      "dushnila"
     ],
     "champion": null,
     "theme": null,
@@ -18537,6 +18758,47 @@
         "team_names": null,
         "boss": null,
         "announced": "N-rQUzaxw7E"
+      },
+      "4": {
+        "format": "boss",
+        "ids": [
+          "ipotechnik",
+          "hr",
+          "zoomer",
+          "toxic",
+          "streamer",
+          "jun",
+          "courier",
+          "skuf",
+          "captcha",
+          "deadline",
+          "deepfake"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "toxic",
+        "announced": "vWkKq68XnVY"
       }
     },
     "used": [
@@ -18554,13 +18816,26 @@
       "numerolog",
       "like",
       "tarolog",
-      "dushnila"
+      "dushnila",
+      "ipotechnik",
+      "hr",
+      "zoomer",
+      "toxic",
+      "streamer",
+      "jun",
+      "courier",
+      "skuf",
+      "captcha",
+      "deadline",
+      "deepfake"
     ],
     "announced": true
   },
-  "fan_votes": {},
+  "fan_votes": {
+    "like": 1
+  },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
@@ -18805,17 +19080,17 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 20,
+      "fights": 21,
       "wins": 4,
       "kills": 35,
       "finals": 2,
       "titles": 2
     },
     "tarolog": {
-      "fights": 18,
-      "wins": 1,
-      "kills": 9,
-      "finals": 1,
+      "fights": 19,
+      "wins": 2,
+      "kills": 10,
+      "finals": 2,
       "titles": 0
     },
     "komissiya": {
@@ -18880,7 +19155,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 63
+      "votes": 64
     },
     "captcha": {
       "fights": 20,
@@ -19252,6 +19527,10 @@
     },
     {
       "at": "2026-11-25T05:51:35.652526+00:00",
+      "n": 49
+    },
+    {
+      "at": "2026-11-25T15:51:52.216823+00:00",
       "n": 49
     }
   ],
@@ -21090,7 +21369,12 @@
     "c_start_b2",
     "timlid_unanimous",
     "c_winb_1",
-    "c_next_4"
+    "c_next_4",
+    "c_start_d4",
+    "anekdot_end",
+    "c_close_4",
+    "cn_tarolog",
+    "c_win_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
