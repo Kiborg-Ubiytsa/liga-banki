@@ -17078,11 +17078,11 @@
         "участники"
       ],
       "metrics": {
-        "views": 767,
+        "views": 771,
         "likes": 5,
         "comments": 1,
-        "averageViewDuration": 16,
-        "averageViewPercentage": 76.49,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 75.29,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -17132,6 +17132,15 @@
           "comments": 1,
           "averageViewDuration": 16,
           "averageViewPercentage": 76.49,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-26T05:51:31.794860+00:00",
+          "views": 771,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 75.29,
           "subscribersGained": 0
         }
       ],
@@ -17297,8 +17306,8 @@
         "views": 475,
         "likes": 1,
         "comments": 1,
-        "averageViewDuration": 36,
-        "averageViewPercentage": 135.76,
+        "averageViewDuration": 33,
+        "averageViewPercentage": 124.95,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -17342,6 +17351,15 @@
           "comments": 1,
           "averageViewDuration": 36,
           "averageViewPercentage": 135.76,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-26T05:51:31.935341+00:00",
+          "views": 475,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 33,
+          "averageViewPercentage": 124.95,
           "subscribersGained": 0
         }
       ],
@@ -17525,9 +17543,12 @@
         "stock": 127
       },
       "metrics": {
-        "views": 978,
+        "views": 984,
         "likes": 5,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 60.9,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -17559,6 +17580,15 @@
           "views": 978,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-11-26T05:51:32.080280+00:00",
+          "views": 984,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 60.9,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -17716,9 +17746,12 @@
         "stock": 127
       },
       "metrics": {
-        "views": 973,
+        "views": 976,
         "likes": 6,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 13,
+        "averageViewPercentage": 69.33,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -17744,6 +17777,15 @@
           "views": 973,
           "likes": 6,
           "comments": 1
+        },
+        {
+          "at": "2026-11-26T05:51:32.248316+00:00",
+          "views": 976,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 69.33,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -17940,7 +17982,7 @@
         "stock": 127
       },
       "metrics": {
-        "views": 921,
+        "views": 945,
         "likes": 7,
         "comments": 1
       },
@@ -17960,6 +18002,12 @@
         {
           "at": "2026-11-25T15:51:51.863878+00:00",
           "views": 921,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-26T05:51:32.305638+00:00",
+          "views": 945,
           "likes": 7,
           "comments": 1
         }
@@ -18103,7 +18151,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 3,
+        "views": 5,
         "likes": 0,
         "comments": 1
       },
@@ -18117,6 +18165,12 @@
         {
           "at": "2026-11-25T15:51:51.929693+00:00",
           "views": 3,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-26T05:51:32.356308+00:00",
+          "views": 5,
           "likes": 0,
           "comments": 1
         }
@@ -18284,6 +18338,12 @@
           "views": 10,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-11-26T05:51:32.420461+00:00",
+          "views": 10,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -18423,6 +18483,171 @@
           "c_close_4",
           "cn_tarolog",
           "c_win_4"
+        ],
+        "stock": 126
+      },
+      "metrics": {
+        "views": 633,
+        "likes": 6,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-26T05:51:32.474607+00:00",
+          "views": 633,
+          "likes": 6,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС ТОКСИК vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "OLSVzOPo7d4",
+      "episode": "Сезон 18 · отбор #4",
+      "title": "Босс или толпа? Босс Токсик против десятерых #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "toxic",
+        "runner_up": "skuf",
+        "duration": 22.533333333333335,
+        "seed": 919605,
+        "drama": 8.27,
+        "champ_rank": 10,
+        "champ_kills": 10,
+        "growth": 1.45,
+        "kills": {
+          "toxic": 10
+        },
+        "eliminated": [
+          "deepfake",
+          "deadline",
+          "zoomer",
+          "hr",
+          "jun",
+          "courier",
+          "captcha",
+          "streamer",
+          "ipotechnik",
+          "skuf"
+        ],
+        "format": "boss",
+        "qualifier": "toxic",
+        "survivors": [
+          "toxic"
+        ],
+        "outcome": "boss",
+        "win_team": 0,
+        "fight_t": 15.23,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b1",
+            "base": "c_start_b1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "c_bosslow_2",
+            "base": "c_bosslow_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.366666666666666,
+            "dur": 2.11
+          },
+          {
+            "id": "hr_callback",
+            "base": "hr_callback",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 6.726666666666667,
+            "dur": 7.64
+          },
+          {
+            "id": "c_winb_2",
+            "base": "c_winb_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 17.433333333333334,
+            "dur": 3.04
+          }
+        ]
+      },
+      "published": "2026-11-26T05:56:53.456460+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s18e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "OLSVzOPo7d4",
+          "url": "https://youtube.com/shorts/OLSVzOPo7d4"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 18 · отбор #4 · Босс Токсик против десятерых · локация: банка варенья.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Токсик. Толпа: Ипотечник, Эйчар, Зумер, Стример, Джун, Курьер, Скуф, Капча, Дедлайн, Дипфейк.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951.\n\nСезон 18\nВ финале: Кэшбэк, Лайк, Таролог\nБольше всех съели: Лайк (10), Кэшбэк (1), Таролог (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Ипотечник",
+          "Эйчар",
+          "Зумер",
+          "Токсик",
+          "Стример",
+          "Джун"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Токсик против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b1 → комментатор c_bosslow_2 → анекдот hr_callback → комментатор c_winb_2",
+        "ids": [
+          "c_start_b1",
+          "c_bosslow_2",
+          "hr_callback",
+          "c_winb_2"
         ],
         "stock": 126
       }
@@ -18607,7 +18832,7 @@
   "insights": [],
   "league": {
     "season": 18,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "courier",
       "deepfake",
@@ -18661,7 +18886,8 @@
     "qualified": [
       "cashback",
       "like",
-      "tarolog"
+      "tarolog",
+      "toxic"
     ],
     "season_kills": {
       "cashback": 1,
@@ -18678,7 +18904,18 @@
       "numerolog": 0,
       "like": 10,
       "tarolog": 1,
-      "dushnila": 0
+      "dushnila": 0,
+      "ipotechnik": 0,
+      "hr": 0,
+      "zoomer": 0,
+      "toxic": 10,
+      "streamer": 0,
+      "jun": 0,
+      "courier": 0,
+      "skuf": 0,
+      "captcha": 0,
+      "deadline": 0,
+      "deepfake": 0
     },
     "eliminated": [
       "promokod",
@@ -18692,7 +18929,17 @@
       "timlid",
       "cringe",
       "ficha",
-      "dushnila"
+      "dushnila",
+      "deepfake",
+      "deadline",
+      "zoomer",
+      "hr",
+      "jun",
+      "courier",
+      "captcha",
+      "streamer",
+      "ipotechnik",
+      "skuf"
     ],
     "champion": null,
     "theme": null,
@@ -18799,6 +19046,28 @@
         ],
         "boss": "toxic",
         "announced": "vWkKq68XnVY"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "toxic",
+          "podpiska",
+          "zoomer",
+          "cashback",
+          "ipotechnik",
+          "pvz",
+          "like",
+          "zhdun",
+          "bug",
+          "merkuriy",
+          "tarolog",
+          "boomer"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "OLSVzOPo7d4"
       }
     },
     "used": [
@@ -18832,10 +19101,10 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 1
+    "like": 2
   },
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
@@ -18875,14 +19144,14 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 17,
-      "wins": 0,
-      "kills": 10,
-      "finals": 0,
+      "fights": 18,
+      "wins": 1,
+      "kills": 20,
+      "finals": 1,
       "titles": 0
     },
     "deepfake": {
-      "fights": 21,
+      "fights": 22,
       "wins": 1,
       "kills": 21,
       "finals": 1,
@@ -18910,7 +19179,7 @@
       "titles": 0
     },
     "hr": {
-      "fights": 18,
+      "fights": 19,
       "wins": 1,
       "kills": 6,
       "finals": 1,
@@ -18924,14 +19193,14 @@
       "titles": 1
     },
     "deadline": {
-      "fights": 19,
+      "fights": 20,
       "wins": 0,
       "kills": 9,
       "finals": 0,
       "titles": 0
     },
     "jun": {
-      "fights": 21,
+      "fights": 22,
       "wins": 3,
       "kills": 38,
       "finals": 3,
@@ -18945,7 +19214,7 @@
       "titles": 2
     },
     "streamer": {
-      "fights": 21,
+      "fights": 22,
       "wins": 0,
       "kills": 22,
       "finals": 0,
@@ -18974,7 +19243,7 @@
       "titles": 0
     },
     "ipotechnik": {
-      "fights": 16,
+      "fights": 17,
       "wins": 3,
       "kills": 12,
       "finals": 2,
@@ -18995,7 +19264,7 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 19,
+      "fights": 20,
       "wins": 3,
       "kills": 27,
       "finals": 1,
@@ -19073,7 +19342,7 @@
       "titles": 0
     },
     "courier": {
-      "fights": 23,
+      "fights": 24,
       "wins": 1,
       "kills": 21,
       "finals": 1,
@@ -19155,10 +19424,10 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 64
+      "votes": 65
     },
     "captcha": {
-      "fights": 20,
+      "fights": 21,
       "wins": 2,
       "kills": 18,
       "finals": 2,
@@ -19166,7 +19435,7 @@
       "votes": 1
     },
     "skuf": {
-      "fights": 21,
+      "fights": 22,
       "wins": 3,
       "kills": 16,
       "finals": 3,
@@ -19531,6 +19800,10 @@
     },
     {
       "at": "2026-11-25T15:51:52.216823+00:00",
+      "n": 49
+    },
+    {
+      "at": "2026-11-26T05:51:32.698778+00:00",
       "n": 49
     }
   ],
@@ -21374,7 +21647,11 @@
     "anekdot_end",
     "c_close_4",
     "cn_tarolog",
-    "c_win_4"
+    "c_win_4",
+    "c_start_b1",
+    "c_bosslow_2",
+    "hr_callback",
+    "c_winb_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
