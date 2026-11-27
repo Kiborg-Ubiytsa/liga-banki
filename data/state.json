@@ -17627,13 +17627,23 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 60.64000000000001,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-27T15:38:46.208101+00:00",
+          "views": 996,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 60.64000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: СОЦСЕТИ vs АЙТИШНИКИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
       ],
       "votes_counted": true,
-      "reward": 0.3409
+      "reward": 0.3409,
+      "final": true
     },
     {
       "video_id": "KBKSwI1fdpA",
@@ -17837,6 +17847,15 @@
         },
         {
           "at": "2026-11-27T05:51:32.643684+00:00",
+          "views": 978,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 70.83,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-27T15:38:46.387020+00:00",
           "views": 978,
           "likes": 6,
           "comments": 1,
@@ -18086,12 +18105,22 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 58.81000000000001,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-27T15:38:46.562917+00:00",
+          "views": 981,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 58.81000000000001,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 17! Угадал чемпиона? Сезон 18 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.4043
     },
     {
       "video_id": "Wo1pJxV-utU",
@@ -18261,6 +18290,15 @@
         },
         {
           "at": "2026-11-27T05:51:32.946618+00:00",
+          "views": 6,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-27T15:38:46.727307+00:00",
           "views": 6,
           "likes": 0,
           "comments": 1,
@@ -18450,6 +18488,12 @@
           "views": 11,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-11-27T15:38:46.782105+00:00",
+          "views": 11,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -18593,7 +18637,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 949,
+        "views": 1004,
         "likes": 9,
         "comments": 1
       },
@@ -18613,6 +18657,12 @@
         {
           "at": "2026-11-27T05:51:33.037578+00:00",
           "views": 949,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-27T15:38:46.858945+00:00",
+          "views": 1004,
           "likes": 9,
           "comments": 1
         }
@@ -18770,7 +18820,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 940,
+        "views": 950,
         "likes": 7,
         "comments": 1
       },
@@ -18784,6 +18834,12 @@
         {
           "at": "2026-11-27T05:51:33.087699+00:00",
           "views": 940,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-27T15:38:46.912598+00:00",
+          "views": 950,
           "likes": 7,
           "comments": 1
         }
@@ -18983,6 +19039,12 @@
           "views": 1,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-11-27T15:38:47.012200+00:00",
+          "views": 1,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -19138,7 +19200,160 @@
         "итоги сезона 18",
         "анонс сезона 19",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 2,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-27T15:38:47.064625+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ФРИЛАНСЕР vs ДЕДЛАЙН. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "Fk0inPtDymw",
+      "episode": "Сезон 19 · отбор #2",
+      "title": "Фрилансер против Дедлайна: кто кого? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": true,
+      "result": {
+        "winner": "deadline",
+        "runner_up": "freelancer",
+        "duration": 19.8,
+        "seed": 453126,
+        "drama": 4.1,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.23,
+        "kills": {
+          "deadline": 1
+        },
+        "eliminated": [
+          "freelancer"
+        ],
+        "format": "duel",
+        "qualifier": "deadline",
+        "survivors": [
+          "deadline"
+        ],
+        "outcome": "deadline",
+        "win_team": null,
+        "fight_t": 12.5,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d2",
+            "base": "c_start_d2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "c_contact_4",
+            "base": "c_contact_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 3.5733333333333333,
+            "dur": 2.59
+          },
+          {
+            "id": "c_close_3",
+            "base": "c_close_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 6.766666666666667,
+            "dur": 2.67
+          },
+          {
+            "id": "cn_deadline",
+            "base": "cn_deadline",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 14.7,
+            "dur": 0.41
+          },
+          {
+            "id": "c_win_2",
+            "base": "c_win_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.16,
+            "dur": 2.89
+          }
+        ]
+      },
+      "published": "2026-11-27T15:41:17.767697+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s19e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "Fk0inPtDymw",
+          "url": "https://youtube.com/shorts/Fk0inPtDymw"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 19 · отбор #2 · Фрилансер против Дедлайна · локация: старый аквариум.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Фрилансер (сделает к утру. наверное) и Дедлайн (приходит неожиданно).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: МЕМЫ vs ДОСТАВКА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950.\n\nСезон 19\nВ финале: Самозанятый\nБольше всех съели: Самозанятый (3), Таролог (2), Ипотечник (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Фрилансер",
+          "Дедлайн"
+        ],
+        "comment": "⏭ Следующий бой: МЕМЫ vs ДОСТАВКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Фрилансер против Дедлайна",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d2 → комментатор c_contact_4 → комментатор c_close_3 → имя cn_deadline → комментатор c_win_2",
+        "ids": [
+          "c_start_d2",
+          "c_contact_4",
+          "c_close_3",
+          "cn_deadline",
+          "c_win_2"
+        ],
+        "stock": 126
+      }
     }
   ],
   "bandit": {
@@ -19280,8 +19495,8 @@
     },
     "length": {
       "tight": [
-        12.412700000000001,
-        8.587300000000003
+        12.817,
+        9.183000000000003
       ],
       "normal": [
         5.9248,
@@ -19298,8 +19513,8 @@
         6.2222
       ],
       "versus": [
-        9.9727,
-        8.0273
+        10.376999999999999,
+        8.623000000000001
       ],
       "stakes": [
         10.543900000000004,
@@ -19308,8 +19523,8 @@
     },
     "slot": {
       "morning": [
-        13.188100000000004,
-        11.811899999999998
+        13.592400000000003,
+        12.407599999999999
       ],
       "midday": [
         13.106300000000001,
@@ -19320,7 +19535,7 @@
   "insights": [],
   "league": {
     "season": 19,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "spam",
       "timlid",
@@ -19372,7 +19587,8 @@
       "bug"
     ],
     "qualified": [
-      "selfemp"
+      "selfemp",
+      "deadline"
     ],
     "season_kills": {
       "ipotechnik": 1,
@@ -19382,7 +19598,9 @@
       "hr": 0,
       "sozvon": 0,
       "captcha": 0,
-      "selfemp": 3
+      "selfemp": 3,
+      "freelancer": 0,
+      "deadline": 1
     },
     "eliminated": [
       "neuronka",
@@ -19391,7 +19609,8 @@
       "bot",
       "captcha",
       "ipotechnik",
-      "tarolog"
+      "tarolog",
+      "freelancer"
     ],
     "champion": null,
     "theme": null,
@@ -19440,6 +19659,41 @@
         "team_names": null,
         "boss": null,
         "announced": "6c2DSSSXRfw"
+      },
+      "3": {
+        "format": "team",
+        "ids": [
+          "pvz",
+          "zoomer",
+          "skuf",
+          "marketplace",
+          "courier",
+          "zhdun",
+          "sigma",
+          "boomer"
+        ],
+        "teams": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "team_names": [
+          {
+            "nom": "Мемы",
+            "gen": "Мемов"
+          },
+          {
+            "nom": "Доставка",
+            "gen": "Доставки"
+          }
+        ],
+        "boss": null,
+        "announced": "Fk0inPtDymw"
       }
     },
     "used": [
@@ -19452,15 +19706,23 @@
       "captcha",
       "selfemp",
       "freelancer",
-      "deadline"
+      "deadline",
+      "pvz",
+      "zoomer",
+      "skuf",
+      "marketplace",
+      "courier",
+      "zhdun",
+      "sigma",
+      "boomer"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 1
+    "like": 2
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
@@ -19479,7 +19741,7 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 18,
+      "fights": 19,
       "wins": 1,
       "kills": 12,
       "finals": 1,
@@ -19549,10 +19811,10 @@
       "titles": 1
     },
     "deadline": {
-      "fights": 20,
-      "wins": 0,
-      "kills": 9,
-      "finals": 0,
+      "fights": 21,
+      "wins": 1,
+      "kills": 10,
+      "finals": 1,
       "titles": 0
     },
     "jun": {
@@ -19780,7 +20042,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 67
+      "votes": 68
     },
     "captcha": {
       "fights": 22,
@@ -20168,6 +20430,10 @@
     },
     {
       "at": "2026-11-27T05:51:33.273663+00:00",
+      "n": 50
+    },
+    {
+      "at": "2026-11-27T15:38:47.274371+00:00",
       "n": 50
     }
   ],
@@ -22119,7 +22385,12 @@
     "c_start_t1",
     "c_last_1",
     "c_last_3",
-    "c_wint_1"
+    "c_wint_1",
+    "c_start_d2",
+    "c_contact_4",
+    "c_close_3",
+    "cn_deadline",
+    "c_win_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
