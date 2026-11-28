@@ -18133,13 +18133,23 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 58.84,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-11-28T14:34:58.955688+00:00",
+          "views": 981,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 58.84,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 17! Угадал чемпиона? Сезон 18 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 952."
       ],
       "votes_counted": true,
-      "reward": 0.4043
+      "reward": 0.4043,
+      "final": true
     },
     {
       "video_id": "Wo1pJxV-utU",
@@ -18275,7 +18285,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 6,
+        "views": 9,
         "likes": 0,
         "comments": 1,
         "averageViewDuration": 8,
@@ -18328,6 +18338,15 @@
         {
           "at": "2026-11-28T05:51:27.446373+00:00",
           "views": 6,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 8,
+          "averageViewPercentage": 47.35,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-28T14:34:59.100048+00:00",
+          "views": 9,
           "likes": 0,
           "comments": 1,
           "averageViewDuration": 8,
@@ -18535,12 +18554,22 @@
           "averageViewDuration": 8,
           "averageViewPercentage": 36.63,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-28T14:34:59.227112+00:00",
+          "views": 11,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 8,
+          "averageViewPercentage": 36.63,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ТАРОЛОГ vs ДУШНИЛА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2
     },
     {
       "video_id": "vWkKq68XnVY",
@@ -18678,7 +18707,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 1011,
+        "views": 1016,
         "likes": 9,
         "comments": 1,
         "averageViewDuration": 14,
@@ -18713,6 +18742,15 @@
         {
           "at": "2026-11-28T05:51:27.753337+00:00",
           "views": 1011,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 72.18,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-11-28T14:34:59.358935+00:00",
+          "views": 1016,
           "likes": 9,
           "comments": 1,
           "averageViewDuration": 14,
@@ -18873,7 +18911,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 1003,
+        "views": 1008,
         "likes": 7,
         "comments": 1
       },
@@ -18899,6 +18937,12 @@
         {
           "at": "2026-11-28T05:51:27.812846+00:00",
           "views": 1003,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-28T14:34:59.406520+00:00",
+          "views": 1008,
           "likes": 7,
           "comments": 1
         }
@@ -19110,6 +19154,12 @@
           "views": 1,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-11-28T14:34:59.453297+00:00",
+          "views": 1,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -19283,6 +19333,12 @@
           "views": 3,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-11-28T14:34:59.497100+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -19426,8 +19482,8 @@
         "stock": 126
       },
       "metrics": {
-        "views": 170,
-        "likes": 3,
+        "views": 878,
+        "likes": 7,
         "comments": 1
       },
       "snapshots": [
@@ -19435,6 +19491,12 @@
           "at": "2026-11-28T05:51:28.228165+00:00",
           "views": 170,
           "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-11-28T14:34:59.540515+00:00",
+          "views": 878,
+          "likes": 7,
           "comments": 1
         }
       ],
@@ -19594,6 +19656,159 @@
           "c_wint_2"
         ],
         "stock": 126
+      },
+      "metrics": {
+        "views": 488,
+        "likes": 7,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-11-28T14:34:59.604771+00:00",
+          "views": 488,
+          "likes": 7,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: СЕНЬОР vs ДЖУН. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "-05Er3IGDdY",
+      "episode": "Сезон 19 · отбор #4",
+      "title": "Сеньор против Джуна. Выйдет только один #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "loose",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "jun",
+        "runner_up": "senior",
+        "duration": 21.666666666666668,
+        "seed": 72635,
+        "drama": 2.28,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.22,
+        "kills": {
+          "jun": 1
+        },
+        "eliminated": [
+          "senior"
+        ],
+        "format": "duel",
+        "qualifier": "jun",
+        "survivors": [
+          "jun"
+        ],
+        "outcome": "jun",
+        "win_team": null,
+        "fight_t": 14.37,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d3",
+            "base": "c_start_d3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.76
+          },
+          {
+            "id": "weekend_pleasure",
+            "base": "weekend_pleasure",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.243333333333333,
+            "dur": 7.61
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.5,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_jun",
+            "base": "cn_jun",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 16.566666666666666,
+            "dur": 0.35
+          },
+          {
+            "id": "c_win_3",
+            "base": "c_win_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 16.966666666666665,
+            "dur": 1.95
+          }
+        ]
+      },
+      "published": "2026-11-28T14:39:45.662515+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s19e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "-05Er3IGDdY",
+          "url": "https://youtube.com/shorts/-05Er3IGDdY"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 19 · отбор #4 · Сеньор против Джуна · локация: банка варенья.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Сеньор (видел всё. дважды) и Джун (только из универа).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950.\n\nСезон 19\nВ финале: Самозанятый, Дедлайн, Бумер\nБольше всех съели: Самозанятый (3), Таролог (2), Ждун (2)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Сеньор",
+          "Джун"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Сеньор против Джуна",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d3 → анекдот weekend_pleasure → комментатор c_close_1 → имя cn_jun → комментатор c_win_3",
+        "ids": [
+          "c_start_d3",
+          "weekend_pleasure",
+          "c_close_1",
+          "cn_jun",
+          "c_win_3"
+        ],
+        "stock": 126
       }
     }
   ],
@@ -19726,8 +19941,8 @@
         5.3098
       ],
       "boss": [
-        10.057599999999999,
-        7.942400000000001
+        10.257599999999998,
+        8.742400000000002
       ],
       "team": [
         6.893599999999999,
@@ -19736,8 +19951,8 @@
     },
     "length": {
       "tight": [
-        13.0425,
-        9.957500000000003
+        13.2425,
+        10.757500000000004
       ],
       "normal": [
         5.9248,
@@ -19758,14 +19973,14 @@
         8.623000000000001
       ],
       "stakes": [
-        10.543900000000004,
-        10.456099999999998
+        10.743900000000004,
+        11.256099999999998
       ]
     },
     "slot": {
       "morning": [
-        13.592400000000003,
-        12.407599999999999
+        13.792400000000002,
+        13.2076
       ],
       "midday": [
         13.331800000000001,
@@ -19776,7 +19991,7 @@
   "insights": [],
   "league": {
     "season": 19,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "spam",
       "timlid",
@@ -19830,7 +20045,8 @@
     "qualified": [
       "selfemp",
       "deadline",
-      "boomer"
+      "boomer",
+      "jun"
     ],
     "season_kills": {
       "ipotechnik": 1,
@@ -19850,7 +20066,9 @@
       "courier": 0,
       "zhdun": 2,
       "sigma": 1,
-      "boomer": 2
+      "boomer": 2,
+      "senior": 0,
+      "jun": 1
     },
     "eliminated": [
       "neuronka",
@@ -19867,7 +20085,8 @@
       "skuf",
       "courier",
       "sigma",
-      "zhdun"
+      "zhdun",
+      "senior"
     ],
     "champion": null,
     "theme": null,
@@ -19962,6 +20181,28 @@
         "team_names": null,
         "boss": null,
         "announced": "FXVOKgyjn_M"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "pvz",
+          "zhdun",
+          "sigma",
+          "streamer",
+          "bot",
+          "deadline",
+          "ipotechnik",
+          "skuf",
+          "tarolog",
+          "boomer",
+          "selfemp",
+          "jun"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "-05Er3IGDdY"
       }
     },
     "used": [
@@ -19989,10 +20230,10 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 3
+    "like": 4
   },
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
@@ -20018,7 +20259,7 @@
       "titles": 0
     },
     "senior": {
-      "fights": 15,
+      "fights": 16,
       "wins": 1,
       "kills": 10,
       "finals": 1,
@@ -20088,10 +20329,10 @@
       "titles": 0
     },
     "jun": {
-      "fights": 22,
-      "wins": 3,
-      "kills": 38,
-      "finals": 3,
+      "fights": 23,
+      "wins": 4,
+      "kills": 39,
+      "finals": 4,
       "titles": 0
     },
     "numerolog": {
@@ -20312,7 +20553,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 69
+      "votes": 70
     },
     "captcha": {
       "fights": 22,
@@ -20708,6 +20949,10 @@
     },
     {
       "at": "2026-11-28T05:51:28.403679+00:00",
+      "n": 50
+    },
+    {
+      "at": "2026-11-28T14:34:59.750827+00:00",
       "n": 50
     }
   ],
@@ -22669,7 +22914,12 @@
     "c_last_2",
     "c_last_1",
     "c_boost_2",
-    "c_wint_2"
+    "c_wint_2",
+    "c_start_d3",
+    "weekend_pleasure",
+    "c_close_1",
+    "cn_jun",
+    "c_win_3"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
