@@ -19530,13 +19530,23 @@
           "averageViewDuration": 7,
           "averageViewPercentage": 26.919999999999998,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-01T15:51:55.354527+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 7,
+          "averageViewPercentage": 26.919999999999998,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ФРИЛАНСЕР vs ДЕДЛАЙН. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
       ],
       "votes_counted": true,
-      "reward": 0.2
+      "reward": 0.2,
+      "final": true
     },
     {
       "video_id": "Fk0inPtDymw",
@@ -19674,7 +19684,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 1063,
+        "views": 1064,
         "likes": 8,
         "comments": 1,
         "averageViewDuration": 12,
@@ -19732,13 +19742,23 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 63.21,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-01T15:51:55.545568+00:00",
+          "views": 1064,
+          "likes": 8,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 63.21,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: МЕМЫ vs ДОСТАВКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
       ],
       "votes_counted": true,
-      "reward": 0.4981
+      "reward": 0.4981,
+      "final": true
     },
     {
       "video_id": "FXVOKgyjn_M",
@@ -19893,7 +19913,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 1002,
+        "views": 1006,
         "likes": 10,
         "comments": 1,
         "averageViewDuration": 17,
@@ -19939,12 +19959,22 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 63.34000000000001,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-01T15:51:55.725763+00:00",
+          "views": 1006,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 63.34000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: СЕНЬОР vs ДЖУН. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.5278
     },
     {
       "video_id": "-05Er3IGDdY",
@@ -20122,12 +20152,22 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-01T15:51:55.918310+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.1982
     },
     {
       "video_id": "7kEpSNeyhQQ",
@@ -20336,7 +20376,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 1
       },
@@ -20362,6 +20402,12 @@
         {
           "at": "2026-12-01T05:51:31.427357+00:00",
           "views": 0,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-01T15:51:55.978771+00:00",
+          "views": 1,
           "likes": 0,
           "comments": 1
         }
@@ -20521,7 +20567,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 1,
+        "views": 4,
         "likes": 0,
         "comments": 1
       },
@@ -20541,6 +20587,12 @@
         {
           "at": "2026-12-01T05:51:31.488143+00:00",
           "views": 1,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-01T15:51:56.125952+00:00",
+          "views": 4,
           "likes": 0,
           "comments": 1
         }
@@ -20707,7 +20759,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 327,
+        "views": 519,
         "likes": 3,
         "comments": 1
       },
@@ -20721,6 +20773,12 @@
         {
           "at": "2026-12-01T05:51:31.546981+00:00",
           "views": 327,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-01T15:51:56.193474+00:00",
+          "views": 519,
           "likes": 3,
           "comments": 1
         }
@@ -20873,8 +20931,8 @@
         "stock": 125
       },
       "metrics": {
-        "views": 505,
-        "likes": 8,
+        "views": 698,
+        "likes": 10,
         "comments": 1
       },
       "snapshots": [
@@ -20882,6 +20940,12 @@
           "at": "2026-12-01T05:51:31.595029+00:00",
           "views": 505,
           "likes": 8,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-01T15:51:56.328640+00:00",
+          "views": 698,
+          "likes": 10,
           "comments": 1
         }
       ],
@@ -21015,6 +21079,203 @@
           "c_win_4"
         ],
         "stock": 125
+      },
+      "metrics": {
+        "views": 996,
+        "likes": 5,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-01T15:51:56.402813+00:00",
+          "views": 996,
+          "likes": 5,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 949."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "UMafw8UNo2w",
+      "episode": "Финал сезона 20",
+      "title": "🏆 ФИНАЛ СЕЗОНА 20: Битва двенадцати. Кто заберёт корону? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "royale",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "miner",
+        "runner_up": "bug",
+        "duration": 26.3,
+        "seed": 226087,
+        "drama": 8.5,
+        "champ_rank": 4,
+        "champ_kills": 3,
+        "growth": 2.1,
+        "kills": {
+          "hr": 1,
+          "bug": 4,
+          "spam": 3,
+          "miner": 3
+        },
+        "eliminated": [
+          "streamer",
+          "energetik",
+          "cashback",
+          "deploy",
+          "crush",
+          "hr",
+          "dushnila",
+          "senior",
+          "spam",
+          "coach",
+          "bug"
+        ],
+        "format": "royale",
+        "qualifier": "miner",
+        "survivors": [
+          "miner"
+        ],
+        "outcome": "miner",
+        "win_team": null,
+        "fight_t": 18.5,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "СМУЗИ!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_r1",
+            "base": "c_start_r1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.16
+          },
+          {
+            "id": "miner_tan",
+            "base": "miner_tan",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 4.6433333333333335,
+            "dur": 7.52
+          },
+          {
+            "id": "c_two_2",
+            "base": "c_two_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 12.633333333333333,
+            "dur": 1.87
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.366666666666667,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_miner",
+            "base": "cn_miner",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 20.700000000000003,
+            "dur": 0.43
+          },
+          {
+            "id": "c_win_5",
+            "base": "c_win_5",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 21.180000000000003,
+            "dur": 1.79
+          },
+          {
+            "id": "c_next_4",
+            "base": "c_next_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 23.12,
+            "dur": 2.91
+          }
+        ]
+      },
+      "published": "2026-12-01T15:59:40.656237+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s20e5.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "UMafw8UNo2w",
+          "url": "https://youtube.com/shorts/UMafw8UNo2w"
+        }
+      },
+      "upload": {
+        "description": "🏆 ФИНАЛ СЕЗОНА 20 — золотая банка. Победители отборов и лучшие по съеденному за сезон в одной банке, корона — одна.\nЛИГА БАНКИ · Финал сезона 20 · 12 пауков, одна корона · локация: золотая банка.\nБитва двенадцати: все против всех, останется только один.\nУчастники: Спам, Коуч, Краш, Энергетик, Баг, Стример, Душнила, Кэшбэк, Эйчар, Деплой, Майнер, Сеньор.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 947.\n\nСезон 20\nВ финале: Душнила, Деплой, Баг, Энергетик\nБольше всех съели: Деплой (10), Душнила (3), Баг (3)\n\nСезон 21 — уже в следующем выпуске\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "финал",
+          "финал сезона",
+          "чемпион",
+          "королевская битва",
+          "Спам",
+          "Коуч",
+          "Краш",
+          "Энергетик",
+          "Баг",
+          "Стример"
+        ],
+        "comment": "🏆 Финал сезона 20! Угадал чемпиона? Сезон 21 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 947."
+      },
+      "v2": true,
+      "format": "royale",
+      "matchup": "12 пауков, одна корона",
+      "guesses": {},
+      "kind": "final",
+      "voice": {
+        "plan": "комментатор c_start_r1 → анекдот miner_tan → комментатор c_two_2 → комментатор c_close_1 → имя cn_miner → комментатор c_win_5 → комментатор c_next_4",
+        "ids": [
+          "c_start_r1",
+          "miner_tan",
+          "c_two_2",
+          "c_close_1",
+          "cn_miner",
+          "c_win_5",
+          "c_next_4"
+        ],
+        "stock": 125
       }
     }
   ],
@@ -21143,16 +21404,16 @@
     },
     "format": {
       "duel": [
-        8.880099999999999,
-        6.1199
+        9.078299999999999,
+        6.9217
       ],
       "boss": [
         11.037599999999998,
         8.962400000000002
       ],
       "team": [
-        7.0935999999999995,
-        6.9064
+        7.6213999999999995,
+        7.3786
       ]
     },
     "length": {
@@ -21161,12 +21422,12 @@
         10.977500000000004
       ],
       "normal": [
-        8.1029,
-        7.8971
+        8.630700000000001,
+        8.369299999999999
       ],
       "loose": [
-        8.9569,
-        10.043099999999999
+        9.1551,
+        10.844899999999999
       ]
     },
     "opening": {
@@ -21175,29 +21436,29 @@
         7.3049
       ],
       "versus": [
-        11.655099999999997,
-        9.344900000000003
+        11.853299999999997,
+        10.146700000000003
       ],
       "stakes": [
-        11.732100000000003,
-        12.2679
+        12.259900000000002,
+        12.740099999999998
       ]
     },
     "slot": {
       "morning": [
-        14.772400000000001,
-        14.2276
+        15.3002,
+        14.6998
       ],
       "midday": [
-        15.309900000000003,
-        13.690099999999997
+        15.508100000000002,
+        14.491899999999998
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 20,
-    "episode": 5,
+    "episode": 6,
     "pool": [
       "boomer",
       "sozvon",
@@ -21256,9 +21517,9 @@
     ],
     "season_kills": {
       "dushnila": 3,
-      "miner": 1,
+      "miner": 4,
       "podpiska": 0,
-      "hr": 1,
+      "hr": 2,
       "komissiya": 0,
       "coach": 0,
       "sozvon": 0,
@@ -21278,12 +21539,13 @@
       "timlid": 0,
       "hype": 0,
       "streamer": 2,
-      "bug": 3,
+      "bug": 7,
       "crush": 1,
       "cringe": 0,
       "ficha": 0,
       "energetik": 1,
-      "zhdun": 0
+      "zhdun": 0,
+      "spam": 3
     },
     "eliminated": [
       "komissiya",
@@ -21310,9 +21572,20 @@
       "crush",
       "senior",
       "streamer",
-      "zhdun"
+      "zhdun",
+      "streamer",
+      "energetik",
+      "cashback",
+      "deploy",
+      "crush",
+      "hr",
+      "dushnila",
+      "senior",
+      "spam",
+      "coach",
+      "bug"
     ],
-    "champion": null,
+    "champion": "miner",
     "theme": null,
     "plan": {
       "1": {
@@ -21493,11 +21766,9 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 2
+    "like": 3
   },
-  "season_votes": {
-    "like": 4
-  },
+  "season_votes": {},
   "career": {
     "hype": {
       "fights": 19,
@@ -21522,7 +21793,7 @@
       "titles": 0
     },
     "senior": {
-      "fights": 17,
+      "fights": 18,
       "wins": 1,
       "kills": 11,
       "finals": 1,
@@ -21571,14 +21842,14 @@
       "titles": 0
     },
     "hr": {
-      "fights": 21,
+      "fights": 22,
       "wins": 1,
-      "kills": 7,
+      "kills": 8,
       "finals": 1,
       "titles": 0
     },
     "deploy": {
-      "fights": 23,
+      "fights": 24,
       "wins": 5,
       "kills": 36,
       "finals": 4,
@@ -21606,7 +21877,7 @@
       "titles": 2
     },
     "streamer": {
-      "fights": 24,
+      "fights": 25,
       "wins": 0,
       "kills": 24,
       "finals": 0,
@@ -21642,7 +21913,7 @@
       "titles": 1
     },
     "cashback": {
-      "fights": 19,
+      "fights": 20,
       "wins": 2,
       "kills": 16,
       "finals": 2,
@@ -21699,11 +21970,11 @@
       "titles": 0
     },
     "miner": {
-      "fights": 14,
-      "wins": 0,
-      "kills": 3,
+      "fights": 15,
+      "wins": 1,
+      "kills": 6,
       "finals": 0,
-      "titles": 0
+      "titles": 1
     },
     "selfemp": {
       "fights": 21,
@@ -21727,7 +21998,7 @@
       "titles": 1
     },
     "energetik": {
-      "fights": 14,
+      "fights": 15,
       "wins": 3,
       "kills": 7,
       "finals": 3,
@@ -21741,7 +22012,7 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 22,
+      "fights": 23,
       "wins": 5,
       "kills": 38,
       "finals": 3,
@@ -21769,21 +22040,21 @@
       "titles": 0
     },
     "bug": {
-      "fights": 21,
+      "fights": 22,
       "wins": 4,
-      "kills": 28,
+      "kills": 32,
       "finals": 4,
       "titles": 0
     },
     "crush": {
-      "fights": 18,
+      "fights": 19,
       "wins": 2,
       "kills": 12,
       "finals": 2,
       "titles": 0
     },
     "coach": {
-      "fights": 21,
+      "fights": 22,
       "wins": 4,
       "kills": 27,
       "finals": 4,
@@ -21797,9 +22068,9 @@
       "titles": 1
     },
     "spam": {
-      "fights": 18,
+      "fights": 19,
       "wins": 0,
-      "kills": 10,
+      "kills": 13,
       "finals": 0,
       "titles": 0
     },
@@ -21816,7 +22087,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 75
+      "votes": 76
     },
     "captcha": {
       "fights": 22,
@@ -22237,6 +22508,10 @@
     {
       "at": "2026-12-01T05:51:31.741864+00:00",
       "n": 51
+    },
+    {
+      "at": "2026-12-01T15:51:56.541532+00:00",
+      "n": 53
     }
   ],
   "champions": [
@@ -22315,6 +22590,10 @@
     {
       "season": 19,
       "champion": "tarolog"
+    },
+    {
+      "season": 20,
+      "champion": "miner"
     }
   ],
   "season_results": {
@@ -23907,6 +24186,94 @@
         "merkuriy",
         "bug"
       ]
+    },
+    "20": {
+      "season": 20,
+      "theme": null,
+      "champion": "miner",
+      "runner_up": "bug",
+      "champ_kills": 3,
+      "growth": 2.1,
+      "qualified": [
+        "dushnila",
+        "deploy",
+        "bug",
+        "energetik"
+      ],
+      "wildcards": [],
+      "top_eaters": [
+        [
+          "deploy",
+          10
+        ],
+        [
+          "bug",
+          7
+        ],
+        [
+          "miner",
+          4
+        ]
+      ],
+      "fans": [
+        [
+          "like",
+          5
+        ]
+      ],
+      "titles": 1,
+      "final_video": "UMafw8UNo2w",
+      "posted": false,
+      "pool": [
+        "boomer",
+        "sozvon",
+        "hr",
+        "hype",
+        "vibecoder",
+        "autopay",
+        "bot",
+        "coach",
+        "zhdun",
+        "skuf",
+        "deadline",
+        "timlid",
+        "zoomer",
+        "like",
+        "merkuriy",
+        "tarolog",
+        "courier",
+        "cashback",
+        "deepfake",
+        "hater",
+        "cringe",
+        "sigma",
+        "dushnila",
+        "deploy",
+        "ipotechnik",
+        "bug",
+        "toxic",
+        "neuronka",
+        "kriptan",
+        "shlyopa",
+        "jun",
+        "marketplace",
+        "crush",
+        "itshnik",
+        "energetik",
+        "streamer",
+        "freelancer",
+        "podpiska",
+        "komissiya",
+        "captcha",
+        "numerolog",
+        "senior",
+        "spam",
+        "miner",
+        "pvz",
+        "selfemp",
+        "promokod",
+        "ficha"
+      ]
     }
   },
   "season_themes": {
@@ -24322,7 +24689,14 @@
     "c_start_d1",
     "c_close_4",
     "cn_energetik",
-    "c_win_4"
+    "c_win_4",
+    "c_start_r1",
+    "miner_tan",
+    "c_two_2",
+    "c_close_1",
+    "cn_miner",
+    "c_win_5",
+    "c_next_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
