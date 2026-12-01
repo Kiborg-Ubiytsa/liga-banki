@@ -19298,13 +19298,23 @@
           "averageViewDuration": 31,
           "averageViewPercentage": 96.88,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-01T05:51:30.681103+00:00",
+          "views": 1,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 31,
+          "averageViewPercentage": 96.88,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 18! Угадал чемпиона? Сезон 19 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 951."
       ],
       "votes_counted": true,
-      "reward": 0.7882
+      "reward": 0.7882,
+      "final": true
     },
     {
       "video_id": "6c2DSSSXRfw",
@@ -19511,6 +19521,15 @@
           "averageViewDuration": 7,
           "averageViewPercentage": 26.919999999999998,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-01T05:51:30.861935+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 7,
+          "averageViewPercentage": 26.919999999999998,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -19655,11 +19674,11 @@
         "stock": 126
       },
       "metrics": {
-        "views": 1052,
+        "views": 1063,
         "likes": 8,
         "comments": 1,
         "averageViewDuration": 12,
-        "averageViewPercentage": 63.45,
+        "averageViewPercentage": 63.21,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -19703,6 +19722,15 @@
           "comments": 1,
           "averageViewDuration": 12,
           "averageViewPercentage": 63.45,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-01T05:51:31.028798+00:00",
+          "views": 1063,
+          "likes": 8,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 63.21,
           "subscribersGained": 0
         }
       ],
@@ -19865,9 +19893,12 @@
         "stock": 126
       },
       "metrics": {
-        "views": 999,
+        "views": 1002,
         "likes": 10,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 63.34000000000001,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -19899,6 +19930,15 @@
           "views": 999,
           "likes": 10,
           "comments": 1
+        },
+        {
+          "at": "2026-12-01T05:51:31.206067+00:00",
+          "views": 1002,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 63.34000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -20044,7 +20084,10 @@
       "metrics": {
         "views": 0,
         "likes": 0,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 0,
+        "averageViewPercentage": 0,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -20070,6 +20113,15 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-01T05:51:31.372410+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -20306,6 +20358,12 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-01T05:51:31.427357+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -20463,7 +20521,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 1
       },
@@ -20477,6 +20535,12 @@
         {
           "at": "2026-11-30T15:52:18.442921+00:00",
           "views": 0,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-01T05:51:31.488143+00:00",
+          "views": 1,
           "likes": 0,
           "comments": 1
         }
@@ -20643,8 +20707,8 @@
         "stock": 126
       },
       "metrics": {
-        "views": 220,
-        "likes": 4,
+        "views": 327,
+        "likes": 3,
         "comments": 1
       },
       "snapshots": [
@@ -20652,6 +20716,12 @@
           "at": "2026-11-30T15:52:18.487518+00:00",
           "views": 220,
           "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-01T05:51:31.546981+00:00",
+          "views": 327,
+          "likes": 3,
           "comments": 1
         }
       ],
@@ -20799,6 +20869,150 @@
           "c_last_1",
           "like_or_retell",
           "c_wint_2"
+        ],
+        "stock": 125
+      },
+      "metrics": {
+        "views": 505,
+        "likes": 8,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-01T05:51:31.595029+00:00",
+          "views": 505,
+          "likes": 8,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ЭНЕРГЕТИК vs ЖДУН. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 949."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "OjM34mBHBd8",
+      "episode": "Сезон 20 · отбор #4",
+      "title": "Энергетик против Ждуна. Выйдет только один #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "bet",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "energetik",
+        "runner_up": "zhdun",
+        "duration": 19.033333333333335,
+        "seed": 327340,
+        "drama": 3.82,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.24,
+        "kills": {
+          "energetik": 1
+        },
+        "eliminated": [
+          "zhdun"
+        ],
+        "format": "duel",
+        "qualifier": "energetik",
+        "survivors": [
+          "energetik"
+        ],
+        "outcome": "energetik",
+        "win_team": null,
+        "fight_t": 11.73,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ОСТРЫЙ СОУС!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d1",
+            "base": "c_start_d1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.06
+          },
+          {
+            "id": "c_close_4",
+            "base": "c_close_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 7.133333333333333,
+            "dur": 2.69
+          },
+          {
+            "id": "cn_energetik",
+            "base": "cn_energetik",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 13.933333333333334,
+            "dur": 0.65
+          },
+          {
+            "id": "c_win_4",
+            "base": "c_win_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 14.633333333333333,
+            "dur": 3.55
+          }
+        ]
+      },
+      "published": "2026-12-01T05:53:58.453098+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s20e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "OjM34mBHBd8",
+          "url": "https://youtube.com/shorts/OjM34mBHBd8"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 20 · отбор #4 · Энергетик против Ждуна · локация: банка варенья.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Энергетик (не спит третьи сутки) и Ждун (ждёт своего часа).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 949.\n\nСезон 20\nВ финале: Душнила, Деплой, Баг\nБольше всех съели: Деплой (10), Душнила (3), Баг (3)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Энергетик",
+          "Ждун"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 949."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Энергетик против Ждуна",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d1 → комментатор c_close_4 → имя cn_energetik → комментатор c_win_4",
+        "ids": [
+          "c_start_d1",
+          "c_close_4",
+          "cn_energetik",
+          "c_win_4"
         ],
         "stock": 125
       }
@@ -20983,7 +21197,7 @@
   "insights": [],
   "league": {
     "season": 20,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "boomer",
       "sozvon",
@@ -21037,7 +21251,8 @@
     "qualified": [
       "dushnila",
       "deploy",
-      "bug"
+      "bug",
+      "energetik"
     ],
     "season_kills": {
       "dushnila": 3,
@@ -21066,7 +21281,9 @@
       "bug": 3,
       "crush": 1,
       "cringe": 0,
-      "ficha": 0
+      "ficha": 0,
+      "energetik": 1,
+      "zhdun": 0
     },
     "eliminated": [
       "komissiya",
@@ -21092,7 +21309,8 @@
       "hype",
       "crush",
       "senior",
-      "streamer"
+      "streamer",
+      "zhdun"
     ],
     "champion": null,
     "theme": null,
@@ -21217,6 +21435,28 @@
         "team_names": null,
         "boss": null,
         "announced": "V7t2RHSpFuI"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "spam",
+          "coach",
+          "crush",
+          "energetik",
+          "bug",
+          "streamer",
+          "dushnila",
+          "cashback",
+          "hr",
+          "deploy",
+          "miner",
+          "senior"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "OjM34mBHBd8"
       }
     },
     "used": [
@@ -21253,10 +21493,10 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 1
+    "like": 2
   },
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
@@ -21409,7 +21649,7 @@
       "titles": 0
     },
     "zhdun": {
-      "fights": 20,
+      "fights": 21,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -21487,10 +21727,10 @@
       "titles": 1
     },
     "energetik": {
-      "fights": 13,
-      "wins": 2,
-      "kills": 6,
-      "finals": 2,
+      "fights": 14,
+      "wins": 3,
+      "kills": 7,
+      "finals": 3,
       "titles": 0
     },
     "courier": {
@@ -21576,7 +21816,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 74
+      "votes": 75
     },
     "captcha": {
       "fights": 22,
@@ -21992,6 +22232,10 @@
     },
     {
       "at": "2026-11-30T15:52:18.735195+00:00",
+      "n": 51
+    },
+    {
+      "at": "2026-12-01T05:51:31.741864+00:00",
       "n": 51
     }
   ],
@@ -24074,7 +24318,11 @@
     "c_start_t1",
     "c_last_1",
     "like_or_retell",
-    "c_wint_2"
+    "c_wint_2",
+    "c_start_d1",
+    "c_close_4",
+    "cn_energetik",
+    "c_win_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
