@@ -19913,7 +19913,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 1011,
+        "views": 1014,
         "likes": 10,
         "comments": 1,
         "averageViewDuration": 17,
@@ -19977,13 +19977,23 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 63.5,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-02T15:56:54.733939+00:00",
+          "views": 1014,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 63.5,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: СЕНЬОР vs ДЖУН. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
       ],
       "votes_counted": true,
-      "reward": 0.5278
+      "reward": 0.5278,
+      "final": true
     },
     {
       "video_id": "-05Er3IGDdY",
@@ -20121,7 +20131,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 1,
+        "views": 3,
         "likes": 0,
         "comments": 1,
         "averageViewDuration": 0,
@@ -20179,13 +20189,23 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-02T15:56:54.841249+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
       ],
       "votes_counted": true,
-      "reward": 0.1982
+      "reward": 0.1982,
+      "final": true
     },
     {
       "video_id": "7kEpSNeyhQQ",
@@ -20394,7 +20414,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 3,
+        "views": 4,
         "likes": 0,
         "comments": 1
       },
@@ -20432,6 +20452,12 @@
         {
           "at": "2026-12-02T05:51:39.586147+00:00",
           "views": 3,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-02T15:56:54.969457+00:00",
+          "views": 4,
           "likes": 0,
           "comments": 1
         }
@@ -20591,7 +20617,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 6,
+        "views": 8,
         "likes": 0,
         "comments": 1,
         "averageViewDuration": 0,
@@ -20631,12 +20657,22 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-02T15:56:55.076391+00:00",
+          "views": 8,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС ДЕПЛОЙ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 949."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2054
     },
     {
       "video_id": "AN5RV5WikHA",
@@ -20795,7 +20831,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 678,
+        "views": 698,
         "likes": 3,
         "comments": 1
       },
@@ -20821,6 +20857,12 @@
         {
           "at": "2026-12-02T05:51:39.838929+00:00",
           "views": 678,
+          "likes": 3,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-02T15:56:55.115931+00:00",
+          "views": 698,
           "likes": 3,
           "comments": 1
         }
@@ -20973,7 +21015,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 905,
+        "views": 955,
         "likes": 10,
         "comments": 1
       },
@@ -20993,6 +21035,12 @@
         {
           "at": "2026-12-02T05:51:39.984247+00:00",
           "views": 905,
+          "likes": 10,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-02T15:56:55.152309+00:00",
+          "views": 955,
           "likes": 10,
           "comments": 1
         }
@@ -21129,7 +21177,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1061,
+        "views": 1065,
         "likes": 4,
         "comments": 1
       },
@@ -21143,6 +21191,12 @@
         {
           "at": "2026-12-02T05:51:40.056922+00:00",
           "views": 1061,
+          "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-02T15:56:55.192559+00:00",
+          "views": 1065,
           "likes": 4,
           "comments": 1
         }
@@ -21332,8 +21386,8 @@
         "stock": 125
       },
       "metrics": {
-        "views": 180,
-        "likes": 1,
+        "views": 253,
+        "likes": 2,
         "comments": 1
       },
       "snapshots": [
@@ -21341,6 +21395,12 @@
           "at": "2026-12-02T05:51:40.217396+00:00",
           "views": 180,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-02T15:56:55.252888+00:00",
+          "views": 253,
+          "likes": 2,
           "comments": 1
         }
       ],
@@ -21511,7 +21571,160 @@
         "итоги сезона 20",
         "анонс сезона 21",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 292,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-02T15:56:55.293314+00:00",
+          "views": 292,
+          "likes": 1,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: КРИПТАН vs МАЙНЕР. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 945."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "s3BZc729_YA",
+      "episode": "Сезон 21 · отбор #2",
+      "title": "Криптан против Майнера: кто кого? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "miner",
+        "runner_up": "kriptan",
+        "duration": 17.1,
+        "seed": 284609,
+        "drama": 4.8,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.18,
+        "kills": {
+          "miner": 1
+        },
+        "eliminated": [
+          "kriptan"
+        ],
+        "format": "duel",
+        "qualifier": "miner",
+        "survivors": [
+          "miner"
+        ],
+        "outcome": "miner",
+        "win_team": null,
+        "fight_t": 9.8,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ОСТРЫЙ СОУС!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d4",
+            "base": "c_start_d4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.44
+          },
+          {
+            "id": "c_contact_1",
+            "base": "c_contact_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.066666666666666,
+            "dur": 2.29
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 7.5,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_miner",
+            "base": "cn_miner",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 12.0,
+            "dur": 0.43
+          },
+          {
+            "id": "c_win_2",
+            "base": "c_win_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 12.48,
+            "dur": 2.89
+          }
+        ]
+      },
+      "published": "2026-12-02T15:59:44.397253+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s21e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "s3BZc729_YA",
+          "url": "https://youtube.com/shorts/s3BZc729_YA"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 21 · отбор #2 · Криптан против Майнера · локация: старый аквариум.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Криптан (иксы уже близко) и Майнер (греет банку).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС ШЛЁПА vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 945.\n\nСезон 21\nВ финале: Коуч\nБольше всех съели: Промокод (8), Коуч (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Криптан",
+          "Майнер"
+        ],
+        "comment": "⏭ Следующий бой: БОСС ШЛЁПА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 945."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Криптан против Майнера",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d4 → комментатор c_contact_1 → комментатор c_close_1 → имя cn_miner → комментатор c_win_2",
+        "ids": [
+          "c_start_d4",
+          "c_contact_1",
+          "c_close_1",
+          "cn_miner",
+          "c_win_2"
+        ],
+        "stock": 125
+      }
     }
   ],
   "bandit": {
@@ -21647,14 +21860,14 @@
         8.962400000000002
       ],
       "team": [
-        7.6213999999999995,
-        7.3786
+        7.8267999999999995,
+        8.1732
       ]
     },
     "length": {
       "tight": [
-        14.022499999999999,
-        10.977500000000004
+        14.227899999999998,
+        11.772100000000005
       ],
       "normal": [
         8.630700000000001,
@@ -21675,8 +21888,8 @@
         10.146700000000003
       ],
       "stakes": [
-        12.259900000000002,
-        12.740099999999998
+        12.465300000000001,
+        13.534699999999997
       ]
     },
     "slot": {
@@ -21685,15 +21898,15 @@
         14.6998
       ],
       "midday": [
-        15.508100000000002,
-        14.491899999999998
+        15.713500000000002,
+        15.286499999999997
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 21,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "hype",
       "deadline",
@@ -21745,7 +21958,8 @@
       "deploy"
     ],
     "qualified": [
-      "coach"
+      "coach",
+      "miner"
     ],
     "season_kills": {
       "spam": 0,
@@ -21758,7 +21972,9 @@
       "energetik": 0,
       "toxic": 0,
       "ipotechnik": 0,
-      "hater": 0
+      "hater": 0,
+      "kriptan": 0,
+      "miner": 1
     },
     "eliminated": [
       "ficha",
@@ -21769,7 +21985,8 @@
       "spam",
       "ipotechnik",
       "podpiska",
-      "promokod"
+      "promokod",
+      "kriptan"
     ],
     "champion": null,
     "theme": null,
@@ -21824,6 +22041,47 @@
         "team_names": null,
         "boss": null,
         "announced": "FRFMipbrriA"
+      },
+      "3": {
+        "format": "boss",
+        "ids": [
+          "sigma",
+          "deepfake",
+          "shlyopa",
+          "streamer",
+          "bug",
+          "sozvon",
+          "marketplace",
+          "pvz",
+          "selfemp",
+          "autopay",
+          "boomer"
+        ],
+        "teams": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "shlyopa",
+        "announced": "s3BZc729_YA"
       }
     },
     "used": [
@@ -21839,13 +22097,26 @@
       "ipotechnik",
       "hater",
       "kriptan",
-      "miner"
+      "miner",
+      "sigma",
+      "deepfake",
+      "shlyopa",
+      "streamer",
+      "bug",
+      "sozvon",
+      "marketplace",
+      "pvz",
+      "selfemp",
+      "autopay",
+      "boomer"
     ],
     "announced": true
   },
-  "fan_votes": {},
-  "season_votes": {
+  "fan_votes": {
     "like": 1
+  },
+  "season_votes": {
+    "like": 2
   },
   "career": {
     "hype": {
@@ -21906,7 +22177,7 @@
       "titles": 0
     },
     "kriptan": {
-      "fights": 19,
+      "fights": 20,
       "wins": 0,
       "kills": 14,
       "finals": 0,
@@ -22048,10 +22319,10 @@
       "titles": 0
     },
     "miner": {
-      "fights": 15,
-      "wins": 1,
-      "kills": 6,
-      "finals": 0,
+      "fights": 16,
+      "wins": 2,
+      "kills": 7,
+      "finals": 1,
       "titles": 1
     },
     "selfemp": {
@@ -22165,7 +22436,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 77
+      "votes": 78
     },
     "captcha": {
       "fights": 23,
@@ -22593,6 +22864,10 @@
     },
     {
       "at": "2026-12-02T05:51:40.534835+00:00",
+      "n": 55
+    },
+    {
+      "at": "2026-12-02T15:56:55.450724+00:00",
       "n": 55
     }
   ],
@@ -24784,7 +25059,12 @@
     "spam_won",
     "c_bosslow_3",
     "c_fin_4",
-    "c_winc_1"
+    "c_winc_1",
+    "c_start_d4",
+    "c_contact_1",
+    "c_close_1",
+    "cn_miner",
+    "c_win_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
