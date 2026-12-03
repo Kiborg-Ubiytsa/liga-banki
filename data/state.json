@@ -20460,6 +20460,12 @@
           "views": 4,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-03T05:51:34.309793+00:00",
+          "views": 4,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -20666,6 +20672,15 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-03T05:51:34.427169+00:00",
+          "views": 8,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -20831,9 +20846,12 @@
         "stock": 126
       },
       "metrics": {
-        "views": 698,
+        "views": 700,
         "likes": 3,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 59.93999999999999,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -20865,6 +20883,15 @@
           "views": 698,
           "likes": 3,
           "comments": 1
+        },
+        {
+          "at": "2026-12-03T05:51:34.560911+00:00",
+          "views": 700,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 59.93999999999999,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -21015,9 +21042,12 @@
         "stock": 125
       },
       "metrics": {
-        "views": 955,
+        "views": 956,
         "likes": 10,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 68.09,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -21043,6 +21073,15 @@
           "views": 955,
           "likes": 10,
           "comments": 1
+        },
+        {
+          "at": "2026-12-03T05:51:34.674328+00:00",
+          "views": 956,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 68.09,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -21177,7 +21216,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1065,
+        "views": 1069,
         "likes": 4,
         "comments": 1
       },
@@ -21197,6 +21236,12 @@
         {
           "at": "2026-12-02T15:56:55.192559+00:00",
           "views": 1065,
+          "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-03T05:51:34.714869+00:00",
+          "views": 1069,
           "likes": 4,
           "comments": 1
         }
@@ -21386,7 +21431,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 253,
+        "views": 427,
         "likes": 2,
         "comments": 1
       },
@@ -21400,6 +21445,12 @@
         {
           "at": "2026-12-02T15:56:55.252888+00:00",
           "views": 253,
+          "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-03T05:51:34.821162+00:00",
+          "views": 427,
           "likes": 2,
           "comments": 1
         }
@@ -21573,7 +21624,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 292,
+        "views": 512,
         "likes": 1,
         "comments": 1
       },
@@ -21581,6 +21632,12 @@
         {
           "at": "2026-12-02T15:56:55.293314+00:00",
           "views": 292,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-03T05:51:34.863066+00:00",
+          "views": 512,
           "likes": 1,
           "comments": 1
         }
@@ -21722,6 +21779,180 @@
           "c_close_1",
           "cn_miner",
           "c_win_2"
+        ],
+        "stock": 125
+      },
+      "metrics": {
+        "views": 208,
+        "likes": 2,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-03T05:51:34.958522+00:00",
+          "views": 208,
+          "likes": 2,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС ШЛЁПА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 945."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "rCGsyDydaDg",
+      "episode": "Сезон 21 · отбор #3",
+      "title": "Босс Шлёпа против десятерых: выстоит? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "loose",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": true,
+      "result": {
+        "winner": "shlyopa",
+        "runner_up": "selfemp",
+        "duration": 33.233333333333334,
+        "seed": 778943,
+        "drama": 8.58,
+        "champ_rank": 10,
+        "champ_kills": 10,
+        "growth": 1.45,
+        "kills": {
+          "shlyopa": 10
+        },
+        "eliminated": [
+          "sigma",
+          "marketplace",
+          "deepfake",
+          "boomer",
+          "sozvon",
+          "autopay",
+          "bug",
+          "streamer",
+          "pvz",
+          "selfemp"
+        ],
+        "format": "boss",
+        "qualifier": "shlyopa",
+        "survivors": [
+          "shlyopa"
+        ],
+        "outcome": "boss",
+        "win_team": 0,
+        "fight_t": 25.93,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b1",
+            "base": "c_start_b1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "cn_shlyopa",
+            "base": "cn_shlyopa",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 3.5733333333333333,
+            "dur": 0.52
+          },
+          {
+            "id": "c_first_3",
+            "base": "c_first_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.1433333333333335,
+            "dur": 2.29
+          },
+          {
+            "id": "sozvon_lobby",
+            "base": "sozvon_lobby",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 6.683333333333334,
+            "dur": 8.99
+          },
+          {
+            "id": "c_winb_2",
+            "base": "c_winb_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 28.133333333333336,
+            "dur": 3.04
+          }
+        ]
+      },
+      "published": "2026-12-03T05:58:58.921169+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s21e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "rCGsyDydaDg",
+          "url": "https://youtube.com/shorts/rCGsyDydaDg"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 21 · отбор #3 · Босс Шлёпа против десятерых · локация: бабушкина кастрюля.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Шлёпа. Толпа: Сигма, Дипфейк, Стример, Баг, Созвон, Маркетплейс, Пункт Выдачи, Самозанятый, Автоплатёж, Бумер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: ДЕДЛАЙН vs ТИМЛИД. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 945.\n\nСезон 21\nВ финале: Коуч, Майнер\nБольше всех съели: Промокод (8), Коуч (1), Майнер (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Сигма",
+          "Дипфейк",
+          "Шлёпа",
+          "Стример",
+          "Баг",
+          "Созвон"
+        ],
+        "comment": "⏭ Следующий бой: ДЕДЛАЙН vs ТИМЛИД. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 945."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Шлёпа против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b1 → имя cn_shlyopa → комментатор c_first_3 → анекдот sozvon_lobby → комментатор c_winb_2",
+        "ids": [
+          "c_start_b1",
+          "cn_shlyopa",
+          "c_first_3",
+          "sozvon_lobby",
+          "c_winb_2"
         ],
         "stock": 125
       }
@@ -21906,7 +22137,7 @@
   "insights": [],
   "league": {
     "season": 21,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "hype",
       "deadline",
@@ -21959,7 +22190,8 @@
     ],
     "qualified": [
       "coach",
-      "miner"
+      "miner",
+      "shlyopa"
     ],
     "season_kills": {
       "spam": 0,
@@ -21974,7 +22206,18 @@
       "ipotechnik": 0,
       "hater": 0,
       "kriptan": 0,
-      "miner": 1
+      "miner": 1,
+      "sigma": 0,
+      "deepfake": 0,
+      "shlyopa": 10,
+      "streamer": 0,
+      "bug": 0,
+      "sozvon": 0,
+      "marketplace": 0,
+      "pvz": 0,
+      "selfemp": 0,
+      "autopay": 0,
+      "boomer": 0
     },
     "eliminated": [
       "ficha",
@@ -21986,7 +22229,17 @@
       "ipotechnik",
       "podpiska",
       "promokod",
-      "kriptan"
+      "kriptan",
+      "sigma",
+      "marketplace",
+      "deepfake",
+      "boomer",
+      "sozvon",
+      "autopay",
+      "bug",
+      "streamer",
+      "pvz",
+      "selfemp"
     ],
     "champion": null,
     "theme": null,
@@ -22082,6 +22335,17 @@
         ],
         "boss": "shlyopa",
         "announced": "s3BZc729_YA"
+      },
+      "4": {
+        "format": "duel",
+        "ids": [
+          "deadline",
+          "timlid"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "announced": "rCGsyDydaDg"
       }
     },
     "used": [
@@ -22108,15 +22372,17 @@
       "pvz",
       "selfemp",
       "autopay",
-      "boomer"
+      "boomer",
+      "deadline",
+      "timlid"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 1
+    "like": 2
   },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
@@ -22149,7 +22415,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 21,
+      "fights": 22,
       "wins": 3,
       "kills": 29,
       "finals": 3,
@@ -22163,14 +22429,14 @@
       "titles": 0
     },
     "deepfake": {
-      "fights": 23,
+      "fights": 24,
       "wins": 1,
       "kills": 21,
       "finals": 1,
       "titles": 0
     },
     "sigma": {
-      "fights": 19,
+      "fights": 20,
       "wins": 1,
       "kills": 16,
       "finals": 1,
@@ -22226,7 +22492,7 @@
       "titles": 2
     },
     "streamer": {
-      "fights": 25,
+      "fights": 26,
       "wins": 0,
       "kills": 24,
       "finals": 0,
@@ -22283,21 +22549,21 @@
       "titles": 3
     },
     "shlyopa": {
-      "fights": 19,
-      "wins": 2,
-      "kills": 10,
-      "finals": 2,
+      "fights": 20,
+      "wins": 3,
+      "kills": 20,
+      "finals": 3,
       "titles": 0
     },
     "pvz": {
-      "fights": 22,
+      "fights": 23,
       "wins": 1,
       "kills": 20,
       "finals": 0,
       "titles": 1
     },
     "autopay": {
-      "fights": 18,
+      "fights": 19,
       "wins": 1,
       "kills": 9,
       "finals": 0,
@@ -22312,7 +22578,7 @@
       "titles": 3
     },
     "boomer": {
-      "fights": 19,
+      "fights": 20,
       "wins": 2,
       "kills": 17,
       "finals": 2,
@@ -22326,7 +22592,7 @@
       "titles": 1
     },
     "selfemp": {
-      "fights": 21,
+      "fights": 22,
       "wins": 5,
       "kills": 22,
       "finals": 4,
@@ -22389,7 +22655,7 @@
       "titles": 0
     },
     "bug": {
-      "fights": 22,
+      "fights": 23,
       "wins": 4,
       "kills": 32,
       "finals": 4,
@@ -22436,7 +22702,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 78
+      "votes": 79
     },
     "captcha": {
       "fights": 23,
@@ -22454,7 +22720,7 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 17,
+      "fights": 18,
       "wins": 0,
       "kills": 4,
       "finals": 0,
@@ -22868,6 +23134,10 @@
     },
     {
       "at": "2026-12-02T15:56:55.450724+00:00",
+      "n": 55
+    },
+    {
+      "at": "2026-12-03T05:51:35.117976+00:00",
       "n": 55
     }
   ],
@@ -25064,7 +25334,12 @@
     "c_contact_1",
     "c_close_1",
     "cn_miner",
-    "c_win_2"
+    "c_win_2",
+    "c_start_b1",
+    "cn_shlyopa",
+    "c_first_3",
+    "sozvon_lobby",
+    "c_winb_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -25082,6 +25357,7 @@
     "deadline|freelancer",
     "jun|senior",
     "energetik|zhdun",
-    "kriptan|miner"
+    "kriptan|miner",
+    "deadline|timlid"
   ]
 }
