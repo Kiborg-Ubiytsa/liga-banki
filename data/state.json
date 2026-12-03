@@ -20466,12 +20466,19 @@
           "views": 4,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-03T12:06:15.167549+00:00",
+          "views": 4,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 19! Угадал чемпиона? Сезон 20 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 950."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "final": true
     },
     {
       "video_id": "nIVHwRPkKU0",
@@ -20681,6 +20688,15 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-03T12:06:15.313115+00:00",
+          "views": 8,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -20846,7 +20862,7 @@
         "stock": 126
       },
       "metrics": {
-        "views": 700,
+        "views": 702,
         "likes": 3,
         "comments": 1,
         "averageViewDuration": 16,
@@ -20892,12 +20908,22 @@
           "averageViewDuration": 16,
           "averageViewPercentage": 59.93999999999999,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-03T12:06:15.453477+00:00",
+          "views": 702,
+          "likes": 3,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 59.93999999999999,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: АЙТИШНИКИ vs СОЦСЕТИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 949."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.3123
     },
     {
       "video_id": "V7t2RHSpFuI",
@@ -21082,6 +21108,15 @@
           "averageViewDuration": 14,
           "averageViewPercentage": 68.09,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-03T12:06:15.579481+00:00",
+          "views": 956,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 68.09,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -21241,6 +21276,12 @@
         },
         {
           "at": "2026-12-03T05:51:34.714869+00:00",
+          "views": 1069,
+          "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-03T12:06:15.634337+00:00",
           "views": 1069,
           "likes": 4,
           "comments": 1
@@ -21431,7 +21472,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 427,
+        "views": 429,
         "likes": 2,
         "comments": 1
       },
@@ -21451,6 +21492,12 @@
         {
           "at": "2026-12-03T05:51:34.821162+00:00",
           "views": 427,
+          "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-03T12:06:15.703248+00:00",
+          "views": 429,
           "likes": 2,
           "comments": 1
         }
@@ -21624,7 +21671,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 512,
+        "views": 521,
         "likes": 1,
         "comments": 1
       },
@@ -21638,6 +21685,12 @@
         {
           "at": "2026-12-03T05:51:34.863066+00:00",
           "views": 512,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-03T12:06:15.755252+00:00",
+          "views": 521,
           "likes": 1,
           "comments": 1
         }
@@ -21783,8 +21836,8 @@
         "stock": 125
       },
       "metrics": {
-        "views": 208,
-        "likes": 2,
+        "views": 257,
+        "likes": 5,
         "comments": 1
       },
       "snapshots": [
@@ -21792,6 +21845,12 @@
           "at": "2026-12-03T05:51:34.958522+00:00",
           "views": 208,
           "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-03T12:06:15.815234+00:00",
+          "views": 257,
+          "likes": 5,
           "comments": 1
         }
       ],
@@ -21955,6 +22014,146 @@
           "c_winb_2"
         ],
         "stock": 125
+      },
+      "metrics": {
+        "views": 674,
+        "likes": 15,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-03T12:06:15.870378+00:00",
+          "views": 674,
+          "likes": 15,
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "video_id": "V7-UPeWwAf0",
+      "episode": "Сезон 21 · отбор #4",
+      "title": "Дедлайн против Тимлида — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "timlid",
+        "runner_up": "deadline",
+        "duration": 16.4,
+        "seed": 850,
+        "drama": 4.5,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.34,
+        "kills": {
+          "timlid": 1
+        },
+        "eliminated": [
+          "deadline"
+        ],
+        "format": "duel",
+        "qualifier": "timlid",
+        "survivors": [
+          "timlid"
+        ],
+        "outcome": "timlid",
+        "win_team": null,
+        "fight_t": 9.1,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d2",
+            "base": "c_start_d2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "c_close_3",
+            "base": "c_close_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.733333333333333,
+            "dur": 2.67
+          },
+          {
+            "id": "cn_timlid",
+            "base": "cn_timlid",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 11.299999999999999,
+            "dur": 0.44
+          },
+          {
+            "id": "c_win_3",
+            "base": "c_win_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.79,
+            "dur": 1.95
+          }
+        ]
+      },
+      "published": "2026-12-03T12:09:22.837450+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s21e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "V7-UPeWwAf0",
+          "url": "https://youtube.com/shorts/V7-UPeWwAf0"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 21 · отбор #4 · Дедлайн против Тимлида · локация: банка варенья.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Дедлайн (приходит неожиданно) и Тимлид (давайте созвонимся).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 942.\n\nСезон 21\nВ финале: Коуч, Майнер, Шлёпа\nБольше всех съели: Шлёпа (10), Промокод (8), Коуч (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Дедлайн",
+          "Тимлид"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 942."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Дедлайн против Тимлида",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d2 → комментатор c_close_3 → имя cn_timlid → комментатор c_win_3",
+        "ids": [
+          "c_start_d2",
+          "c_close_3",
+          "cn_timlid",
+          "c_win_3"
+        ],
+        "stock": 125
       }
     }
   ],
@@ -22087,8 +22286,8 @@
         6.9217
       ],
       "boss": [
-        11.037599999999998,
-        8.962400000000002
+        11.349899999999998,
+        9.650100000000002
       ],
       "team": [
         7.8267999999999995,
@@ -22101,8 +22300,8 @@
         11.772100000000005
       ],
       "normal": [
-        8.630700000000001,
-        8.369299999999999
+        8.943000000000001,
+        9.056999999999999
       ],
       "loose": [
         9.1551,
@@ -22115,8 +22314,8 @@
         7.3049
       ],
       "versus": [
-        11.853299999999997,
-        10.146700000000003
+        12.165599999999998,
+        10.834400000000002
       ],
       "stakes": [
         12.465300000000001,
@@ -22125,8 +22324,8 @@
     },
     "slot": {
       "morning": [
-        15.3002,
-        14.6998
+        15.6125,
+        15.3875
       ],
       "midday": [
         15.713500000000002,
@@ -22137,7 +22336,7 @@
   "insights": [],
   "league": {
     "season": 21,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "hype",
       "deadline",
@@ -22191,7 +22390,8 @@
     "qualified": [
       "coach",
       "miner",
-      "shlyopa"
+      "shlyopa",
+      "timlid"
     ],
     "season_kills": {
       "spam": 0,
@@ -22217,7 +22417,9 @@
       "pvz": 0,
       "selfemp": 0,
       "autopay": 0,
-      "boomer": 0
+      "boomer": 0,
+      "deadline": 0,
+      "timlid": 1
     },
     "eliminated": [
       "ficha",
@@ -22239,7 +22441,8 @@
       "bug",
       "streamer",
       "pvz",
-      "selfemp"
+      "selfemp",
+      "deadline"
     ],
     "champion": null,
     "theme": null,
@@ -22346,6 +22549,28 @@
         "team_names": null,
         "boss": null,
         "announced": "rCGsyDydaDg"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "streamer",
+          "podpiska",
+          "shlyopa",
+          "kriptan",
+          "captcha",
+          "miner",
+          "freelancer",
+          "promokod",
+          "numerolog",
+          "timlid",
+          "toxic",
+          "coach"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "V7-UPeWwAf0"
       }
     },
     "used": [
@@ -22471,7 +22696,7 @@
       "titles": 1
     },
     "deadline": {
-      "fights": 22,
+      "fights": 23,
       "wins": 1,
       "kills": 10,
       "finals": 1,
@@ -22599,10 +22824,10 @@
       "titles": 1
     },
     "timlid": {
-      "fights": 17,
-      "wins": 3,
-      "kills": 17,
-      "finals": 3,
+      "fights": 18,
+      "wins": 4,
+      "kills": 18,
+      "finals": 4,
       "titles": 0
     },
     "podpiska": {
@@ -23139,6 +23364,10 @@
     {
       "at": "2026-12-03T05:51:35.117976+00:00",
       "n": 55
+    },
+    {
+      "at": "2026-12-03T12:06:15.870907+00:00",
+      "n": 58
     }
   ],
   "champions": [
@@ -25339,7 +25568,11 @@
     "cn_shlyopa",
     "c_first_3",
     "sozvon_lobby",
-    "c_winb_2"
+    "c_winb_2",
+    "c_start_d2",
+    "c_close_3",
+    "cn_timlid",
+    "c_win_3"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
