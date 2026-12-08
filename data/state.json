@@ -22746,11 +22746,11 @@
         "stock": 125
       },
       "metrics": {
-        "views": 448,
+        "views": 449,
         "likes": 4,
         "comments": 1,
         "averageViewDuration": 17,
-        "averageViewPercentage": 62.74999999999999,
+        "averageViewPercentage": 63.019999999999996,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -22800,6 +22800,15 @@
           "comments": 1,
           "averageViewDuration": 17,
           "averageViewPercentage": 62.74999999999999,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-08T05:51:29.676551+00:00",
+          "views": 449,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 63.019999999999996,
           "subscribersGained": 0
         }
       ],
@@ -22958,11 +22967,11 @@
         "участники"
       ],
       "metrics": {
-        "views": 990,
+        "views": 991,
         "likes": 7,
         "comments": 1,
         "averageViewDuration": 13,
-        "averageViewPercentage": 62.09,
+        "averageViewPercentage": 62.61,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -23006,6 +23015,15 @@
           "comments": 1,
           "averageViewDuration": 13,
           "averageViewPercentage": 62.09,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-08T05:51:29.856144+00:00",
+          "views": 991,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 62.61,
           "subscribersGained": 1
         }
       ],
@@ -23172,9 +23190,12 @@
         "stock": 125
       },
       "metrics": {
-        "views": 991,
+        "views": 997,
         "likes": 8,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 53.6,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -23206,6 +23227,15 @@
           "views": 991,
           "likes": 8,
           "comments": 1
+        },
+        {
+          "at": "2026-12-08T05:51:30.058225+00:00",
+          "views": 997,
+          "likes": 8,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 53.6,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -23340,9 +23370,12 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1075,
+        "views": 1076,
         "likes": 11,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 9,
+        "averageViewPercentage": 55.48,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -23368,6 +23401,15 @@
           "views": 1072,
           "likes": 11,
           "comments": 1
+        },
+        {
+          "at": "2026-12-08T05:51:30.300257+00:00",
+          "views": 1076,
+          "likes": 11,
+          "comments": 1,
+          "averageViewDuration": 9,
+          "averageViewPercentage": 55.48,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -23535,7 +23577,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 932,
+        "views": 935,
         "likes": 7,
         "comments": 1
       },
@@ -23555,6 +23597,12 @@
         {
           "at": "2026-12-07T15:51:43.571421+00:00",
           "views": 932,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-08T05:51:30.350985+00:00",
+          "views": 935,
           "likes": 7,
           "comments": 1
         }
@@ -23744,7 +23792,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 2,
+        "views": 4,
         "likes": 0,
         "comments": 1
       },
@@ -23758,6 +23806,12 @@
         {
           "at": "2026-12-07T15:51:43.631143+00:00",
           "views": 2,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-08T05:51:30.411705+00:00",
+          "views": 4,
           "likes": 0,
           "comments": 1
         }
@@ -23919,8 +23973,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 437,
-        "likes": 9,
+        "views": 899,
+        "likes": 13,
         "comments": 1
       },
       "snapshots": [
@@ -23928,6 +23982,12 @@
           "at": "2026-12-07T15:51:43.717877+00:00",
           "views": 437,
           "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-08T05:51:30.463608+00:00",
+          "views": 899,
+          "likes": 13,
           "comments": 1
         }
       ],
@@ -24093,6 +24153,159 @@
           "c_last_1",
           "c_last_3",
           "c_wint_1"
+        ],
+        "stock": 125
+      },
+      "metrics": {
+        "views": 785,
+        "likes": 8,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-08T05:51:30.512024+00:00",
+          "views": 785,
+          "likes": 8,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ФРИЛАНСЕР vs САМОЗАНЯТЫЙ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 937."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "ZJkGglkYyOM",
+      "episode": "Сезон 23 · отбор #3",
+      "title": "Фрилансер против Самозанятого: кто кого? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": true,
+      "result": {
+        "winner": "freelancer",
+        "runner_up": "selfemp",
+        "duration": 19.3,
+        "seed": 875062,
+        "drama": 4.0,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.22,
+        "kills": {
+          "freelancer": 1
+        },
+        "eliminated": [
+          "selfemp"
+        ],
+        "format": "duel",
+        "qualifier": "freelancer",
+        "survivors": [
+          "freelancer"
+        ],
+        "outcome": "freelancer",
+        "win_team": null,
+        "fight_t": 12.0,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d4",
+            "base": "c_start_d4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.44
+          },
+          {
+            "id": "c_contact_2",
+            "base": "c_contact_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 3.0,
+            "dur": 2.64
+          },
+          {
+            "id": "c_close_4",
+            "base": "c_close_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 8.333333333333332,
+            "dur": 2.69
+          },
+          {
+            "id": "cn_freelancer",
+            "base": "cn_freelancer",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 14.2,
+            "dur": 0.58
+          },
+          {
+            "id": "c_win_3",
+            "base": "c_win_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 14.83,
+            "dur": 1.95
+          }
+        ]
+      },
+      "published": "2026-12-08T05:55:40.035312+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s23e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "ZJkGglkYyOM",
+          "url": "https://youtube.com/shorts/ZJkGglkYyOM"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 23 · отбор #3 · Фрилансер против Самозанятого · локация: бабушкина кастрюля.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Фрилансер (сделает к утру. наверное) и Самозанятый (сам себе начальник).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС КЭШБЭК vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 935.\n\nСезон 23\nВ финале: Курьер, Автоплатёж\nБольше всех съели: Майнер (2), Автоплатёж (2), Джун (2)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Фрилансер",
+          "Самозанятый"
+        ],
+        "comment": "⏭ Следующий бой: БОСС КЭШБЭК vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 935."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Фрилансер против Самозанятого",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d4 → комментатор c_contact_2 → комментатор c_close_4 → имя cn_freelancer → комментатор c_win_3",
+        "ids": [
+          "c_start_d4",
+          "c_contact_2",
+          "c_close_4",
+          "cn_freelancer",
+          "c_win_3"
         ],
         "stock": 125
       }
@@ -24277,7 +24490,7 @@
   "insights": [],
   "league": {
     "season": 23,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "hater",
       "vibecoder",
@@ -24330,7 +24543,8 @@
     ],
     "qualified": [
       "courier",
-      "autopay"
+      "autopay",
+      "freelancer"
     ],
     "season_kills": {
       "courier": 1,
@@ -24342,7 +24556,9 @@
       "senior": 1,
       "miner": 2,
       "autopay": 2,
-      "jun": 2
+      "jun": 2,
+      "freelancer": 1,
+      "selfemp": 0
     },
     "eliminated": [
       "pvz",
@@ -24352,7 +24568,8 @@
       "vibecoder",
       "itshnik",
       "miner",
-      "jun"
+      "jun",
+      "selfemp"
     ],
     "champion": null,
     "theme": null,
@@ -24412,6 +24629,47 @@
         "team_names": null,
         "boss": null,
         "announced": "_tj3n-UKyrA"
+      },
+      "4": {
+        "format": "boss",
+        "ids": [
+          "like",
+          "shlyopa",
+          "zhdun",
+          "spam",
+          "timlid",
+          "hype",
+          "cashback",
+          "hr",
+          "ficha",
+          "zoomer",
+          "hater"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "cashback",
+        "announced": "ZJkGglkYyOM"
       }
     },
     "used": [
@@ -24426,15 +24684,26 @@
       "autopay",
       "jun",
       "freelancer",
-      "selfemp"
+      "selfemp",
+      "like",
+      "shlyopa",
+      "zhdun",
+      "spam",
+      "timlid",
+      "hype",
+      "cashback",
+      "hr",
+      "ficha",
+      "zoomer",
+      "hater"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 11
+    "like": 12
   },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
@@ -24453,10 +24722,10 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 22,
-      "wins": 2,
-      "kills": 16,
-      "finals": 1,
+      "fights": 23,
+      "wins": 3,
+      "kills": 17,
+      "finals": 2,
       "titles": 1
     },
     "senior": {
@@ -24644,7 +24913,7 @@
       "titles": 1
     },
     "selfemp": {
-      "fights": 23,
+      "fights": 24,
       "wins": 5,
       "kills": 22,
       "finals": 4,
@@ -24754,7 +25023,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 88
+      "votes": 89
     },
     "captcha": {
       "fights": 25,
@@ -25227,6 +25496,10 @@
     {
       "at": "2026-12-07T15:51:43.924519+00:00",
       "n": 63
+    },
+    {
+      "at": "2026-12-08T05:51:30.649843+00:00",
+      "n": 65
     }
   ],
   "champions": [
@@ -27662,7 +27935,12 @@
     "c_multi_5",
     "c_last_1",
     "c_last_3",
-    "c_wint_1"
+    "c_wint_1",
+    "c_start_d4",
+    "c_contact_2",
+    "c_close_4",
+    "cn_freelancer",
+    "c_win_3"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
