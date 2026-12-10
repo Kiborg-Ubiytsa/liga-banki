@@ -23659,7 +23659,7 @@
         "likes": 7,
         "comments": 1,
         "averageViewDuration": 13,
-        "averageViewPercentage": 43.47,
+        "averageViewPercentage": 43.58,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -23709,6 +23709,15 @@
           "comments": 1,
           "averageViewDuration": 13,
           "averageViewPercentage": 43.47,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-10T05:51:26.853640+00:00",
+          "views": 939,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 43.58,
           "subscribersGained": 0
         }
       ],
@@ -23901,8 +23910,8 @@
         "views": 7,
         "likes": 0,
         "comments": 1,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 22,
+        "averageViewPercentage": 82.41,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -23946,6 +23955,15 @@
           "comments": 1,
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-10T05:51:27.024910+00:00",
+          "views": 7,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 82.41,
           "subscribersGained": 0
         }
       ],
@@ -24109,7 +24127,10 @@
       "metrics": {
         "views": 929,
         "likes": 13,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 47.22,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -24141,6 +24162,15 @@
           "views": 929,
           "likes": 13,
           "comments": 1
+        },
+        {
+          "at": "2026-12-10T05:51:27.194925+00:00",
+          "views": 929,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 47.22,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -24309,9 +24339,12 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1015,
+        "views": 1019,
         "likes": 9,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 57.07,
+        "subscribersGained": 2
       },
       "snapshots": [
         {
@@ -24337,6 +24370,15 @@
           "views": 1015,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-12-10T05:51:27.362726+00:00",
+          "views": 1019,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 57.07,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
@@ -24499,6 +24541,12 @@
         },
         {
           "at": "2026-12-09T15:52:30.525771+00:00",
+          "views": 9,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-10T05:51:27.406718+00:00",
           "views": 9,
           "likes": 0,
           "comments": 1
@@ -24675,7 +24723,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1097,
+        "views": 1101,
         "likes": 9,
         "comments": 1
       },
@@ -24689,6 +24737,12 @@
         {
           "at": "2026-12-09T15:52:30.589194+00:00",
           "views": 1097,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-10T05:51:27.459399+00:00",
+          "views": 1101,
           "likes": 9,
           "comments": 1
         }
@@ -24878,7 +24932,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 365,
+        "views": 437,
         "likes": 0,
         "comments": 1
       },
@@ -24886,6 +24940,12 @@
         {
           "at": "2026-12-09T15:52:30.771206+00:00",
           "views": 365,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-10T05:51:27.506024+00:00",
+          "views": 437,
           "likes": 0,
           "comments": 1
         }
@@ -25027,7 +25087,167 @@
         "итоги сезона 23",
         "анонс сезона 24",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 301,
+        "likes": 2,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-10T05:51:27.553873+00:00",
+          "views": 301,
+          "likes": 2,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ДОСТАВКА vs ОФИС. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 933."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "mhWPCereKNg",
+      "episode": "Сезон 24 · отбор #2",
+      "title": "Доставка против Офиса: стенка на стенку #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "marketplace",
+        "runner_up": "selfemp",
+        "duration": 21.266666666666666,
+        "seed": 316670,
+        "drama": 5.33,
+        "champ_rank": 1,
+        "champ_kills": 4,
+        "growth": 2.24,
+        "kills": {
+          "deadline": 1,
+          "selfemp": 1,
+          "marketplace": 4,
+          "ipotechnik": 1
+        },
+        "eliminated": [
+          "courier",
+          "freelancer",
+          "sozvon",
+          "zhdun",
+          "ipotechnik",
+          "deadline",
+          "selfemp"
+        ],
+        "format": "team",
+        "qualifier": "marketplace",
+        "survivors": [
+          "marketplace"
+        ],
+        "outcome": "0",
+        "win_team": 0,
+        "fight_t": 13.97,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "СМУЗИ!",
+          "ШАУРМА!",
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t3",
+            "base": "c_start_t3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.29
+          },
+          {
+            "id": "c_last_2",
+            "base": "c_last_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 3.6733333333333333,
+            "dur": 1.86
+          },
+          {
+            "id": "diet_thinner",
+            "base": "diet_thinner",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 5.783333333333333,
+            "dur": 6.33
+          },
+          {
+            "id": "c_wint_2",
+            "base": "c_wint_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 16.166666666666668,
+            "dur": 2.21
+          }
+        ]
+      },
+      "published": "2026-12-10T05:56:11.996998+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s24e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "mhWPCereKNg",
+          "url": "https://youtube.com/shorts/mhWPCereKNg"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 24 · отбор #2 · Доставка против Офиса · локация: старый аквариум.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nДоставка: Курьер, Ждун, Фрилансер, Маркетплейс.\nОфис: Дедлайн, Самозанятый, Ипотечник, Созвон.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БУМЕР vs ЗУМЕР. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 932.\n\nСезон 24\nВ финале: Баг\nБольше всех съели: Баг (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "стенка на стенку",
+          "команда на команду",
+          "Курьер",
+          "Дедлайн",
+          "Самозанятый",
+          "Ждун",
+          "Фрилансер",
+          "Ипотечник"
+        ],
+        "comment": "⏭ Следующий бой: БУМЕР vs ЗУМЕР. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 932."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Доставка против Офиса",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_t3 → комментатор c_last_2 → анекдот diet_thinner → комментатор c_wint_2",
+        "ids": [
+          "c_start_t3",
+          "c_last_2",
+          "diet_thinner",
+          "c_wint_2"
+        ],
+        "stock": 124
+      }
     }
   ],
   "bandit": {
@@ -25209,7 +25429,7 @@
   "insights": [],
   "league": {
     "season": 24,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "promokod",
       "spam",
@@ -25261,14 +25481,30 @@
       "captcha"
     ],
     "qualified": [
-      "bug"
+      "bug",
+      "marketplace"
     ],
     "season_kills": {
       "bug": 1,
-      "ficha": 0
+      "ficha": 0,
+      "courier": 0,
+      "deadline": 1,
+      "selfemp": 1,
+      "zhdun": 0,
+      "freelancer": 0,
+      "ipotechnik": 1,
+      "marketplace": 4,
+      "sozvon": 0
     },
     "eliminated": [
-      "ficha"
+      "ficha",
+      "courier",
+      "freelancer",
+      "sozvon",
+      "zhdun",
+      "ipotechnik",
+      "deadline",
+      "selfemp"
     ],
     "champion": null,
     "theme": null,
@@ -25317,6 +25553,17 @@
         ],
         "boss": null,
         "announced": "CwVj-2FrFCE"
+      },
+      "3": {
+        "format": "duel",
+        "ids": [
+          "boomer",
+          "zoomer"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "announced": "mhWPCereKNg"
       }
     },
     "used": [
@@ -25329,15 +25576,17 @@
       "freelancer",
       "ipotechnik",
       "marketplace",
-      "sozvon"
+      "sozvon",
+      "boomer",
+      "zoomer"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 2
+    "like": 3
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
@@ -25356,7 +25605,7 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 24,
+      "fights": 25,
       "wins": 3,
       "kills": 17,
       "finals": 2,
@@ -25370,7 +25619,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 22,
+      "fights": 23,
       "wins": 3,
       "kills": 29,
       "finals": 3,
@@ -25426,9 +25675,9 @@
       "titles": 1
     },
     "deadline": {
-      "fights": 23,
+      "fights": 24,
       "wins": 1,
-      "kills": 10,
+      "kills": 11,
       "finals": 1,
       "titles": 0
     },
@@ -25476,9 +25725,9 @@
       "titles": 1
     },
     "ipotechnik": {
-      "fights": 22,
+      "fights": 23,
       "wins": 3,
-      "kills": 14,
+      "kills": 15,
       "finals": 2,
       "titles": 1
     },
@@ -25490,7 +25739,7 @@
       "titles": 1
     },
     "zhdun": {
-      "fights": 22,
+      "fights": 23,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -25547,9 +25796,9 @@
       "titles": 1
     },
     "selfemp": {
-      "fights": 24,
+      "fights": 25,
       "wins": 5,
-      "kills": 22,
+      "kills": 23,
       "finals": 4,
       "titles": 1
     },
@@ -25575,7 +25824,7 @@
       "titles": 0
     },
     "courier": {
-      "fights": 28,
+      "fights": 29,
       "wins": 2,
       "kills": 25,
       "finals": 2,
@@ -25657,7 +25906,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 92
+      "votes": 93
     },
     "captcha": {
       "fights": 25,
@@ -25675,10 +25924,10 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 20,
-      "wins": 1,
-      "kills": 5,
-      "finals": 1,
+      "fights": 21,
+      "wins": 2,
+      "kills": 9,
+      "finals": 2,
       "titles": 0
     }
   },
@@ -26146,6 +26395,10 @@
     {
       "at": "2026-12-09T15:52:30.923553+00:00",
       "n": 67
+    },
+    {
+      "at": "2026-12-10T05:51:27.793030+00:00",
+      "n": 68
     }
   ],
   "champions": [
@@ -28696,7 +28949,11 @@
     "c_start_d2",
     "c_close_2",
     "cn_bug",
-    "c_win_4"
+    "c_win_4",
+    "c_start_t3",
+    "c_last_2",
+    "diet_thinner",
+    "c_wint_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -28719,6 +28976,7 @@
     "marketplace|pvz",
     "courier|pvz",
     "freelancer|selfemp",
-    "bug|ficha"
+    "bug|ficha",
+    "boomer|zoomer"
   ]
 }
