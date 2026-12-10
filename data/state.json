@@ -23719,13 +23719,23 @@
           "averageViewDuration": 13,
           "averageViewPercentage": 43.58,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-10T15:51:54.588451+00:00",
+          "views": 939,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 43.58,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 937."
       ],
       "votes_counted": true,
-      "reward": 0.1876
+      "reward": 0.1876,
+      "final": true
     },
     {
       "video_id": "IA3NQHoZZlI",
@@ -23965,13 +23975,23 @@
           "averageViewDuration": 22,
           "averageViewPercentage": 82.41,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-10T15:51:54.712394+00:00",
+          "views": 7,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 22,
+          "averageViewPercentage": 82.41,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 22! Угадал чемпиона? Сезон 23 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 937."
       ],
       "votes_counted": true,
-      "reward": 0.2015
+      "reward": 0.2015,
+      "final": true
     },
     {
       "video_id": "cjTCcH1ZcWw",
@@ -24171,12 +24191,22 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 47.22,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-10T15:51:54.857510+00:00",
+          "views": 929,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 47.22,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: АЙТИШНИКИ vs ФИНАНСЫ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 937."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2979
     },
     {
       "video_id": "_tj3n-UKyrA",
@@ -24339,7 +24369,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1019,
+        "views": 1021,
         "likes": 9,
         "comments": 1,
         "averageViewDuration": 15,
@@ -24374,6 +24404,15 @@
         {
           "at": "2026-12-10T05:51:27.362726+00:00",
           "views": 1019,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 57.07,
+          "subscribersGained": 2
+        },
+        {
+          "at": "2026-12-10T15:51:54.983158+00:00",
+          "views": 1021,
           "likes": 9,
           "comments": 1,
           "averageViewDuration": 15,
@@ -24550,6 +24589,12 @@
           "views": 9,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-10T15:51:55.029665+00:00",
+          "views": 9,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -24723,7 +24768,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1101,
+        "views": 1103,
         "likes": 9,
         "comments": 1
       },
@@ -24743,6 +24788,12 @@
         {
           "at": "2026-12-10T05:51:27.459399+00:00",
           "views": 1101,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-10T15:51:55.109984+00:00",
+          "views": 1103,
           "likes": 9,
           "comments": 1
         }
@@ -24932,8 +24983,8 @@
         "stock": 125
       },
       "metrics": {
-        "views": 437,
-        "likes": 0,
+        "views": 504,
+        "likes": 1,
         "comments": 1
       },
       "snapshots": [
@@ -24947,6 +24998,12 @@
           "at": "2026-12-10T05:51:27.506024+00:00",
           "views": 437,
           "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-10T15:51:55.165674+00:00",
+          "views": 504,
+          "likes": 1,
           "comments": 1
         }
       ],
@@ -25089,7 +25146,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 301,
+        "views": 303,
         "likes": 2,
         "comments": 1
       },
@@ -25097,6 +25154,12 @@
         {
           "at": "2026-12-10T05:51:27.553873+00:00",
           "views": 301,
+          "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-10T15:51:55.236649+00:00",
+          "views": 303,
           "likes": 2,
           "comments": 1
         }
@@ -25247,6 +25310,159 @@
           "c_wint_2"
         ],
         "stock": 124
+      },
+      "metrics": {
+        "views": 360,
+        "likes": 4,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-10T15:51:55.299324+00:00",
+          "views": 360,
+          "likes": 4,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БУМЕР vs ЗУМЕР. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 932."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "O0TLOqsKMEw",
+      "episode": "Сезон 24 · отбор #3",
+      "title": "Бумер против Зумера. Выйдет только один #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "boomer",
+        "runner_up": "zoomer",
+        "duration": 16.666666666666668,
+        "seed": 234603,
+        "drama": 4.53,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.24,
+        "kills": {
+          "boomer": 1
+        },
+        "eliminated": [
+          "zoomer"
+        ],
+        "format": "duel",
+        "qualifier": "boomer",
+        "survivors": [
+          "boomer"
+        ],
+        "outcome": "boomer",
+        "win_team": null,
+        "fight_t": 9.37,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d3",
+            "base": "c_start_d3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.76
+          },
+          {
+            "id": "c_contact_3",
+            "base": "c_contact_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 3.4,
+            "dur": 1.96
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.733333333333333,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_boomer",
+            "base": "cn_boomer",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 11.566666666666666,
+            "dur": 0.29
+          },
+          {
+            "id": "c_win_5",
+            "base": "c_win_5",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.906666666666666,
+            "dur": 1.79
+          }
+        ]
+      },
+      "published": "2026-12-10T15:55:41.599329+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s24e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "O0TLOqsKMEw",
+          "url": "https://youtube.com/shorts/O0TLOqsKMEw"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 24 · отбор #3 · Бумер против Зумера · локация: бабушкина кастрюля.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Бумер (раньше банки были больше) и Зумер (это база).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: СОЦСЕТИ vs ФИНАНСЫ. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930.\n\nСезон 24\nВ финале: Баг, Маркетплейс\nБольше всех съели: Маркетплейс (4), Баг (1), Дедлайн (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Бумер",
+          "Зумер"
+        ],
+        "comment": "⏭ Следующий бой: СОЦСЕТИ vs ФИНАНСЫ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Бумер против Зумера",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d3 → комментатор c_contact_3 → комментатор c_close_1 → имя cn_boomer → комментатор c_win_5",
+        "ids": [
+          "c_start_d3",
+          "c_contact_3",
+          "c_close_1",
+          "cn_boomer",
+          "c_win_5"
+        ],
+        "stock": 124
       }
     }
   ],
@@ -25375,8 +25591,8 @@
     },
     "format": {
       "duel": [
-        11.5619,
-        8.4381
+        11.8598,
+        9.1402
       ],
       "boss": [
         12.504199999999999,
@@ -25397,14 +25613,14 @@
         10.872199999999998
       ],
       "loose": [
-        10.386099999999999,
-        12.6139
+        10.684,
+        13.315999999999999
       ]
     },
     "opening": {
       "bet": [
-        9.370299999999999,
-        10.629700000000001
+        9.668199999999999,
+        11.331800000000001
       ],
       "versus": [
         14.700299999999997,
@@ -25417,8 +25633,8 @@
     },
     "slot": {
       "morning": [
-        18.441200000000006,
-        19.558799999999998
+        18.739100000000004,
+        20.2609
       ],
       "midday": [
         18.9258,
@@ -25429,7 +25645,7 @@
   "insights": [],
   "league": {
     "season": 24,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "promokod",
       "spam",
@@ -25482,7 +25698,8 @@
     ],
     "qualified": [
       "bug",
-      "marketplace"
+      "marketplace",
+      "boomer"
     ],
     "season_kills": {
       "bug": 1,
@@ -25494,7 +25711,9 @@
       "freelancer": 0,
       "ipotechnik": 1,
       "marketplace": 4,
-      "sozvon": 0
+      "sozvon": 0,
+      "boomer": 1,
+      "zoomer": 0
     },
     "eliminated": [
       "ficha",
@@ -25504,7 +25723,8 @@
       "zhdun",
       "ipotechnik",
       "deadline",
-      "selfemp"
+      "selfemp",
+      "zoomer"
     ],
     "champion": null,
     "theme": null,
@@ -25564,6 +25784,41 @@
         "team_names": null,
         "boss": null,
         "announced": "mhWPCereKNg"
+      },
+      "4": {
+        "format": "team",
+        "ids": [
+          "spam",
+          "like",
+          "toxic",
+          "autopay",
+          "streamer",
+          "promokod",
+          "miner",
+          "kriptan"
+        ],
+        "teams": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Соцсети",
+            "gen": "Соцсетей"
+          },
+          {
+            "nom": "Финансы",
+            "gen": "Финансов"
+          }
+        ],
+        "boss": null,
+        "announced": "O0TLOqsKMEw"
       }
     },
     "used": [
@@ -25578,15 +25833,23 @@
       "marketplace",
       "sozvon",
       "boomer",
-      "zoomer"
+      "zoomer",
+      "spam",
+      "like",
+      "toxic",
+      "autopay",
+      "streamer",
+      "promokod",
+      "miner",
+      "kriptan"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 3
+    "like": 4
   },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
@@ -25746,7 +26009,7 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 24,
+      "fights": 25,
       "wins": 4,
       "kills": 29,
       "finals": 1,
@@ -25782,10 +26045,10 @@
       "titles": 3
     },
     "boomer": {
-      "fights": 23,
-      "wins": 3,
-      "kills": 20,
-      "finals": 3,
+      "fights": 24,
+      "wins": 4,
+      "kills": 21,
+      "finals": 4,
       "titles": 0
     },
     "miner": {
@@ -25906,7 +26169,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 93
+      "votes": 94
     },
     "captcha": {
       "fights": 25,
@@ -26399,6 +26662,10 @@
     {
       "at": "2026-12-10T05:51:27.793030+00:00",
       "n": 68
+    },
+    {
+      "at": "2026-12-10T15:51:55.548761+00:00",
+      "n": 70
     }
   ],
   "champions": [
@@ -28953,7 +29220,12 @@
     "c_start_t3",
     "c_last_2",
     "diet_thinner",
-    "c_wint_2"
+    "c_wint_2",
+    "c_start_d3",
+    "c_contact_3",
+    "c_close_1",
+    "cn_boomer",
+    "c_win_5"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
