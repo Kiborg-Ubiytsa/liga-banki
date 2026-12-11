@@ -24209,13 +24209,23 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 47.32,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-11T15:51:34.970197+00:00",
+          "views": 929,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 47.32,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: АЙТИШНИКИ vs ФИНАНСЫ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 937."
       ],
       "votes_counted": true,
-      "reward": 0.2979
+      "reward": 0.2979,
+      "final": true
     },
     {
       "video_id": "_tj3n-UKyrA",
@@ -24378,7 +24388,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1022,
+        "views": 1026,
         "likes": 9,
         "comments": 1,
         "averageViewDuration": 15,
@@ -24431,6 +24441,15 @@
         {
           "at": "2026-12-11T05:51:43.692557+00:00",
           "views": 1022,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 58.46,
+          "subscribersGained": 2
+        },
+        {
+          "at": "2026-12-11T15:51:35.107068+00:00",
+          "views": 1026,
           "likes": 9,
           "comments": 1,
           "averageViewDuration": 15,
@@ -24626,12 +24645,22 @@
           "averageViewDuration": 23,
           "averageViewPercentage": 118.17,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-11T15:51:35.290929+00:00",
+          "views": 9,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 118.17,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС КЭШБЭК vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 935."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.8039
     },
     {
       "video_id": "kgZordKXrBs",
@@ -24839,6 +24868,15 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 55.14,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-11T15:51:35.468030+00:00",
+          "views": 1103,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 55.14,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -25026,7 +25064,7 @@
         "stock": 125
       },
       "metrics": {
-        "views": 564,
+        "views": 566,
         "likes": 2,
         "comments": 1
       },
@@ -25052,6 +25090,12 @@
         {
           "at": "2026-12-11T05:51:43.951574+00:00",
           "views": 564,
+          "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-11T15:51:35.538810+00:00",
+          "views": 566,
           "likes": 2,
           "comments": 1
         }
@@ -25217,6 +25261,12 @@
           "views": 304,
           "likes": 2,
           "comments": 1
+        },
+        {
+          "at": "2026-12-11T15:51:35.714247+00:00",
+          "views": 304,
+          "likes": 2,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -25367,7 +25417,7 @@
         "stock": 124
       },
       "metrics": {
-        "views": 386,
+        "views": 411,
         "likes": 5,
         "comments": 1
       },
@@ -25381,6 +25431,12 @@
         {
           "at": "2026-12-11T05:51:44.043273+00:00",
           "views": 386,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-11T15:51:35.829625+00:00",
+          "views": 411,
           "likes": 5,
           "comments": 1
         }
@@ -25526,7 +25582,7 @@
         "stock": 124
       },
       "metrics": {
-        "views": 290,
+        "views": 316,
         "likes": 1,
         "comments": 1
       },
@@ -25534,6 +25590,12 @@
         {
           "at": "2026-12-11T05:51:44.079035+00:00",
           "views": 290,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-11T15:51:35.967529+00:00",
+          "views": 316,
           "likes": 1,
           "comments": 1
         }
@@ -25684,6 +25746,212 @@
           "c_wint_1"
         ],
         "stock": 123
+      },
+      "metrics": {
+        "views": 248,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-11T15:51:36.063842+00:00",
+          "views": 248,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "ft1TgtkqcGo",
+      "episode": "Финал сезона 24",
+      "title": "🏆 ФИНАЛ СЕЗОНА 24: Битва двенадцати. Кто заберёт корону? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "royale",
+        "length": "loose",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "marketplace",
+        "runner_up": "ipotechnik",
+        "duration": 37.666666666666664,
+        "seed": 536402,
+        "drama": 8.93,
+        "champ_rank": 4,
+        "champ_kills": 3,
+        "growth": 2.31,
+        "kills": {
+          "marketplace": 3,
+          "streamer": 1,
+          "autopay": 2,
+          "ipotechnik": 4,
+          "promokod": 1
+        },
+        "eliminated": [
+          "bug",
+          "toxic",
+          "selfemp",
+          "neuronka",
+          "deadline",
+          "podpiska",
+          "boomer",
+          "streamer",
+          "autopay",
+          "promokod",
+          "ipotechnik"
+        ],
+        "format": "royale",
+        "qualifier": "marketplace",
+        "survivors": [
+          "marketplace"
+        ],
+        "outcome": "marketplace",
+        "win_team": null,
+        "fight_t": 29.87,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "ШАУРМА!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_r1",
+            "base": "c_start_r1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.16
+          },
+          {
+            "id": "final_nervous",
+            "base": "final_nervous",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 4.6433333333333335,
+            "dur": 7.64
+          },
+          {
+            "id": "cn_ipotechnik",
+            "base": "cn_ipotechnik",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 15.2,
+            "dur": 0.68
+          },
+          {
+            "id": "c_multi_2",
+            "base": "c_multi_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.93,
+            "dur": 2.82
+          },
+          {
+            "id": "c_two_1",
+            "base": "c_two_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 23.366666666666667,
+            "dur": 2.21
+          },
+          {
+            "id": "c_close_3",
+            "base": "c_close_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 26.3,
+            "dur": 2.67
+          },
+          {
+            "id": "cn_marketplace",
+            "base": "cn_marketplace",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 32.06666666666666,
+            "dur": 0.85
+          },
+          {
+            "id": "c_win_2",
+            "base": "c_win_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 32.96666666666666,
+            "dur": 2.89
+          }
+        ]
+      },
+      "published": "2026-12-11T15:58:52.232818+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s24e5.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "ft1TgtkqcGo",
+          "url": "https://youtube.com/shorts/ft1TgtkqcGo"
+        }
+      },
+      "upload": {
+        "description": "🏆 ФИНАЛ СЕЗОНА 24 — золотая банка. Победители отборов и лучшие по съеденному за сезон в одной банке, корона — одна.\nЛИГА БАНКИ · Финал сезона 24 · 12 пауков, одна корона · локация: золотая банка.\nБитва двенадцати: все против всех, останется только один.\nУчастники: Дедлайн, Баг, Подписка, Промокод, Ипотечник, Нейронка, Стример, Самозанятый, Токсик, Маркетплейс, Автоплатёж, Бумер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930.\n\nСезон 24\nВ финале: Баг, Маркетплейс, Бумер, Токсик\nБольше всех съели: Маркетплейс (4), Токсик (4), Баг (1)\n\nСезон 25 — уже в следующем выпуске\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "финал",
+          "финал сезона",
+          "чемпион",
+          "королевская битва",
+          "Дедлайн",
+          "Баг",
+          "Подписка",
+          "Промокод",
+          "Ипотечник",
+          "Нейронка"
+        ],
+        "comment": "🏆 Финал сезона 24! Угадал чемпиона? Сезон 25 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
+      },
+      "v2": true,
+      "format": "royale",
+      "matchup": "12 пауков, одна корона",
+      "guesses": {},
+      "kind": "final",
+      "voice": {
+        "plan": "комментатор c_start_r1 → анекдот final_nervous → имя cn_ipotechnik → комментатор c_multi_2 → комментатор c_two_1 → комментатор c_close_3 → имя cn_marketplace → комментатор c_win_2",
+        "ids": [
+          "c_start_r1",
+          "final_nervous",
+          "cn_ipotechnik",
+          "c_multi_2",
+          "c_two_1",
+          "c_close_3",
+          "cn_marketplace",
+          "c_win_2"
+        ],
+        "stock": 123
       }
     }
   ],
@@ -25812,8 +26080,8 @@
     },
     "format": {
       "duel": [
-        11.8598,
-        9.1402
+        12.6637,
+        9.3363
       ],
       "boss": [
         12.504199999999999,
@@ -25830,8 +26098,8 @@
         16.146900000000006
       ],
       "normal": [
-        10.612600000000002,
-        11.387399999999998
+        11.416500000000003,
+        11.583499999999997
       ],
       "loose": [
         10.684,
@@ -25844,8 +26112,8 @@
         11.331800000000001
       ],
       "versus": [
-        14.700299999999997,
-        14.299700000000003
+        15.504199999999997,
+        14.495800000000003
       ],
       "stakes": [
         14.781200000000002,
@@ -25854,8 +26122,8 @@
     },
     "slot": {
       "morning": [
-        18.739100000000004,
-        20.2609
+        19.543000000000003,
+        20.457
       ],
       "midday": [
         19.4106,
@@ -25866,7 +26134,7 @@
   "insights": [],
   "league": {
     "season": 24,
-    "episode": 5,
+    "episode": 6,
     "pool": [
       "promokod",
       "spam",
@@ -25931,19 +26199,21 @@
       "selfemp": 1,
       "zhdun": 0,
       "freelancer": 0,
-      "ipotechnik": 1,
-      "marketplace": 4,
+      "ipotechnik": 5,
+      "marketplace": 7,
       "sozvon": 0,
       "boomer": 1,
       "zoomer": 0,
       "spam": 0,
       "like": 0,
       "toxic": 4,
-      "autopay": 1,
-      "streamer": 1,
-      "promokod": 1,
+      "autopay": 3,
+      "streamer": 2,
+      "promokod": 2,
       "miner": 0,
-      "kriptan": 0
+      "kriptan": 0,
+      "podpiska": 0,
+      "neuronka": 0
     },
     "eliminated": [
       "ficha",
@@ -25961,9 +26231,20 @@
       "like",
       "streamer",
       "miner",
-      "promokod"
+      "promokod",
+      "bug",
+      "toxic",
+      "selfemp",
+      "neuronka",
+      "deadline",
+      "podpiska",
+      "boomer",
+      "streamer",
+      "autopay",
+      "promokod",
+      "ipotechnik"
     ],
-    "champion": null,
+    "champion": "marketplace",
     "theme": null,
     "plan": {
       "1": {
@@ -26104,10 +26385,10 @@
     ],
     "announced": true
   },
-  "fan_votes": {},
-  "season_votes": {
-    "like": 4
+  "fan_votes": {
+    "like": 1
   },
+  "season_votes": {},
   "career": {
     "hype": {
       "fights": 21,
@@ -26146,7 +26427,7 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 23,
+      "fights": 24,
       "wins": 2,
       "kills": 25,
       "finals": 2,
@@ -26195,7 +26476,7 @@
       "titles": 1
     },
     "deadline": {
-      "fights": 24,
+      "fights": 25,
       "wins": 1,
       "kills": 11,
       "finals": 1,
@@ -26216,9 +26497,9 @@
       "titles": 2
     },
     "streamer": {
-      "fights": 30,
+      "fights": 31,
       "wins": 0,
-      "kills": 26,
+      "kills": 27,
       "finals": 0,
       "titles": 0,
       "votes": 1
@@ -26245,9 +26526,9 @@
       "titles": 1
     },
     "ipotechnik": {
-      "fights": 23,
+      "fights": 24,
       "wins": 3,
-      "kills": 15,
+      "kills": 19,
       "finals": 2,
       "titles": 1
     },
@@ -26287,22 +26568,22 @@
       "titles": 1
     },
     "autopay": {
-      "fights": 24,
+      "fights": 25,
       "wins": 3,
-      "kills": 17,
+      "kills": 19,
       "finals": 2,
       "titles": 1,
       "votes": 1
     },
     "neuronka": {
-      "fights": 23,
+      "fights": 24,
       "wins": 5,
       "kills": 28,
       "finals": 2,
       "titles": 3
     },
     "boomer": {
-      "fights": 24,
+      "fights": 25,
       "wins": 4,
       "kills": 21,
       "finals": 4,
@@ -26316,7 +26597,7 @@
       "titles": 1
     },
     "selfemp": {
-      "fights": 25,
+      "fights": 26,
       "wins": 5,
       "kills": 23,
       "finals": 4,
@@ -26330,7 +26611,7 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 28,
+      "fights": 29,
       "wins": 3,
       "kills": 28,
       "finals": 2,
@@ -26379,7 +26660,7 @@
       "titles": 0
     },
     "bug": {
-      "fights": 24,
+      "fights": 25,
       "wins": 5,
       "kills": 33,
       "finals": 5,
@@ -26414,9 +26695,9 @@
       "titles": 0
     },
     "promokod": {
-      "fights": 18,
+      "fights": 19,
       "wins": 0,
-      "kills": 14,
+      "kills": 15,
       "finals": 0,
       "titles": 0
     },
@@ -26426,7 +26707,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 95
+      "votes": 96
     },
     "captcha": {
       "fights": 25,
@@ -26444,11 +26725,11 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 21,
-      "wins": 2,
-      "kills": 9,
+      "fights": 22,
+      "wins": 3,
+      "kills": 12,
       "finals": 2,
-      "titles": 0
+      "titles": 1
     }
   },
   "subscribers": [
@@ -26927,6 +27208,10 @@
     {
       "at": "2026-12-11T05:51:44.208464+00:00",
       "n": 70
+    },
+    {
+      "at": "2026-12-11T15:51:36.308721+00:00",
+      "n": 70
     }
   ],
   "champions": [
@@ -27021,6 +27306,10 @@
     {
       "season": 23,
       "champion": "cashback"
+    },
+    {
+      "season": 24,
+      "champion": "marketplace"
     }
   ],
   "season_results": {
@@ -28965,6 +29254,94 @@
         "itshnik",
         "pvz"
       ]
+    },
+    "24": {
+      "season": 24,
+      "theme": null,
+      "champion": "marketplace",
+      "runner_up": "ipotechnik",
+      "champ_kills": 3,
+      "growth": 2.31,
+      "qualified": [
+        "bug",
+        "marketplace",
+        "boomer",
+        "toxic"
+      ],
+      "wildcards": [],
+      "top_eaters": [
+        [
+          "marketplace",
+          7
+        ],
+        [
+          "ipotechnik",
+          5
+        ],
+        [
+          "toxic",
+          4
+        ]
+      ],
+      "fans": [
+        [
+          "like",
+          5
+        ]
+      ],
+      "titles": 1,
+      "final_video": "ft1TgtkqcGo",
+      "posted": false,
+      "pool": [
+        "promokod",
+        "spam",
+        "sozvon",
+        "sigma",
+        "cringe",
+        "deploy",
+        "courier",
+        "ipotechnik",
+        "jun",
+        "neuronka",
+        "ficha",
+        "itshnik",
+        "zoomer",
+        "deadline",
+        "merkuriy",
+        "boomer",
+        "timlid",
+        "bug",
+        "podpiska",
+        "hater",
+        "bot",
+        "miner",
+        "tarolog",
+        "marketplace",
+        "komissiya",
+        "zhdun",
+        "pvz",
+        "vibecoder",
+        "crush",
+        "autopay",
+        "hype",
+        "selfemp",
+        "kriptan",
+        "senior",
+        "energetik",
+        "cashback",
+        "streamer",
+        "shlyopa",
+        "freelancer",
+        "toxic",
+        "like",
+        "dushnila",
+        "skuf",
+        "deepfake",
+        "hr",
+        "coach",
+        "numerolog",
+        "captcha"
+      ]
     }
   },
   "season_themes": {
@@ -29490,7 +29867,15 @@
     "c_start_t2",
     "c_last_1",
     "doctor_paranoia",
-    "c_wint_1"
+    "c_wint_1",
+    "c_start_r1",
+    "final_nervous",
+    "cn_ipotechnik",
+    "c_multi_2",
+    "c_two_1",
+    "c_close_3",
+    "cn_marketplace",
+    "c_win_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
