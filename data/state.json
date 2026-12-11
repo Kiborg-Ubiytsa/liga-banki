@@ -24149,7 +24149,7 @@
         "likes": 13,
         "comments": 1,
         "averageViewDuration": 12,
-        "averageViewPercentage": 47.22,
+        "averageViewPercentage": 47.32,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -24199,6 +24199,15 @@
           "comments": 1,
           "averageViewDuration": 12,
           "averageViewPercentage": 47.22,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-11T05:51:43.555560+00:00",
+          "views": 929,
+          "likes": 13,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 47.32,
           "subscribersGained": 0
         }
       ],
@@ -24369,11 +24378,11 @@
         "stock": 125
       },
       "metrics": {
-        "views": 1021,
+        "views": 1022,
         "likes": 9,
         "comments": 1,
         "averageViewDuration": 15,
-        "averageViewPercentage": 57.07,
+        "averageViewPercentage": 58.46,
         "subscribersGained": 2
       },
       "snapshots": [
@@ -24418,12 +24427,22 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 57.07,
           "subscribersGained": 2
+        },
+        {
+          "at": "2026-12-11T05:51:43.692557+00:00",
+          "views": 1022,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 58.46,
+          "subscribersGained": 2
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ФРИЛАНСЕР vs САМОЗАНЯТЫЙ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 937."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.4848
     },
     {
       "video_id": "ZJkGglkYyOM",
@@ -24563,7 +24582,10 @@
       "metrics": {
         "views": 9,
         "likes": 0,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 23,
+        "averageViewPercentage": 118.17,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -24595,6 +24617,15 @@
           "views": 9,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-11T05:51:43.807061+00:00",
+          "views": 9,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 23,
+          "averageViewPercentage": 118.17,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -24770,7 +24801,10 @@
       "metrics": {
         "views": 1103,
         "likes": 9,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 55.14,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -24796,6 +24830,15 @@
           "views": 1103,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-12-11T05:51:43.917899+00:00",
+          "views": 1103,
+          "likes": 9,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 55.14,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -24983,8 +25026,8 @@
         "stock": 125
       },
       "metrics": {
-        "views": 504,
-        "likes": 1,
+        "views": 564,
+        "likes": 2,
         "comments": 1
       },
       "snapshots": [
@@ -25004,6 +25047,12 @@
           "at": "2026-12-10T15:51:55.165674+00:00",
           "views": 504,
           "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-11T05:51:43.951574+00:00",
+          "views": 564,
+          "likes": 2,
           "comments": 1
         }
       ],
@@ -25146,7 +25195,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 303,
+        "views": 304,
         "likes": 2,
         "comments": 1
       },
@@ -25160,6 +25209,12 @@
         {
           "at": "2026-12-10T15:51:55.236649+00:00",
           "views": 303,
+          "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-11T05:51:44.009119+00:00",
+          "views": 304,
           "likes": 2,
           "comments": 1
         }
@@ -25312,8 +25367,8 @@
         "stock": 124
       },
       "metrics": {
-        "views": 360,
-        "likes": 4,
+        "views": 386,
+        "likes": 5,
         "comments": 1
       },
       "snapshots": [
@@ -25321,6 +25376,12 @@
           "at": "2026-12-10T15:51:55.299324+00:00",
           "views": 360,
           "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-11T05:51:44.043273+00:00",
+          "views": 386,
+          "likes": 5,
           "comments": 1
         }
       ],
@@ -25463,6 +25524,166 @@
           "c_win_5"
         ],
         "stock": 124
+      },
+      "metrics": {
+        "views": 290,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-11T05:51:44.079035+00:00",
+          "views": 290,
+          "likes": 1,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: СОЦСЕТИ vs ФИНАНСЫ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "ymilJN2wu9E",
+      "episode": "Сезон 24 · отбор #4",
+      "title": "Соцсети против Финансов: стенка на стенку #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "normal",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "toxic",
+        "runner_up": "promokod",
+        "duration": 27.366666666666667,
+        "seed": 765005,
+        "drama": 5.62,
+        "champ_rank": 3,
+        "champ_kills": 4,
+        "growth": 2.04,
+        "kills": {
+          "autopay": 1,
+          "streamer": 1,
+          "toxic": 4,
+          "promokod": 1
+        },
+        "eliminated": [
+          "spam",
+          "autopay",
+          "kriptan",
+          "like",
+          "streamer",
+          "miner",
+          "promokod"
+        ],
+        "format": "team",
+        "qualifier": "toxic",
+        "survivors": [
+          "toxic"
+        ],
+        "outcome": "0",
+        "win_team": 0,
+        "fight_t": 20.07,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "СМУЗИ!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t2",
+            "base": "c_start_t2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.98
+          },
+          {
+            "id": "c_last_1",
+            "base": "c_last_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 9.6,
+            "dur": 2.62
+          },
+          {
+            "id": "doctor_paranoia",
+            "base": "doctor_paranoia",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 12.469999999999999,
+            "dur": 6.55
+          },
+          {
+            "id": "c_wint_1",
+            "base": "c_wint_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 22.26666666666667,
+            "dur": 3.17
+          }
+        ]
+      },
+      "published": "2026-12-11T05:56:29.441874+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s24e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "ymilJN2wu9E",
+          "url": "https://youtube.com/shorts/ymilJN2wu9E"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 24 · отбор #4 · Соцсети против Финансов · локация: банка варенья.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nСоцсети: Спам, Лайк, Токсик, Стример.\nФинансы: Автоплатёж, Промокод, Майнер, Криптан.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930.\n\nСезон 24\nВ финале: Баг, Маркетплейс, Бумер\nБольше всех съели: Маркетплейс (4), Баг (1), Дедлайн (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "стенка на стенку",
+          "команда на команду",
+          "Спам",
+          "Лайк",
+          "Токсик",
+          "Автоплатёж",
+          "Стример",
+          "Промокод"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Соцсети против Финансов",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_t2 → комментатор c_last_1 → анекдот doctor_paranoia → комментатор c_wint_1",
+        "ids": [
+          "c_start_t2",
+          "c_last_1",
+          "doctor_paranoia",
+          "c_wint_1"
+        ],
+        "stock": 123
       }
     }
   ],
@@ -25599,8 +25820,8 @@
         11.495800000000001
       ],
       "team": [
-        9.0503,
-        9.9497
+        9.5351,
+        10.4649
       ]
     },
     "length": {
@@ -25609,8 +25830,8 @@
         16.146900000000006
       ],
       "normal": [
-        10.127800000000002,
-        10.872199999999998
+        10.612600000000002,
+        11.387399999999998
       ],
       "loose": [
         10.684,
@@ -25627,8 +25848,8 @@
         14.299700000000003
       ],
       "stakes": [
-        14.296400000000002,
-        14.703599999999996
+        14.781200000000002,
+        15.218799999999996
       ]
     },
     "slot": {
@@ -25637,15 +25858,15 @@
         20.2609
       ],
       "midday": [
-        18.9258,
-        19.074199999999998
+        19.4106,
+        19.589399999999998
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 24,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "promokod",
       "spam",
@@ -25699,7 +25920,8 @@
     "qualified": [
       "bug",
       "marketplace",
-      "boomer"
+      "boomer",
+      "toxic"
     ],
     "season_kills": {
       "bug": 1,
@@ -25713,7 +25935,15 @@
       "marketplace": 4,
       "sozvon": 0,
       "boomer": 1,
-      "zoomer": 0
+      "zoomer": 0,
+      "spam": 0,
+      "like": 0,
+      "toxic": 4,
+      "autopay": 1,
+      "streamer": 1,
+      "promokod": 1,
+      "miner": 0,
+      "kriptan": 0
     },
     "eliminated": [
       "ficha",
@@ -25724,7 +25954,14 @@
       "ipotechnik",
       "deadline",
       "selfemp",
-      "zoomer"
+      "zoomer",
+      "spam",
+      "autopay",
+      "kriptan",
+      "like",
+      "streamer",
+      "miner",
+      "promokod"
     ],
     "champion": null,
     "theme": null,
@@ -25819,6 +26056,28 @@
         ],
         "boss": null,
         "announced": "O0TLOqsKMEw"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "deadline",
+          "bug",
+          "podpiska",
+          "promokod",
+          "ipotechnik",
+          "neuronka",
+          "streamer",
+          "selfemp",
+          "toxic",
+          "marketplace",
+          "autopay",
+          "boomer"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "ymilJN2wu9E"
       }
     },
     "used": [
@@ -25845,11 +26104,9 @@
     ],
     "announced": true
   },
-  "fan_votes": {
-    "like": 4
-  },
+  "fan_votes": {},
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
@@ -25889,10 +26146,10 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 22,
-      "wins": 1,
-      "kills": 21,
-      "finals": 1,
+      "fights": 23,
+      "wins": 2,
+      "kills": 25,
+      "finals": 2,
       "titles": 0
     },
     "deepfake": {
@@ -25910,7 +26167,7 @@
       "titles": 0
     },
     "kriptan": {
-      "fights": 22,
+      "fights": 23,
       "wins": 0,
       "kills": 17,
       "finals": 0,
@@ -25959,9 +26216,9 @@
       "titles": 2
     },
     "streamer": {
-      "fights": 29,
+      "fights": 30,
       "wins": 0,
-      "kills": 25,
+      "kills": 26,
       "finals": 0,
       "titles": 0,
       "votes": 1
@@ -26030,9 +26287,9 @@
       "titles": 1
     },
     "autopay": {
-      "fights": 23,
+      "fights": 24,
       "wins": 3,
-      "kills": 16,
+      "kills": 17,
       "finals": 2,
       "titles": 1,
       "votes": 1
@@ -26052,7 +26309,7 @@
       "titles": 0
     },
     "miner": {
-      "fights": 19,
+      "fights": 20,
       "wins": 2,
       "kills": 11,
       "finals": 1,
@@ -26150,26 +26407,26 @@
       "titles": 1
     },
     "spam": {
-      "fights": 23,
+      "fights": 24,
       "wins": 0,
       "kills": 14,
       "finals": 0,
       "titles": 0
     },
     "promokod": {
-      "fights": 17,
+      "fights": 18,
       "wins": 0,
-      "kills": 13,
+      "kills": 14,
       "finals": 0,
       "titles": 0
     },
     "like": {
-      "fights": 22,
+      "fights": 23,
       "wins": 5,
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 94
+      "votes": 95
     },
     "captcha": {
       "fights": 25,
@@ -26665,6 +26922,10 @@
     },
     {
       "at": "2026-12-10T15:51:55.548761+00:00",
+      "n": 70
+    },
+    {
+      "at": "2026-12-11T05:51:44.208464+00:00",
       "n": 70
     }
   ],
@@ -29225,7 +29486,11 @@
     "c_contact_3",
     "c_close_1",
     "cn_boomer",
-    "c_win_5"
+    "c_win_5",
+    "c_start_t2",
+    "c_last_1",
+    "doctor_paranoia",
+    "c_wint_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
