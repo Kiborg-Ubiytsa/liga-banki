@@ -26076,13 +26076,23 @@
           "averageViewDuration": 14,
           "averageViewPercentage": 50.470000000000006,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-15T15:51:32.841587+00:00",
+          "views": 273,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 50.470000000000006,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
       ],
       "votes_counted": true,
-      "reward": 0.2356
+      "reward": 0.2356,
+      "final": true
     },
     {
       "video_id": "ft1TgtkqcGo",
@@ -26331,6 +26341,15 @@
           "averageViewDuration": 6,
           "averageViewPercentage": 16.32,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-15T15:51:33.027888+00:00",
+          "views": 1,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 6,
+          "averageViewPercentage": 16.32,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -26528,12 +26547,22 @@
           "averageViewDuration": 2,
           "averageViewPercentage": 13.77,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-15T15:51:33.208536+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 2,
+          "averageViewPercentage": 13.77,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: АЙТИШНИКИ vs МИСТИКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 929."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2025
     },
     {
       "video_id": "oVGsOQug-XM",
@@ -26719,6 +26748,15 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 83.18,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-15T15:51:33.390498+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 83.18,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -26862,7 +26900,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1125,
+        "views": 1149,
         "likes": 9,
         "comments": 1
       },
@@ -26888,6 +26926,12 @@
         {
           "at": "2026-12-15T05:51:30.646352+00:00",
           "views": 1125,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-15T15:51:33.444277+00:00",
+          "views": 1149,
           "likes": 9,
           "comments": 1
         }
@@ -27045,7 +27089,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 619,
+        "views": 640,
         "likes": 1,
         "comments": 2
       },
@@ -27065,6 +27109,12 @@
         {
           "at": "2026-12-15T05:51:30.703549+00:00",
           "views": 619,
+          "likes": 1,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-15T15:51:33.551369+00:00",
+          "views": 640,
           "likes": 1,
           "comments": 2
         }
@@ -27246,7 +27296,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 183,
+        "views": 269,
         "likes": 0,
         "comments": 1
       },
@@ -27260,6 +27310,12 @@
         {
           "at": "2026-12-15T05:51:30.750110+00:00",
           "views": 183,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-15T15:51:33.623474+00:00",
+          "views": 269,
           "likes": 0,
           "comments": 1
         }
@@ -27421,7 +27477,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 0,
+        "views": 2,
         "likes": 0,
         "comments": 1
       },
@@ -27429,6 +27485,12 @@
         {
           "at": "2026-12-15T05:51:30.799823+00:00",
           "views": 0,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-15T15:51:33.708627+00:00",
+          "views": 2,
           "likes": 0,
           "comments": 1
         }
@@ -27575,6 +27637,159 @@
           "c_winb_2"
         ],
         "stock": 123
+      },
+      "metrics": {
+        "views": 1089,
+        "likes": 9,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-15T15:51:33.784208+00:00",
+          "views": 1089,
+          "likes": 9,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ПОДПИСКА vs СПАМ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 926."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "OBC8tuHO8f4",
+      "episode": "Сезон 26 · отбор #3",
+      "title": "Подписка против Спама — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "loose",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": true,
+      "result": {
+        "winner": "podpiska",
+        "runner_up": "spam",
+        "duration": 21.366666666666667,
+        "seed": 908795,
+        "drama": 1.83,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.19,
+        "kills": {
+          "podpiska": 1
+        },
+        "eliminated": [
+          "spam"
+        ],
+        "format": "duel",
+        "qualifier": "podpiska",
+        "survivors": [
+          "podpiska"
+        ],
+        "outcome": "podpiska",
+        "win_team": null,
+        "fight_t": 14.07,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d3",
+            "base": "c_start_d3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.76
+          },
+          {
+            "id": "beer_salary",
+            "base": "beer_salary",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.243333333333333,
+            "dur": 6.46
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 10.799999999999999,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_podpiska",
+            "base": "cn_podpiska",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 16.26666666666667,
+            "dur": 0.59
+          },
+          {
+            "id": "c_win_2",
+            "base": "c_win_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 16.90666666666667,
+            "dur": 2.89
+          }
+        ]
+      },
+      "published": "2026-12-15T15:55:55.869321+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s26e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "OBC8tuHO8f4",
+          "url": "https://youtube.com/shorts/OBC8tuHO8f4"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 26 · отбор #3 · Подписка против Спама · локация: бабушкина кастрюля.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Подписка (продлится автоматически) и Спам (появляется везде).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС МАЙНЕР vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 925.\n\nСезон 26\nВ финале: Нейронка, Комиссия\nБольше всех съели: Комиссия (10), Нейронка (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Подписка",
+          "Спам"
+        ],
+        "comment": "⏭ Следующий бой: БОСС МАЙНЕР vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 925."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Подписка против Спама",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d3 → анекдот beer_salary → комментатор c_close_1 → имя cn_podpiska → комментатор c_win_2",
+        "ids": [
+          "c_start_d3",
+          "beer_salary",
+          "c_close_1",
+          "cn_podpiska",
+          "c_win_2"
+        ],
+        "stock": 122
       }
     }
   ],
@@ -27703,8 +27918,8 @@
     },
     "format": {
       "duel": [
-        13.8861,
-        10.1139
+        14.088600000000001,
+        10.911399999999999
       ],
       "boss": [
         12.9165,
@@ -27721,8 +27936,8 @@
         17.360800000000005
       ],
       "normal": [
-        11.915000000000003,
-        13.084999999999997
+        12.117500000000003,
+        13.882499999999997
       ],
       "loose": [
         11.303799999999999,
@@ -27739,14 +27954,14 @@
         17.7989
       ],
       "stakes": [
-        14.988700000000001,
-        16.011299999999995
+        15.191200000000002,
+        16.808799999999994
       ]
     },
     "slot": {
       "morning": [
-        20.605200000000004,
-        22.3948
+        20.807700000000004,
+        23.1923
       ],
       "midday": [
         21.252799999999997,
@@ -27757,7 +27972,7 @@
   "insights": [],
   "league": {
     "season": 26,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "streamer",
       "komissiya",
@@ -27810,7 +28025,8 @@
     ],
     "qualified": [
       "neuronka",
-      "komissiya"
+      "komissiya",
+      "podpiska"
     ],
     "season_kills": {
       "vibecoder": 0,
@@ -27825,7 +28041,9 @@
       "ficha": 0,
       "hr": 0,
       "courier": 0,
-      "selfemp": 0
+      "selfemp": 0,
+      "podpiska": 1,
+      "spam": 0
     },
     "eliminated": [
       "vibecoder",
@@ -27838,7 +28056,8 @@
       "hype",
       "sozvon",
       "selfemp",
-      "hr"
+      "hr",
+      "spam"
     ],
     "champion": null,
     "theme": null,
@@ -27904,6 +28123,47 @@
         "team_names": null,
         "boss": null,
         "announced": "MX_Ll3kdf-s"
+      },
+      "4": {
+        "format": "boss",
+        "ids": [
+          "zoomer",
+          "crush",
+          "captcha",
+          "deploy",
+          "sigma",
+          "boomer",
+          "merkuriy",
+          "itshnik",
+          "deadline",
+          "skuf",
+          "miner"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "miner",
+        "announced": "OBC8tuHO8f4"
       }
     },
     "used": [
@@ -27921,15 +28181,26 @@
       "courier",
       "selfemp",
       "podpiska",
-      "spam"
+      "spam",
+      "zoomer",
+      "crush",
+      "captcha",
+      "deploy",
+      "sigma",
+      "boomer",
+      "merkuriy",
+      "itshnik",
+      "deadline",
+      "skuf",
+      "miner"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 6
+    "like": 7
   },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
@@ -28153,10 +28424,10 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 29,
-      "wins": 3,
-      "kills": 28,
-      "finals": 2,
+      "fights": 30,
+      "wins": 4,
+      "kills": 29,
+      "finals": 3,
       "titles": 1
     },
     "energetik": {
@@ -28230,7 +28501,7 @@
       "titles": 1
     },
     "spam": {
-      "fights": 25,
+      "fights": 26,
       "wins": 0,
       "kills": 14,
       "finals": 0,
@@ -28249,7 +28520,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 103
+      "votes": 104
     },
     "captcha": {
       "fights": 27,
@@ -28782,6 +29053,10 @@
     {
       "at": "2026-12-15T05:51:30.984496+00:00",
       "n": 74
+    },
+    {
+      "at": "2026-12-15T15:51:33.944400+00:00",
+      "n": 75
     }
   ],
   "champions": [
@@ -31572,7 +31847,12 @@
     "c_win_5",
     "c_start_b3",
     "aquarium_fish",
-    "c_winb_2"
+    "c_winb_2",
+    "c_start_d3",
+    "beer_salary",
+    "c_close_1",
+    "cn_podpiska",
+    "c_win_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
