@@ -25788,7 +25788,7 @@
         "likes": 1,
         "comments": 1,
         "averageViewDuration": 11,
-        "averageViewPercentage": 65,
+        "averageViewPercentage": 64.97,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -25851,13 +25851,23 @@
           "averageViewDuration": 11,
           "averageViewPercentage": 65,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-15T05:51:29.900374+00:00",
+          "views": 355,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 64.97,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: СОЦСЕТИ vs ФИНАНСЫ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
       ],
       "votes_counted": true,
-      "reward": 0.4094
+      "reward": 0.4094,
+      "final": true
     },
     {
       "video_id": "ymilJN2wu9E",
@@ -26005,8 +26015,8 @@
         "views": 274,
         "likes": 0,
         "comments": 1,
-        "averageViewDuration": 12,
-        "averageViewPercentage": 45.73,
+        "averageViewDuration": 14,
+        "averageViewPercentage": 50.470000000000006,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -26056,6 +26066,15 @@
           "comments": 1,
           "averageViewDuration": 12,
           "averageViewPercentage": 45.73,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-15T05:51:30.076177+00:00",
+          "views": 273,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 50.470000000000006,
           "subscribersGained": 1
         }
       ],
@@ -26303,12 +26322,22 @@
           "averageViewDuration": 6,
           "averageViewPercentage": 16.32,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-15T05:51:30.279779+00:00",
+          "views": 1,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 6,
+          "averageViewPercentage": 16.32,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 24! Угадал чемпиона? Сезон 25 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2075
     },
     {
       "video_id": "8WVBp9wWmHY",
@@ -26455,7 +26484,10 @@
       "metrics": {
         "views": 3,
         "likes": 0,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 2,
+        "averageViewPercentage": 13.77,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -26487,6 +26519,15 @@
           "views": 2,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-15T05:51:30.435049+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 2,
+          "averageViewPercentage": 13.77,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -26640,7 +26681,10 @@
       "metrics": {
         "views": 3,
         "likes": 0,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 18,
+        "averageViewPercentage": 83.18,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -26666,6 +26710,15 @@
           "views": 3,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-15T05:51:30.603744+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 83.18,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -26809,7 +26862,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1110,
+        "views": 1125,
         "likes": 9,
         "comments": 1
       },
@@ -26829,6 +26882,12 @@
         {
           "at": "2026-12-14T15:51:32.209114+00:00",
           "views": 1110,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-15T05:51:30.646352+00:00",
+          "views": 1125,
           "likes": 9,
           "comments": 1
         }
@@ -26986,7 +27045,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 581,
+        "views": 619,
         "likes": 1,
         "comments": 2
       },
@@ -27000,6 +27059,12 @@
         {
           "at": "2026-12-14T15:51:32.264299+00:00",
           "views": 581,
+          "likes": 1,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-15T05:51:30.703549+00:00",
+          "views": 619,
           "likes": 1,
           "comments": 2
         }
@@ -27181,7 +27246,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 148,
+        "views": 183,
         "likes": 0,
         "comments": 1
       },
@@ -27189,6 +27254,12 @@
         {
           "at": "2026-12-14T15:51:32.332412+00:00",
           "views": 148,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-15T05:51:30.750110+00:00",
+          "views": 183,
           "likes": 0,
           "comments": 1
         }
@@ -27348,7 +27419,163 @@
         "итоги сезона 25",
         "анонс сезона 26",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-15T05:51:30.799823+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС КОМИССИЯ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 926."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "MX_Ll3kdf-s",
+      "episode": "Сезон 26 · отбор #2",
+      "title": "Босс Комиссия против десятерых: выстоит? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "tight",
+        "opening": "bet",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "komissiya",
+        "runner_up": "hr",
+        "duration": 22.333333333333332,
+        "seed": 828700,
+        "drama": 8.22,
+        "champ_rank": 10,
+        "champ_kills": 10,
+        "growth": 1.41,
+        "kills": {
+          "komissiya": 10
+        },
+        "eliminated": [
+          "courier",
+          "ficha",
+          "shlyopa",
+          "numerolog",
+          "jun",
+          "zhdun",
+          "hype",
+          "sozvon",
+          "selfemp",
+          "hr"
+        ],
+        "format": "boss",
+        "qualifier": "komissiya",
+        "survivors": [
+          "komissiya"
+        ],
+        "outcome": "boss",
+        "win_team": 0,
+        "fight_t": 15.03,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b3",
+            "base": "c_start_b3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.18
+          },
+          {
+            "id": "aquarium_fish",
+            "base": "aquarium_fish",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.6633333333333336,
+            "dur": 8.26
+          },
+          {
+            "id": "c_winb_2",
+            "base": "c_winb_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 17.233333333333334,
+            "dur": 3.04
+          }
+        ]
+      },
+      "published": "2026-12-15T05:56:49.608952+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s26e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "MX_Ll3kdf-s",
+          "url": "https://youtube.com/shorts/MX_Ll3kdf-s"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 26 · отбор #2 · Босс Комиссия против десятерых · локация: старый аквариум.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Комиссия. Толпа: Созвон, Хайп, Нумеролог, Ждун, Джун, Шлёпа, Фича, Эйчар, Курьер, Самозанятый.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: ПОДПИСКА vs СПАМ. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 926.\n\nСезон 26\nВ финале: Нейронка\nБольше всех съели: Нейронка (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Созвон",
+          "Хайп",
+          "Нумеролог",
+          "Ждун",
+          "Комиссия",
+          "Джун"
+        ],
+        "comment": "⏭ Следующий бой: ПОДПИСКА vs СПАМ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 926."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Комиссия против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b3 → анекдот aquarium_fish → комментатор c_winb_2",
+        "ids": [
+          "c_start_b3",
+          "aquarium_fish",
+          "c_winb_2"
+        ],
+        "stock": 123
+      }
     }
   ],
   "bandit": {
@@ -27498,8 +27725,8 @@
         13.084999999999997
       ],
       "loose": [
-        11.0963,
-        13.903699999999999
+        11.303799999999999,
+        14.6962
       ]
     },
     "opening": {
@@ -27512,8 +27739,8 @@
         17.7989
       ],
       "stakes": [
-        14.781200000000002,
-        15.218799999999996
+        14.988700000000001,
+        16.011299999999995
       ]
     },
     "slot": {
@@ -27522,15 +27749,15 @@
         22.3948
       ],
       "midday": [
-        21.045299999999997,
-        20.9547
+        21.252799999999997,
+        21.7472
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 26,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "streamer",
       "komissiya",
@@ -27582,14 +27809,36 @@
       "cringe"
     ],
     "qualified": [
-      "neuronka"
+      "neuronka",
+      "komissiya"
     ],
     "season_kills": {
       "vibecoder": 0,
-      "neuronka": 1
+      "neuronka": 1,
+      "sozvon": 0,
+      "hype": 0,
+      "numerolog": 0,
+      "zhdun": 0,
+      "komissiya": 10,
+      "jun": 0,
+      "shlyopa": 0,
+      "ficha": 0,
+      "hr": 0,
+      "courier": 0,
+      "selfemp": 0
     },
     "eliminated": [
-      "vibecoder"
+      "vibecoder",
+      "courier",
+      "ficha",
+      "shlyopa",
+      "numerolog",
+      "jun",
+      "zhdun",
+      "hype",
+      "sozvon",
+      "selfemp",
+      "hr"
     ],
     "champion": null,
     "theme": null,
@@ -27644,6 +27893,17 @@
         ],
         "boss": "komissiya",
         "announced": "yNkVoynd1vE"
+      },
+      "3": {
+        "format": "duel",
+        "ids": [
+          "podpiska",
+          "spam"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "announced": "MX_Ll3kdf-s"
       }
     },
     "used": [
@@ -27659,19 +27919,21 @@
       "ficha",
       "hr",
       "courier",
-      "selfemp"
+      "selfemp",
+      "podpiska",
+      "spam"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 5
+    "like": 6
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
-      "fights": 21,
+      "fights": 22,
       "wins": 2,
       "kills": 21,
       "finals": 2,
@@ -27700,7 +27962,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 24,
+      "fights": 25,
       "wins": 3,
       "kills": 29,
       "finals": 3,
@@ -27742,7 +28004,7 @@
       "titles": 0
     },
     "hr": {
-      "fights": 25,
+      "fights": 26,
       "wins": 2,
       "kills": 13,
       "finals": 2,
@@ -27763,14 +28025,14 @@
       "titles": 0
     },
     "jun": {
-      "fights": 27,
+      "fights": 28,
       "wins": 4,
       "kills": 41,
       "finals": 4,
       "titles": 0
     },
     "numerolog": {
-      "fights": 25,
+      "fights": 26,
       "wins": 7,
       "kills": 49,
       "finals": 4,
@@ -27792,7 +28054,7 @@
       "titles": 0
     },
     "ficha": {
-      "fights": 24,
+      "fights": 25,
       "wins": 1,
       "kills": 17,
       "finals": 1,
@@ -27820,7 +28082,7 @@
       "titles": 1
     },
     "zhdun": {
-      "fights": 23,
+      "fights": 24,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -27834,7 +28096,7 @@
       "titles": 3
     },
     "shlyopa": {
-      "fights": 25,
+      "fights": 26,
       "wins": 3,
       "kills": 20,
       "finals": 3,
@@ -27877,7 +28139,7 @@
       "titles": 1
     },
     "selfemp": {
-      "fights": 26,
+      "fights": 27,
       "wins": 5,
       "kills": 23,
       "finals": 4,
@@ -27905,7 +28167,7 @@
       "titles": 0
     },
     "courier": {
-      "fights": 30,
+      "fights": 31,
       "wins": 2,
       "kills": 25,
       "finals": 2,
@@ -27926,10 +28188,10 @@
       "titles": 1
     },
     "komissiya": {
-      "fights": 18,
-      "wins": 2,
-      "kills": 13,
-      "finals": 2,
+      "fights": 19,
+      "wins": 3,
+      "kills": 23,
+      "finals": 3,
       "titles": 0
     },
     "bot": {
@@ -27987,7 +28249,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 102
+      "votes": 103
     },
     "captcha": {
       "fights": 27,
@@ -28515,6 +28777,10 @@
     },
     {
       "at": "2026-12-14T15:51:32.541458+00:00",
+      "n": 74
+    },
+    {
+      "at": "2026-12-15T05:51:30.984496+00:00",
       "n": 74
     }
   ],
@@ -31303,7 +31569,10 @@
     "c_close_3",
     "c_boost_1",
     "cn_neuronka",
-    "c_win_5"
+    "c_win_5",
+    "c_start_b3",
+    "aquarium_fish",
+    "c_winb_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -31330,6 +31599,7 @@
     "boomer|zoomer",
     "hater|like",
     "hr|jun",
-    "neuronka|vibecoder"
+    "neuronka|vibecoder",
+    "podpiska|spam"
   ]
 }
