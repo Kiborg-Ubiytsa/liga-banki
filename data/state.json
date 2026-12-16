@@ -26350,13 +26350,23 @@
           "averageViewDuration": 6,
           "averageViewPercentage": 16.32,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-16T05:51:42.528860+00:00",
+          "views": 1,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 6,
+          "averageViewPercentage": 16.32,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 24! Угадал чемпиона? Сезон 25 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 930."
       ],
       "votes_counted": true,
-      "reward": 0.2075
+      "reward": 0.2075,
+      "final": true
     },
     {
       "video_id": "8WVBp9wWmHY",
@@ -26550,6 +26560,15 @@
         },
         {
           "at": "2026-12-15T15:51:33.208536+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 2,
+          "averageViewPercentage": 13.77,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-16T05:51:42.665104+00:00",
           "views": 2,
           "likes": 0,
           "comments": 1,
@@ -26757,12 +26776,22 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 83.18,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-16T05:51:42.794333+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 83.18,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ЭЙЧАР vs ДЖУН. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 929."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.744
     },
     {
       "video_id": "5ZDN8xt67fA",
@@ -26900,9 +26929,12 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1149,
-        "likes": 9,
-        "comments": 1
+        "views": 1154,
+        "likes": 10,
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 73.76,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -26934,6 +26966,15 @@
           "views": 1149,
           "likes": 9,
           "comments": 1
+        },
+        {
+          "at": "2026-12-16T05:51:42.917885+00:00",
+          "views": 1154,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 73.76,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -27089,9 +27130,12 @@
         "stock": 123
       },
       "metrics": {
-        "views": 640,
+        "views": 653,
         "likes": 1,
-        "comments": 2
+        "comments": 2,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 66.86,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -27117,6 +27161,15 @@
           "views": 640,
           "likes": 1,
           "comments": 2
+        },
+        {
+          "at": "2026-12-16T05:51:43.040679+00:00",
+          "views": 653,
+          "likes": 1,
+          "comments": 2,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 66.86,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -27296,7 +27349,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 269,
+        "views": 317,
         "likes": 0,
         "comments": 1
       },
@@ -27316,6 +27369,12 @@
         {
           "at": "2026-12-15T15:51:33.623474+00:00",
           "views": 269,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-16T05:51:43.084787+00:00",
+          "views": 317,
           "likes": 0,
           "comments": 1
         }
@@ -27493,6 +27552,12 @@
           "views": 2,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-16T05:51:43.147853+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -27639,7 +27704,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1089,
+        "views": 1163,
         "likes": 9,
         "comments": 1
       },
@@ -27647,6 +27712,12 @@
         {
           "at": "2026-12-15T15:51:33.784208+00:00",
           "views": 1089,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-16T05:51:43.199108+00:00",
+          "views": 1163,
           "likes": 9,
           "comments": 1
         }
@@ -27790,6 +27861,180 @@
           "c_win_2"
         ],
         "stock": 122
+      },
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-16T05:51:43.257847+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС МАЙНЕР vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 925."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "fNY-lqLpDAo",
+      "episode": "Сезон 26 · отбор #4",
+      "title": "Босс Майнер против десятерых. На кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": true,
+      "result": {
+        "winner": "miner",
+        "runner_up": "itshnik",
+        "duration": 22.3,
+        "seed": 14643,
+        "drama": 5.25,
+        "champ_rank": 10,
+        "champ_kills": 10,
+        "growth": 1.44,
+        "kills": {
+          "miner": 10
+        },
+        "eliminated": [
+          "deploy",
+          "sigma",
+          "crush",
+          "boomer",
+          "zoomer",
+          "skuf",
+          "captcha",
+          "merkuriy",
+          "deadline",
+          "itshnik"
+        ],
+        "format": "boss",
+        "qualifier": "miner",
+        "survivors": [
+          "miner"
+        ],
+        "outcome": "boss",
+        "win_team": 0,
+        "fight_t": 15.0,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!",
+          "ОСТРЫЙ СОУС!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b2",
+            "base": "c_start_b2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.34
+          },
+          {
+            "id": "itshnik_404",
+            "base": "itshnik_404",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.8233333333333333,
+            "dur": 7.42
+          },
+          {
+            "id": "c_boost_4",
+            "base": "c_boost_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.433333333333334,
+            "dur": 2.37
+          },
+          {
+            "id": "c_winb_1",
+            "base": "c_winb_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 17.200000000000003,
+            "dur": 1.76
+          },
+          {
+            "id": "c_next_4",
+            "base": "c_next_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 19.110000000000003,
+            "dur": 2.91
+          }
+        ]
+      },
+      "published": "2026-12-16T05:56:02.630876+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s26e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "fNY-lqLpDAo",
+          "url": "https://youtube.com/shorts/fNY-lqLpDAo"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 26 · отбор #4 · Босс Майнер против десятерых · локация: банка варенья.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Майнер. Толпа: Зумер, Краш, Капча, Деплой, Сигма, Бумер, Меркурий, Айтишник, Дедлайн, Скуф.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924.\n\nСезон 26\nВ финале: Нейронка, Комиссия, Подписка\nБольше всех съели: Комиссия (10), Нейронка (1), Подписка (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Зумер",
+          "Краш",
+          "Капча",
+          "Деплой",
+          "Сигма",
+          "Бумер"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Майнер против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b2 → анекдот itshnik_404 → комментатор c_boost_4 → комментатор c_winb_1 → комментатор c_next_4",
+        "ids": [
+          "c_start_b2",
+          "itshnik_404",
+          "c_boost_4",
+          "c_winb_1",
+          "c_next_4"
+        ],
+        "stock": 122
       }
     }
   ],
@@ -27926,14 +28171,14 @@
         12.0835
       ],
       "team": [
-        10.3344,
-        11.6656
+        11.0784,
+        11.9216
       ]
     },
     "length": {
       "tight": [
-        19.6392,
-        17.360800000000005
+        20.3832,
+        17.616800000000005
       ],
       "normal": [
         12.117500000000003,
@@ -27950,8 +28195,8 @@
         11.331800000000001
       ],
       "versus": [
-        18.2011,
-        17.7989
+        18.9451,
+        18.0549
       ],
       "stakes": [
         15.191200000000002,
@@ -27964,15 +28209,15 @@
         23.1923
       ],
       "midday": [
-        21.252799999999997,
-        21.7472
+        21.996799999999997,
+        22.0032
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 26,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "streamer",
       "komissiya",
@@ -28026,7 +28271,8 @@
     "qualified": [
       "neuronka",
       "komissiya",
-      "podpiska"
+      "podpiska",
+      "miner"
     ],
     "season_kills": {
       "vibecoder": 0,
@@ -28043,7 +28289,18 @@
       "courier": 0,
       "selfemp": 0,
       "podpiska": 1,
-      "spam": 0
+      "spam": 0,
+      "zoomer": 0,
+      "crush": 0,
+      "captcha": 0,
+      "deploy": 0,
+      "sigma": 0,
+      "boomer": 0,
+      "merkuriy": 0,
+      "itshnik": 0,
+      "deadline": 0,
+      "skuf": 0,
+      "miner": 10
     },
     "eliminated": [
       "vibecoder",
@@ -28057,7 +28314,17 @@
       "sozvon",
       "selfemp",
       "hr",
-      "spam"
+      "spam",
+      "deploy",
+      "sigma",
+      "crush",
+      "boomer",
+      "zoomer",
+      "skuf",
+      "captcha",
+      "merkuriy",
+      "deadline",
+      "itshnik"
     ],
     "champion": null,
     "theme": null,
@@ -28164,6 +28431,28 @@
         ],
         "boss": "miner",
         "announced": "OBC8tuHO8f4"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "podpiska",
+          "toxic",
+          "autopay",
+          "ficha",
+          "kriptan",
+          "crush",
+          "promokod",
+          "komissiya",
+          "zoomer",
+          "neuronka",
+          "bug",
+          "miner"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "fNY-lqLpDAo"
       }
     },
     "used": [
@@ -28197,10 +28486,10 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 7
+    "like": 8
   },
   "season_votes": {
-    "like": 3
+    "like": 4
   },
   "career": {
     "hype": {
@@ -28212,7 +28501,7 @@
       "votes": 1
     },
     "itshnik": {
-      "fights": 17,
+      "fights": 18,
       "wins": 0,
       "kills": 11,
       "finals": 0,
@@ -28254,7 +28543,7 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 22,
+      "fights": 23,
       "wins": 1,
       "kills": 17,
       "finals": 1,
@@ -28282,14 +28571,14 @@
       "titles": 0
     },
     "deploy": {
-      "fights": 28,
+      "fights": 29,
       "wins": 5,
       "kills": 38,
       "finals": 4,
       "titles": 1
     },
     "deadline": {
-      "fights": 25,
+      "fights": 26,
       "wins": 1,
       "kills": 11,
       "finals": 1,
@@ -28318,7 +28607,7 @@
       "votes": 1
     },
     "merkuriy": {
-      "fights": 23,
+      "fights": 24,
       "wins": 0,
       "kills": 11,
       "finals": 0,
@@ -28360,7 +28649,7 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 25,
+      "fights": 26,
       "wins": 4,
       "kills": 29,
       "finals": 1,
@@ -28396,17 +28685,17 @@
       "titles": 3
     },
     "boomer": {
-      "fights": 25,
+      "fights": 26,
       "wins": 4,
       "kills": 21,
       "finals": 4,
       "titles": 0
     },
     "miner": {
-      "fights": 20,
-      "wins": 2,
-      "kills": 11,
-      "finals": 1,
+      "fights": 21,
+      "wins": 3,
+      "kills": 21,
+      "finals": 2,
       "titles": 1
     },
     "selfemp": {
@@ -28480,7 +28769,7 @@
       "titles": 0
     },
     "crush": {
-      "fights": 20,
+      "fights": 21,
       "wins": 2,
       "kills": 12,
       "finals": 2,
@@ -28520,10 +28809,10 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 104
+      "votes": 105
     },
     "captcha": {
-      "fights": 27,
+      "fights": 28,
       "wins": 2,
       "kills": 19,
       "finals": 2,
@@ -28531,7 +28820,7 @@
       "votes": 1
     },
     "skuf": {
-      "fights": 25,
+      "fights": 26,
       "wins": 3,
       "kills": 17,
       "finals": 3,
@@ -29057,6 +29346,10 @@
     {
       "at": "2026-12-15T15:51:33.944400+00:00",
       "n": 75
+    },
+    {
+      "at": "2026-12-16T05:51:43.445896+00:00",
+      "n": 76
     }
   ],
   "champions": [
@@ -31852,7 +32145,12 @@
     "beer_salary",
     "c_close_1",
     "cn_podpiska",
-    "c_win_2"
+    "c_win_2",
+    "c_start_b2",
+    "itshnik_404",
+    "c_boost_4",
+    "c_winb_1",
+    "c_next_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
