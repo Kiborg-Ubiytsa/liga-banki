@@ -26575,13 +26575,23 @@
           "averageViewDuration": 2,
           "averageViewPercentage": 13.77,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-16T15:51:48.283503+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 2,
+          "averageViewPercentage": 13.77,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: АЙТИШНИКИ vs МИСТИКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 929."
       ],
       "votes_counted": true,
-      "reward": 0.2025
+      "reward": 0.2025,
+      "final": true
     },
     {
       "video_id": "oVGsOQug-XM",
@@ -26785,6 +26795,15 @@
           "averageViewDuration": 18,
           "averageViewPercentage": 83.18,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-16T15:51:48.510613+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 18,
+          "averageViewPercentage": 83.18,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -26929,7 +26948,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1154,
+        "views": 1158,
         "likes": 10,
         "comments": 1,
         "averageViewDuration": 12,
@@ -26975,12 +26994,22 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 73.76,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-16T15:51:48.710035+00:00",
+          "views": 1158,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 73.76,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС НУМЕРОЛОГ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 929."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.7368
     },
     {
       "video_id": "zawiLo5YJrI",
@@ -27130,7 +27159,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 653,
+        "views": 655,
         "likes": 1,
         "comments": 2,
         "averageViewDuration": 15,
@@ -27165,6 +27194,15 @@
         {
           "at": "2026-12-16T05:51:43.040679+00:00",
           "views": 653,
+          "likes": 1,
+          "comments": 2,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 66.86,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-16T15:51:48.891440+00:00",
+          "views": 655,
           "likes": 1,
           "comments": 2,
           "averageViewDuration": 15,
@@ -27349,7 +27387,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 317,
+        "views": 329,
         "likes": 0,
         "comments": 1
       },
@@ -27375,6 +27413,12 @@
         {
           "at": "2026-12-16T05:51:43.084787+00:00",
           "views": 317,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-16T15:51:48.964406+00:00",
+          "views": 329,
           "likes": 0,
           "comments": 1
         }
@@ -27536,7 +27580,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 2,
+        "views": 3,
         "likes": 0,
         "comments": 1
       },
@@ -27556,6 +27600,12 @@
         {
           "at": "2026-12-16T05:51:43.147853+00:00",
           "views": 2,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-16T15:51:49.061447+00:00",
+          "views": 3,
           "likes": 0,
           "comments": 1
         }
@@ -27704,7 +27754,7 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1163,
+        "views": 1165,
         "likes": 9,
         "comments": 1
       },
@@ -27718,6 +27768,12 @@
         {
           "at": "2026-12-16T05:51:43.199108+00:00",
           "views": 1163,
+          "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-16T15:51:49.143268+00:00",
+          "views": 1165,
           "likes": 9,
           "comments": 1
         }
@@ -27863,7 +27919,7 @@
         "stock": 122
       },
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 1
       },
@@ -27871,6 +27927,12 @@
         {
           "at": "2026-12-16T05:51:43.257847+00:00",
           "views": 0,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-16T15:51:49.239723+00:00",
+          "views": 1,
           "likes": 0,
           "comments": 1
         }
@@ -28035,6 +28097,185 @@
           "c_next_4"
         ],
         "stock": 122
+      },
+      "metrics": {
+        "views": 1155,
+        "likes": 5,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-16T15:51:49.313623+00:00",
+          "views": 1155,
+          "likes": 5,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "x6UvV2j1VZQ",
+      "episode": "Финал сезона 26",
+      "title": "🏆 ФИНАЛ СЕЗОНА 26: Битва двенадцати. Кто заберёт корону? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "royale",
+        "length": "tight",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": true,
+      "result": {
+        "winner": "ficha",
+        "runner_up": "miner",
+        "duration": 26.866666666666667,
+        "seed": 584468,
+        "drama": 7.19,
+        "champ_rank": 10,
+        "champ_kills": 4,
+        "growth": 1.97,
+        "kills": {
+          "komissiya": 1,
+          "zoomer": 2,
+          "bug": 2,
+          "ficha": 4,
+          "podpiska": 1,
+          "miner": 1
+        },
+        "eliminated": [
+          "kriptan",
+          "neuronka",
+          "autopay",
+          "promokod",
+          "zoomer",
+          "toxic",
+          "crush",
+          "komissiya",
+          "podpiska",
+          "bug",
+          "miner"
+        ],
+        "format": "royale",
+        "qualifier": "ficha",
+        "survivors": [
+          "ficha"
+        ],
+        "outcome": "ficha",
+        "win_team": null,
+        "fight_t": 19.07,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "СМУЗИ!",
+          "ШИНКОВКА!",
+          "ОСТРЫЙ СОУС!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_r4",
+            "base": "c_start_r4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.01
+          },
+          {
+            "id": "final_comments",
+            "base": "final_comments",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 4.493333333333333,
+            "dur": 8.3
+          },
+          {
+            "id": "c_two_2",
+            "base": "c_two_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 14.433333333333334,
+            "dur": 1.87
+          },
+          {
+            "id": "cn_ficha",
+            "base": "cn_ficha",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 21.26666666666667,
+            "dur": 0.39
+          },
+          {
+            "id": "c_win_3",
+            "base": "c_win_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 21.70666666666667,
+            "dur": 1.95
+          }
+        ]
+      },
+      "published": "2026-12-16T15:57:55.283764+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s26e5.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "x6UvV2j1VZQ",
+          "url": "https://youtube.com/shorts/x6UvV2j1VZQ"
+        }
+      },
+      "upload": {
+        "description": "🏆 ФИНАЛ СЕЗОНА 26 — золотая банка. Победители отборов и лучшие по съеденному за сезон в одной банке, корона — одна.\nЛИГА БАНКИ · Финал сезона 26 · 12 пауков, одна корона · локация: золотая банка.\nБитва двенадцати: все против всех, останется только один.\nУчастники: Подписка, Токсик, Автоплатёж, Фича, Криптан, Краш, Промокод, Комиссия, Зумер, Нейронка, Баг, Майнер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924.\n\nСезон 26\nВ финале: Нейронка, Комиссия, Подписка, Майнер\nБольше всех съели: Комиссия (10), Майнер (10), Нейронка (1)\n\nСезон 27 — уже в следующем выпуске\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "финал",
+          "финал сезона",
+          "чемпион",
+          "королевская битва",
+          "Подписка",
+          "Токсик",
+          "Автоплатёж",
+          "Фича",
+          "Криптан",
+          "Краш"
+        ],
+        "comment": "🏆 Финал сезона 26! Угадал чемпиона? Сезон 27 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
+      },
+      "v2": true,
+      "format": "royale",
+      "matchup": "12 пауков, одна корона",
+      "guesses": {},
+      "kind": "final",
+      "voice": {
+        "plan": "комментатор c_start_r4 → анекдот final_comments → комментатор c_two_2 → имя cn_ficha → комментатор c_win_3",
+        "ids": [
+          "c_start_r4",
+          "final_comments",
+          "c_two_2",
+          "cn_ficha",
+          "c_win_3"
+        ],
+        "stock": 122
       }
     }
   ],
@@ -28163,8 +28404,8 @@
     },
     "format": {
       "duel": [
-        14.088600000000001,
-        10.911399999999999
+        14.825400000000002,
+        11.174599999999998
       ],
       "boss": [
         12.9165,
@@ -28177,8 +28418,8 @@
     },
     "length": {
       "tight": [
-        20.3832,
-        17.616800000000005
+        21.119999999999997,
+        17.880000000000006
       ],
       "normal": [
         12.117500000000003,
@@ -28195,8 +28436,8 @@
         11.331800000000001
       ],
       "versus": [
-        18.9451,
-        18.0549
+        19.6819,
+        18.3181
       ],
       "stakes": [
         15.191200000000002,
@@ -28205,8 +28446,8 @@
     },
     "slot": {
       "morning": [
-        20.807700000000004,
-        23.1923
+        21.544500000000003,
+        23.4555
       ],
       "midday": [
         21.996799999999997,
@@ -28217,7 +28458,7 @@
   "insights": [],
   "league": {
     "season": 26,
-    "episode": 5,
+    "episode": 6,
     "pool": [
       "streamer",
       "komissiya",
@@ -28281,16 +28522,16 @@
       "hype": 0,
       "numerolog": 0,
       "zhdun": 0,
-      "komissiya": 10,
+      "komissiya": 11,
       "jun": 0,
       "shlyopa": 0,
-      "ficha": 0,
+      "ficha": 4,
       "hr": 0,
       "courier": 0,
       "selfemp": 0,
-      "podpiska": 1,
+      "podpiska": 2,
       "spam": 0,
-      "zoomer": 0,
+      "zoomer": 2,
       "crush": 0,
       "captcha": 0,
       "deploy": 0,
@@ -28300,7 +28541,12 @@
       "itshnik": 0,
       "deadline": 0,
       "skuf": 0,
-      "miner": 10
+      "miner": 11,
+      "toxic": 0,
+      "autopay": 0,
+      "kriptan": 0,
+      "promokod": 0,
+      "bug": 2
     },
     "eliminated": [
       "vibecoder",
@@ -28324,9 +28570,20 @@
       "captcha",
       "merkuriy",
       "deadline",
-      "itshnik"
+      "itshnik",
+      "kriptan",
+      "neuronka",
+      "autopay",
+      "promokod",
+      "zoomer",
+      "toxic",
+      "crush",
+      "komissiya",
+      "podpiska",
+      "bug",
+      "miner"
     ],
-    "champion": null,
+    "champion": "ficha",
     "theme": null,
     "plan": {
       "1": {
@@ -28486,11 +28743,9 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 8
+    "like": 9
   },
-  "season_votes": {
-    "like": 4
-  },
+  "season_votes": {},
   "career": {
     "hype": {
       "fights": 22,
@@ -28529,7 +28784,7 @@
       "titles": 0
     },
     "toxic": {
-      "fights": 24,
+      "fights": 25,
       "wins": 2,
       "kills": 25,
       "finals": 2,
@@ -28550,7 +28805,7 @@
       "titles": 0
     },
     "kriptan": {
-      "fights": 24,
+      "fights": 25,
       "wins": 0,
       "kills": 17,
       "finals": 0,
@@ -28614,11 +28869,11 @@
       "titles": 0
     },
     "ficha": {
-      "fights": 25,
-      "wins": 1,
-      "kills": 17,
+      "fights": 26,
+      "wins": 2,
+      "kills": 21,
       "finals": 1,
-      "titles": 0
+      "titles": 1
     },
     "hater": {
       "fights": 24,
@@ -28649,9 +28904,9 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 26,
+      "fights": 27,
       "wins": 4,
-      "kills": 29,
+      "kills": 31,
       "finals": 1,
       "titles": 3
     },
@@ -28670,7 +28925,7 @@
       "titles": 1
     },
     "autopay": {
-      "fights": 25,
+      "fights": 26,
       "wins": 3,
       "kills": 19,
       "finals": 2,
@@ -28678,7 +28933,7 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 26,
+      "fights": 27,
       "wins": 6,
       "kills": 29,
       "finals": 3,
@@ -28692,9 +28947,9 @@
       "titles": 0
     },
     "miner": {
-      "fights": 21,
+      "fights": 22,
       "wins": 3,
-      "kills": 21,
+      "kills": 22,
       "finals": 2,
       "titles": 1
     },
@@ -28713,9 +28968,9 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 30,
+      "fights": 31,
       "wins": 4,
-      "kills": 29,
+      "kills": 30,
       "finals": 3,
       "titles": 1
     },
@@ -28748,9 +29003,9 @@
       "titles": 1
     },
     "komissiya": {
-      "fights": 19,
+      "fights": 20,
       "wins": 3,
-      "kills": 23,
+      "kills": 24,
       "finals": 3,
       "titles": 0
     },
@@ -28762,14 +29017,14 @@
       "titles": 0
     },
     "bug": {
-      "fights": 25,
+      "fights": 26,
       "wins": 5,
-      "kills": 33,
+      "kills": 35,
       "finals": 5,
       "titles": 0
     },
     "crush": {
-      "fights": 21,
+      "fights": 22,
       "wins": 2,
       "kills": 12,
       "finals": 2,
@@ -28797,7 +29052,7 @@
       "titles": 0
     },
     "promokod": {
-      "fights": 21,
+      "fights": 22,
       "wins": 0,
       "kills": 16,
       "finals": 0,
@@ -28809,7 +29064,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 105
+      "votes": 106
     },
     "captcha": {
       "fights": 28,
@@ -29350,6 +29605,10 @@
     {
       "at": "2026-12-16T05:51:43.445896+00:00",
       "n": 76
+    },
+    {
+      "at": "2026-12-16T15:51:49.462276+00:00",
+      "n": 76
     }
   ],
   "champions": [
@@ -29452,6 +29711,10 @@
     {
       "season": 25,
       "champion": "numerolog"
+    },
+    {
+      "season": 26,
+      "champion": "ficha"
     }
   ],
   "season_results": {
@@ -31572,6 +31835,94 @@
         "shlyopa",
         "cashback"
       ]
+    },
+    "26": {
+      "season": 26,
+      "theme": null,
+      "champion": "ficha",
+      "runner_up": "miner",
+      "champ_kills": 4,
+      "growth": 1.97,
+      "qualified": [
+        "neuronka",
+        "komissiya",
+        "podpiska",
+        "miner"
+      ],
+      "wildcards": [],
+      "top_eaters": [
+        [
+          "komissiya",
+          11
+        ],
+        [
+          "miner",
+          11
+        ],
+        [
+          "ficha",
+          4
+        ]
+      ],
+      "fans": [
+        [
+          "like",
+          5
+        ]
+      ],
+      "titles": 1,
+      "final_video": "x6UvV2j1VZQ",
+      "posted": false,
+      "pool": [
+        "streamer",
+        "komissiya",
+        "captcha",
+        "hr",
+        "ficha",
+        "merkuriy",
+        "kriptan",
+        "pvz",
+        "zoomer",
+        "autopay",
+        "vibecoder",
+        "bot",
+        "senior",
+        "sozvon",
+        "tarolog",
+        "numerolog",
+        "neuronka",
+        "cashback",
+        "sigma",
+        "skuf",
+        "coach",
+        "dushnila",
+        "miner",
+        "itshnik",
+        "deploy",
+        "ipotechnik",
+        "crush",
+        "selfemp",
+        "deadline",
+        "zhdun",
+        "energetik",
+        "like",
+        "freelancer",
+        "deepfake",
+        "hype",
+        "boomer",
+        "jun",
+        "bug",
+        "spam",
+        "podpiska",
+        "hater",
+        "shlyopa",
+        "courier",
+        "promokod",
+        "timlid",
+        "marketplace",
+        "toxic",
+        "cringe"
+      ]
     }
   },
   "season_themes": {
@@ -32150,7 +32501,12 @@
     "itshnik_404",
     "c_boost_4",
     "c_winb_1",
-    "c_next_4"
+    "c_next_4",
+    "c_start_r4",
+    "final_comments",
+    "c_two_2",
+    "cn_ficha",
+    "c_win_3"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
