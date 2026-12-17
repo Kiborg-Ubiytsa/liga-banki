@@ -26958,8 +26958,8 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1158,
-        "likes": 10,
+        "views": 1159,
+        "likes": 11,
         "comments": 1,
         "averageViewDuration": 12,
         "averageViewPercentage": 72.95,
@@ -27022,13 +27022,23 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 72.95,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-17T11:57:34.895666+00:00",
+          "views": 1159,
+          "likes": 11,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 72.95,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС НУМЕРОЛОГ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 929."
       ],
       "votes_counted": true,
-      "reward": 0.7368
+      "reward": 0.7368,
+      "final": true
     },
     {
       "video_id": "zawiLo5YJrI",
@@ -27178,8 +27188,8 @@
         "stock": 123
       },
       "metrics": {
-        "views": 655,
-        "likes": 1,
+        "views": 657,
+        "likes": 2,
         "comments": 2,
         "averageViewDuration": 15,
         "averageViewPercentage": 66.2,
@@ -27232,6 +27242,15 @@
           "at": "2026-12-17T05:51:23.396406+00:00",
           "views": 655,
           "likes": 1,
+          "comments": 2,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 66.2,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-17T11:57:35.028952+00:00",
+          "views": 657,
+          "likes": 2,
           "comments": 2,
           "averageViewDuration": 15,
           "averageViewPercentage": 66.2,
@@ -27416,8 +27435,8 @@
         "stock": 123
       },
       "metrics": {
-        "views": 329,
-        "likes": 0,
+        "views": 331,
+        "likes": 1,
         "comments": 1,
         "averageViewDuration": 16,
         "averageViewPercentage": 58.8,
@@ -27462,12 +27481,22 @@
           "averageViewDuration": 16,
           "averageViewPercentage": 58.8,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-17T11:57:35.182006+00:00",
+          "views": 331,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 58.8,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 25! Угадал чемпиона? Сезон 26 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 926."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2885
     },
     {
       "video_id": "yNkVoynd1vE",
@@ -27621,8 +27650,8 @@
         "участники"
       ],
       "metrics": {
-        "views": 3,
-        "likes": 0,
+        "views": 7,
+        "likes": 1,
         "comments": 1,
         "averageViewDuration": 0,
         "averageViewPercentage": 0,
@@ -27657,6 +27686,15 @@
           "at": "2026-12-17T05:51:23.683677+00:00",
           "views": 3,
           "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-17T11:57:35.346240+00:00",
+          "views": 7,
+          "likes": 1,
           "comments": 1,
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
@@ -27807,8 +27845,8 @@
         "stock": 123
       },
       "metrics": {
-        "views": 1166,
-        "likes": 9,
+        "views": 1170,
+        "likes": 10,
         "comments": 1
       },
       "snapshots": [
@@ -27834,6 +27872,12 @@
           "at": "2026-12-17T05:51:23.746642+00:00",
           "views": 1166,
           "likes": 9,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-17T11:57:35.407087+00:00",
+          "views": 1170,
+          "likes": 10,
           "comments": 1
         }
       ],
@@ -27978,8 +28022,8 @@
         "stock": 122
       },
       "metrics": {
-        "views": 1,
-        "likes": 0,
+        "views": 3,
+        "likes": 1,
         "comments": 1
       },
       "snapshots": [
@@ -27999,6 +28043,12 @@
           "at": "2026-12-17T05:51:23.868398+00:00",
           "views": 1,
           "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-17T11:57:35.476450+00:00",
+          "views": 3,
+          "likes": 1,
           "comments": 1
         }
       ],
@@ -28164,8 +28214,8 @@
         "stock": 122
       },
       "metrics": {
-        "views": 1184,
-        "likes": 5,
+        "views": 1188,
+        "likes": 6,
         "comments": 1
       },
       "snapshots": [
@@ -28179,6 +28229,12 @@
           "at": "2026-12-17T05:51:23.942945+00:00",
           "views": 1184,
           "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-17T11:57:35.532911+00:00",
+          "views": 1188,
+          "likes": 6,
           "comments": 1
         }
       ],
@@ -28349,7 +28405,7 @@
         "stock": 122
       },
       "metrics": {
-        "views": 0,
+        "views": 4,
         "likes": 0,
         "comments": 1
       },
@@ -28357,6 +28413,12 @@
         {
           "at": "2026-12-17T05:51:24.062527+00:00",
           "views": 0,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-17T11:57:35.604521+00:00",
+          "views": 4,
           "likes": 0,
           "comments": 1
         }
@@ -28506,7 +28568,156 @@
         "итоги сезона 26",
         "анонс сезона 27",
         "участники"
+      ],
+      "metrics": {
+        "views": 111,
+        "likes": 1,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-17T11:57:35.656329+00:00",
+          "views": 111,
+          "likes": 1,
+          "comments": 1
+        }
       ]
+    },
+    {
+      "video_id": "XcCAcjoMgag",
+      "episode": "Сезон 27 · отбор #2",
+      "title": "Зумер против Сигмы — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "bet",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "zoomer",
+        "runner_up": "sigma",
+        "duration": 16.866666666666667,
+        "seed": 229023,
+        "drama": 4.68,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.19,
+        "kills": {
+          "zoomer": 1
+        },
+        "eliminated": [
+          "sigma"
+        ],
+        "format": "duel",
+        "qualifier": "zoomer",
+        "survivors": [
+          "zoomer"
+        ],
+        "outcome": "zoomer",
+        "win_team": null,
+        "fight_t": 9.57,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d1",
+            "base": "c_start_d1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.06
+          },
+          {
+            "id": "c_contact_3",
+            "base": "c_contact_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.443333333333333,
+            "dur": 1.96
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 6.833333333333333,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_zoomer",
+            "base": "cn_zoomer",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 11.766666666666666,
+            "dur": 0.46
+          },
+          {
+            "id": "c_win_1",
+            "base": "c_win_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 12.276666666666666,
+            "dur": 2.47
+          }
+        ]
+      },
+      "published": "2026-12-17T12:00:14.014983+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s27e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "XcCAcjoMgag",
+          "url": "https://youtube.com/shorts/XcCAcjoMgag"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 27 · отбор #2 · Зумер против Сигмы · локация: старый аквариум.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Зумер (это база) и Сигма (одиночка по жизни).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: ОФИС vs МИСТИКА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 923.\n\nСезон 27\nВ финале: Автоплатёж\nБольше всех съели: Нейронка (4), Автоплатёж (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Зумер",
+          "Сигма"
+        ],
+        "comment": "⏭ Следующий бой: ОФИС vs МИСТИКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 923."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Зумер против Сигмы",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d1 → комментатор c_contact_3 → комментатор c_close_1 → имя cn_zoomer → комментатор c_win_1",
+        "ids": [
+          "c_start_d1",
+          "c_contact_3",
+          "c_close_1",
+          "cn_zoomer",
+          "c_win_1"
+        ],
+        "stock": 122
+      }
     }
   ],
   "bandit": {
@@ -28648,8 +28859,8 @@
     },
     "length": {
       "tight": [
-        21.637299999999996,
-        18.362700000000007
+        21.925799999999995,
+        19.07420000000001
       ],
       "normal": [
         12.117500000000003,
@@ -28670,14 +28881,14 @@
         18.3181
       ],
       "stakes": [
-        15.191200000000002,
-        16.808799999999994
+        15.479700000000001,
+        17.520299999999995
       ]
     },
     "slot": {
       "morning": [
-        21.544500000000003,
-        23.4555
+        21.833000000000002,
+        24.167
       ],
       "midday": [
         22.514099999999996,
@@ -28688,7 +28899,7 @@
   "insights": [],
   "league": {
     "season": 27,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "autopay",
       "selfemp",
@@ -28740,7 +28951,8 @@
       "skuf"
     ],
     "qualified": [
-      "autopay"
+      "autopay",
+      "zoomer"
     ],
     "season_kills": {
       "timlid": 0,
@@ -28753,14 +28965,17 @@
       "autopay": 1,
       "crush": 0,
       "deadline": 0,
-      "streamer": 0
+      "streamer": 0,
+      "zoomer": 1,
+      "sigma": 0
     },
     "eliminated": [
       "pvz",
       "deadline",
       "streamer",
       "toxic",
-      "neuronka"
+      "neuronka",
+      "sigma"
     ],
     "champion": null,
     "theme": null,
@@ -28815,6 +29030,41 @@
         "team_names": null,
         "boss": null,
         "announced": "S02P0rHwEN8"
+      },
+      "3": {
+        "format": "team",
+        "ids": [
+          "ipotechnik",
+          "energetik",
+          "tarolog",
+          "hr",
+          "bot",
+          "deepfake",
+          "merkuriy",
+          "selfemp"
+        ],
+        "teams": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "team_names": [
+          {
+            "nom": "Офис",
+            "gen": "Офиса"
+          },
+          {
+            "nom": "Мистика",
+            "gen": "Мистики"
+          }
+        ],
+        "boss": null,
+        "announced": "XcCAcjoMgag"
       }
     },
     "used": [
@@ -28830,7 +29080,15 @@
       "deadline",
       "streamer",
       "zoomer",
-      "sigma"
+      "sigma",
+      "ipotechnik",
+      "energetik",
+      "tarolog",
+      "hr",
+      "bot",
+      "deepfake",
+      "merkuriy",
+      "selfemp"
     ],
     "announced": true
   },
@@ -28892,7 +29150,7 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 23,
+      "fights": 24,
       "wins": 1,
       "kills": 17,
       "finals": 1,
@@ -28998,10 +29256,10 @@
       "titles": 0
     },
     "zoomer": {
-      "fights": 27,
-      "wins": 4,
-      "kills": 31,
-      "finals": 1,
+      "fights": 28,
+      "wins": 5,
+      "kills": 32,
+      "finals": 2,
       "titles": 3
     },
     "shlyopa": {
@@ -29707,6 +29965,10 @@
     {
       "at": "2026-12-17T05:51:24.233901+00:00",
       "n": 76
+    },
+    {
+      "at": "2026-12-17T11:57:35.656939+00:00",
+      "n": 77
     }
   ],
   "champions": [
@@ -32608,7 +32870,12 @@
     "c_win_3",
     "c_start_b1",
     "premiere_phones_off",
-    "c_winc_2"
+    "c_winc_2",
+    "c_start_d1",
+    "c_contact_3",
+    "c_close_1",
+    "cn_zoomer",
+    "c_win_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
