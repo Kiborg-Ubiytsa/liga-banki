@@ -28124,8 +28124,8 @@
         "views": 3,
         "likes": 1,
         "comments": 1,
-        "averageViewDuration": 17,
-        "averageViewPercentage": 77.27,
+        "averageViewDuration": 16,
+        "averageViewPercentage": 77.05,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -28188,13 +28188,23 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 77.27,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-20T05:51:50.240145+00:00",
+          "views": 3,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 77.05,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС МАЙНЕР vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 925."
       ],
       "votes_counted": true,
-      "reward": 0.7431
+      "reward": 0.7431,
+      "final": true
     },
     {
       "video_id": "fNY-lqLpDAo",
@@ -28357,7 +28367,7 @@
         "likes": 6,
         "comments": 1,
         "averageViewDuration": 15,
-        "averageViewPercentage": 67.43,
+        "averageViewPercentage": 67.37,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -28407,6 +28417,15 @@
           "comments": 1,
           "averageViewDuration": 15,
           "averageViewPercentage": 67.43,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-20T05:51:50.361929+00:00",
+          "views": 1190,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 67.37,
           "subscribersGained": 0
         }
       ],
@@ -28581,8 +28600,8 @@
         "views": 5,
         "likes": 0,
         "comments": 1,
-        "averageViewDuration": 0,
-        "averageViewPercentage": 0,
+        "averageViewDuration": 24,
+        "averageViewPercentage": 89.26,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -28627,12 +28646,22 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-20T05:51:50.449264+00:00",
+          "views": 5,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 89.26,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 26! Угадал чемпиона? Сезон 27 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.7534
     },
     {
       "video_id": "S02P0rHwEN8",
@@ -28778,7 +28807,10 @@
       "metrics": {
         "views": 231,
         "likes": 1,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 63.16,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -28810,6 +28842,15 @@
           "views": 231,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-12-20T05:51:50.547872+00:00",
+          "views": 231,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 63.16,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -28955,7 +28996,10 @@
       "metrics": {
         "views": 64,
         "likes": 0,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 75.28,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -28981,6 +29025,15 @@
           "views": 64,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-20T05:51:50.658422+00:00",
+          "views": 64,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 75.28,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -29149,8 +29202,8 @@
         "stock": 122
       },
       "metrics": {
-        "views": 165,
-        "likes": 0,
+        "views": 205,
+        "likes": 1,
         "comments": 1
       },
       "snapshots": [
@@ -29170,6 +29223,12 @@
           "at": "2026-12-19T11:03:43.454840+00:00",
           "views": 165,
           "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-20T05:51:50.708676+00:00",
+          "views": 205,
+          "likes": 1,
           "comments": 1
         }
       ],
@@ -29322,7 +29381,7 @@
         "stock": 122
       },
       "metrics": {
-        "views": 1305,
+        "views": 1359,
         "likes": 7,
         "comments": 1
       },
@@ -29336,6 +29395,12 @@
         {
           "at": "2026-12-19T11:03:43.505426+00:00",
           "views": 1305,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-20T05:51:50.752353+00:00",
+          "views": 1359,
           "likes": 7,
           "comments": 1
         }
@@ -29552,8 +29617,18 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-20T05:51:50.793250+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "🏆 Финал сезона 27! Угадал чемпиона? Сезон 28 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 923."
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "ae9e_gHOVsY",
@@ -29717,7 +29792,151 @@
         "итоги сезона 27",
         "анонс сезона 28",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 872,
+        "likes": 2,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-20T05:51:51.025496+00:00",
+          "views": 872,
+          "likes": 2,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ЭНЕРГЕТИК vs КОУЧ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "anipTiZsg48",
+      "episode": "Сезон 28 · отбор #2",
+      "title": "Энергетик против Коуча: кто кого? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "coach",
+        "runner_up": "energetik",
+        "duration": 16.1,
+        "seed": 797437,
+        "drama": 3.95,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.26,
+        "kills": {
+          "coach": 1
+        },
+        "eliminated": [
+          "energetik"
+        ],
+        "format": "duel",
+        "qualifier": "coach",
+        "survivors": [
+          "coach"
+        ],
+        "outcome": "coach",
+        "win_team": null,
+        "fight_t": 8.8,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d4",
+            "base": "c_start_d4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.44
+          },
+          {
+            "id": "c_close_2",
+            "base": "c_close_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.3999999999999995,
+            "dur": 2.82
+          },
+          {
+            "id": "cn_coach",
+            "base": "cn_coach",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 11.0,
+            "dur": 0.37
+          },
+          {
+            "id": "c_win_5",
+            "base": "c_win_5",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.42,
+            "dur": 1.79
+          }
+        ]
+      },
+      "published": "2026-12-20T05:54:43.731943+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s28e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "anipTiZsg48",
+          "url": "https://youtube.com/shorts/anipTiZsg48"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 28 · отбор #2 · Энергетик против Коуча · локация: старый аквариум.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Энергетик (не спит третьи сутки) и Коуч (выйди из зоны комфорта).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС ФРИЛАНСЕР vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924.\n\nСезон 28\nВ финале: Криптан\nБольше всех съели: Криптан (10)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Энергетик",
+          "Коуч"
+        ],
+        "comment": "⏭ Следующий бой: БОСС ФРИЛАНСЕР vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Энергетик против Коуча",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d4 → комментатор c_close_2 → имя cn_coach → комментатор c_win_5",
+        "ids": [
+          "c_start_d4",
+          "c_close_2",
+          "cn_coach",
+          "c_win_5"
+        ],
+        "stock": 121
+      }
     }
   ],
   "bandit": {
@@ -29859,8 +30078,8 @@
     },
     "length": {
       "tight": [
-        23.198499999999996,
-        19.801500000000008
+        23.951899999999995,
+        20.04810000000001
       ],
       "normal": [
         12.117500000000003,
@@ -29881,8 +30100,8 @@
         18.7316
       ],
       "stakes": [
-        16.2228,
-        17.777199999999997
+        16.9762,
+        18.023799999999998
       ]
     },
     "slot": {
@@ -29891,15 +30110,15 @@
         24.8943
       ],
       "midday": [
-        23.986299999999993,
-        23.013700000000004
+        24.739699999999992,
+        23.260300000000004
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 28,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "coach",
       "toxic",
@@ -29951,7 +30170,8 @@
       "selfemp"
     ],
     "qualified": [
-      "kriptan"
+      "kriptan",
+      "coach"
     ],
     "season_kills": {
       "sigma": 0,
@@ -29964,7 +30184,9 @@
       "courier": 0,
       "deploy": 0,
       "kriptan": 10,
-      "numerolog": 0
+      "numerolog": 0,
+      "energetik": 0,
+      "coach": 1
     },
     "eliminated": [
       "timlid",
@@ -29976,7 +30198,8 @@
       "numerolog",
       "podpiska",
       "sigma",
-      "bot"
+      "bot",
+      "energetik"
     ],
     "champion": null,
     "theme": null,
@@ -30031,6 +30254,47 @@
         "team_names": null,
         "boss": null,
         "announced": "ae9e_gHOVsY"
+      },
+      "3": {
+        "format": "boss",
+        "ids": [
+          "dushnila",
+          "sozvon",
+          "itshnik",
+          "vibecoder",
+          "merkuriy",
+          "freelancer",
+          "miner",
+          "pvz",
+          "hr",
+          "cashback",
+          "skuf"
+        ],
+        "teams": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "freelancer",
+        "announced": "anipTiZsg48"
       }
     },
     "used": [
@@ -30046,14 +30310,27 @@
       "kriptan",
       "numerolog",
       "energetik",
-      "coach"
+      "coach",
+      "dushnila",
+      "sozvon",
+      "itshnik",
+      "vibecoder",
+      "merkuriy",
+      "freelancer",
+      "miner",
+      "pvz",
+      "hr",
+      "cashback",
+      "skuf"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 14
+    "like": 16
   },
-  "season_votes": {},
+  "season_votes": {
+    "like": 2
+  },
   "career": {
     "hype": {
       "fights": 23,
@@ -30283,7 +30560,7 @@
       "titles": 1
     },
     "energetik": {
-      "fights": 19,
+      "fights": 20,
       "wins": 3,
       "kills": 9,
       "finals": 3,
@@ -30339,10 +30616,10 @@
       "titles": 0
     },
     "coach": {
-      "fights": 25,
-      "wins": 5,
-      "kills": 28,
-      "finals": 5,
+      "fights": 26,
+      "wins": 6,
+      "kills": 29,
+      "finals": 6,
       "titles": 0
     },
     "cringe": {
@@ -30372,7 +30649,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 111
+      "votes": 113
     },
     "captcha": {
       "fights": 30,
@@ -30940,6 +31217,10 @@
     },
     {
       "at": "2026-12-19T11:03:43.552889+00:00",
+      "n": 76
+    },
+    {
+      "at": "2026-12-20T05:51:51.157217+00:00",
       "n": 76
     }
   ],
@@ -33963,7 +34244,11 @@
     "c_boost_3",
     "c_bosslow_1",
     "beer_fridge",
-    "c_winb_2"
+    "c_winb_2",
+    "c_start_d4",
+    "c_close_2",
+    "cn_coach",
+    "c_win_5"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
