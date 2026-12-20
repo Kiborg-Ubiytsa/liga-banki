@@ -28427,13 +28427,23 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 67.37,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-20T11:14:34.153595+00:00",
+          "views": 1190,
+          "likes": 6,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 67.37,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
       "votes_counted": true,
-      "reward": 0.5865
+      "reward": 0.5865,
+      "final": true
     },
     {
       "video_id": "x6UvV2j1VZQ",
@@ -28655,6 +28665,15 @@
           "averageViewDuration": 24,
           "averageViewPercentage": 89.26,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-20T11:14:34.316456+00:00",
+          "views": 5,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 24,
+          "averageViewPercentage": 89.26,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -28851,12 +28870,22 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 63.16,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-20T11:14:34.471843+00:00",
+          "views": 231,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 63.16,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ЗУМЕР vs СИГМА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.4725
     },
     {
       "video_id": "XcCAcjoMgag",
@@ -29034,6 +29063,15 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 75.28,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-20T11:14:34.635038+00:00",
+          "views": 64,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 75.28,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -29202,7 +29240,7 @@
         "stock": 122
       },
       "metrics": {
-        "views": 205,
+        "views": 207,
         "likes": 1,
         "comments": 1
       },
@@ -29228,6 +29266,12 @@
         {
           "at": "2026-12-20T05:51:50.708676+00:00",
           "views": 205,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-20T11:14:34.682761+00:00",
+          "views": 207,
           "likes": 1,
           "comments": 1
         }
@@ -29381,7 +29425,7 @@
         "stock": 122
       },
       "metrics": {
-        "views": 1359,
+        "views": 1367,
         "likes": 7,
         "comments": 1
       },
@@ -29401,6 +29445,12 @@
         {
           "at": "2026-12-20T05:51:50.752353+00:00",
           "views": 1359,
+          "likes": 7,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-20T11:14:34.727250+00:00",
+          "views": 1367,
           "likes": 7,
           "comments": 1
         }
@@ -29623,6 +29673,12 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-20T11:14:34.778300+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -29804,6 +29860,12 @@
           "views": 872,
           "likes": 2,
           "comments": 1
+        },
+        {
+          "at": "2026-12-20T11:14:34.825621+00:00",
+          "views": 872,
+          "likes": 2,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -29934,6 +29996,155 @@
           "c_close_2",
           "cn_coach",
           "c_win_5"
+        ],
+        "stock": 121
+      },
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-20T11:14:34.875248+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "video_id": "6Z1b8kPBLec",
+      "episode": "Сезон 28 · отбор #3",
+      "title": "Босс или толпа? Босс Фрилансер против десятерых #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "normal",
+        "opening": "bet",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "skuf",
+        "runner_up": "freelancer",
+        "duration": 23.666666666666668,
+        "seed": 944954,
+        "drama": 1.78,
+        "champ_rank": 4,
+        "champ_kills": 1,
+        "growth": 2.19,
+        "kills": {
+          "freelancer": 5,
+          "skuf": 1
+        },
+        "eliminated": [
+          "pvz",
+          "miner",
+          "vibecoder",
+          "merkuriy",
+          "itshnik",
+          "freelancer"
+        ],
+        "format": "boss",
+        "qualifier": "skuf",
+        "survivors": [
+          "dushnila",
+          "sozvon",
+          "hr",
+          "cashback",
+          "skuf"
+        ],
+        "outcome": "crowd",
+        "win_team": 1,
+        "fight_t": 16.37,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!",
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b1",
+            "base": "c_start_b1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "grandma_pot_borscht",
+            "base": "grandma_pot_borscht",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.6733333333333333,
+            "dur": 9.45
+          },
+          {
+            "id": "c_winc_2",
+            "base": "c_winc_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 18.566666666666666,
+            "dur": 2.82
+          }
+        ]
+      },
+      "published": "2026-12-20T11:19:41.400406+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s28e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "6Z1b8kPBLec",
+          "url": "https://youtube.com/shorts/6Z1b8kPBLec"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 28 · отбор #3 · Босс Фрилансер против десятерых · локация: бабушкина кастрюля.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Фрилансер. Толпа: Душнила, Созвон, Айтишник, Вайбкодер, Меркурий, Майнер, Пункт Выдачи, Эйчар, Кэшбэк, Скуф.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: КРИПТАН vs ИПОТЕЧНИК. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924.\n\nСезон 28\nВ финале: Криптан, Коуч\nБольше всех съели: Криптан (10), Коуч (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Душнила",
+          "Созвон",
+          "Айтишник",
+          "Вайбкодер",
+          "Меркурий",
+          "Фрилансер"
+        ],
+        "comment": "⏭ Следующий бой: КРИПТАН vs ИПОТЕЧНИК. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Фрилансер против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b1 → анекдот grandma_pot_borscht → комментатор c_winc_2",
+        "ids": [
+          "c_start_b1",
+          "grandma_pot_borscht",
+          "c_winc_2"
         ],
         "stock": 121
       }
@@ -30068,8 +30279,8 @@
         11.702399999999997
       ],
       "boss": [
-        14.706499999999998,
-        13.293500000000002
+        15.178999999999998,
+        13.821000000000002
       ],
       "team": [
         11.0784,
@@ -30078,8 +30289,8 @@
     },
     "length": {
       "tight": [
-        23.951899999999995,
-        20.04810000000001
+        24.424399999999995,
+        20.57560000000001
       ],
       "normal": [
         12.117500000000003,
@@ -30100,14 +30311,14 @@
         18.7316
       ],
       "stakes": [
-        16.9762,
-        18.023799999999998
+        17.4487,
+        18.551299999999998
       ]
     },
     "slot": {
       "morning": [
-        23.105700000000002,
-        24.8943
+        23.578200000000002,
+        25.4218
       ],
       "midday": [
         24.739699999999992,
@@ -30118,7 +30329,7 @@
   "insights": [],
   "league": {
     "season": 28,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "coach",
       "toxic",
@@ -30171,7 +30382,8 @@
     ],
     "qualified": [
       "kriptan",
-      "coach"
+      "coach",
+      "skuf"
     ],
     "season_kills": {
       "sigma": 0,
@@ -30186,7 +30398,18 @@
       "kriptan": 10,
       "numerolog": 0,
       "energetik": 0,
-      "coach": 1
+      "coach": 1,
+      "dushnila": 0,
+      "sozvon": 0,
+      "itshnik": 0,
+      "vibecoder": 0,
+      "merkuriy": 0,
+      "freelancer": 5,
+      "miner": 0,
+      "pvz": 0,
+      "hr": 0,
+      "cashback": 0,
+      "skuf": 1
     },
     "eliminated": [
       "timlid",
@@ -30199,7 +30422,13 @@
       "podpiska",
       "sigma",
       "bot",
-      "energetik"
+      "energetik",
+      "pvz",
+      "miner",
+      "vibecoder",
+      "merkuriy",
+      "itshnik",
+      "freelancer"
     ],
     "champion": null,
     "theme": null,
@@ -30295,6 +30524,17 @@
         ],
         "boss": "freelancer",
         "announced": "anipTiZsg48"
+      },
+      "4": {
+        "format": "duel",
+        "ids": [
+          "kriptan",
+          "ipotechnik"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "announced": "6Z1b8kPBLec"
       }
     },
     "used": [
@@ -30321,7 +30561,8 @@
       "pvz",
       "hr",
       "cashback",
-      "skuf"
+      "skuf",
+      "ipotechnik"
     ],
     "announced": true
   },
@@ -30341,16 +30582,16 @@
       "votes": 1
     },
     "itshnik": {
-      "fights": 20,
+      "fights": 21,
       "wins": 0,
       "kills": 17,
       "finals": 0,
       "titles": 0
     },
     "freelancer": {
-      "fights": 27,
+      "fights": 28,
       "wins": 4,
-      "kills": 18,
+      "kills": 23,
       "finals": 3,
       "titles": 1
     },
@@ -30362,7 +30603,7 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 26,
+      "fights": 27,
       "wins": 3,
       "kills": 29,
       "finals": 3,
@@ -30397,14 +30638,14 @@
       "titles": 0
     },
     "vibecoder": {
-      "fights": 22,
+      "fights": 23,
       "wins": 0,
       "kills": 8,
       "finals": 0,
       "titles": 0
     },
     "hr": {
-      "fights": 27,
+      "fights": 28,
       "wins": 2,
       "kills": 13,
       "finals": 2,
@@ -30447,7 +30688,7 @@
       "votes": 1
     },
     "merkuriy": {
-      "fights": 26,
+      "fights": 27,
       "wins": 0,
       "kills": 12,
       "finals": 0,
@@ -30475,7 +30716,7 @@
       "titles": 1
     },
     "cashback": {
-      "fights": 23,
+      "fights": 24,
       "wins": 4,
       "kills": 30,
       "finals": 3,
@@ -30503,7 +30744,7 @@
       "titles": 0
     },
     "pvz": {
-      "fights": 27,
+      "fights": 28,
       "wins": 1,
       "kills": 20,
       "finals": 0,
@@ -30532,7 +30773,7 @@
       "titles": 0
     },
     "miner": {
-      "fights": 23,
+      "fights": 24,
       "wins": 3,
       "kills": 22,
       "finals": 2,
@@ -30574,7 +30815,7 @@
       "titles": 0
     },
     "dushnila": {
-      "fights": 25,
+      "fights": 26,
       "wins": 5,
       "kills": 39,
       "finals": 3,
@@ -30660,10 +30901,10 @@
       "votes": 1
     },
     "skuf": {
-      "fights": 26,
-      "wins": 3,
-      "kills": 17,
-      "finals": 3,
+      "fights": 27,
+      "wins": 4,
+      "kills": 18,
+      "finals": 4,
       "titles": 0
     },
     "marketplace": {
@@ -31221,6 +31462,10 @@
     },
     {
       "at": "2026-12-20T05:51:51.157217+00:00",
+      "n": 76
+    },
+    {
+      "at": "2026-12-20T11:14:34.875823+00:00",
       "n": 76
     }
   ],
@@ -34248,7 +34493,10 @@
     "c_start_d4",
     "c_close_2",
     "cn_coach",
-    "c_win_5"
+    "c_win_5",
+    "c_start_b1",
+    "grandma_pot_borscht",
+    "c_winc_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -34278,6 +34526,7 @@
     "neuronka|vibecoder",
     "podpiska|spam",
     "sigma|zoomer",
-    "coach|energetik"
+    "coach|energetik",
+    "ipotechnik|kriptan"
   ]
 }
