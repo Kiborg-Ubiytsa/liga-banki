@@ -29353,13 +29353,23 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 55.46,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-22T13:00:15.227012+00:00",
+          "views": 207,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 55.46,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС АЙТИШНИК vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
       "votes_counted": true,
-      "reward": 0.2633
+      "reward": 0.2633,
+      "final": true
     },
     {
       "video_id": "0BRlU54ZUxs",
@@ -29563,13 +29573,23 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 68.1,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-22T13:00:15.361110+00:00",
+          "views": 1388,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 68.1,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
       "votes_counted": true,
-      "reward": 0.6379
+      "reward": 0.6379,
+      "final": true
     },
     {
       "video_id": "26ifVwxfNxo",
@@ -29808,6 +29828,12 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-22T13:00:15.562496+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -30019,12 +30045,22 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 61.419999999999995,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-22T13:00:15.709571+00:00",
+          "views": 1003,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 61.419999999999995,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ЭНЕРГЕТИК vs КОУЧ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.369
     },
     {
       "video_id": "anipTiZsg48",
@@ -30181,6 +30217,12 @@
           "views": 2,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-22T13:00:15.797558+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -30324,7 +30366,7 @@
         "stock": 121
       },
       "metrics": {
-        "views": 966,
+        "views": 1012,
         "likes": 1,
         "comments": 1
       },
@@ -30344,6 +30386,12 @@
         {
           "at": "2026-12-22T05:51:35.292267+00:00",
           "views": 964,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-22T13:00:15.908994+00:00",
+          "views": 1012,
           "likes": 1,
           "comments": 1
         }
@@ -30480,7 +30528,7 @@
         "stock": 121
       },
       "metrics": {
-        "views": 977,
+        "views": 978,
         "likes": 4,
         "comments": 1
       },
@@ -30494,6 +30542,12 @@
         {
           "at": "2026-12-22T05:51:35.354616+00:00",
           "views": 977,
+          "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-22T13:00:16.000168+00:00",
+          "views": 978,
           "likes": 4,
           "comments": 1
         }
@@ -30684,6 +30738,12 @@
           "views": 7,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-22T13:00:16.191967+00:00",
+          "views": 7,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -30823,7 +30883,161 @@
         "итоги сезона 28",
         "анонс сезона 29",
         "участники"
+      ],
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-22T13:00:16.294013+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
+        }
       ]
+    },
+    {
+      "video_id": "wYSlw86dFRE",
+      "episode": "Сезон 29 · отбор #2",
+      "title": "Финансы против Доставки: стенка на стенку #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "team",
+        "length": "normal",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "freelancer",
+        "runner_up": "kriptan",
+        "duration": 24.766666666666666,
+        "seed": 881097,
+        "drama": 4.33,
+        "champ_rank": 6,
+        "champ_kills": 3,
+        "growth": 1.69,
+        "kills": {
+          "pvz": 1,
+          "freelancer": 3,
+          "kriptan": 2
+        },
+        "eliminated": [
+          "cashback",
+          "miner",
+          "zhdun",
+          "komissiya",
+          "marketplace",
+          "kriptan"
+        ],
+        "format": "team",
+        "qualifier": "freelancer",
+        "survivors": [
+          "freelancer",
+          "pvz"
+        ],
+        "outcome": "1",
+        "win_team": 1,
+        "fight_t": 17.47,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "ШИНКОВКА!",
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_t2",
+            "base": "c_start_t2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.98
+          },
+          {
+            "id": "c_last_2",
+            "base": "c_last_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 7.766666666666667,
+            "dur": 1.86
+          },
+          {
+            "id": "beer_gym",
+            "base": "beer_gym",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 9.876666666666667,
+            "dur": 6.45
+          },
+          {
+            "id": "c_wint_2",
+            "base": "c_wint_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 19.666666666666668,
+            "dur": 2.21
+          }
+        ]
+      },
+      "published": "2026-12-22T13:06:10.165526+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s29e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "wYSlw86dFRE",
+          "url": "https://youtube.com/shorts/wYSlw86dFRE"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 29 · отбор #2 · Финансы против Доставки · локация: старый аквариум.\nСтенка на стенку: четыре на четыре, своих не трогают. Выживет одна команда.\nФинансы: Майнер, Кэшбэк, Комиссия, Криптан.\nДоставка: Фрилансер, Маркетплейс, Пункт Выдачи, Ждун.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС НЕЙРОНКА vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922.\n\nСезон 29\nВ финале: Бот\nБольше всех съели: Бот (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "стенка на стенку",
+          "команда на команду",
+          "Майнер",
+          "Фрилансер",
+          "Маркетплейс",
+          "Кэшбэк",
+          "Пункт Выдачи",
+          "Ждун"
+        ],
+        "comment": "⏭ Следующий бой: БОСС НЕЙРОНКА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922."
+      },
+      "v2": true,
+      "format": "team",
+      "matchup": "Финансы против Доставки",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_t2 → комментатор c_last_2 → анекдот beer_gym → комментатор c_wint_2",
+        "ids": [
+          "c_start_t2",
+          "c_last_2",
+          "beer_gym",
+          "c_wint_2"
+        ],
+        "stock": 120
+      }
     }
   ],
   "bandit": {
@@ -30955,8 +31169,8 @@
         12.021699999999997
       ],
       "boss": [
-        15.816899999999999,
-        14.183100000000001
+        16.1859,
+        14.814100000000002
       ],
       "team": [
         11.3417,
@@ -30969,8 +31183,8 @@
         21.25700000000001
       ],
       "normal": [
-        12.117500000000003,
-        13.882499999999997
+        12.486500000000003,
+        14.513499999999997
       ],
       "loose": [
         13.039299999999999,
@@ -30983,8 +31197,8 @@
         13.0806
       ],
       "versus": [
-        20.5317,
-        19.4683
+        20.9007,
+        20.0993
       ],
       "stakes": [
         17.4487,
@@ -30997,15 +31211,15 @@
         26.1585
       ],
       "midday": [
-        26.058299999999992,
-        23.941700000000004
+        26.427299999999992,
+        24.572700000000005
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 29,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "hype",
       "crush",
@@ -31057,14 +31271,29 @@
       "ipotechnik"
     ],
     "qualified": [
-      "bot"
+      "bot",
+      "freelancer"
     ],
     "season_kills": {
       "captcha": 0,
-      "bot": 1
+      "bot": 1,
+      "miner": 0,
+      "freelancer": 3,
+      "marketplace": 0,
+      "cashback": 0,
+      "pvz": 1,
+      "zhdun": 0,
+      "komissiya": 0,
+      "kriptan": 2
     },
     "eliminated": [
-      "captcha"
+      "captcha",
+      "cashback",
+      "miner",
+      "zhdun",
+      "komissiya",
+      "marketplace",
+      "kriptan"
     ],
     "champion": null,
     "theme": null,
@@ -31113,6 +31342,47 @@
         ],
         "boss": null,
         "announced": "Ea1syUcLVf4"
+      },
+      "3": {
+        "format": "boss",
+        "ids": [
+          "merkuriy",
+          "neuronka",
+          "bug",
+          "sozvon",
+          "boomer",
+          "like",
+          "sigma",
+          "deadline",
+          "skuf",
+          "crush",
+          "coach"
+        ],
+        "teams": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Босс",
+            "gen": "Босса"
+          },
+          {
+            "nom": "Толпа",
+            "gen": "Толпы"
+          }
+        ],
+        "boss": "neuronka",
+        "announced": "wYSlw86dFRE"
       }
     },
     "used": [
@@ -31125,7 +31395,18 @@
       "pvz",
       "zhdun",
       "komissiya",
-      "kriptan"
+      "kriptan",
+      "merkuriy",
+      "neuronka",
+      "bug",
+      "sozvon",
+      "boomer",
+      "like",
+      "sigma",
+      "deadline",
+      "skuf",
+      "crush",
+      "coach"
     ],
     "announced": true
   },
@@ -31152,10 +31433,10 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 29,
-      "wins": 5,
-      "kills": 27,
-      "finals": 3,
+      "fights": 30,
+      "wins": 6,
+      "kills": 30,
+      "finals": 4,
       "titles": 2
     },
     "senior": {
@@ -31194,9 +31475,9 @@
       "titles": 0
     },
     "kriptan": {
-      "fights": 29,
+      "fights": 30,
       "wins": 2,
-      "kills": 28,
+      "kills": 30,
       "finals": 2,
       "titles": 0
     },
@@ -31279,14 +31560,14 @@
       "titles": 1
     },
     "cashback": {
-      "fights": 25,
+      "fights": 26,
       "wins": 4,
       "kills": 30,
       "finals": 3,
       "titles": 1
     },
     "zhdun": {
-      "fights": 24,
+      "fights": 25,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -31307,9 +31588,9 @@
       "titles": 0
     },
     "pvz": {
-      "fights": 28,
+      "fights": 29,
       "wins": 1,
-      "kills": 20,
+      "kills": 21,
       "finals": 0,
       "titles": 1
     },
@@ -31336,7 +31617,7 @@
       "titles": 0
     },
     "miner": {
-      "fights": 24,
+      "fights": 25,
       "wins": 3,
       "kills": 22,
       "finals": 2,
@@ -31392,7 +31673,7 @@
       "titles": 1
     },
     "komissiya": {
-      "fights": 22,
+      "fights": 23,
       "wins": 3,
       "kills": 24,
       "finals": 3,
@@ -31471,7 +31752,7 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 23,
+      "fights": 24,
       "wins": 3,
       "kills": 12,
       "finals": 2,
@@ -32041,6 +32322,10 @@
     },
     {
       "at": "2026-12-22T05:51:35.812776+00:00",
+      "n": 78
+    },
+    {
+      "at": "2026-12-22T13:00:16.294706+00:00",
       "n": 78
     }
   ],
@@ -35177,7 +35462,11 @@
     "c_start_d3",
     "c_close_1",
     "cn_bot",
-    "c_win_1"
+    "c_win_1",
+    "c_start_t2",
+    "c_last_2",
+    "beer_gym",
+    "c_wint_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
