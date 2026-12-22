@@ -29293,7 +29293,7 @@
         "likes": 1,
         "comments": 1,
         "averageViewDuration": 17,
-        "averageViewPercentage": 57.10000000000001,
+        "averageViewPercentage": 55.46,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -29343,6 +29343,15 @@
           "comments": 1,
           "averageViewDuration": 17,
           "averageViewPercentage": 57.10000000000001,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-22T05:51:34.788511+00:00",
+          "views": 207,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 55.46,
           "subscribersGained": 0
         }
       ],
@@ -29496,11 +29505,11 @@
         "stock": 122
       },
       "metrics": {
-        "views": 1383,
+        "views": 1388,
         "likes": 7,
         "comments": 1,
         "averageViewDuration": 12,
-        "averageViewPercentage": 68.29,
+        "averageViewPercentage": 68.1,
         "subscribersGained": 1
       },
       "snapshots": [
@@ -29544,6 +29553,15 @@
           "comments": 1,
           "averageViewDuration": 12,
           "averageViewPercentage": 68.29,
+          "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-22T05:51:34.923226+00:00",
+          "views": 1388,
+          "likes": 7,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 68.1,
           "subscribersGained": 1
         }
       ],
@@ -29784,6 +29802,12 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-22T05:51:35.047436+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -29955,9 +29979,12 @@
         "участники"
       ],
       "metrics": {
-        "views": 1001,
+        "views": 1003,
         "likes": 4,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 61.419999999999995,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -29983,6 +30010,15 @@
           "views": 1001,
           "likes": 4,
           "comments": 1
+        },
+        {
+          "at": "2026-12-22T05:51:35.182201+00:00",
+          "views": 1003,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 61.419999999999995,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -30136,6 +30172,12 @@
         },
         {
           "at": "2026-12-21T13:36:18.107982+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-22T05:51:35.239456+00:00",
           "views": 2,
           "likes": 0,
           "comments": 1
@@ -30298,6 +30340,12 @@
           "views": 966,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-12-22T05:51:35.292267+00:00",
+          "views": 964,
+          "likes": 1,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -30432,8 +30480,8 @@
         "stock": 121
       },
       "metrics": {
-        "views": 722,
-        "likes": 3,
+        "views": 977,
+        "likes": 4,
         "comments": 1
       },
       "snapshots": [
@@ -30442,8 +30490,18 @@
           "views": 722,
           "likes": 3,
           "comments": 1
+        },
+        {
+          "at": "2026-12-22T05:51:35.354616+00:00",
+          "views": 977,
+          "likes": 4,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "4QCvAZlXnPo",
@@ -30614,7 +30672,158 @@
           "c_win_3"
         ],
         "stock": 121
-      }
+      },
+      "metrics": {
+        "views": 7,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-22T05:51:35.619005+00:00",
+          "views": 7,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🏆 Финал сезона 28! Угадал чемпиона? Сезон 29 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "Ea1syUcLVf4",
+      "episode": "Сезон 29 · отбор #1",
+      "title": "🆕 СЕЗОН 29 СТАРТУЕТ: Капча против Бота: кто кого? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "bot",
+        "runner_up": "captcha",
+        "duration": 15.833333333333334,
+        "seed": 127073,
+        "drama": 3.82,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 1.19,
+        "kills": {
+          "bot": 1
+        },
+        "eliminated": [
+          "captcha"
+        ],
+        "format": "duel",
+        "qualifier": "bot",
+        "survivors": [
+          "bot"
+        ],
+        "outcome": "bot",
+        "win_team": null,
+        "fight_t": 8.53,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d3",
+            "base": "c_start_d3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 2.76
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.833333333333333,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_bot",
+            "base": "cn_bot",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 10.733333333333333,
+            "dur": 0.22
+          },
+          {
+            "id": "c_win_1",
+            "base": "c_win_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.003333333333332,
+            "dur": 2.47
+          }
+        ]
+      },
+      "published": "2026-12-22T05:54:26.420574+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s29e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "Ea1syUcLVf4",
+          "url": "https://youtube.com/shorts/Ea1syUcLVf4"
+        }
+      },
+      "upload": {
+        "description": "🆕 Сезон 29 стартует!\n👑 Действующий чемпион — Фрилансер.\nЛИГА БАНКИ · Сезон 29 · отбор #1 · Капча против Бота · локация: банка из-под огурцов.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Капча (докажи, что ты не паук) и Бот (я не робот).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: ФИНАНСЫ vs ДОСТАВКА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922.\n\nСезон 29\n\nДальше — отбор #2\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "новый сезон",
+          "старт сезона",
+          "дуэль",
+          "один на один",
+          "Капча",
+          "Бот"
+        ],
+        "comment": "⏭ Следующий бой: ФИНАНСЫ vs ДОСТАВКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Капча против Бота",
+      "guesses": {},
+      "kind": "premiere",
+      "voice": {
+        "plan": "комментатор c_start_d3 → комментатор c_close_1 → имя cn_bot → комментатор c_win_1",
+        "ids": [
+          "c_start_d3",
+          "c_close_1",
+          "cn_bot",
+          "c_win_1"
+        ],
+        "stock": 121
+      },
+      "season_posts": [
+        "итоги сезона 28",
+        "анонс сезона 29",
+        "участники"
+      ]
     }
   ],
   "bandit": {
@@ -30795,288 +31004,137 @@
   },
   "insights": [],
   "league": {
-    "season": 28,
-    "episode": 6,
+    "season": 29,
+    "episode": 2,
     "pool": [
-      "coach",
-      "toxic",
-      "energetik",
-      "courier",
-      "spam",
-      "pvz",
-      "streamer",
-      "ficha",
-      "bot",
-      "senior",
-      "autopay",
-      "tarolog",
-      "skuf",
-      "sigma",
       "hype",
-      "shlyopa",
-      "deadline",
-      "hr",
-      "jun",
-      "dushnila",
-      "vibecoder",
-      "zoomer",
-      "deploy",
-      "podpiska",
-      "merkuriy",
-      "komissiya",
-      "like",
-      "hater",
-      "zhdun",
-      "cashback",
-      "kriptan",
-      "timlid",
-      "neuronka",
-      "deepfake",
-      "itshnik",
-      "promokod",
-      "numerolog",
       "crush",
-      "boomer",
-      "bug",
-      "cringe",
-      "sozvon",
+      "merkuriy",
+      "streamer",
+      "itshnik",
+      "autopay",
+      "like",
+      "sigma",
       "captcha",
-      "ipotechnik",
-      "marketplace",
-      "miner",
+      "cringe",
+      "toxic",
+      "cashback",
+      "hater",
+      "podpiska",
+      "senior",
+      "shlyopa",
+      "hr",
       "freelancer",
-      "selfemp"
+      "numerolog",
+      "ficha",
+      "dushnila",
+      "skuf",
+      "neuronka",
+      "selfemp",
+      "marketplace",
+      "jun",
+      "zoomer",
+      "komissiya",
+      "energetik",
+      "boomer",
+      "bot",
+      "bug",
+      "pvz",
+      "deadline",
+      "courier",
+      "kriptan",
+      "deploy",
+      "tarolog",
+      "promokod",
+      "sozvon",
+      "coach",
+      "deepfake",
+      "spam",
+      "vibecoder",
+      "zhdun",
+      "timlid",
+      "miner",
+      "ipotechnik"
     ],
     "qualified": [
-      "kriptan",
-      "coach",
-      "skuf"
+      "bot"
     ],
     "season_kills": {
-      "sigma": 0,
-      "autopay": 0,
-      "podpiska": 1,
-      "bot": 0,
-      "timlid": 0,
-      "ficha": 0,
-      "tarolog": 0,
-      "courier": 0,
-      "deploy": 0,
-      "kriptan": 11,
-      "numerolog": 0,
-      "energetik": 0,
-      "coach": 1,
-      "dushnila": 0,
-      "sozvon": 0,
-      "itshnik": 0,
-      "vibecoder": 3,
-      "merkuriy": 0,
-      "freelancer": 9,
-      "miner": 0,
-      "pvz": 0,
-      "hr": 0,
-      "cashback": 0,
-      "skuf": 4,
-      "ipotechnik": 0,
-      "promokod": 0,
-      "selfemp": 0,
-      "deadline": 0,
-      "zoomer": 0,
-      "captcha": 0
+      "captcha": 0,
+      "bot": 1
     },
     "eliminated": [
-      "timlid",
-      "ficha",
-      "tarolog",
-      "courier",
-      "autopay",
-      "deploy",
-      "numerolog",
-      "podpiska",
-      "sigma",
-      "bot",
-      "energetik",
-      "pvz",
-      "miner",
-      "vibecoder",
-      "merkuriy",
-      "itshnik",
-      "freelancer",
-      "ipotechnik",
-      "selfemp",
-      "zoomer",
-      "deadline",
-      "promokod",
-      "cashback",
-      "captcha",
-      "coach",
-      "vibecoder",
-      "podpiska",
-      "kriptan",
-      "skuf"
+      "captcha"
     ],
-    "champion": "freelancer",
+    "champion": null,
     "theme": null,
     "plan": {
       "1": {
-        "format": "boss",
+        "format": "duel",
         "ids": [
-          "sigma",
-          "autopay",
-          "podpiska",
-          "bot",
-          "timlid",
-          "ficha",
-          "tarolog",
-          "courier",
-          "deploy",
-          "kriptan",
-          "numerolog"
+          "captcha",
+          "bot"
         ],
-        "teams": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          0,
-          1
-        ],
-        "team_names": [
-          {
-            "nom": "Босс",
-            "gen": "Босса"
-          },
-          {
-            "nom": "Толпа",
-            "gen": "Толпы"
-          }
-        ],
-        "boss": "kriptan"
+        "teams": null,
+        "team_names": null,
+        "boss": null
       },
       "2": {
-        "format": "duel",
+        "format": "team",
         "ids": [
-          "energetik",
-          "coach"
-        ],
-        "teams": null,
-        "team_names": null,
-        "boss": null,
-        "announced": "ae9e_gHOVsY"
-      },
-      "3": {
-        "format": "boss",
-        "ids": [
-          "dushnila",
-          "sozvon",
-          "itshnik",
-          "vibecoder",
-          "merkuriy",
-          "freelancer",
           "miner",
-          "pvz",
-          "hr",
+          "freelancer",
+          "marketplace",
           "cashback",
-          "skuf"
+          "pvz",
+          "zhdun",
+          "komissiya",
+          "kriptan"
         ],
         "teams": [
-          1,
-          1,
-          1,
+          0,
           1,
           1,
           0,
           1,
           1,
-          1,
-          1,
-          1
+          0,
+          0
         ],
         "team_names": [
           {
-            "nom": "Босс",
-            "gen": "Босса"
+            "nom": "Финансы",
+            "gen": "Финансов"
           },
           {
-            "nom": "Толпа",
-            "gen": "Толпы"
+            "nom": "Доставка",
+            "gen": "Доставки"
           }
         ],
-        "boss": "freelancer",
-        "announced": "anipTiZsg48"
-      },
-      "4": {
-        "format": "duel",
-        "ids": [
-          "kriptan",
-          "ipotechnik"
-        ],
-        "teams": null,
-        "team_names": null,
         "boss": null,
-        "announced": "6Z1b8kPBLec"
-      },
-      "5": {
-        "format": "royale",
-        "ids": [
-          "cashback",
-          "coach",
-          "kriptan",
-          "promokod",
-          "skuf",
-          "vibecoder",
-          "freelancer",
-          "selfemp",
-          "podpiska",
-          "deadline",
-          "zoomer",
-          "captcha"
-        ],
-        "teams": null,
-        "team_names": null,
-        "boss": null,
-        "final": true,
-        "announced": "f0PjEQz0UYU"
+        "announced": "Ea1syUcLVf4"
       }
     },
     "used": [
-      "sigma",
-      "autopay",
-      "podpiska",
+      "captcha",
       "bot",
-      "timlid",
-      "ficha",
-      "tarolog",
-      "courier",
-      "deploy",
-      "kriptan",
-      "numerolog",
-      "energetik",
-      "coach",
-      "dushnila",
-      "sozvon",
-      "itshnik",
-      "vibecoder",
-      "merkuriy",
-      "freelancer",
       "miner",
-      "pvz",
-      "hr",
+      "freelancer",
+      "marketplace",
       "cashback",
-      "skuf",
-      "ipotechnik"
+      "pvz",
+      "zhdun",
+      "komissiya",
+      "kriptan"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 18
+    "like": 20
   },
-  "season_votes": {},
+  "season_votes": {
+    "like": 2
+  },
   "career": {
     "hype": {
       "fights": 23,
@@ -31341,10 +31399,10 @@
       "titles": 0
     },
     "bot": {
-      "fights": 28,
-      "wins": 4,
-      "kills": 32,
-      "finals": 4,
+      "fights": 29,
+      "wins": 5,
+      "kills": 33,
+      "finals": 5,
       "titles": 0
     },
     "bug": {
@@ -31395,10 +31453,10 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 115
+      "votes": 117
     },
     "captcha": {
-      "fights": 31,
+      "fights": 32,
       "wins": 2,
       "kills": 21,
       "finals": 2,
@@ -31979,6 +32037,10 @@
     },
     {
       "at": "2026-12-21T13:36:18.193166+00:00",
+      "n": 78
+    },
+    {
+      "at": "2026-12-22T05:51:35.812776+00:00",
       "n": 78
     }
   ],
@@ -34426,7 +34488,7 @@
       ],
       "titles": 2,
       "final_video": "4QCvAZlXnPo",
-      "posted": false,
+      "posted": true,
       "pool": [
         "coach",
         "toxic",
@@ -34505,7 +34567,8 @@
     "25": null,
     "26": null,
     "27": null,
-    "28": null
+    "28": null,
+    "29": null
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
@@ -35110,7 +35173,11 @@
     "c_two_3",
     "c_close_1",
     "cn_freelancer",
-    "c_win_3"
+    "c_win_3",
+    "c_start_d3",
+    "c_close_1",
+    "cn_bot",
+    "c_win_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -35141,6 +35208,7 @@
     "podpiska|spam",
     "sigma|zoomer",
     "coach|energetik",
-    "ipotechnik|kriptan"
+    "ipotechnik|kriptan",
+    "bot|captcha"
   ]
 }
