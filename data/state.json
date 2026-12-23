@@ -29834,6 +29834,12 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T05:51:54.946046+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -30009,7 +30015,7 @@
         "likes": 4,
         "comments": 1,
         "averageViewDuration": 15,
-        "averageViewPercentage": 61.419999999999995,
+        "averageViewPercentage": 60.94,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -30053,6 +30059,15 @@
           "comments": 1,
           "averageViewDuration": 15,
           "averageViewPercentage": 61.419999999999995,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-23T05:51:55.047958+00:00",
+          "views": 1003,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 60.94,
           "subscribersGained": 0
         }
       ],
@@ -30191,7 +30206,10 @@
       "metrics": {
         "views": 2,
         "likes": 0,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 12,
+        "averageViewPercentage": 72.35,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -30223,6 +30241,15 @@
           "views": 2,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T05:51:55.154854+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 72.35,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -30368,7 +30395,10 @@
       "metrics": {
         "views": 1012,
         "likes": 1,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 17,
+        "averageViewPercentage": 74.27,
+        "subscribersGained": 1
       },
       "snapshots": [
         {
@@ -30394,6 +30424,15 @@
           "views": 1012,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T05:51:55.248603+00:00",
+          "views": 1012,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 74.27,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
@@ -30528,7 +30567,7 @@
         "stock": 121
       },
       "metrics": {
-        "views": 978,
+        "views": 982,
         "likes": 4,
         "comments": 1
       },
@@ -30548,6 +30587,12 @@
         {
           "at": "2026-12-22T13:00:16.000168+00:00",
           "views": 978,
+          "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-23T05:51:55.286856+00:00",
+          "views": 982,
           "likes": 4,
           "comments": 1
         }
@@ -30744,6 +30789,12 @@
           "views": 7,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T05:51:55.325118+00:00",
+          "views": 6,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -30895,8 +30946,18 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T05:51:55.364813+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
-      ]
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: ФИНАНСЫ vs ДОСТАВКА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922."
+      ],
+      "votes_counted": true
     },
     {
       "video_id": "wYSlw86dFRE",
@@ -31037,6 +31098,188 @@
           "c_wint_2"
         ],
         "stock": 120
+      },
+      "metrics": {
+        "views": 213,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-23T05:51:55.598306+00:00",
+          "views": 213,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС НЕЙРОНКА vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "7GvBEemNzSg",
+      "episode": "Сезон 29 · отбор #3",
+      "title": "Босс Нейронка против десятерых. На кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "loose",
+        "opening": "stakes",
+        "slot": "morning"
+      },
+      "explored": false,
+      "result": {
+        "winner": "sozvon",
+        "runner_up": "neuronka",
+        "duration": 27.9,
+        "seed": 625388,
+        "drama": 5.3,
+        "champ_rank": 1,
+        "champ_kills": 1,
+        "growth": 2.47,
+        "kills": {
+          "neuronka": 7,
+          "sozvon": 1
+        },
+        "eliminated": [
+          "bug",
+          "coach",
+          "crush",
+          "skuf",
+          "sigma",
+          "boomer",
+          "deadline",
+          "neuronka"
+        ],
+        "format": "boss",
+        "qualifier": "sozvon",
+        "survivors": [
+          "merkuriy",
+          "sozvon",
+          "like"
+        ],
+        "outcome": "crowd",
+        "win_team": 1,
+        "fight_t": 20.6,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "ШАУРМА!",
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b3",
+            "base": "c_start_b3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.18
+          },
+          {
+            "id": "cn_neuronka",
+            "base": "cn_neuronka",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 4.699999999999999,
+            "dur": 0.58
+          },
+          {
+            "id": "c_first_4",
+            "base": "c_first_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.329999999999999,
+            "dur": 1.46
+          },
+          {
+            "id": "c_bosslow_3",
+            "base": "c_bosslow_3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 9.166666666666666,
+            "dur": 2.9
+          },
+          {
+            "id": "vocoder_hook",
+            "base": "vocoder_hook",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 12.316666666666666,
+            "dur": 7.59
+          },
+          {
+            "id": "c_winc_1",
+            "base": "c_winc_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 22.8,
+            "dur": 3.22
+          }
+        ]
+      },
+      "published": "2026-12-23T05:56:56.206935+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s29e3.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "7GvBEemNzSg",
+          "url": "https://youtube.com/shorts/7GvBEemNzSg"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 29 · отбор #3 · Босс Нейронка против десятерых · локация: бабушкина кастрюля.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Нейронка. Толпа: Меркурий, Баг, Созвон, Бумер, Лайк, Сигма, Дедлайн, Скуф, Краш, Коуч.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: СЕНЬОР vs ВАЙБКОДЕР. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922.\n\nСезон 29\nВ финале: Бот, Фрилансер\nБольше всех съели: Фрилансер (3), Криптан (2), Бот (1)\n\nДальше — отбор #4\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Меркурий",
+          "Нейронка",
+          "Баг",
+          "Созвон",
+          "Бумер",
+          "Лайк"
+        ],
+        "comment": "⏭ Следующий бой: СЕНЬОР vs ВАЙБКОДЕР. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Нейронка против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b3 → имя cn_neuronka → комментатор c_first_4 → комментатор c_bosslow_3 → анекдот vocoder_hook → комментатор c_winc_1",
+        "ids": [
+          "c_start_b3",
+          "cn_neuronka",
+          "c_first_4",
+          "c_bosslow_3",
+          "vocoder_hook",
+          "c_winc_1"
+        ],
+        "stock": 119
       }
     }
   ],
@@ -31219,7 +31462,7 @@
   "insights": [],
   "league": {
     "season": 29,
-    "episode": 3,
+    "episode": 4,
     "pool": [
       "hype",
       "crush",
@@ -31272,7 +31515,8 @@
     ],
     "qualified": [
       "bot",
-      "freelancer"
+      "freelancer",
+      "sozvon"
     ],
     "season_kills": {
       "captcha": 0,
@@ -31284,7 +31528,18 @@
       "pvz": 1,
       "zhdun": 0,
       "komissiya": 0,
-      "kriptan": 2
+      "kriptan": 2,
+      "merkuriy": 0,
+      "neuronka": 7,
+      "bug": 0,
+      "sozvon": 1,
+      "boomer": 0,
+      "like": 0,
+      "sigma": 0,
+      "deadline": 0,
+      "skuf": 0,
+      "crush": 0,
+      "coach": 0
     },
     "eliminated": [
       "captcha",
@@ -31293,7 +31548,15 @@
       "zhdun",
       "komissiya",
       "marketplace",
-      "kriptan"
+      "kriptan",
+      "bug",
+      "coach",
+      "crush",
+      "skuf",
+      "sigma",
+      "boomer",
+      "deadline",
+      "neuronka"
     ],
     "champion": null,
     "theme": null,
@@ -31383,6 +31646,17 @@
         ],
         "boss": "neuronka",
         "announced": "wYSlw86dFRE"
+      },
+      "4": {
+        "format": "duel",
+        "ids": [
+          "senior",
+          "vibecoder"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "announced": "7GvBEemNzSg"
       }
     },
     "used": [
@@ -31406,15 +31680,15 @@
       "deadline",
       "skuf",
       "crush",
-      "coach"
+      "coach",
+      "senior",
+      "vibecoder"
     ],
     "announced": true
   },
-  "fan_votes": {
-    "like": 20
-  },
+  "fan_votes": {},
   "season_votes": {
-    "like": 2
+    "like": 4
   },
   "career": {
     "hype": {
@@ -31447,10 +31721,10 @@
       "titles": 0
     },
     "sozvon": {
-      "fights": 27,
-      "wins": 3,
-      "kills": 29,
-      "finals": 3,
+      "fights": 28,
+      "wins": 4,
+      "kills": 30,
+      "finals": 4,
       "titles": 0
     },
     "toxic": {
@@ -31468,7 +31742,7 @@
       "titles": 0
     },
     "sigma": {
-      "fights": 25,
+      "fights": 26,
       "wins": 1,
       "kills": 17,
       "finals": 1,
@@ -31503,7 +31777,7 @@
       "titles": 1
     },
     "deadline": {
-      "fights": 28,
+      "fights": 29,
       "wins": 1,
       "kills": 11,
       "finals": 1,
@@ -31532,7 +31806,7 @@
       "votes": 1
     },
     "merkuriy": {
-      "fights": 27,
+      "fights": 28,
       "wins": 0,
       "kills": 12,
       "finals": 0,
@@ -31603,14 +31877,14 @@
       "votes": 1
     },
     "neuronka": {
-      "fights": 29,
+      "fights": 30,
       "wins": 6,
-      "kills": 33,
+      "kills": 40,
       "finals": 3,
       "titles": 3
     },
     "boomer": {
-      "fights": 27,
+      "fights": 28,
       "wins": 4,
       "kills": 21,
       "finals": 4,
@@ -31687,21 +31961,21 @@
       "titles": 0
     },
     "bug": {
-      "fights": 27,
+      "fights": 28,
       "wins": 5,
       "kills": 35,
       "finals": 5,
       "titles": 0
     },
     "crush": {
-      "fights": 23,
+      "fights": 24,
       "wins": 2,
       "kills": 12,
       "finals": 2,
       "titles": 0
     },
     "coach": {
-      "fights": 27,
+      "fights": 28,
       "wins": 6,
       "kills": 29,
       "finals": 6,
@@ -31729,12 +32003,12 @@
       "titles": 0
     },
     "like": {
-      "fights": 24,
+      "fights": 25,
       "wins": 5,
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 117
+      "votes": 119
     },
     "captcha": {
       "fights": 32,
@@ -31745,7 +32019,7 @@
       "votes": 1
     },
     "skuf": {
-      "fights": 28,
+      "fights": 29,
       "wins": 4,
       "kills": 21,
       "finals": 4,
@@ -32326,6 +32600,10 @@
     },
     {
       "at": "2026-12-22T13:00:16.294706+00:00",
+      "n": 78
+    },
+    {
+      "at": "2026-12-23T05:51:55.830513+00:00",
       "n": 78
     }
   ],
@@ -35466,7 +35744,13 @@
     "c_start_t2",
     "c_last_2",
     "beer_gym",
-    "c_wint_2"
+    "c_wint_2",
+    "c_start_b3",
+    "cn_neuronka",
+    "c_first_4",
+    "c_bosslow_3",
+    "vocoder_hook",
+    "c_winc_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -35498,6 +35782,7 @@
     "sigma|zoomer",
     "coach|energetik",
     "ipotechnik|kriptan",
-    "bot|captcha"
+    "bot|captcha",
+    "senior|vibecoder"
   ]
 }
