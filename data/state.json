@@ -29840,12 +29840,19 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T12:44:24.021268+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 27! Угадал чемпиона? Сезон 28 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 923."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "final": true
     },
     {
       "video_id": "ae9e_gHOVsY",
@@ -30069,13 +30076,23 @@
           "averageViewDuration": 15,
           "averageViewPercentage": 60.94,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-23T12:44:24.215165+00:00",
+          "views": 1003,
+          "likes": 4,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 60.94,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ЭНЕРГЕТИК vs КОУЧ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
       "votes_counted": true,
-      "reward": 0.369
+      "reward": 0.369,
+      "final": true
     },
     {
       "video_id": "anipTiZsg48",
@@ -30250,12 +30267,22 @@
           "averageViewDuration": 12,
           "averageViewPercentage": 72.35,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-23T12:44:24.399812+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 12,
+          "averageViewPercentage": 72.35,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС ФРИЛАНСЕР vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.6479
     },
     {
       "video_id": "6Z1b8kPBLec",
@@ -30433,12 +30460,22 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 74.27,
           "subscribersGained": 1
+        },
+        {
+          "at": "2026-12-23T12:44:24.575959+00:00",
+          "views": 1012,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 74.27,
+          "subscribersGained": 1
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: КРИПТАН vs ИПОТЕЧНИК. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 924."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.6336
     },
     {
       "video_id": "f0PjEQz0UYU",
@@ -30567,7 +30604,7 @@
         "stock": 121
       },
       "metrics": {
-        "views": 982,
+        "views": 983,
         "likes": 4,
         "comments": 1
       },
@@ -30593,6 +30630,12 @@
         {
           "at": "2026-12-23T05:51:55.286856+00:00",
           "views": 982,
+          "likes": 4,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-23T12:44:24.649966+00:00",
+          "views": 983,
           "likes": 4,
           "comments": 1
         }
@@ -30795,6 +30838,12 @@
           "views": 6,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T12:44:24.818288+00:00",
+          "views": 6,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -30952,6 +31001,12 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-23T12:44:24.883903+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -31100,7 +31155,7 @@
         "stock": 120
       },
       "metrics": {
-        "views": 213,
+        "views": 216,
         "likes": 0,
         "comments": 1
       },
@@ -31108,6 +31163,12 @@
         {
           "at": "2026-12-23T05:51:55.598306+00:00",
           "views": 213,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-23T12:44:25.015357+00:00",
+          "views": 216,
           "likes": 0,
           "comments": 1
         }
@@ -31280,6 +31341,146 @@
           "c_winc_1"
         ],
         "stock": 119
+      },
+      "metrics": {
+        "views": 259,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-23T12:44:25.118784+00:00",
+          "views": 259,
+          "likes": 0,
+          "comments": 1
+        }
+      ]
+    },
+    {
+      "video_id": "BaRkEIFaJdA",
+      "episode": "Сезон 29 · отбор #4",
+      "title": "Сеньор против Вайбкодера — на кого ставишь? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "tight",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "senior",
+        "runner_up": "vibecoder",
+        "duration": 16.166666666666668,
+        "seed": 392484,
+        "drama": 3.98,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.24,
+        "kills": {
+          "senior": 1
+        },
+        "eliminated": [
+          "vibecoder"
+        ],
+        "format": "duel",
+        "qualifier": "senior",
+        "survivors": [
+          "senior"
+        ],
+        "outcome": "senior",
+        "win_team": null,
+        "fight_t": 8.87,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "ШИНКОВКА!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d1",
+            "base": "c_start_d1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.06
+          },
+          {
+            "id": "c_close_1",
+            "base": "c_close_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 5.766666666666667,
+            "dur": 1.63
+          },
+          {
+            "id": "cn_senior",
+            "base": "cn_senior",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 11.066666666666666,
+            "dur": 0.49
+          },
+          {
+            "id": "c_win_4",
+            "base": "c_win_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 11.606666666666666,
+            "dur": 3.55
+          }
+        ]
+      },
+      "published": "2026-12-23T12:48:11.649034+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s29e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "BaRkEIFaJdA",
+          "url": "https://youtube.com/shorts/BaRkEIFaJdA"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 29 · отбор #4 · Сеньор против Вайбкодера · локация: банка варенья.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Сеньор (видел всё. дважды) и Вайбкодер (код? какой код?).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922.\n\nСезон 29\nВ финале: Бот, Фрилансер, Созвон\nБольше всех съели: Нейронка (7), Фрилансер (3), Криптан (2)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Сеньор",
+          "Вайбкодер"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 922."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Сеньор против Вайбкодера",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d1 → комментатор c_close_1 → имя cn_senior → комментатор c_win_4",
+        "ids": [
+          "c_start_d1",
+          "c_close_1",
+          "cn_senior",
+          "c_win_4"
+        ],
+        "stock": 119
       }
     }
   ],
@@ -31408,12 +31609,12 @@
     },
     "format": {
       "duel": [
-        16.978300000000004,
-        12.021699999999997
+        17.626200000000004,
+        12.373799999999997
       ],
       "boss": [
-        16.1859,
-        14.814100000000002
+        16.8195,
+        15.180500000000002
       ],
       "team": [
         11.3417,
@@ -31422,12 +31623,12 @@
     },
     "length": {
       "tight": [
-        25.742999999999995,
-        21.25700000000001
+        26.390899999999995,
+        21.60910000000001
       ],
       "normal": [
-        12.486500000000003,
-        14.513499999999997
+        13.120100000000003,
+        14.879899999999997
       ],
       "loose": [
         13.039299999999999,
@@ -31436,12 +31637,12 @@
     },
     "opening": {
       "bet": [
-        12.9194,
-        13.0806
+        13.552999999999999,
+        13.447000000000001
       ],
       "versus": [
-        20.9007,
-        20.0993
+        21.5486,
+        20.4514
       ],
       "stakes": [
         17.4487,
@@ -31450,19 +31651,19 @@
     },
     "slot": {
       "morning": [
-        23.841500000000003,
-        26.1585
+        24.489400000000003,
+        26.5106
       ],
       "midday": [
-        26.427299999999992,
-        24.572700000000005
+        27.060899999999993,
+        24.939100000000003
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 29,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "hype",
       "crush",
@@ -31516,7 +31717,8 @@
     "qualified": [
       "bot",
       "freelancer",
-      "sozvon"
+      "sozvon",
+      "senior"
     ],
     "season_kills": {
       "captcha": 0,
@@ -31539,7 +31741,9 @@
       "deadline": 0,
       "skuf": 0,
       "crush": 0,
-      "coach": 0
+      "coach": 0,
+      "senior": 1,
+      "vibecoder": 0
     },
     "eliminated": [
       "captcha",
@@ -31556,7 +31760,8 @@
       "sigma",
       "boomer",
       "deadline",
-      "neuronka"
+      "neuronka",
+      "vibecoder"
     ],
     "champion": null,
     "theme": null,
@@ -31657,6 +31862,28 @@
         "team_names": null,
         "boss": null,
         "announced": "7GvBEemNzSg"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "autopay",
+          "freelancer",
+          "sozvon",
+          "bot",
+          "selfemp",
+          "shlyopa",
+          "captcha",
+          "kriptan",
+          "pvz",
+          "senior",
+          "toxic",
+          "neuronka"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "BaRkEIFaJdA"
       }
     },
     "used": [
@@ -31714,10 +31941,10 @@
       "titles": 2
     },
     "senior": {
-      "fights": 22,
-      "wins": 1,
-      "kills": 12,
-      "finals": 1,
+      "fights": 23,
+      "wins": 2,
+      "kills": 13,
+      "finals": 2,
       "titles": 0
     },
     "sozvon": {
@@ -31756,7 +31983,7 @@
       "titles": 0
     },
     "vibecoder": {
-      "fights": 24,
+      "fights": 25,
       "wins": 0,
       "kills": 11,
       "finals": 0,
@@ -32604,6 +32831,10 @@
     },
     {
       "at": "2026-12-23T05:51:55.830513+00:00",
+      "n": 78
+    },
+    {
+      "at": "2026-12-23T12:44:25.119472+00:00",
       "n": 78
     }
   ],
@@ -35750,7 +35981,11 @@
     "c_first_4",
     "c_bosslow_3",
     "vocoder_hook",
-    "c_winc_1"
+    "c_winc_1",
+    "c_start_d1",
+    "c_close_1",
+    "cn_senior",
+    "c_win_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
