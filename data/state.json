@@ -32102,13 +32102,23 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-28T14:53:16.972526+00:00",
+          "views": 5,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 29! Угадал чемпиона? Сезон 30 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 921."
       ],
       "votes_counted": true,
-      "reward": 0.1973
+      "reward": 0.1973,
+      "final": true
     },
     {
       "video_id": "w3teiZKn-bc",
@@ -32318,13 +32328,23 @@
           "averageViewDuration": 30,
           "averageViewPercentage": 140.27,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-28T14:53:17.096415+00:00",
+          "views": 551,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 30,
+          "averageViewPercentage": 140.27,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: ДЕПЛОЙ vs БАГ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 921."
       ],
       "votes_counted": true,
-      "reward": 0.6916
+      "reward": 0.6916,
+      "final": true
     },
     {
       "video_id": "OswcHxWo0g0",
@@ -32508,12 +32528,22 @@
           "averageViewDuration": 11,
           "averageViewPercentage": 59.81000000000001,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-28T14:53:17.218862+00:00",
+          "views": 1062,
+          "likes": 2,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 59.81000000000001,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: МИСТИКА vs АЙТИШНИКИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 921."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.3668
     },
     {
       "video_id": "qAevq_MxE-w",
@@ -32715,12 +32745,22 @@
           "averageViewDuration": 19,
           "averageViewPercentage": 66.07,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-28T14:53:17.348937+00:00",
+          "views": 167,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 19,
+          "averageViewPercentage": 66.07,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС КОУЧ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 921."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.4993
     },
     {
       "video_id": "QcOSNBHsKrA",
@@ -32922,6 +32962,12 @@
         },
         {
           "at": "2026-12-28T05:51:30.079351+00:00",
+          "views": 1039,
+          "likes": 10,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-28T14:53:17.407118+00:00",
           "views": 1039,
           "likes": 10,
           "comments": 1
@@ -33143,6 +33189,12 @@
           "views": 0,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2026-12-28T14:53:17.466649+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -33293,7 +33345,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 209,
+        "views": 219,
         "likes": 2,
         "comments": 1
       },
@@ -33307,6 +33359,12 @@
         {
           "at": "2026-12-28T05:51:30.177440+00:00",
           "views": 209,
+          "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-28T14:53:17.519857+00:00",
+          "views": 219,
           "likes": 2,
           "comments": 1
         }
@@ -33460,7 +33518,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 68,
+        "views": 69,
         "likes": 1,
         "comments": 2
       },
@@ -33468,6 +33526,12 @@
         {
           "at": "2026-12-28T05:51:30.428287+00:00",
           "views": 68,
+          "likes": 1,
+          "comments": 2
+        },
+        {
+          "at": "2026-12-28T14:53:17.596780+00:00",
+          "views": 69,
           "likes": 1,
           "comments": 2
         }
@@ -33611,6 +33675,161 @@
           "c_win_4"
         ],
         "stock": 117
+      },
+      "metrics": {
+        "views": 896,
+        "likes": 5,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-28T14:53:17.651321+00:00",
+          "views": 896,
+          "likes": 5,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС ДЕПЛОЙ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "aC0tUfaqPxc",
+      "episode": "Сезон 31 · отбор #4",
+      "title": "Босс или толпа? Босс Деплой против десятерых #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "tight",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "bug",
+        "runner_up": "deploy",
+        "duration": 20.366666666666667,
+        "seed": 510777,
+        "drama": 6.43,
+        "champ_rank": 2,
+        "champ_kills": 1,
+        "growth": 2.42,
+        "kills": {
+          "deploy": 7,
+          "bug": 1
+        },
+        "eliminated": [
+          "numerolog",
+          "hr",
+          "merkuriy",
+          "autopay",
+          "hater",
+          "tarolog",
+          "jun",
+          "deploy"
+        ],
+        "format": "boss",
+        "qualifier": "bug",
+        "survivors": [
+          "podpiska",
+          "komissiya",
+          "bug"
+        ],
+        "outcome": "crowd",
+        "win_team": 1,
+        "fight_t": 13.07,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "БЛИНЧИК!",
+          "ОСТРЫЙ СОУС!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b1",
+            "base": "c_start_b1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "monday_jar",
+            "base": "monday_jar",
+            "kind": "joke",
+            "slot": "main",
+            "t0": 3.6733333333333333,
+            "dur": 8.73
+          },
+          {
+            "id": "c_winc_2",
+            "base": "c_winc_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.266666666666666,
+            "dur": 2.82
+          }
+        ]
+      },
+      "published": "2026-12-28T14:55:02.531345+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s31e4.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "aC0tUfaqPxc",
+          "url": "https://youtube.com/shorts/aC0tUfaqPxc"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 31 · отбор #4 · Босс Деплой против десятерых · локация: банка варенья.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Деплой. Толпа: Хейтер, Подписка, Джун, Таролог, Автоплатёж, Комиссия, Эйчар, Нумеролог, Меркурий, Баг.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919.\n\nСезон 31\nВ финале: Созвон, Токсик, Шлёпа\nБольше всех съели: Токсик (2), Ипотечник (2), Созвон (1)\n\nДальше — финал сезона\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Хейтер",
+          "Подписка",
+          "Джун",
+          "Таролог",
+          "Автоплатёж",
+          "Комиссия"
+        ],
+        "comment": "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Деплой против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b1 → анекдот monday_jar → комментатор c_winc_2",
+        "ids": [
+          "c_start_b1",
+          "monday_jar",
+          "c_winc_2"
+        ],
+        "stock": 117
       }
     }
   ],
@@ -33739,16 +33958,16 @@
     },
     "format": {
       "duel": [
-        19.577500000000008,
-        13.422499999999998
+        19.94430000000001,
+        14.055699999999998
       ],
       "boss": [
         17.0656,
         15.934400000000002
       ],
       "team": [
-        12.384199999999998,
-        13.615800000000002
+        12.883499999999998,
+        14.116500000000002
       ]
     },
     "length": {
@@ -33757,43 +33976,43 @@
         24.55570000000001
       ],
       "normal": [
-        13.471000000000002,
-        15.528999999999998
+        13.837800000000001,
+        16.1622
       ],
       "loose": [
-        13.6814,
-        17.3186
+        14.1807,
+        17.8193
       ]
     },
     "opening": {
       "bet": [
-        14.6551,
-        15.3449
+        15.154399999999999,
+        15.845600000000001
       ],
       "versus": [
         23.079100000000004,
         21.920899999999996
       ],
       "stakes": [
-        18.862499999999997,
-        20.1375
+        19.2293,
+        20.770699999999998
       ]
     },
     "slot": {
       "morning": [
-        26.542700000000004,
-        29.457300000000004
+        26.909500000000005,
+        30.090500000000002
       ],
       "midday": [
-        29.053999999999995,
-        26.946
+        29.553299999999997,
+        27.4467
       ]
     }
   },
   "insights": [],
   "league": {
     "season": 31,
-    "episode": 4,
+    "episode": 5,
     "pool": [
       "hater",
       "energetik",
@@ -33847,7 +34066,8 @@
     "qualified": [
       "sozvon",
       "toxic",
-      "shlyopa"
+      "shlyopa",
+      "bug"
     ],
     "season_kills": {
       "itshnik": 0,
@@ -33861,7 +34081,18 @@
       "cringe": 0,
       "dushnila": 0,
       "skuf": 0,
-      "shlyopa": 1
+      "shlyopa": 1,
+      "hater": 0,
+      "podpiska": 0,
+      "jun": 0,
+      "tarolog": 0,
+      "autopay": 0,
+      "komissiya": 0,
+      "hr": 0,
+      "numerolog": 0,
+      "deploy": 7,
+      "merkuriy": 0,
+      "bug": 1
     },
     "eliminated": [
       "itshnik",
@@ -33872,7 +34103,15 @@
       "crush",
       "hype",
       "ipotechnik",
-      "skuf"
+      "skuf",
+      "numerolog",
+      "hr",
+      "merkuriy",
+      "autopay",
+      "hater",
+      "tarolog",
+      "jun",
+      "deploy"
     ],
     "champion": null,
     "theme": null,
@@ -33973,6 +34212,28 @@
         ],
         "boss": "deploy",
         "announced": "sz0WHVMmA4o"
+      },
+      "5": {
+        "format": "royale",
+        "ids": [
+          "deploy",
+          "ipotechnik",
+          "hype",
+          "toxic",
+          "crush",
+          "sozvon",
+          "coach",
+          "bug",
+          "selfemp",
+          "shlyopa",
+          "ficha",
+          "courier"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "final": true,
+        "announced": "aC0tUfaqPxc"
       }
     },
     "used": [
@@ -34003,10 +34264,10 @@
     "announced": true
   },
   "fan_votes": {
-    "like": 4
+    "like": 5
   },
   "season_votes": {
-    "like": 4
+    "like": 5
   },
   "career": {
     "hype": {
@@ -34081,16 +34342,16 @@
       "titles": 0
     },
     "hr": {
-      "fights": 29,
+      "fights": 30,
       "wins": 2,
       "kills": 13,
       "finals": 2,
       "titles": 0
     },
     "deploy": {
-      "fights": 31,
+      "fights": 32,
       "wins": 5,
-      "kills": 38,
+      "kills": 45,
       "finals": 4,
       "titles": 1
     },
@@ -34102,14 +34363,14 @@
       "titles": 0
     },
     "jun": {
-      "fights": 28,
+      "fights": 29,
       "wins": 4,
       "kills": 41,
       "finals": 4,
       "titles": 0
     },
     "numerolog": {
-      "fights": 29,
+      "fights": 30,
       "wins": 7,
       "kills": 53,
       "finals": 4,
@@ -34124,7 +34385,7 @@
       "votes": 1
     },
     "merkuriy": {
-      "fights": 29,
+      "fights": 30,
       "wins": 0,
       "kills": 12,
       "finals": 0,
@@ -34138,7 +34399,7 @@
       "titles": 1
     },
     "hater": {
-      "fights": 24,
+      "fights": 25,
       "wins": 4,
       "kills": 15,
       "finals": 3,
@@ -34187,7 +34448,7 @@
       "titles": 1
     },
     "autopay": {
-      "fights": 31,
+      "fights": 32,
       "wins": 5,
       "kills": 24,
       "finals": 3,
@@ -34230,7 +34491,7 @@
       "titles": 0
     },
     "podpiska": {
-      "fights": 34,
+      "fights": 35,
       "wins": 4,
       "kills": 31,
       "finals": 3,
@@ -34258,14 +34519,14 @@
       "titles": 2
     },
     "tarolog": {
-      "fights": 26,
+      "fights": 27,
       "wins": 3,
       "kills": 15,
       "finals": 2,
       "titles": 1
     },
     "komissiya": {
-      "fights": 23,
+      "fights": 24,
       "wins": 3,
       "kills": 24,
       "finals": 3,
@@ -34279,10 +34540,10 @@
       "titles": 0
     },
     "bug": {
-      "fights": 30,
-      "wins": 6,
-      "kills": 36,
-      "finals": 6,
+      "fights": 31,
+      "wins": 7,
+      "kills": 37,
+      "finals": 7,
       "titles": 0
     },
     "crush": {
@@ -34326,7 +34587,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 129
+      "votes": 130
     },
     "captcha": {
       "fights": 34,
@@ -34962,6 +35223,10 @@
     },
     {
       "at": "2026-12-28T05:51:30.579202+00:00",
+      "n": 81
+    },
+    {
+      "at": "2026-12-28T14:53:17.822367+00:00",
       "n": 81
     }
   ],
@@ -38348,7 +38613,10 @@
     "c_contact_3",
     "c_close_1",
     "cn_shlyopa",
-    "c_win_4"
+    "c_win_4",
+    "c_start_b1",
+    "monday_jar",
+    "c_winc_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
