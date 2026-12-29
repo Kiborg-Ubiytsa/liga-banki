@@ -32546,13 +32546,23 @@
           "averageViewDuration": 11,
           "averageViewPercentage": 59.64,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-29T14:01:11.099080+00:00",
+          "views": 1062,
+          "likes": 2,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 59.64,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: МИСТИКА vs АЙТИШНИКИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 921."
       ],
       "votes_counted": true,
-      "reward": 0.3668
+      "reward": 0.3668,
+      "final": true
     },
     {
       "video_id": "qAevq_MxE-w",
@@ -32772,13 +32782,23 @@
           "averageViewDuration": 17,
           "averageViewPercentage": 60.35,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-29T14:01:11.231329+00:00",
+          "views": 167,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 17,
+          "averageViewPercentage": 60.35,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС КОУЧ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 921."
       ],
       "votes_counted": true,
-      "reward": 0.4993
+      "reward": 0.4993,
+      "final": true
     },
     {
       "video_id": "QcOSNBHsKrA",
@@ -32955,7 +32975,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 1039,
+        "views": 1040,
         "likes": 10,
         "comments": 1,
         "averageViewDuration": 16,
@@ -33001,12 +33021,22 @@
           "averageViewDuration": 16,
           "averageViewPercentage": 57.60999999999999,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-29T14:01:11.348234+00:00",
+          "views": 1040,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 16,
+          "averageViewPercentage": 57.60999999999999,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Дальше — финал сезона: 12 ЛУЧШИХ · ОДНА КОРОНА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 921."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.3879
     },
     {
       "video_id": "1qyT8eQbnOc",
@@ -33197,7 +33227,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 0,
+        "views": 2,
         "likes": 0,
         "comments": 1,
         "averageViewDuration": 0,
@@ -33237,12 +33267,22 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-29T14:01:11.453007+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 30! Угадал чемпиона? Сезон 31 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2038
     },
     {
       "video_id": "ND5YpnEGVso",
@@ -33387,7 +33427,7 @@
         "участники"
       ],
       "metrics": {
-        "views": 225,
+        "views": 227,
         "likes": 2,
         "comments": 1
       },
@@ -33413,6 +33453,12 @@
         {
           "at": "2026-12-29T05:51:58.268773+00:00",
           "views": 225,
+          "likes": 2,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-29T14:01:11.499602+00:00",
+          "views": 227,
           "likes": 2,
           "comments": 1
         }
@@ -33566,7 +33612,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 72,
+        "views": 73,
         "likes": 1,
         "comments": 1
       },
@@ -33586,6 +33632,12 @@
         {
           "at": "2026-12-29T05:51:58.317238+00:00",
           "views": 72,
+          "likes": 1,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-29T14:01:11.549590+00:00",
+          "views": 73,
           "likes": 1,
           "comments": 1
         }
@@ -33747,6 +33799,12 @@
           "views": 897,
           "likes": 5,
           "comments": 1
+        },
+        {
+          "at": "2026-12-29T14:01:11.587973+00:00",
+          "views": 897,
+          "likes": 5,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -33892,7 +33950,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 115,
+        "views": 121,
         "likes": 0,
         "comments": 1
       },
@@ -33900,6 +33958,12 @@
         {
           "at": "2026-12-29T05:51:58.396861+00:00",
           "views": 115,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-29T14:01:11.631248+00:00",
+          "views": 121,
           "likes": 0,
           "comments": 1
         }
@@ -34078,7 +34142,167 @@
           "c_win_5"
         ],
         "stock": 117
-      }
+      },
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-29T14:01:11.673804+00:00",
+          "views": 0,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "🏆 Финал сезона 31! Угадал чемпиона? Сезон 32 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "U1NVYk5RrcE",
+      "episode": "Сезон 32 · отбор #1",
+      "title": "🆕 СЕЗОН 32 СТАРТУЕТ: Скуф против Коуча: кто кого? #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "versus",
+        "slot": "midday"
+      },
+      "explored": false,
+      "result": {
+        "winner": "coach",
+        "runner_up": "skuf",
+        "duration": 20.033333333333335,
+        "seed": 609815,
+        "drama": 4.37,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.33,
+        "kills": {
+          "coach": 1
+        },
+        "eliminated": [
+          "skuf"
+        ],
+        "format": "duel",
+        "qualifier": "coach",
+        "survivors": [
+          "coach"
+        ],
+        "outcome": "coach",
+        "win_team": null,
+        "fight_t": 12.73,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d1",
+            "base": "c_start_d1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 4.06
+          },
+          {
+            "id": "c_contact_4",
+            "base": "c_contact_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 4.443333333333333,
+            "dur": 2.59
+          },
+          {
+            "id": "c_close_4",
+            "base": "c_close_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 9.066666666666666,
+            "dur": 2.69
+          },
+          {
+            "id": "cn_coach",
+            "base": "cn_coach",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 14.933333333333334,
+            "dur": 0.37
+          },
+          {
+            "id": "c_win_2",
+            "base": "c_win_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 15.353333333333333,
+            "dur": 2.89
+          }
+        ]
+      },
+      "published": "2026-12-29T14:03:10.058780+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s32e1.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "U1NVYk5RrcE",
+          "url": "https://youtube.com/shorts/U1NVYk5RrcE"
+        }
+      },
+      "upload": {
+        "description": "🆕 Сезон 32 стартует!\n👑 Действующий чемпион — Токсик.\nЛИГА БАНКИ · Сезон 32 · отбор #1 · Скуф против Коуча · локация: банка из-под огурцов.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Скуф (диван — его крепость) и Коуч (выйди из зоны комфорта).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: БОСС КРАШ vs ТОЛПА. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919.\n\nСезон 32\n\nДальше — отбор #2\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "новый сезон",
+          "старт сезона",
+          "дуэль",
+          "один на один",
+          "Скуф",
+          "Коуч"
+        ],
+        "comment": "⏭ Следующий бой: БОСС КРАШ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Скуф против Коуча",
+      "guesses": {},
+      "kind": "premiere",
+      "voice": {
+        "plan": "комментатор c_start_d1 → комментатор c_contact_4 → комментатор c_close_4 → имя cn_coach → комментатор c_win_2",
+        "ids": [
+          "c_start_d1",
+          "c_contact_4",
+          "c_close_4",
+          "cn_coach",
+          "c_win_2"
+        ],
+        "stock": 117
+      },
+      "season_posts": [
+        "итоги сезона 31",
+        "анонс сезона 32",
+        "участники"
+      ]
     }
   ],
   "bandit": {
@@ -34210,8 +34434,8 @@
         14.055699999999998
       ],
       "boss": [
-        17.0656,
-        15.934400000000002
+        17.4535,
+        16.5465
       ],
       "team": [
         12.883499999999998,
@@ -34224,22 +34448,22 @@
         24.55570000000001
       ],
       "normal": [
-        13.837800000000001,
-        16.1622
+        14.0416,
+        16.958399999999997
       ],
       "loose": [
-        14.1807,
-        17.8193
+        14.5686,
+        18.4314
       ]
     },
     "opening": {
       "bet": [
-        15.154399999999999,
-        15.845600000000001
+        15.5423,
+        16.457700000000003
       ],
       "versus": [
-        23.079100000000004,
-        21.920899999999996
+        23.282900000000005,
+        22.717099999999995
       ],
       "stakes": [
         19.2293,
@@ -34248,205 +34472,106 @@
     },
     "slot": {
       "morning": [
-        26.909500000000005,
-        30.090500000000002
+        27.297400000000003,
+        30.702600000000004
       ],
       "midday": [
-        29.553299999999997,
-        27.4467
+        29.757099999999998,
+        28.2429
       ]
     }
   },
   "insights": [],
   "league": {
-    "season": 31,
-    "episode": 6,
+    "season": 32,
+    "episode": 2,
     "pool": [
-      "hater",
-      "energetik",
-      "boomer",
-      "sigma",
-      "like",
-      "marketplace",
-      "pvz",
-      "hype",
-      "toxic",
-      "bug",
-      "streamer",
-      "promokod",
-      "sozvon",
-      "senior",
       "selfemp",
-      "neuronka",
+      "timlid",
+      "hype",
+      "ipotechnik",
+      "cringe",
+      "jun",
+      "pvz",
+      "bug",
+      "numerolog",
+      "courier",
+      "energetik",
+      "itshnik",
+      "captcha",
+      "toxic",
+      "coach",
+      "miner",
+      "skuf",
       "cashback",
+      "podpiska",
+      "vibecoder",
+      "sozvon",
+      "marketplace",
+      "senior",
       "dushnila",
+      "zoomer",
+      "sigma",
+      "freelancer",
+      "ficha",
+      "tarolog",
+      "deepfake",
+      "hr",
+      "promokod",
+      "deadline",
+      "merkuriy",
+      "zhdun",
+      "streamer",
+      "boomer",
+      "bot",
+      "hater",
+      "komissiya",
+      "spam",
+      "like",
       "deploy",
       "autopay",
-      "zhdun",
-      "hr",
-      "captcha",
-      "spam",
-      "tarolog",
-      "numerolog",
-      "ipotechnik",
-      "itshnik",
-      "shlyopa",
-      "zoomer",
-      "deadline",
-      "coach",
-      "deepfake",
-      "freelancer",
-      "podpiska",
-      "cringe",
-      "skuf",
-      "merkuriy",
-      "crush",
-      "komissiya",
-      "ficha",
-      "timlid",
-      "vibecoder",
-      "miner",
-      "bot",
-      "courier",
+      "neuronka",
       "kriptan",
-      "jun"
+      "shlyopa",
+      "crush"
     ],
     "qualified": [
-      "sozvon",
-      "toxic",
-      "shlyopa",
-      "bug"
+      "coach"
     ],
     "season_kills": {
-      "itshnik": 0,
-      "sozvon": 1,
-      "selfemp": 5,
-      "toxic": 6,
-      "coach": 0,
-      "hype": 2,
-      "ipotechnik": 2,
-      "crush": 1,
-      "cringe": 0,
-      "dushnila": 0,
       "skuf": 0,
-      "shlyopa": 2,
-      "hater": 0,
-      "podpiska": 0,
-      "jun": 0,
-      "tarolog": 0,
-      "autopay": 0,
-      "komissiya": 0,
-      "hr": 0,
-      "numerolog": 0,
-      "deploy": 8,
-      "merkuriy": 0,
-      "bug": 1,
-      "ficha": 0,
-      "courier": 0
+      "coach": 1
     },
     "eliminated": [
-      "itshnik",
-      "cringe",
-      "coach",
-      "dushnila",
-      "selfemp",
-      "crush",
-      "hype",
-      "ipotechnik",
-      "skuf",
-      "numerolog",
-      "hr",
-      "merkuriy",
-      "autopay",
-      "hater",
-      "tarolog",
-      "jun",
-      "deploy",
-      "ficha",
-      "bug",
-      "sozvon",
-      "ipotechnik",
-      "crush",
-      "coach",
-      "courier",
-      "hype",
-      "deploy",
-      "shlyopa",
-      "selfemp"
+      "skuf"
     ],
-    "champion": "toxic",
+    "champion": null,
     "theme": null,
     "plan": {
       "1": {
         "format": "duel",
         "ids": [
-          "itshnik",
-          "sozvon"
+          "skuf",
+          "coach"
         ],
         "teams": null,
         "team_names": null,
         "boss": null
       },
       "2": {
-        "format": "team",
-        "ids": [
-          "selfemp",
-          "toxic",
-          "coach",
-          "hype",
-          "ipotechnik",
-          "crush",
-          "cringe",
-          "dushnila"
-        ],
-        "teams": [
-          0,
-          1,
-          0,
-          1,
-          0,
-          1,
-          1,
-          0
-        ],
-        "team_names": [
-          {
-            "nom": "Офис",
-            "gen": "Офиса"
-          },
-          {
-            "nom": "Соцсети",
-            "gen": "Соцсетей"
-          }
-        ],
-        "boss": null,
-        "announced": "ND5YpnEGVso"
-      },
-      "3": {
-        "format": "duel",
-        "ids": [
-          "skuf",
-          "shlyopa"
-        ],
-        "teams": null,
-        "team_names": null,
-        "boss": null,
-        "announced": "lPjy2nkPb90"
-      },
-      "4": {
         "format": "boss",
         "ids": [
-          "hater",
-          "podpiska",
-          "jun",
-          "tarolog",
-          "autopay",
+          "marketplace",
+          "zhdun",
           "komissiya",
-          "hr",
-          "numerolog",
+          "cringe",
+          "ficha",
           "deploy",
-          "merkuriy",
-          "bug"
+          "crush",
+          "selfemp",
+          "shlyopa",
+          "timlid",
+          "freelancer"
         ],
         "teams": [
           1,
@@ -34455,9 +34580,9 @@
           1,
           1,
           1,
-          1,
-          1,
           0,
+          1,
+          1,
           1,
           1
         ],
@@ -34471,63 +34596,33 @@
             "gen": "Толпы"
           }
         ],
-        "boss": "deploy",
-        "announced": "sz0WHVMmA4o"
-      },
-      "5": {
-        "format": "royale",
-        "ids": [
-          "deploy",
-          "ipotechnik",
-          "hype",
-          "toxic",
-          "crush",
-          "sozvon",
-          "coach",
-          "bug",
-          "selfemp",
-          "shlyopa",
-          "ficha",
-          "courier"
-        ],
-        "teams": null,
-        "team_names": null,
-        "boss": null,
-        "final": true,
-        "announced": "aC0tUfaqPxc"
+        "boss": "crush",
+        "announced": "U1NVYk5RrcE"
       }
     },
     "used": [
-      "itshnik",
-      "sozvon",
-      "selfemp",
-      "toxic",
-      "coach",
-      "hype",
-      "ipotechnik",
-      "crush",
-      "cringe",
-      "dushnila",
       "skuf",
-      "shlyopa",
-      "hater",
-      "podpiska",
-      "jun",
-      "tarolog",
-      "autopay",
+      "coach",
+      "marketplace",
+      "zhdun",
       "komissiya",
-      "hr",
-      "numerolog",
+      "cringe",
+      "ficha",
       "deploy",
-      "merkuriy",
-      "bug"
+      "crush",
+      "selfemp",
+      "shlyopa",
+      "timlid",
+      "freelancer"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 6
+    "like": 7
   },
-  "season_votes": {},
+  "season_votes": {
+    "like": 1
+  },
   "career": {
     "hype": {
       "fights": 26,
@@ -34813,10 +34908,10 @@
       "titles": 0
     },
     "coach": {
-      "fights": 32,
-      "wins": 7,
-      "kills": 39,
-      "finals": 7,
+      "fights": 33,
+      "wins": 8,
+      "kills": 40,
+      "finals": 8,
       "titles": 0
     },
     "cringe": {
@@ -34846,7 +34941,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 131
+      "votes": 132
     },
     "captcha": {
       "fights": 34,
@@ -34857,7 +34952,7 @@
       "votes": 1
     },
     "skuf": {
-      "fights": 32,
+      "fights": 33,
       "wins": 4,
       "kills": 24,
       "finals": 4,
@@ -35490,6 +35585,10 @@
     },
     {
       "at": "2026-12-29T05:51:58.520721+00:00",
+      "n": 81
+    },
+    {
+      "at": "2026-12-29T14:01:11.855533+00:00",
       "n": 81
     }
   ],
@@ -38213,7 +38312,7 @@
       ],
       "titles": 1,
       "final_video": "La5bBXpv4oA",
-      "posted": false,
+      "posted": true,
       "pool": [
         "hater",
         "energetik",
@@ -38295,7 +38394,8 @@
     "28": null,
     "29": null,
     "30": null,
-    "31": null
+    "31": null,
+    "32": null
   },
   "youtube_channel_url": "https://www.youtube.com/@ligabanki",
   "like_feed": {
@@ -38977,7 +39077,12 @@
     "c_two_3",
     "c_boost_4",
     "cn_toxic",
-    "c_win_5"
+    "c_win_5",
+    "c_start_d1",
+    "c_contact_4",
+    "c_close_4",
+    "cn_coach",
+    "c_win_2"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -39013,6 +39118,7 @@
     "senior|vibecoder",
     "bug|deploy",
     "itshnik|sozvon",
-    "shlyopa|skuf"
+    "shlyopa|skuf",
+    "coach|skuf"
   ]
 }
