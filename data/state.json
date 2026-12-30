@@ -32975,11 +32975,11 @@
         "stock": 117
       },
       "metrics": {
-        "views": 1040,
+        "views": 1047,
         "likes": 10,
         "comments": 1,
-        "averageViewDuration": 16,
-        "averageViewPercentage": 57.60999999999999,
+        "averageViewDuration": 15,
+        "averageViewPercentage": 55.35,
         "subscribersGained": 0
       },
       "snapshots": [
@@ -33029,6 +33029,15 @@
           "comments": 1,
           "averageViewDuration": 16,
           "averageViewPercentage": 57.60999999999999,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-30T05:51:26.757677+00:00",
+          "views": 1047,
+          "likes": 10,
+          "comments": 1,
+          "averageViewDuration": 15,
+          "averageViewPercentage": 55.35,
           "subscribersGained": 0
         }
       ],
@@ -33276,6 +33285,15 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2026-12-30T05:51:26.928481+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -33429,7 +33447,10 @@
       "metrics": {
         "views": 227,
         "likes": 2,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 11,
+        "averageViewPercentage": 63.38,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -33461,6 +33482,15 @@
           "views": 227,
           "likes": 2,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T05:51:27.096947+00:00",
+          "views": 227,
+          "likes": 2,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 63.38,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -33612,9 +33642,12 @@
         "stock": 117
       },
       "metrics": {
-        "views": 73,
+        "views": 74,
         "likes": 1,
-        "comments": 1
+        "comments": 1,
+        "averageViewDuration": 13,
+        "averageViewPercentage": 69.65,
+        "subscribersGained": 0
       },
       "snapshots": [
         {
@@ -33640,6 +33673,15 @@
           "views": 73,
           "likes": 1,
           "comments": 1
+        },
+        {
+          "at": "2026-12-30T05:51:27.257222+00:00",
+          "views": 74,
+          "likes": 1,
+          "comments": 1,
+          "averageViewDuration": 13,
+          "averageViewPercentage": 69.65,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
@@ -33783,7 +33825,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 897,
+        "views": 987,
         "likes": 5,
         "comments": 1
       },
@@ -33803,6 +33845,12 @@
         {
           "at": "2026-12-29T14:01:11.587973+00:00",
           "views": 897,
+          "likes": 5,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T05:51:27.306118+00:00",
+          "views": 987,
           "likes": 5,
           "comments": 1
         }
@@ -33950,7 +33998,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 121,
+        "views": 133,
         "likes": 0,
         "comments": 1
       },
@@ -33964,6 +34012,12 @@
         {
           "at": "2026-12-29T14:01:11.631248+00:00",
           "views": 121,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T05:51:27.350306+00:00",
+          "views": 133,
           "likes": 0,
           "comments": 1
         }
@@ -34144,7 +34198,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 1
       },
@@ -34152,6 +34206,12 @@
         {
           "at": "2026-12-29T14:01:11.673804+00:00",
           "views": 0,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2026-12-30T05:51:27.406668+00:00",
+          "views": 1,
           "likes": 0,
           "comments": 1
         }
@@ -34302,7 +34362,170 @@
         "итоги сезона 31",
         "анонс сезона 32",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 2,
+        "likes": 0,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2026-12-30T05:51:27.458300+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БОСС КРАШ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "wJL4nJ5VN78",
+      "episode": "Сезон 32 · отбор #2",
+      "title": "Босс или толпа? Босс Краш против десятерых #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "boss",
+        "length": "loose",
+        "opening": "bet",
+        "slot": "morning"
+      },
+      "explored": true,
+      "result": {
+        "winner": "komissiya",
+        "runner_up": "crush",
+        "duration": 24.333333333333332,
+        "seed": 253144,
+        "drama": 3.02,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 2.32,
+        "kills": {
+          "crush": 6,
+          "komissiya": 1
+        },
+        "eliminated": [
+          "marketplace",
+          "ficha",
+          "freelancer",
+          "timlid",
+          "cringe",
+          "zhdun",
+          "crush"
+        ],
+        "format": "boss",
+        "qualifier": "komissiya",
+        "survivors": [
+          "komissiya",
+          "deploy",
+          "selfemp",
+          "shlyopa"
+        ],
+        "outcome": "crowd",
+        "win_team": 1,
+        "fight_t": 17.03,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!",
+          "СМУЗИ!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_b3",
+            "base": "c_start_b3",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.18
+          },
+          {
+            "id": "c_bosslow_2",
+            "base": "c_bosslow_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 8.633333333333333,
+            "dur": 2.11
+          },
+          {
+            "id": "c_fin_2",
+            "base": "c_fin_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 10.893333333333333,
+            "dur": 2.29
+          },
+          {
+            "id": "c_winc_1",
+            "base": "c_winc_1",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 19.233333333333334,
+            "dur": 3.22
+          }
+        ]
+      },
+      "published": "2026-12-30T05:53:22.738236+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s32e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "wJL4nJ5VN78",
+          "url": "https://youtube.com/shorts/wJL4nJ5VN78"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 32 · отбор #2 · Босс Краш против десятерых · локация: старый аквариум.\nБосс: один огромный паук против десяти мелких. Выстоит — или толпа задавит?\nБосс: Краш. Толпа: Маркетплейс, Ждун, Комиссия, Кринж, Фича, Деплой, Самозанятый, Шлёпа, Тимлид, Фрилансер.\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: КРИПТАН vs МАЙНЕР. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919.\n\nСезон 32\nВ финале: Коуч\nБольше всех съели: Коуч (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "босс",
+          "босс против толпы",
+          "Маркетплейс",
+          "Ждун",
+          "Комиссия",
+          "Кринж",
+          "Фича",
+          "Деплой"
+        ],
+        "comment": "⏭ Следующий бой: КРИПТАН vs МАЙНЕР. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
+      },
+      "v2": true,
+      "format": "boss",
+      "matchup": "Босс Краш против десятерых",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_b3 → комментатор c_bosslow_2 → комментатор c_fin_2 → комментатор c_winc_1",
+        "ids": [
+          "c_start_b3",
+          "c_bosslow_2",
+          "c_fin_2",
+          "c_winc_1"
+        ],
+        "stock": 117
+      }
     }
   ],
   "bandit": {
@@ -34484,7 +34707,7 @@
   "insights": [],
   "league": {
     "season": 32,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "selfemp",
       "timlid",
@@ -34536,14 +34759,33 @@
       "crush"
     ],
     "qualified": [
-      "coach"
+      "coach",
+      "komissiya"
     ],
     "season_kills": {
       "skuf": 0,
-      "coach": 1
+      "coach": 1,
+      "marketplace": 0,
+      "zhdun": 0,
+      "komissiya": 1,
+      "cringe": 0,
+      "ficha": 0,
+      "deploy": 0,
+      "crush": 6,
+      "selfemp": 0,
+      "shlyopa": 0,
+      "timlid": 0,
+      "freelancer": 0
     },
     "eliminated": [
-      "skuf"
+      "skuf",
+      "marketplace",
+      "ficha",
+      "freelancer",
+      "timlid",
+      "cringe",
+      "zhdun",
+      "crush"
     ],
     "champion": null,
     "theme": null,
@@ -34598,6 +34840,17 @@
         ],
         "boss": "crush",
         "announced": "U1NVYk5RrcE"
+      },
+      "3": {
+        "format": "duel",
+        "ids": [
+          "kriptan",
+          "miner"
+        ],
+        "teams": null,
+        "team_names": null,
+        "boss": null,
+        "announced": "wJL4nJ5VN78"
       }
     },
     "used": [
@@ -34613,15 +34866,17 @@
       "selfemp",
       "shlyopa",
       "timlid",
-      "freelancer"
+      "freelancer",
+      "kriptan",
+      "miner"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 7
+    "like": 8
   },
   "season_votes": {
-    "like": 1
+    "like": 2
   },
   "career": {
     "hype": {
@@ -34640,7 +34895,7 @@
       "titles": 0
     },
     "freelancer": {
-      "fights": 31,
+      "fights": 32,
       "wins": 6,
       "kills": 32,
       "finals": 4,
@@ -34703,7 +34958,7 @@
       "titles": 0
     },
     "deploy": {
-      "fights": 33,
+      "fights": 34,
       "wins": 5,
       "kills": 46,
       "finals": 4,
@@ -34746,7 +35001,7 @@
       "titles": 0
     },
     "ficha": {
-      "fights": 29,
+      "fights": 30,
       "wins": 2,
       "kills": 21,
       "finals": 1,
@@ -34774,7 +35029,7 @@
       "titles": 1
     },
     "zhdun": {
-      "fights": 25,
+      "fights": 26,
       "wins": 0,
       "kills": 6,
       "finals": 0,
@@ -34788,7 +35043,7 @@
       "titles": 3
     },
     "shlyopa": {
-      "fights": 31,
+      "fights": 32,
       "wins": 5,
       "kills": 28,
       "finals": 4,
@@ -34831,14 +35086,14 @@
       "titles": 1
     },
     "selfemp": {
-      "fights": 35,
+      "fights": 36,
       "wins": 6,
       "kills": 33,
       "finals": 4,
       "titles": 2
     },
     "timlid": {
-      "fights": 27,
+      "fights": 28,
       "wins": 5,
       "kills": 29,
       "finals": 5,
@@ -34880,10 +35135,10 @@
       "titles": 1
     },
     "komissiya": {
-      "fights": 24,
-      "wins": 3,
-      "kills": 24,
-      "finals": 3,
+      "fights": 25,
+      "wins": 4,
+      "kills": 25,
+      "finals": 4,
       "titles": 0
     },
     "bot": {
@@ -34901,9 +35156,9 @@
       "titles": 0
     },
     "crush": {
-      "fights": 27,
+      "fights": 28,
       "wins": 2,
-      "kills": 13,
+      "kills": 19,
       "finals": 2,
       "titles": 0
     },
@@ -34915,7 +35170,7 @@
       "titles": 0
     },
     "cringe": {
-      "fights": 23,
+      "fights": 24,
       "wins": 3,
       "kills": 16,
       "finals": 2,
@@ -34941,7 +35196,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 132
+      "votes": 133
     },
     "captcha": {
       "fights": 34,
@@ -34959,7 +35214,7 @@
       "titles": 0
     },
     "marketplace": {
-      "fights": 25,
+      "fights": 26,
       "wins": 3,
       "kills": 12,
       "finals": 2,
@@ -35589,6 +35844,10 @@
     },
     {
       "at": "2026-12-29T14:01:11.855533+00:00",
+      "n": 81
+    },
+    {
+      "at": "2026-12-30T05:51:27.644422+00:00",
       "n": 81
     }
   ],
@@ -39082,7 +39341,11 @@
     "c_contact_4",
     "c_close_4",
     "cn_coach",
-    "c_win_2"
+    "c_win_2",
+    "c_start_b3",
+    "c_bosslow_2",
+    "c_fin_2",
+    "c_winc_1"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
@@ -39119,6 +39382,7 @@
     "bug|deploy",
     "itshnik|sozvon",
     "shlyopa|skuf",
-    "coach|skuf"
+    "coach|skuf",
+    "kriptan|miner"
   ]
 }
