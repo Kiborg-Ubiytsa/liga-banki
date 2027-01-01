@@ -33967,13 +33967,23 @@
           "averageViewDuration": 11,
           "averageViewPercentage": 66.34,
           "subscribersGained": 0
+        },
+        {
+          "at": "2027-01-01T13:59:30.490925+00:00",
+          "views": 1003,
+          "likes": 5,
+          "comments": 1,
+          "averageViewDuration": 11,
+          "averageViewPercentage": 66.34,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "⏭ Следующий бой: БОСС ДЕПЛОЙ vs ТОЛПА. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
       ],
       "votes_counted": true,
-      "reward": 0.5281
+      "reward": 0.5281,
+      "final": true
     },
     {
       "video_id": "aC0tUfaqPxc",
@@ -34165,6 +34175,15 @@
         },
         {
           "at": "2027-01-01T05:51:30.394388+00:00",
+          "views": 141,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 14,
+          "averageViewPercentage": 68.33,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2027-01-01T13:59:30.657725+00:00",
           "views": 141,
           "likes": 0,
           "comments": 1,
@@ -34396,12 +34415,22 @@
           "averageViewDuration": 0,
           "averageViewPercentage": 0,
           "subscribersGained": 0
+        },
+        {
+          "at": "2027-01-01T13:59:30.818521+00:00",
+          "views": 1,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
         }
       ],
       "comments_sample": [
         "🏆 Финал сезона 31! Угадал чемпиона? Сезон 32 — уже в следующем выпуске.\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 919."
       ],
-      "votes_counted": true
+      "votes_counted": true,
+      "reward": 0.2097
     },
     {
       "video_id": "U1NVYk5RrcE",
@@ -34580,6 +34609,15 @@
         },
         {
           "at": "2027-01-01T05:51:30.796145+00:00",
+          "views": 2,
+          "likes": 0,
+          "comments": 1,
+          "averageViewDuration": 0,
+          "averageViewPercentage": 0,
+          "subscribersGained": 0
+        },
+        {
+          "at": "2027-01-01T13:59:30.979343+00:00",
           "views": 2,
           "likes": 0,
           "comments": 1,
@@ -34767,6 +34805,12 @@
           "views": 3,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T13:59:31.022649+00:00",
+          "views": 3,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -34901,8 +34945,8 @@
         "stock": 117
       },
       "metrics": {
-        "views": 344,
-        "likes": 0,
+        "views": 354,
+        "likes": 1,
         "comments": 1
       },
       "snapshots": [
@@ -34922,6 +34966,12 @@
           "at": "2027-01-01T05:51:31.034658+00:00",
           "views": 344,
           "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-01T13:59:31.083565+00:00",
+          "views": 354,
+          "likes": 1,
           "comments": 1
         }
       ],
@@ -35081,7 +35131,7 @@
         "stock": 117
       },
       "metrics": {
-        "views": 85,
+        "views": 86,
         "likes": 0,
         "comments": 1
       },
@@ -35095,6 +35145,12 @@
         {
           "at": "2027-01-01T05:51:31.116080+00:00",
           "views": 85,
+          "likes": 0,
+          "comments": 1
+        },
+        {
+          "at": "2027-01-01T13:59:31.130911+00:00",
+          "views": 86,
           "likes": 0,
           "comments": 1
         }
@@ -35276,6 +35332,12 @@
           "views": 17,
           "likes": 0,
           "comments": 1
+        },
+        {
+          "at": "2027-01-01T13:59:31.178490+00:00",
+          "views": 17,
+          "likes": 0,
+          "comments": 1
         }
       ],
       "comments_sample": [
@@ -35430,7 +35492,151 @@
         "итоги сезона 32",
         "анонс сезона 33",
         "участники"
-      ]
+      ],
+      "metrics": {
+        "views": 552,
+        "likes": 2,
+        "comments": 1
+      },
+      "snapshots": [
+        {
+          "at": "2027-01-01T13:59:31.226656+00:00",
+          "views": 552,
+          "likes": 2,
+          "comments": 1
+        }
+      ],
+      "comments_sample": [
+        "⏭ Следующий бой: БУМЕР vs СКУФ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 920."
+      ],
+      "votes_counted": true
+    },
+    {
+      "video_id": "Ytm_WTjc3Vs",
+      "episode": "Сезон 33 · отбор #2",
+      "title": "Бумер против Скуфа. Выйдет только один #shorts",
+      "params": {
+        "bpm": 140,
+        "scale": "e_phrygian",
+        "jingle_timbre": "brass",
+        "comic": "normal",
+        "pace": 1.0,
+        "hook": "bet",
+        "sub_cta": "spider",
+        "outro_cta": "next",
+        "title_style": "format",
+        "format": "duel",
+        "length": "normal",
+        "opening": "stakes",
+        "slot": "midday"
+      },
+      "explored": true,
+      "result": {
+        "winner": "boomer",
+        "runner_up": "skuf",
+        "duration": 17.733333333333334,
+        "seed": 219755,
+        "drama": 2.82,
+        "champ_rank": 0,
+        "champ_kills": 1,
+        "growth": 1.4,
+        "kills": {
+          "boomer": 1
+        },
+        "eliminated": [
+          "skuf"
+        ],
+        "format": "duel",
+        "qualifier": "boomer",
+        "survivors": [
+          "boomer"
+        ],
+        "outcome": "boomer",
+        "win_team": null,
+        "fight_t": 10.43,
+        "guessed": [],
+        "spotlight": null,
+        "finishers": [
+          "БЛИНЧИК!"
+        ],
+        "voice": [
+          {
+            "id": "c_start_d2",
+            "base": "c_start_d2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 0.23333333333333334,
+            "dur": 3.19
+          },
+          {
+            "id": "c_close_2",
+            "base": "c_close_2",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 6.766666666666667,
+            "dur": 2.82
+          },
+          {
+            "id": "cn_boomer",
+            "base": "cn_boomer",
+            "kind": "comm_name",
+            "slot": "name",
+            "t0": 12.633333333333333,
+            "dur": 0.29
+          },
+          {
+            "id": "c_win_4",
+            "base": "c_win_4",
+            "kind": "comm",
+            "slot": "comm",
+            "t0": 12.973333333333333,
+            "dur": 3.55
+          }
+        ]
+      },
+      "published": "2027-01-01T14:01:05.764279+00:00",
+      "file": "/home/runner/work/liga-banki/liga-banki/out/s33e2.mp4",
+      "platforms": {
+        "youtube": {
+          "ok": true,
+          "id": "Ytm_WTjc3Vs",
+          "url": "https://youtube.com/shorts/Ytm_WTjc3Vs"
+        }
+      },
+      "upload": {
+        "description": "ЛИГА БАНКИ · Сезон 33 · отбор #2 · Бумер против Скуфа · локация: старый аквариум.\nДуэль: два паука, одна банка — выйдет только один.\nВ банке: Бумер (раньше банки были больше) и Скуф (диван — его крепость).\n\nПравила банки: голодный — злее, слабый удирает, слопал — вырос. Это компьютерная симуляция (агентная модель), живые животные не участвуют. Все персонажи вымышлены, совпадения случайны.\n\n⏭ Следующий бой: МИСТИКА vs СОЦСЕТИ. Кто победит? Пиши в комментариях — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал (или если просто болел).\n🔔 Подпишись, чтобы не пропустить следующий бой: новые бои каждый день в 09:00 и 13:00 по Москве.\n🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 920.\n\nСезон 33\nВ финале: Подписка\nБольше всех съели: Подписка (2), Автоплатёж (2), Айтишник (1)\n\nДальше — отбор #3\n\n#shorts #лигабанки #пауки #spiders #симуляция",
+        "tags": [
+          "лига банки",
+          "пауки",
+          "пауки в банке",
+          "битва пауков",
+          "симуляция",
+          "spiders",
+          "spider battle",
+          "турнир",
+          "анимация",
+          "дуэль",
+          "один на один",
+          "Бумер",
+          "Скуф"
+        ],
+        "comment": "⏭ Следующий бой: МИСТИКА vs СОЦСЕТИ. Кто победит? Пиши в ответ — ники угадавших покажем прямо в ролике 🎯\n\n👍 Лайк, если угадал. 🔒 1000 подписчиков — и Лига Банки перейдёт в новый режим. Осталось 920."
+      },
+      "v2": true,
+      "format": "duel",
+      "matchup": "Бумер против Скуфа",
+      "guesses": {},
+      "kind": "qualifier",
+      "voice": {
+        "plan": "комментатор c_start_d2 → комментатор c_close_2 → имя cn_boomer → комментатор c_win_4",
+        "ids": [
+          "c_start_d2",
+          "c_close_2",
+          "cn_boomer",
+          "c_win_4"
+        ],
+        "stock": 117
+      }
     }
   ],
   "bandit": {
@@ -35572,8 +35778,8 @@
     },
     "length": {
       "tight": [
-        31.5568,
-        26.443200000000008
+        31.7665,
+        27.233500000000006
       ],
       "normal": [
         14.0416,
@@ -35594,14 +35800,14 @@
         23.250399999999996
       ],
       "stakes": [
-        20.347,
-        21.652999999999995
+        20.556700000000003,
+        22.443299999999994
       ]
     },
     "slot": {
       "morning": [
-        28.2922,
-        31.707800000000006
+        28.501900000000003,
+        32.49810000000001
       ],
       "midday": [
         30.8748,
@@ -35612,7 +35818,7 @@
   "insights": [],
   "league": {
     "season": 33,
-    "episode": 2,
+    "episode": 3,
     "pool": [
       "neuronka",
       "pvz",
@@ -35664,7 +35870,8 @@
       "hype"
     ],
     "qualified": [
-      "podpiska"
+      "podpiska",
+      "boomer"
     ],
     "season_kills": {
       "miner": 0,
@@ -35674,7 +35881,9 @@
       "cashback": 0,
       "autopay": 2,
       "itshnik": 1,
-      "deploy": 1
+      "deploy": 1,
+      "boomer": 1,
+      "skuf": 0
     },
     "eliminated": [
       "cashback",
@@ -35682,7 +35891,8 @@
       "miner",
       "deploy",
       "vibecoder",
-      "itshnik"
+      "itshnik",
+      "skuf"
     ],
     "champion": null,
     "theme": null,
@@ -35731,6 +35941,41 @@
         "team_names": null,
         "boss": null,
         "announced": "E_OZr8Vj7zk"
+      },
+      "3": {
+        "format": "team",
+        "ids": [
+          "deepfake",
+          "like",
+          "streamer",
+          "numerolog",
+          "crush",
+          "merkuriy",
+          "bot",
+          "hype"
+        ],
+        "teams": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "team_names": [
+          {
+            "nom": "Мистика",
+            "gen": "Мистики"
+          },
+          {
+            "nom": "Соцсети",
+            "gen": "Соцсетей"
+          }
+        ],
+        "boss": null,
+        "announced": "Ytm_WTjc3Vs"
       }
     },
     "used": [
@@ -35743,15 +35988,23 @@
       "itshnik",
       "deploy",
       "boomer",
-      "skuf"
+      "skuf",
+      "deepfake",
+      "like",
+      "streamer",
+      "numerolog",
+      "crush",
+      "merkuriy",
+      "bot",
+      "hype"
     ],
     "announced": true
   },
   "fan_votes": {
-    "like": 12
+    "like": 13
   },
   "season_votes": {
-    "like": 2
+    "like": 3
   },
   "career": {
     "hype": {
@@ -35947,10 +36200,10 @@
       "titles": 3
     },
     "boomer": {
-      "fights": 29,
-      "wins": 4,
-      "kills": 21,
-      "finals": 4,
+      "fights": 30,
+      "wins": 5,
+      "kills": 22,
+      "finals": 5,
       "titles": 0
     },
     "miner": {
@@ -36071,7 +36324,7 @@
       "kills": 27,
       "finals": 4,
       "titles": 1,
-      "votes": 137
+      "votes": 138
     },
     "captcha": {
       "fights": 35,
@@ -36082,7 +36335,7 @@
       "votes": 1
     },
     "skuf": {
-      "fights": 33,
+      "fights": 34,
       "wins": 4,
       "kills": 24,
       "finals": 4,
@@ -36739,6 +36992,10 @@
     },
     {
       "at": "2027-01-01T05:51:31.413937+00:00",
+      "n": 80
+    },
+    {
+      "at": "2027-01-01T13:59:31.457160+00:00",
       "n": 80
     }
   ],
@@ -40347,7 +40604,11 @@
     "c_start_t3",
     "premiere_where_are_they",
     "c_last_2",
-    "c_wint_1"
+    "c_wint_1",
+    "c_start_d2",
+    "c_close_2",
+    "cn_boomer",
+    "c_win_4"
   ],
   "rivals_done": [
     "merkuriy|numerolog",
